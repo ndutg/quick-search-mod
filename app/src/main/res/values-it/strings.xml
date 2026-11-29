@@ -272,6 +272,8 @@
     <string name="desc_show_options">Mostra opzioni</string>
     <string name="desc_selected">Selezionato</string>
     <string name="desc_voice_search_icon">Avvia la ricerca vocale</string>
+    <string name="desc_voice_search_stop">Interrompi l’ascolto</string>
+    <string name="voice_search_listening">In ascolto…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -387,6 +389,7 @@
     <string name="settings_app_sort_apk_size">Dimensione APK</string>
     <string name="settings_app_sort_ascending">Ordinamento crescente</string>
     <string name="settings_app_sort_by_format">Ordina per: %1$s</string>
+    <string name="settings_app_sort_by_label">Ordina per</string>
     <string name="settings_app_sort_descending">Ordinamento decrescente</string>
     <string name="settings_app_sort_least_used">Meno usate</string>
     <string name="settings_app_sort_name">Nome</string>
@@ -1001,8 +1004,11 @@
     <string name="settings_gemini_api_key_saving">Salvataggio in corso...</string>
     <string name="settings_model_picker_search_hint">Cerca modelli</string>
     <string name="settings_model_picker_more_models_hint">Vengono mostrati i modelli più recenti. Cerca per trovarne altri.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Attiva il motore di ricerca quando inserisci un alias alla fine della query. Gli alias funzioneranno sempre all\u2019inizio.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Attiva il motore di ricerca anche quando inserisci un alias alla fine della query.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias dopo la query</string>
+    <string name="settings_search_engine_options_title">Opzioni del motore di ricerca</string>
+    <string name="settings_open_search_results_in_title">Apri i risultati di ricerca in</string>
+    <string name="settings_search_results_in_app_browser_toggle">Apri i risultati di ricerca nel browser integrato</string>
     <string name="settings_search_engine_browser_default">Browser predefinito</string>
     <string name="settings_search_engine_browser_label">Apri in</string>
     <string name="settings_search_engine_display_compact_desc">Sempre visibili sopra la tastiera come elenco orizzontale</string>
@@ -1110,17 +1116,15 @@
     <string name="dictionary_toggle_desc">Esempio: define serendipity</string>
     <string name="dictionary_toggle_title">Dizionario</string>
     <string name="weather_toggle_title">Meteo</string>
-    <string name="weather_toggle_desc">Il meteo di oggi per la località specificata</string>
+    <string name="weather_toggle_desc">Meteo per la località selezionata</string>
     <string name="weather_location_label">Località predefinita</string>
     <string name="weather_location_hint">Esempio: Roma</string>
     <string name="weather_error_location_required">Inserisci una località o configurane una predefinita nelle Impostazioni</string>
     <string name="get_weather">Ottieni meteo</string>
-    <string name="weather_in_location">Meteo a %1$s</string>
     <string name="weather_temperature_unit_label">Unità di temperatura</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
     <string name="get_currency_value">Ottieni valore valuta</string>
-    <string name="get_time">Ottieni ora</string>
     <string name="search_in_dictionary">Cerca nel dizionario</string>
     <string name="unit_converter_category_angle">Angolo</string>
     <string name="unit_converter_category_area">Area</string>
@@ -1137,7 +1141,6 @@
     <string name="unit_converter_enter_conversion_hint">Inserisci una conversione (es. 5lbs in kgs)</string>
     <string name="unit_converter_info_title">Convertitore di unità</string>
     <string name="unit_converter_invalid_or_unsupported_query">Conversione non valida o non supportata</string>
-    <string name="world_clock_error_not_recognized">Impossibile risolvere la richiesta oraria. Prova a inserire una città, un Paese, un fuso orario o un orario esplicito.</string>
     <string name="world_clock_toggle_desc">Esempio: Time in Tokyo</string>
     <string name="world_clock_toggle_title">Orologio mondiale</string>
 
@@ -1213,6 +1216,9 @@
     <string name="widget_world_clock_search_hint">Cerca paese o fuso orario</string>
     <string name="widget_world_clock_no_results">Nessuna località trovata</string>
     <string name="widget_world_clock_edit_name">Modifica nome orologio</string>
+    <string name="widget_world_clock_tap_action">Azione al tocco</string>
+    <string name="widget_world_clock_tap_action_clock">App Orologio</string>
+    <string name="widget_world_clock_tap_action_tip">Toccando il widget si apre l\'app Orologio finché non scegli qualcos\'altro.</string>
     <string name="widget_icon_center">Al centro</string>
     <string name="widget_icon_left">A sinistra</string>
     <string name="widget_icon_off">Disattivato</string>
@@ -1273,6 +1279,8 @@
     <string name="permissions_notification_access_desc">Necessario per attivare i punti di notifica, la cronologia delle notifiche e utili funzioni di In breve.</string>
     <string name="permissions_accessibility_lock_screen_title">Accessibilità</string>
     <string name="permissions_accessibility_lock_screen_desc">Abilita gesti, pulsante mobile e SpeedBump.</string>
+    <string name="permissions_microphone_title">Microfono</string>
+    <string name="permissions_microphone_desc">Necessario per la dettatura vocale direttamente nella barra di ricerca, con un’animazione discreta invece di una schermata intera.</string>
     <string name="permissions_contacts_desc">Richiesta per cercare tra i tuoi contatti.</string>
     <string name="permissions_files_desc">Richiesta per cercare tra i tuoi documenti e altri file.</string>
     <string name="permissions_files_title">Accesso ai file</string>
@@ -1453,7 +1461,6 @@
     <string name="settings_tavily_mode_when_unsupported">Come riserva</string>
     <string name="settings_tavily_mode_always_desc">Usato per la ricerca web con tutti i modelli.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Usato solo quando il modello selezionato non può cercare sul web.</string>
-    <string name="settings_weather_no_web_search_warning">Meteo richiede risultati web. Scegli un modello che supporta la ricerca web o aggiungi una chiave API Tavily in Configurazione chiave API.</string>
     <string name="tavily_search_failed_toast">Ricerca web Tavily non riuscita. Risposta senza risultati web.</string>
     <string name="search_hint_reminders">Cerca promemoria…</string>
     <string name="search_hint_bookmarks">Cerca segnalibri…</string>

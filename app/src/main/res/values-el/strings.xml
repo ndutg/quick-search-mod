@@ -273,6 +273,8 @@
     <string name="desc_show_options">Εμφάνιση επιλογών</string>
     <string name="desc_selected">Επιλέχθηκε</string>
     <string name="desc_voice_search_icon">Έναρξη φωνητικής αναζήτησης</string>
+    <string name="desc_voice_search_stop">Διακοπή ακρόασης</string>
+    <string name="voice_search_listening">Ακρόαση…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -388,6 +390,7 @@
     <string name="settings_app_sort_apk_size">Μέγεθος APK</string>
     <string name="settings_app_sort_ascending">Αύξουσα ταξινόμηση</string>
     <string name="settings_app_sort_by_format">Ταξινόμηση κατά: %1$s</string>
+    <string name="settings_app_sort_by_label">Ταξινόμηση κατά</string>
     <string name="settings_app_sort_descending">Φθίνουσα ταξινόμηση</string>
     <string name="settings_app_sort_least_used">Λιγότερο χρησιμοποιούμενα</string>
     <string name="settings_app_sort_name">Όνομα</string>
@@ -1002,8 +1005,11 @@
     <string name="settings_gemini_api_key_saving">Αποθήκευση...</string>
     <string name="settings_model_picker_search_hint">Αναζήτηση μοντέλων</string>
     <string name="settings_model_picker_more_models_hint">Εμφανίζονται τα πιο πρόσφατα μοντέλα. Κάντε αναζήτηση για άλλα.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Ενεργοποιεί τη μηχανή αναζήτησης όταν προσθέτετε μια συντομογραφία στο τέλος του ερωτήματος. Οι συντομογραφίες λειτουργούν πάντα και στην αρχή.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Ενεργοποιεί επίσης τη μηχανή αναζήτησης όταν προσθέτετε μια συντομογραφία στο τέλος του ερωτήματος.</string>
     <string name="settings_search_engine_alias_suffix_title">Συντομογραφία μετά το ερώτημα</string>
+    <string name="settings_search_engine_options_title">Επιλογές μηχανής αναζήτησης</string>
+    <string name="settings_open_search_results_in_title">Άνοιγμα αποτελεσμάτων αναζήτησης σε</string>
+    <string name="settings_search_results_in_app_browser_toggle">Άνοιγμα αποτελεσμάτων αναζήτησης στο ενσωματωμένο πρόγραμμα περιήγησης</string>
     <string name="settings_search_engine_browser_default">Προεπιλεγμένο πρόγραμμα περιήγησης</string>
     <string name="settings_search_engine_browser_label">Άνοιγμα σε</string>
     <string name="settings_search_engine_display_compact_desc">Πάντα ορατό πάνω από το πληκτρολόγιο ως οριζόντια λίστα</string>
@@ -1111,17 +1117,15 @@
     <string name="dictionary_toggle_desc">Παράδειγμα: define serendipity</string>
     <string name="dictionary_toggle_title">Λεξικό</string>
     <string name="weather_toggle_title">Καιρός</string>
-    <string name="weather_toggle_desc">Ο σημερινός καιρός για την καθορισμένη τοποθεσία</string>
+    <string name="weather_toggle_desc">Καιρός για την επιλεγμένη τοποθεσία</string>
     <string name="weather_location_label">Προεπιλεγμένη τοποθεσία</string>
     <string name="weather_location_hint">Παράδειγμα: Αθήνα</string>
     <string name="weather_error_location_required">Εισαγάγετε μια τοποθεσία ή ορίστε μια προεπιλεγμένη στις Ρυθμίσεις</string>
     <string name="get_weather">Λήψη καιρού</string>
-    <string name="weather_in_location">Καιρός στην τοποθεσία %1$s</string>
     <string name="weather_temperature_unit_label">Μονάδα θερμοκρασίας</string>
     <string name="weather_temperature_unit_celsius">Κελσίου (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Φαρενάιτ (°F)</string>
     <string name="get_currency_value">Λήψη τιμής νομίσματος</string>
-    <string name="get_time">Λήψη ώρας</string>
     <string name="search_in_dictionary">Αναζήτηση στο λεξικό</string>
     <string name="unit_converter_category_angle">Γωνία</string>
     <string name="unit_converter_category_area">Εμβαδόν</string>
@@ -1138,7 +1142,6 @@
     <string name="unit_converter_enter_conversion_hint">Εισαγάγετε μια μετατροπή (π.χ., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">Μετατροπέας μονάδων</string>
     <string name="unit_converter_invalid_or_unsupported_query">Μη έγκυρη ή μη υποστηριζόμενη μετατροπή</string>
-    <string name="world_clock_error_not_recognized">Δεν ήταν δυνατή η επίλυση αυτού του αιτήματος ώρας. Δοκιμάστε μια πόλη, χώρα, ζώνη ώρας ή συγκεκριμένη ώρα.</string>
     <string name="world_clock_toggle_desc">Παράδειγμα: Time in Tokyo</string>
     <string name="world_clock_toggle_title">Παγκόσμιο ρολόι</string>
 
@@ -1214,6 +1217,9 @@
     <string name="widget_world_clock_search_hint">Αναζήτηση χώρας ή ζώνης ώρας</string>
     <string name="widget_world_clock_no_results">Δεν βρέθηκαν τοποθεσίες</string>
     <string name="widget_world_clock_edit_name">Επεξεργασία ονόματος ρολογιού</string>
+    <string name="widget_world_clock_tap_action">Ενέργεια πατήματος</string>
+    <string name="widget_world_clock_tap_action_clock">Εφαρμογή ρολογιού</string>
+    <string name="widget_world_clock_tap_action_tip">Το πάτημα του widget ανοίγει την εφαρμογή ρολογιού μέχρι να επιλέξετε κάτι άλλο.</string>
     <string name="widget_icon_center">Κέντρο</string>
     <string name="widget_icon_left">Αριστερά</string>
     <string name="widget_icon_off">Απενεργοποιημένο</string>
@@ -1274,6 +1280,8 @@
     <string name="permissions_notification_access_desc">Απαιτείται για τις κουκκίδες ειδοποιήσεων, το ιστορικό ειδοποιήσεων και χρήσιμες λειτουργίες του Με μια ματιά.</string>
     <string name="permissions_accessibility_lock_screen_title">Προσβασιμότητα</string>
     <string name="permissions_accessibility_lock_screen_desc">Ενεργοποιεί χειρονομίες, αιωρούμενο κουμπί και SpeedBump.</string>
+    <string name="permissions_microphone_title">Μικρόφωνο</string>
+    <string name="permissions_microphone_desc">Απαιτείται για φωνητική πληκτρολόγηση απευθείας στη γραμμή αναζήτησης, με διακριτικό κινούμενο εφέ αντί για οθόνη πλήρους προβολής.</string>
     <string name="permissions_contacts_desc">Απαραίτητο για την αναζήτηση των επαφών σας.</string>
     <string name="permissions_files_desc">Απαραίτητο για την αναζήτηση στα έγγραφα και τα υπόλοιπα αρχεία σας.</string>
     <string name="permissions_files_title">Πρόσβαση σε αρχεία</string>
@@ -1454,7 +1462,6 @@
     <string name="settings_tavily_mode_when_unsupported">Ως εφεδρεία</string>
     <string name="settings_tavily_mode_always_desc">Χρησιμοποιείται για αναζήτηση ιστού με κάθε μοντέλο.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Χρησιμοποιείται μόνο όταν το επιλεγμένο μοντέλο δεν μπορεί να κάνει αναζήτηση ιστού.</string>
-    <string name="settings_weather_no_web_search_warning">Ο Καιρός χρειάζεται αποτελέσματα ιστού. Επίλεξε μοντέλο που υποστηρίζει αναζήτηση ιστού ή πρόσθεσε κλειδί API Tavily στη Ρύθμιση κλειδιού API.</string>
     <string name="tavily_search_failed_toast">Η αναζήτηση ιστού Tavily απέτυχε. Απάντηση χωρίς αποτελέσματα ιστού.</string>
     <string name="search_hint_reminders">Αναζήτηση υπενθυμίσεων…</string>
     <string name="search_hint_bookmarks">Αναζήτηση σελιδοδεικτών…</string>

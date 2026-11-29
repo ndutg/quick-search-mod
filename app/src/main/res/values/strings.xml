@@ -23,6 +23,7 @@
     <string name="error_unknown">Unknown error</string>
     <string name="keyboard_switch_back">Regular Keyboard</string>
     <string name="keyboard_switch_to_number">Number Keyboard</string>
+    <string name="number_pad_letters_key" translatable="false">ABC</string>
     <string name="no_results_found">No results found. Try tapping a search engine below to search the web.</string>
     <string name="search_hint">Search Anything…</string>
     <string name="search_hint_app_settings">Search App Settings…</string>
@@ -279,6 +280,8 @@
     <string name="desc_show_options">Show options</string>
     <string name="desc_selected">Selected</string>
     <string name="desc_voice_search_icon">Start voice search</string>
+    <string name="desc_voice_search_stop">Stop listening</string>
+    <string name="voice_search_listening">Listening…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -402,6 +405,7 @@
     <string name="settings_app_sort_apk_size">APK Size</string>
     <string name="settings_app_sort_ascending">Sort ascending</string>
     <string name="settings_app_sort_by_format">Sort by: %1$s</string>
+    <string name="settings_app_sort_by_label">Sort by</string>
     <string name="settings_app_sort_descending">Sort descending</string>
     <string name="settings_app_sort_least_used">Least Used</string>
     <string name="settings_app_sort_name">Name</string>
@@ -1040,15 +1044,17 @@
     <string name="settings_tavily_mode_when_unsupported">As fallback</string>
     <string name="settings_tavily_mode_always_desc">Used for web search with every model.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Used only when the selected model can’t search the web.</string>
-    <string name="settings_weather_no_web_search_warning">Weather needs web results. Pick a model that supports web search, or add a Tavily API key under API Key Setup.</string>
     <string name="tavily_search_failed_toast">Tavily web search failed. Answering without web results.</string>
     <string name="settings_gemini_api_key_reset">Reset Key</string>
     <string name="settings_gemini_api_key_saving">Saving...</string>
     <string name="settings_gemini_guide_url" translatable="false">https://medium.com/@tejakarlapudi.apps/setting-up-gemini-api-key-in-quick-search-25ee92aa4311</string>
     <string name="settings_model_picker_search_hint">Search models</string>
     <string name="settings_model_picker_more_models_hint">Showing the latest models. Search to find others.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Triggers search engine when you add an alias at the end of the query. Aliases will always work at the start.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Also trigger search engine when you add an alias at the end of the query.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias after Query</string>
+    <string name="settings_search_engine_options_title">Search Engine Options</string>
+    <string name="settings_open_search_results_in_title">Open search results in</string>
+    <string name="settings_search_results_in_app_browser_toggle">Open Search Results in In-App Browser</string>
     <string name="settings_search_engine_browser_default">Default Browser</string>
     <string name="settings_search_engine_browser_label">Open in</string>
     <string name="settings_search_engine_display_compact_desc">Always visible above the keyboard as a horizontal list</string>
@@ -1156,17 +1162,15 @@
     <string name="dictionary_toggle_desc">Example: define serendipity</string>
     <string name="dictionary_toggle_title">Dictionary</string>
     <string name="weather_toggle_title">Weather</string>
-    <string name="weather_toggle_desc">Today\'s weather for the specified location</string>
+    <string name="weather_toggle_desc">Weather for selected location</string>
     <string name="weather_location_label">Default Location</string>
     <string name="weather_location_hint">Example: New York, NY</string>
     <string name="weather_error_location_required">Enter a location or configure a default location in Settings</string>
     <string name="get_weather">Get weather</string>
-    <string name="weather_in_location">Weather in %1$s</string>
     <string name="weather_temperature_unit_label">Temperature Unit</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
     <string name="get_currency_value">Get Currency Value</string>
-    <string name="get_time">Get Time</string>
     <string name="search_in_dictionary">Search in Dictionary</string>
     <string name="unit_converter_category_angle">Angle</string>
     <string name="unit_converter_category_area">Area</string>
@@ -1183,7 +1187,6 @@
     <string name="unit_converter_enter_conversion_hint">Enter a conversion (e.g., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">Unit Converter</string>
     <string name="unit_converter_invalid_or_unsupported_query">Invalid or unsupported conversion</string>
-    <string name="world_clock_error_not_recognized">Couldn’t resolve that time request. Try a city, country, timezone, or explicit time.</string>
     <string name="world_clock_toggle_desc">Example: Time in Tokyo</string>
     <string name="world_clock_toggle_title">World Clock</string>
 
@@ -1261,6 +1264,9 @@
     <string name="widget_world_clock_search_hint">Search country or time zone</string>
     <string name="widget_world_clock_no_results">No locations found</string>
     <string name="widget_world_clock_edit_name">Edit Clock Name</string>
+    <string name="widget_world_clock_tap_action">Tap Action</string>
+    <string name="widget_world_clock_tap_action_clock">Clock app</string>
+    <string name="widget_world_clock_tap_action_tip">Tapping the widget opens your clock app until you choose something else.</string>
     <string name="widget_icon_center">Center</string>
     <string name="widget_icon_left">Left</string>
     <string name="widget_icon_off">Off</string>
@@ -1321,6 +1327,8 @@
     <string name="permissions_notification_access_desc">Needed to enable notification dots, notification history, and useful At a Glance features.</string>
     <string name="permissions_accessibility_lock_screen_title">Accessibility</string>
     <string name="permissions_accessibility_lock_screen_desc">Enables gestures, floating button, and SpeedBump.</string>
+    <string name="permissions_microphone_title">Microphone</string>
+    <string name="permissions_microphone_desc">Needed for voice typing right in the search bar, with a subtle animation instead of a full-screen prompt.</string>
     <string name="permissions_contacts_desc">Needed to search your contacts.</string>
     <string name="permissions_files_desc">Needed to search through your documents and other files.</string>
     <string name="permissions_files_title">Files Access</string>
@@ -1566,4 +1574,62 @@
     <string name="settings_reminders_filter_past">Past</string>
     <string name="settings_reminders_filter_future">Future</string>
     <string name="reminders_home_card_dismiss_for_now">Dismiss for now</string>
+
+    <!-- ============================================================================
+         Weather Card (English only, not translated)
+         ============================================================================ -->
+    <string name="weather_condition_clear" translatable="false">Clear</string>
+    <string name="weather_condition_mainly_clear" translatable="false">Mostly clear</string>
+    <string name="weather_condition_partly_cloudy" translatable="false">Partly cloudy</string>
+    <string name="weather_condition_overcast" translatable="false">Cloudy</string>
+    <string name="weather_condition_fog" translatable="false">Fog</string>
+    <string name="weather_condition_drizzle" translatable="false">Drizzle</string>
+    <string name="weather_condition_freezing_drizzle" translatable="false">Icy drizzle</string>
+    <string name="weather_condition_light_rain" translatable="false">Light rain</string>
+    <string name="weather_condition_rain" translatable="false">Rain</string>
+    <string name="weather_condition_heavy_rain" translatable="false">Heavy rain</string>
+    <string name="weather_condition_freezing_rain" translatable="false">Icy rain</string>
+    <string name="weather_condition_light_snow" translatable="false">Light snow</string>
+    <string name="weather_condition_snow" translatable="false">Snow</string>
+    <string name="weather_condition_heavy_snow" translatable="false">Heavy snow</string>
+    <string name="weather_condition_rain_showers" translatable="false">Rain showers</string>
+    <string name="weather_condition_heavy_rain_showers" translatable="false">Heavy rain showers</string>
+    <string name="weather_condition_snow_showers" translatable="false">Snow showers</string>
+    <string name="weather_condition_thunderstorm" translatable="false">Thunderstorm</string>
+    <string name="weather_condition_thunderstorm_hail" translatable="false">Thunderstorm with hail</string>
+    <string name="weather_feels_like" translatable="false">Feels like %1$s</string>
+    <string name="weather_precipitation_chance" translatable="false">Chance of rain %1$s</string>
+    <string name="weather_high" translatable="false">High %1$s</string>
+    <string name="weather_low" translatable="false">Low %1$s</string>
+    <string name="weather_outlook_rain_starts" translatable="false">Rain likely at %1$s</string>
+    <string name="weather_outlook_snow_starts" translatable="false">Snow likely at %1$s</string>
+    <string name="weather_outlook_storm_starts" translatable="false">Thunderstorm likely at %1$s</string>
+    <string name="weather_outlook_rain_stops" translatable="false">Rain stops at %1$s</string>
+    <string name="weather_outlook_snow_stops" translatable="false">Snow stops at %1$s</string>
+    <string name="weather_outlook_storm_stops" translatable="false">Thunderstorm stops at %1$s</string>
+    <string name="weather_outlook_rain_continues" translatable="false">Rain for the next few hours</string>
+    <string name="weather_outlook_snow_continues" translatable="false">Snow for the next few hours</string>
+    <string name="weather_outlook_storm_continues" translatable="false">Thunderstorm for the next few hours</string>
+    <string name="weather_outlook_wind" translatable="false">Windy from %1$s</string>
+    <string name="weather_outlook_clouds" translatable="false">Cloudy from %1$s</string>
+    <string name="weather_outlook_clearing" translatable="false">Clear from %1$s</string>
+    <string name="weather_alert_chance" translatable="false">%1$s · %2$s</string>
+    <string name="weather_alert_gusts" translatable="false">Wind up to %1$s</string>
+    <string name="weather_alert_freezing" translatable="false">Very cold, low %1$s</string>
+    <string name="weather_alert_heat" translatable="false">Very hot, high %1$s</string>
+    <string name="weather_alert_fog" translatable="false">Fog at %1$s</string>
+    <plurals name="weather_next_days" translatable="false">
+        <item quantity="one">Next %1$d day</item>
+        <item quantity="other">Next %1$d days</item>
+    </plurals>
+    <string name="weather_location_not_found" translatable="false">Couldn\'t find %1$s. Add the state or country, like Austin, TX.</string>
+    <string name="weather_unavailable" translatable="false">Weather is not available right now. Try again later.</string>
+    <string name="weather_get_for_location" translatable="false">Get weather for %1$s</string>
+    <string name="weather_attribution" translatable="false">Open-Meteo.com</string>
+    <string name="weather_temperature_degrees" translatable="false">%1$s°</string>
+    <string name="weather_temperature_range" translatable="false">%1$s / %2$s</string>
+    <string name="weather_wind_speed_kmh" translatable="false">%1$s km/h</string>
+    <string name="weather_wind_speed_mph" translatable="false">%1$s mph</string>
+    <string name="weather_wind_speed_ms" translatable="false">%1$s m/s</string>
+    <string name="weather_wind_speed_knots" translatable="false">%1$s kn</string>
 </resources>

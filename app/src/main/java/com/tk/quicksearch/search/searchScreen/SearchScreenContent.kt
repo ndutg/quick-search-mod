@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.search.searchScreen.numberPad.LocalSearchNumberPad
 import com.tk.quicksearch.onboarding.ReportWelcomeBarPlacement
 import com.tk.quicksearch.onboarding.welcomeMorphHoldsKeyboard
 import com.tk.quicksearch.onboarding.welcomeMorphRunning
@@ -122,12 +123,12 @@ internal fun SearchScreenContent(
         onCurrencyConversionClick: () -> Unit = {},
         onDictionarySearchClick: () -> Unit = {},
         onWeatherSearchClick: () -> Unit = {},
-        onWorldClockSearchClick: () -> Unit = {},
+        onWorldClockSearchClick: () -> Boolean = { false },
         onQuickSearchHelpClick: () -> Unit = {},
         onCustomToolSearchClick: () -> Unit = {},
         onTaskerIntentClick: () -> Unit = {},
         onKeyboardSwitchToggle: () -> Unit,
-        onOverlayNumberKeyboardUiChanged: ((Boolean, Boolean) -> Unit)? = null,
+        onOverlayNumberPadChanged: ((com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState?) -> Unit)? = null,
         onOverlayExpandRequest: () -> Unit = {},
         isOverlayExpanded: Boolean = false,
         onWelcomeAnimationCompleted: (() -> Unit)? = null,
@@ -166,6 +167,7 @@ internal fun SearchScreenContent(
         onContactActionTrigger: (Long, com.tk.quicksearch.search.contacts.models.ContactCardAction) -> Unit = { _, _ -> },
 ) {
     val context = LocalContext.current
+    val view = androidx.compose.ui.platform.LocalView.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val density = LocalDensity.current
     val isPhysicalKeyboardConnected = rememberPhysicalKeyboardConnected()
@@ -296,8 +298,9 @@ internal fun SearchScreenContent(
                     activeCustomTool != null
                     || activeTaskerIntent != null
                     || cardVisibility.isQuickSearchHelpQuery
-    val shouldShowNumberKeyboardOperators =
-            isImeVisible && (manuallySwitchedToNumberKeyboard || isCalculatorMode)
+    val numberPad = LocalSearchNumberPad.current
+    val isNumberPadVisible = numberPad?.isVisible == true
+    SideEffect { numberPad?.isBlocked = expandedSection != ExpandedSection.NONE || isSearchHistoryExpanded }
     val showBottomSearchBar = showSearchField && state.bottomSearchBarEnabled
     ReportWelcomeBarPlacement(atBottom = showBottomSearchBar)
     val barStyle =
@@ -312,15 +315,14 @@ internal fun SearchScreenContent(
     val overlayCardColor = surfaceColors.overlayCardColor
     val overlayDividerTint = surfaceColors.overlayDividerTint
     val overlayActionTint = surfaceColors.overlayActionTint
-    val shouldRenderInlineNumberKeyboardOperators =
-            shouldShowNumberKeyboardOperators && !isOverlayPresentation
+    val showInlineNumberPad = numberPad?.isOnScreen == true && !isOverlayPresentation
     val openKeyboardText = stringResource(R.string.action_open_keyboard)
     val shouldShowOpenKeyboardAction =
             expandedSection == ExpandedSection.NONE &&
                     !showBottomSearchBar &&
                     // An already visible pill stays while the keyboard opens over it, then goes.
                     (if (isImeTargetVisible) isImeOpening && delayedOpenKeyboardActionVisible else !isImeVisible) &&
-                    !isPhysicalKeyboardConnected &&
+                    !isPhysicalKeyboardConnected && !isNumberPadVisible &&
                     canShowOpenKeyboardPill &&
                     hasClosedStartupKeyboardAfterLaunch &&
                     !state.restoreSearchKeyboard &&
@@ -345,7 +347,8 @@ internal fun SearchScreenContent(
             if (isToolMode) {
                 null
             } else if (manuallySwitchedToNumberKeyboard) {
-                stringResource(R.string.keyboard_switch_back)
+                // The number pad's ABC key switches back.
+                null
             } else if (state.query.isCalculatorStyleQuery() &&
                             state.detectedShortcutTarget == null &&
                             state.detectedAliasSearchSection == null &&
@@ -360,7 +363,8 @@ internal fun SearchScreenContent(
                 null
             }
     val shouldShowPhoneCallAction =
-            keyboardSwitchText != null && state.query.isPhoneNumberQuery()
+            (keyboardSwitchText != null || (manuallySwitchedToNumberKeyboard && !isToolMode)) &&
+                    state.query.isPhoneNumberQuery()
     val detectedAlarmTime = remember(state.query, isToolAliasMode) {
         if (isToolAliasMode) null else SetAlarmHandler.detectAlarmTime(state.query)
     }
@@ -425,9 +429,7 @@ internal fun SearchScreenContent(
         showDictionarySearchCard = showDictionarySearchCard,
         onDictionarySearchClick = onDictionarySearchClick,
         showWeatherSearchCard = showWeatherSearchCard,
-        isWeatherAliasMode = isWeatherAliasMode,
-        trimmedQuery = trimmedQuery,
-        weatherLocation = state.weatherLocation,
+        weatherLocation = cardVisibility.weatherLocation,
         onWeatherSearchClick = onWeatherSearchClick,
         showCustomToolSearchCard = showCustomToolSearchCard,
         customToolName = activeCustomTool?.name,
@@ -435,8 +437,6 @@ internal fun SearchScreenContent(
         showTaskerIntentCard = showTaskerIntentCard,
         taskerIntentName = activeTaskerIntent?.name,
         onTaskerIntentClick = onTaskerIntentClick,
-        showWorldClockSearchCard = showWorldClockSearchCard,
-        onWorldClockSearchClick = onWorldClockSearchClick,
     )
     val showOnlyToolActionInCompactSection =
             activeToolCardConfig != null &&
@@ -469,7 +469,7 @@ internal fun SearchScreenContent(
     val searchEnginesModifier =
             if (
                     isOverlayPresentation ||
-                            shouldRenderInlineNumberKeyboardOperators ||
+                            showInlineNumberPad ||
                             showBottomSearchBar
             ) {
                 Modifier
@@ -477,13 +477,8 @@ internal fun SearchScreenContent(
                 Modifier.imePadding()
             }
 
-    LaunchedEffect(isOverlayPresentation, manuallySwitchedToNumberKeyboard, isImeVisible) {
-        if (isOverlayPresentation) {
-            onOverlayNumberKeyboardUiChanged?.invoke(
-                    manuallySwitchedToNumberKeyboard,
-                    isImeVisible,
-            )
-        }
+    LaunchedEffect(isOverlayPresentation, isNumberPadVisible) {
+        if (isOverlayPresentation) onOverlayNumberPadChanged?.invoke(numberPad?.takeIf { isNumberPadVisible })
     }
 
     val openMatchingTrigger: (String) -> Boolean = { query ->
@@ -512,6 +507,7 @@ internal fun SearchScreenContent(
         expandedSection = expandedSection,
         isSearchHistoryExpanded = isSearchHistoryExpanded,
         isOverlayPresentation = isOverlayPresentation,
+        isNumberPadVisible = showInlineNumberPad,
     )
     val useInsetEngineStrip = searchBarGeometry.useInsetEngineStrip
     val insetEngineStripOverlap = searchBarGeometry.insetEngineStripOverlap
@@ -534,7 +530,7 @@ internal fun SearchScreenContent(
                 shortcutEnabled = state.shortcutEnabled,
                 triggerWords = triggerWords,
                 isSearchEngineAliasSuffixEnabled = state.isSearchEngineAliasSuffixEnabled,
-                shouldUseNumberKeyboard = manuallySwitchedToNumberKeyboard || isCalculatorMode,
+                shouldUseNumberKeyboard = numberPad?.isRequested ?: (manuallySwitchedToNumberKeyboard || isCalculatorMode),
                 detectedShortcutTarget = state.detectedShortcutTarget,
                 detectedAliasSearchSection = state.detectedAliasSearchSection,
                 isCurrencyConverterAliasMode = isCurrencyConverterAliasMode,
@@ -724,7 +720,7 @@ internal fun SearchScreenContent(
                         homeDoubleTapAction.performHomeGesture(
                             homeDoubleTapCustomActionJson,
                             homeDoubleTapAliasTarget,
-                            context,
+                            context, view,
                             { action, target -> onGestureAliasTarget(action, target) },
                             onCloseQuickSearch,
                         )
@@ -771,10 +767,9 @@ internal fun SearchScreenContent(
             predictedTargetForIndicator = predictedTargetForIndicator,
             activeToolCardConfig = activeToolCardConfig,
             showOnlyToolActionInCompactSection = showOnlyToolActionInCompactSection,
-            shouldRenderInlineNumberKeyboardOperators = shouldRenderInlineNumberKeyboardOperators,
+            numberPad = numberPad?.takeIf { showInlineNumberPad },
             showBottomSearchBar = showBottomSearchBar,
             isOverlayPresentation = isOverlayPresentation,
-            onQueryChanged = onQueryChanged,
             showSearchField = showSearchField,
             searchFieldContent = searchFieldContent,
             shouldShowOpenKeyboardAction = shouldShowOpenKeyboardAction,

@@ -273,6 +273,8 @@
     <string name="desc_show_options">显示选项</string>
     <string name="desc_selected">已选中</string>
     <string name="desc_voice_search_icon">启动语音搜索</string>
+    <string name="desc_voice_search_stop">停止聆听</string>
+    <string name="voice_search_listening">正在聆听…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -387,6 +389,7 @@
     <string name="settings_app_sort_apk_size">APK 大小</string>
     <string name="settings_app_sort_ascending">升序排列</string>
     <string name="settings_app_sort_by_format">排序方式: %1$s</string>
+    <string name="settings_app_sort_by_label">排序方式</string>
     <string name="settings_app_sort_descending">降序排列</string>
     <string name="settings_app_sort_least_used">最少使用</string>
     <string name="settings_app_sort_name">名称</string>
@@ -988,8 +991,11 @@
     <string name="settings_gemini_api_key_saving">正在保存...</string>
     <string name="settings_model_picker_search_hint">搜索模型</string>
     <string name="settings_model_picker_more_models_hint">正在显示最新模型。搜索以查找其他模型。</string>
-    <string name="settings_search_engine_alias_suffix_desc">当您在查询内容的末尾加上别名时触发该搜索引擎。别名放在句首时也将始终保持生效。</string>
+    <string name="settings_search_engine_alias_suffix_desc">在查询内容的末尾加上别名时也触发该搜索引擎。</string>
     <string name="settings_search_engine_alias_suffix_title">查询后别名</string>
+    <string name="settings_search_engine_options_title">搜索引擎选项</string>
+    <string name="settings_open_search_results_in_title">搜索结果打开方式</string>
+    <string name="settings_search_results_in_app_browser_toggle">在内置浏览器中打开搜索结果</string>
     <string name="settings_search_engine_browser_default">系统默认浏览器</string>
     <string name="settings_search_engine_browser_label">打开于</string>
     <string name="settings_search_engine_display_compact_desc">始终在键盘上方以水平列表的形式可见展示</string>
@@ -1097,17 +1103,15 @@
     <string name="dictionary_toggle_desc">例如：define serendipity</string>
     <string name="dictionary_toggle_title">词典</string>
     <string name="weather_toggle_title">天气</string>
-    <string name="weather_toggle_desc">指定地点的今天天气</string>
+    <string name="weather_toggle_desc">所选地点的天气</string>
     <string name="weather_location_label">默认地点</string>
     <string name="weather_location_hint">示例：北京</string>
     <string name="weather_error_location_required">请输入地点或在设置中配置默认地点</string>
     <string name="get_weather">获取天气</string>
-    <string name="weather_in_location">%1$s天气</string>
     <string name="weather_temperature_unit_label">温度单位</string>
     <string name="weather_temperature_unit_celsius">摄氏度 (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">华氏度 (°F)</string>
     <string name="get_currency_value">获取货币汇率</string>
-    <string name="get_time">获取时间</string>
     <string name="search_in_dictionary">在词典中查询</string>
     <string name="unit_converter_category_angle">角度</string>
     <string name="unit_converter_category_area">面积</string>
@@ -1124,7 +1128,6 @@
     <string name="unit_converter_enter_conversion_hint">输入要转换的单位 (例如, 5lbs in kgs)</string>
     <string name="unit_converter_info_title">单位转换器</string>
     <string name="unit_converter_invalid_or_unsupported_query">单位转换请求无效或暂不支持</string>
-    <string name="world_clock_error_not_recognized">无法解析该时间请求。请尝试输入城市、国家、时区或明确的时间表达方式。</string>
     <string name="world_clock_toggle_desc">例如：Time in Tokyo</string>
     <string name="world_clock_toggle_title">世界时钟</string>
 
@@ -1199,6 +1202,9 @@
     <string name="widget_world_clock_search_hint">搜索国家/地区或时区</string>
     <string name="widget_world_clock_no_results">未找到地点</string>
     <string name="widget_world_clock_edit_name">编辑时钟名称</string>
+    <string name="widget_world_clock_tap_action">点按操作</string>
+    <string name="widget_world_clock_tap_action_clock">时钟应用</string>
+    <string name="widget_world_clock_tap_action_tip">在你选择其他内容之前，点按小部件会打开时钟应用。</string>
     <string name="widget_icon_center">居中</string>
     <string name="widget_icon_left">居左</string>
     <string name="widget_icon_off">关闭</string>
@@ -1259,6 +1265,8 @@
     <string name="permissions_notification_access_desc">启用通知圆点、通知历史记录和实用的一览功能所需。</string>
     <string name="permissions_accessibility_lock_screen_title">无障碍</string>
     <string name="permissions_accessibility_lock_screen_desc">启用手势、悬浮按钮和 SpeedBump。</string>
+    <string name="permissions_microphone_title">麦克风</string>
+    <string name="permissions_microphone_desc">用于直接在搜索栏中语音输入，以低调的动画代替全屏提示。</string>
     <string name="permissions_contacts_desc">允许检索、匹配并展示您设备通讯录中的联系人信息。</string>
     <string name="permissions_files_desc">用于在您的个人文档、下载内容和其他本地文件中开展精确检索。</string>
     <string name="permissions_files_title">文件读写权限</string>
@@ -1439,7 +1447,6 @@
     <string name="settings_tavily_mode_when_unsupported">作为备用</string>
     <string name="settings_tavily_mode_always_desc">所有模型都使用它进行网页搜索。</string>
     <string name="settings_tavily_mode_when_unsupported_desc">仅在所选模型无法进行网页搜索时使用。</string>
-    <string name="settings_weather_no_web_search_warning">天气需要网页结果。请选择支持网页搜索的模型，或在“API 密钥设置”中添加 Tavily API 密钥。</string>
     <string name="tavily_search_failed_toast">Tavily 网页搜索失败，将在没有网页结果的情况下回答。</string>
     <string name="search_hint_reminders">搜索提醒…</string>
     <string name="search_hint_bookmarks">搜索书签…</string>

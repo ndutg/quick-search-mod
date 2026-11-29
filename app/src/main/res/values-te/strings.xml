@@ -273,6 +273,8 @@
     <string name="desc_show_options">ఎంపికలను చూపించు</string>
     <string name="desc_selected">ఎంచుకోబడింది</string>
     <string name="desc_voice_search_icon">వాయిస్ శోధనను ప్రారంభించు</string>
+    <string name="desc_voice_search_stop">వినడం ఆపు</string>
+    <string name="voice_search_listening">వింటోంది…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -388,6 +390,7 @@
     <string name="settings_app_sort_apk_size">APK పరిమాణం</string>
     <string name="settings_app_sort_ascending">ఆరోహణ క్రమం</string>
     <string name="settings_app_sort_by_format">దీని ప్రకారం అమర్చు: %1$s</string>
+    <string name="settings_app_sort_by_label">దీని ప్రకారం అమర్చు</string>
     <string name="settings_app_sort_descending">అవరోహణ క్రమం</string>
     <string name="settings_app_sort_least_used">అత్యంత తక్కువగా ఉపయోగించినవి</string>
     <string name="settings_app_sort_name">పేరు</string>
@@ -1002,8 +1005,11 @@
     <string name="settings_gemini_api_key_saving">సేవ్ చేస్తోంది...</string>
     <string name="settings_model_picker_search_hint">మోడల్‌లను శోధించండి</string>
     <string name="settings_model_picker_more_models_hint">తాజా మోడళ్లు చూపబడుతున్నాయి. ఇతరవాటి కోసం వెతకండి.</string>
-    <string name="settings_search_engine_alias_suffix_desc">ప్రశ్న ముగింపులో మీరు అలియాస్‌ను జోడించినప్పుడు శోధన ఇంజిన్‌ను ట్రిగ్గర్ చేస్తుంది. అలియాస్‌లు ఎల్లప్పుడూ ప్రారంభంలో పనిచేస్తాయి.</string>
+    <string name="settings_search_engine_alias_suffix_desc">ప్రశ్న ముగింపులో మీరు అలియాస్‌ను జోడించినప్పుడు కూడా శోధన ఇంజిన్‌ను ట్రిగ్గర్ చేయండి.</string>
     <string name="settings_search_engine_alias_suffix_title">ప్రశ్న తర్వాత అలియాస్</string>
+    <string name="settings_search_engine_options_title">శోధన ఇంజిన్ ఎంపికలు</string>
+    <string name="settings_open_search_results_in_title">శోధన ఫలితాలను దీనిలో తెరవండి</string>
+    <string name="settings_search_results_in_app_browser_toggle">శోధన ఫలితాలను ఇన్-యాప్ బ్రౌజర్‌లో తెరవండి</string>
     <string name="settings_search_engine_browser_default">డిఫాల్ట్ బ్రౌజర్</string>
     <string name="settings_search_engine_browser_label">ఇందులో తెరువు</string>
     <string name="settings_search_engine_display_compact_desc">కీబోర్డ్ పైన ఎల్లప్పుడూ క్షితిజ సమాంతర (Horizontal) జాబితాగా కనిపిస్తుంది</string>
@@ -1111,17 +1117,15 @@
     <string name="dictionary_toggle_desc">ఉదాహరణ: define serendipity</string>
     <string name="dictionary_toggle_title">డిక్షనరీ</string>
     <string name="weather_toggle_title">వాతావరణం</string>
-    <string name="weather_toggle_desc">పేర్కొన్న స్థానానికి నేటి వాతావరణం</string>
+    <string name="weather_toggle_desc">ఎంచుకున్న స్థానానికి వాతావరణం</string>
     <string name="weather_location_label">డిఫాల్ట్ స్థానం</string>
     <string name="weather_location_hint">ఉదాహరణ: హైదరాబాద్</string>
     <string name="weather_error_location_required">స్థానాన్ని నమోదు చేయండి లేదా సెట్టింగ్‌లలో డిఫాల్ట్ స్థానాన్ని సెట్ చేయండి</string>
     <string name="get_weather">వాతావరణం చూడండి</string>
-    <string name="weather_in_location">%1$sలో వాతావరణం</string>
     <string name="weather_temperature_unit_label">ఉష్ణోగ్రత యూనిట్</string>
     <string name="weather_temperature_unit_celsius">సెల్సియస్ (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">ఫారెన్‌హీట్ (°F)</string>
     <string name="get_currency_value">కరెన్సీ విలువను పొందండి</string>
-    <string name="get_time">సమయాన్ని తెలుసుకోండి</string>
     <string name="search_in_dictionary">డిక్షనరీలో శోధించండి</string>
     <string name="unit_converter_category_angle">కోణం</string>
     <string name="unit_converter_category_area">వైశాల్యం</string>
@@ -1138,7 +1142,6 @@
     <string name="unit_converter_enter_conversion_hint">మార్పిడిని నమోదు చేయండి (ఉదా., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">యూనిట్ కన్వర్టర్</string>
     <string name="unit_converter_invalid_or_unsupported_query">చెల్లని లేదా మద్దతు లేని మార్పిడి</string>
-    <string name="world_clock_error_not_recognized">ఆ సమయ అభ్యర్థనను కనుగొనలేకపోయాము. నగరం, దేశం, సమయ మండలి లేదా నిర్దిష్ట సమయాన్ని ప్రయత్నించండి.</string>
     <string name="world_clock_toggle_desc">ఉదాహరణ: Time in Tokyo</string>
     <string name="world_clock_toggle_title">వరల్డ్ క్లాక్</string>
 
@@ -1214,6 +1217,9 @@
     <string name="widget_world_clock_search_hint">దేశం లేదా టైమ్ జోన్ వెతకండి</string>
     <string name="widget_world_clock_no_results">ప్రదేశాలు ఏవీ కనుగొనబడలేదు</string>
     <string name="widget_world_clock_edit_name">గడియారం పేరు మార్చండి</string>
+    <string name="widget_world_clock_tap_action">ట్యాప్ చర్య</string>
+    <string name="widget_world_clock_tap_action_clock">గడియారం యాప్</string>
+    <string name="widget_world_clock_tap_action_tip">మీరు వేరేది ఎంచుకునే వరకు, విడ్జెట్‌ను ట్యాప్ చేస్తే మీ గడియారం యాప్ తెరుచుకుంటుంది.</string>
     <string name="widget_icon_center">మధ్యలో</string>
     <string name="widget_icon_left">ఎడమవైపు</string>
     <string name="widget_icon_off">ఆఫ్</string>
@@ -1274,6 +1280,8 @@
     <string name="permissions_notification_access_desc">నోటిఫికేషన్ డాట్‌లు, నోటిఫికేషన్ చరిత్ర మరియు ఉపయోగకరమైన ఒక్క చూపులో ఫీచర్‌లను ప్రారంభించడానికి అవసరం.</string>
     <string name="permissions_accessibility_lock_screen_title">యాక్సెసిబిలిటీ</string>
     <string name="permissions_accessibility_lock_screen_desc">హావభావాలు, ఫ్లోటింగ్ బటన్ మరియు SpeedBumpను ప్రారంభిస్తుంది.</string>
+    <string name="permissions_microphone_title">మైక్రోఫోన్</string>
+    <string name="permissions_microphone_desc">సెర్చ్ బార్‌లోనే వాయిస్ టైపింగ్ కోసం అవసరం, ఫుల్-స్క్రీన్ ప్రాంప్ట్‌కు బదులు సున్నితమైన యానిమేషన్‌తో.</string>
     <string name="permissions_contacts_desc">మీ పరిచయాలను శోధించడానికి అవసరం.</string>
     <string name="permissions_files_desc">మీ పత్రాలు మరియు ఇతర ఫైళ్లను శోధించడానికి అవసరం.</string>
     <string name="permissions_files_title">ఫైళ్ల యాక్సెస్</string>
@@ -1454,7 +1462,6 @@
     <string name="settings_tavily_mode_when_unsupported">బ్యాకప్‌గా</string>
     <string name="settings_tavily_mode_always_desc">ప్రతి మోడల్‌తో వెబ్ సెర్చ్ కోసం ఉపయోగించబడుతుంది.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">ఎంచుకున్న మోడల్ వెబ్ సెర్చ్ చేయలేనప్పుడు మాత్రమే ఉపయోగించబడుతుంది.</string>
-    <string name="settings_weather_no_web_search_warning">వాతావరణానికి వెబ్ ఫలితాలు అవసరం. వెబ్ సెర్చ్‌కు మద్దతు ఇచ్చే మోడల్‌ను ఎంచుకోండి, లేదా API కీ సెటప్‌లో Tavily API కీని జోడించండి.</string>
     <string name="tavily_search_failed_toast">Tavily వెబ్ సెర్చ్ విఫలమైంది. వెబ్ ఫలితాలు లేకుండా సమాధానం ఇస్తోంది.</string>
     <string name="search_hint_reminders">రిమైండర్‌లను వెతకండి…</string>
     <string name="search_hint_bookmarks">బుక్‌మార్క్‌లను వెతకండి…</string>
