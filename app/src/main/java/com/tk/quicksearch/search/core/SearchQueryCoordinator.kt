@@ -538,6 +538,7 @@ internal class SearchQueryCoordinator(
             }
             refreshRecentItems()
             refreshAliasRecentItems(updatedAliasState.lockedAliasSearchSection)
+            toolCoordinator.runHomeWeatherForBlankAlias()
             return
         }
 
@@ -636,9 +637,12 @@ internal class SearchQueryCoordinator(
                 trimmedQuery.length >= 2 &&
                 webSuggestionHandler.isEnabled &&
                 (detectedTarget != null || (detectedAliasSearchSection == null && !shouldSkipAppSearchDueToAlias))
+        val cachedCurrencyState =
+            toolCoordinator.cachedCurrencyConversionState(trimmedQuery, showingTool)
         updateUiState { state ->
             state.copy(
                 query = newQuery,
+                currencyConverterState = cachedCurrencyState ?: state.currencyConverterState,
                 searchResults =
                     if (
                         shouldSkipSearch ||
@@ -789,9 +793,6 @@ internal class SearchQueryCoordinator(
             trimmedQuery = trimmedQuery,
             showingTool = showingTool,
         )
-        toolCoordinator.scheduleWeatherLookup(
-            trimmedQuery = trimmedQuery,
-            showingTool = showingTool,
-        )
+        toolCoordinator.scheduleWeatherLookup(trimmedQuery = trimmedQuery, showingTool = showingTool)
     }
 }

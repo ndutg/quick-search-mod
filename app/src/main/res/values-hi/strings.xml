@@ -273,6 +273,8 @@
     <string name="desc_show_options">विकल्प दिखाएं</string>
     <string name="desc_selected">चयनित</string>
     <string name="desc_voice_search_icon">वॉइस खोज शुरू करें</string>
+    <string name="desc_voice_search_stop">सुनना बंद करें</string>
+    <string name="voice_search_listening">सुन रहा है…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -388,6 +390,7 @@
     <string name="settings_app_sort_apk_size">APK आकार</string>
     <string name="settings_app_sort_ascending">आरोही क्रम में छांटें</string>
     <string name="settings_app_sort_by_format">इसके अनुसार छांटें: %1$s</string>
+    <string name="settings_app_sort_by_label">इसके अनुसार छांटें</string>
     <string name="settings_app_sort_descending">अवरोही क्रम में छांटें</string>
     <string name="settings_app_sort_least_used">सबसे कम उपयोग</string>
     <string name="settings_app_sort_name">नाम</string>
@@ -1002,8 +1005,11 @@
     <string name="settings_gemini_api_key_saving">सहेजा जा रहा है...</string>
     <string name="settings_model_picker_search_hint">मॉडल खोजें</string>
     <string name="settings_model_picker_more_models_hint">नवीनतम मॉडल दिखाए जा रहे हैं। अन्य मॉडल खोजने के लिए सर्च करें।</string>
-    <string name="settings_search_engine_alias_suffix_desc">क्वेरी के अंत में उपनाम जोड़ने पर सर्च इंजन ट्रिगर होता है। उपनाम शुरुआत में हमेशा काम करेंगे।</string>
+    <string name="settings_search_engine_alias_suffix_desc">क्वेरी के अंत में उपनाम जोड़ने पर भी सर्च इंजन ट्रिगर करें।</string>
     <string name="settings_search_engine_alias_suffix_title">क्वेरी के बाद उपनाम</string>
+    <string name="settings_search_engine_options_title">सर्च इंजन विकल्प</string>
+    <string name="settings_open_search_results_in_title">खोज परिणाम यहां खोलें</string>
+    <string name="settings_search_results_in_app_browser_toggle">खोज परिणाम इन-ऐप ब्राउज़र में खोलें</string>
     <string name="settings_search_engine_browser_default">डिफ़ॉल्ट ब्राउज़र</string>
     <string name="settings_search_engine_browser_label">इसमें खोलें</string>
     <string name="settings_search_engine_display_compact_desc">कीबोर्ड के ऊपर क्षैतिज सूची के रूप में हमेशा दिखे</string>
@@ -1111,17 +1117,15 @@
     <string name="dictionary_toggle_desc">उदाहरण: define serendipity</string>
     <string name="dictionary_toggle_title">शब्दकोश</string>
     <string name="weather_toggle_title">मौसम</string>
-    <string name="weather_toggle_desc">निर्दिष्ट स्थान का आज का मौसम</string>
+    <string name="weather_toggle_desc">चुने गए स्थान का मौसम</string>
     <string name="weather_location_label">डिफ़ॉल्ट स्थान</string>
     <string name="weather_location_hint">उदाहरण: नई दिल्ली</string>
     <string name="weather_error_location_required">स्थान दर्ज करें या सेटिंग में डिफ़ॉल्ट स्थान सेट करें</string>
     <string name="get_weather">मौसम देखें</string>
-    <string name="weather_in_location">%1$s का मौसम</string>
     <string name="weather_temperature_unit_label">तापमान इकाई</string>
     <string name="weather_temperature_unit_celsius">सेल्सियस (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">फ़ारेनहाइट (°F)</string>
     <string name="get_currency_value">मुद्रा का मूल्य प्राप्त करें</string>
-    <string name="get_time">समय जानें</string>
     <string name="search_in_dictionary">शब्दकोश में खोजें</string>
     <string name="unit_converter_category_angle">कोण</string>
     <string name="unit_converter_category_area">क्षेत्रफल</string>
@@ -1138,7 +1142,6 @@
     <string name="unit_converter_enter_conversion_hint">रूपांतरण दर्ज करें (जैसे, 5lbs in kgs)</string>
     <string name="unit_converter_info_title">यूनिट कन्वर्टर</string>
     <string name="unit_converter_invalid_or_unsupported_query">अमान्य या असमर्थित रूपांतरण</string>
-    <string name="world_clock_error_not_recognized">समय से जुड़े इस अनुरोध को हल नहीं किया जा सका। शहर, देश, टाइमज़ोन या स्पष्ट समय आज़माएं।</string>
     <string name="world_clock_toggle_desc">उदाहरण: Time in Tokyo</string>
     <string name="world_clock_toggle_title">वर्ल्ड क्लॉक</string>
 
@@ -1214,6 +1217,9 @@
     <string name="widget_world_clock_search_hint">देश या समय क्षेत्र खोजें</string>
     <string name="widget_world_clock_no_results">कोई स्थान नहीं मिला</string>
     <string name="widget_world_clock_edit_name">घड़ी का नाम संपादित करें</string>
+    <string name="widget_world_clock_tap_action">टैप करने पर</string>
+    <string name="widget_world_clock_tap_action_clock">घड़ी ऐप</string>
+    <string name="widget_world_clock_tap_action_tip">जब तक आप कुछ और नहीं चुनते, विजेट पर टैप करने से आपका घड़ी ऐप खुलता है।</string>
     <string name="widget_icon_center">मध्य</string>
     <string name="widget_icon_left">बाएं</string>
     <string name="widget_icon_off">बंद</string>
@@ -1274,6 +1280,8 @@
     <string name="permissions_notification_access_desc">सूचना बिंदु, सूचना इतिहास और एक नज़र में की उपयोगी सुविधाएं चालू करने के लिए आवश्यक।</string>
     <string name="permissions_accessibility_lock_screen_title">सुलभता</string>
     <string name="permissions_accessibility_lock_screen_desc">जेस्चर, फ़्लोटिंग बटन और SpeedBump सक्षम करता है।</string>
+    <string name="permissions_microphone_title">माइक्रोफ़ोन</string>
+    <string name="permissions_microphone_desc">सर्च बार में ही वॉइस टाइपिंग के लिए ज़रूरी, फ़ुल-स्क्रीन प्रॉम्प्ट के बजाय एक हल्के एनिमेशन के साथ।</string>
     <string name="permissions_contacts_desc">आपके कॉन्टैक्ट्स खोजने के लिए आवश्यक।</string>
     <string name="permissions_files_desc">आपके दस्तावेज़ों और अन्य फाइलों में खोजने के लिए आवश्यक।</string>
     <string name="permissions_files_title">फाइल पहुंच</string>
@@ -1454,7 +1462,6 @@
     <string name="settings_tavily_mode_when_unsupported">बैकअप के रूप में</string>
     <string name="settings_tavily_mode_always_desc">हर मॉडल के साथ वेब सर्च के लिए उपयोग होता है।</string>
     <string name="settings_tavily_mode_when_unsupported_desc">केवल तब उपयोग होता है जब चुना गया मॉडल वेब सर्च नहीं कर सकता।</string>
-    <string name="settings_weather_no_web_search_warning">मौसम के लिए वेब परिणाम ज़रूरी हैं। वेब सर्च सपोर्ट करने वाला मॉडल चुनें, या API Key Setup में Tavily API की जोड़ें।</string>
     <string name="tavily_search_failed_toast">Tavily वेब सर्च विफल रहा। वेब परिणामों के बिना उत्तर दिया जा रहा है।</string>
     <string name="search_hint_reminders">रिमाइंडर खोजें…</string>
     <string name="search_hint_bookmarks">बुकमार्क खोजें…</string>

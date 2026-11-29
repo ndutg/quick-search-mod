@@ -273,6 +273,8 @@
     <string name="desc_show_options">Mostrar opciones</string>
     <string name="desc_selected">Seleccionado</string>
     <string name="desc_voice_search_icon">Iniciar búsqueda por voz</string>
+    <string name="desc_voice_search_stop">Dejar de escuchar</string>
+    <string name="voice_search_listening">Escuchando…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -388,6 +390,7 @@
     <string name="settings_app_sort_apk_size">Tamaño APK</string>
     <string name="settings_app_sort_ascending">Orden ascendente</string>
     <string name="settings_app_sort_by_format">Ordenar por: %1$s</string>
+    <string name="settings_app_sort_by_label">Ordenar por</string>
     <string name="settings_app_sort_descending">Orden descendente</string>
     <string name="settings_app_sort_least_used">Menos usadas</string>
     <string name="settings_app_sort_name">Nombre</string>
@@ -1002,8 +1005,11 @@
     <string name="settings_gemini_api_key_saving">Guardando...</string>
     <string name="settings_model_picker_search_hint">Buscar modelos</string>
     <string name="settings_model_picker_more_models_hint">Se muestran los modelos más recientes. Busca para encontrar otros.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Activa el motor de búsqueda al añadir un alias al final de la consulta. Los alias siempre funcionarán si se colocan al principio.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Activa también el motor de búsqueda al añadir un alias al final de la consulta.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias tras la consulta</string>
+    <string name="settings_search_engine_options_title">Opciones del motor de búsqueda</string>
+    <string name="settings_open_search_results_in_title">Abrir resultados de búsqueda en</string>
+    <string name="settings_search_results_in_app_browser_toggle">Abrir resultados de búsqueda en el navegador integrado</string>
     <string name="settings_search_engine_browser_default">Navegador predeterminado</string>
     <string name="settings_search_engine_browser_label">Abrir en</string>
     <string name="settings_search_engine_display_compact_desc">Siempre visible sobre el teclado en forma de lista horizontal</string>
@@ -1111,17 +1117,15 @@
     <string name="dictionary_toggle_desc">Ejemplo: define serendipity</string>
     <string name="dictionary_toggle_title">Diccionario</string>
     <string name="weather_toggle_title">Clima</string>
-    <string name="weather_toggle_desc">El clima de hoy para la ubicación especificada</string>
+    <string name="weather_toggle_desc">El clima de la ubicación seleccionada</string>
     <string name="weather_location_label">Ubicación predeterminada</string>
     <string name="weather_location_hint">Ejemplo: Madrid</string>
     <string name="weather_error_location_required">Introduce una ubicación o configura una predeterminada en Ajustes</string>
     <string name="get_weather">Obtener clima</string>
-    <string name="weather_in_location">Clima en %1$s</string>
     <string name="weather_temperature_unit_label">Unidad de temperatura</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
     <string name="get_currency_value">Obtener valor de divisa</string>
-    <string name="get_time">Obtener hora</string>
     <string name="search_in_dictionary">Buscar en el diccionario</string>
     <string name="unit_converter_category_angle">Ángulo</string>
     <string name="unit_converter_category_area">Área</string>
@@ -1138,7 +1142,6 @@
     <string name="unit_converter_enter_conversion_hint">Introduce una conversión (ej., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">Conversor de unidades</string>
     <string name="unit_converter_invalid_or_unsupported_query">Conversión no válida o no compatible</string>
-    <string name="world_clock_error_not_recognized">No se pudo procesar la solicitud de hora. Inténtalo con una ciudad, país, zona horaria u hora específica.</string>
     <string name="world_clock_toggle_desc">Ejemplo: Time in Tokyo</string>
     <string name="world_clock_toggle_title">Reloj mundial</string>
 
@@ -1214,6 +1217,9 @@
     <string name="widget_world_clock_search_hint">Buscar país o zona horaria</string>
     <string name="widget_world_clock_no_results">No se encontraron ubicaciones</string>
     <string name="widget_world_clock_edit_name">Editar nombre del reloj</string>
+    <string name="widget_world_clock_tap_action">Acción al tocar</string>
+    <string name="widget_world_clock_tap_action_clock">App de reloj</string>
+    <string name="widget_world_clock_tap_action_tip">Al tocar el widget se abre tu app de reloj hasta que elijas otra cosa.</string>
     <string name="widget_icon_center">Centro</string>
     <string name="widget_icon_left">Izquierda</string>
     <string name="widget_icon_off">Desactivado</string>
@@ -1274,6 +1280,8 @@
     <string name="permissions_notification_access_desc">Necesario para activar los puntos de notificación, el historial de notificaciones y funciones útiles de De un vistazo.</string>
     <string name="permissions_accessibility_lock_screen_title">Accesibilidad</string>
     <string name="permissions_accessibility_lock_screen_desc">Activa los gestos, el botón flotante y SpeedBump.</string>
+    <string name="permissions_microphone_title">Micrófono</string>
+    <string name="permissions_microphone_desc">Necesario para el dictado por voz directamente en la barra de búsqueda, con una animación discreta en lugar de una pantalla completa.</string>
     <string name="permissions_contacts_desc">Necesario para buscar tus contactos.</string>
     <string name="permissions_files_desc">Necesario para buscar en tus documentos y otros archivos.</string>
     <string name="permissions_files_title">Acceso a archivos</string>
@@ -1454,7 +1462,6 @@
     <string name="settings_tavily_mode_when_unsupported">Como respaldo</string>
     <string name="settings_tavily_mode_always_desc">Se usa para la búsqueda web con todos los modelos.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Solo se usa cuando el modelo seleccionado no puede buscar en la web.</string>
-    <string name="settings_weather_no_web_search_warning">El clima necesita resultados web. Elige un modelo que admita búsqueda web o añade una clave API de Tavily en Configuración de clave API.</string>
     <string name="tavily_search_failed_toast">La búsqueda web de Tavily falló. Respondiendo sin resultados web.</string>
     <string name="search_hint_reminders">Buscar recordatorios…</string>
     <string name="search_hint_bookmarks">Buscar marcadores…</string>

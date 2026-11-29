@@ -20,6 +20,7 @@ import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.GeminiModelCatalog
 import com.tk.quicksearch.tools.aiTools.DictionarySense
+import com.tk.quicksearch.tools.aiTools.WeatherReport
 import com.tk.quicksearch.tools.aiSearch.LlmTextModel
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 import com.tk.quicksearch.tools.inlineSearch.InlineToolData
@@ -241,13 +242,11 @@ data class CurrencyConverterState(
 
 data class WorldClockState(
         val status: WorldClockStatus = WorldClockStatus.Idle,
-        val worldClockText: String? = null,
-        val sourceTimeText: String? = null,
+        /** The place's time zone; the card reads the clock from it, so the time stays current. */
+        val zoneId: String? = null,
         val placeText: String? = null,
         val timeZoneText: String? = null,
         val activeQuery: String? = null,
-        val usedModelId: String? = null,
-        val llmProviderId: AiSearchLlmProviderId? = null,
         val errorMessage: String? = null,
 )
 
@@ -261,11 +260,8 @@ data class DictionaryState(
 
 data class WeatherState(
         val status: WeatherStatus = WeatherStatus.Idle,
-        val location: String? = null,
-        val summary: String? = null,
+        val report: WeatherReport? = null,
         val activeQuery: String? = null,
-        val usedModelId: String? = null,
-        val llmProviderId: AiSearchLlmProviderId? = null,
         val errorMessage: String? = null,
 )
 

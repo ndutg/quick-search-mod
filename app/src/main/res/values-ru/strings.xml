@@ -273,6 +273,8 @@
 <string name="desc_show_options">Показать параметры</string>
 <string name="desc_selected">Выбрано</string>
 <string name="desc_voice_search_icon">Запустить голосовой поиск</string>
+<string name="desc_voice_search_stop">Остановить прослушивание</string>
+<string name="voice_search_listening">Слушаю…</string>
 
 <!-- ============================================================================
      Search Result Sections &amp; Ranking
@@ -390,6 +392,7 @@
 <string name="settings_app_sort_apk_size">Размер APK</string>
 <string name="settings_app_sort_ascending">По возрастанию</string>
 <string name="settings_app_sort_by_format">Сортировка: %1$s</string>
+<string name="settings_app_sort_by_label">Сортировка</string>
 <string name="settings_app_sort_descending">По убыванию</string>
 <string name="settings_app_sort_least_used">Редко используемые</string>
     <string name="settings_app_sort_name">Название</string>
@@ -1030,8 +1033,11 @@
 <string name="settings_gemini_api_key_saving">Сохранение...</string>
 <string name="settings_model_picker_search_hint">Поиск моделей</string>
 <string name="settings_model_picker_more_models_hint">Показаны новейшие модели. Используйте поиск, чтобы найти другие.</string>
-<string name="settings_search_engine_alias_suffix_desc">Активирует поисковую систему, если добавить алиас в конце запроса. Алиасы в начале запроса работают всегда.</string>
+<string name="settings_search_engine_alias_suffix_desc">Также активировать поисковую систему, если добавить алиас в конце запроса.</string>
 <string name="settings_search_engine_alias_suffix_title">Алиас после запроса</string>
+<string name="settings_search_engine_options_title">Параметры поисковых систем</string>
+<string name="settings_open_search_results_in_title">Открывать результаты поиска в</string>
+<string name="settings_search_results_in_app_browser_toggle">Открывать результаты поиска во встроенном браузере</string>
 <string name="settings_search_engine_browser_default">Браузер по умолчанию</string>
 <string name="settings_search_engine_browser_label">Открыть в</string>
 <string name="settings_search_engine_display_compact_desc">Всегда отображаются над клавиатурой в виде горизонтального списка</string>
@@ -1139,17 +1145,15 @@
 <string name="dictionary_toggle_desc">Пример: define serendipity</string>
 <string name="dictionary_toggle_title">Словарь</string>
 <string name="weather_toggle_title">Погода</string>
-<string name="weather_toggle_desc">Погода на сегодня для указанного места</string>
+<string name="weather_toggle_desc">Погода для выбранного места</string>
 <string name="weather_location_label">Место по умолчанию</string>
 <string name="weather_location_hint">Пример: Москва</string>
 <string name="weather_error_location_required">Введите место или настройте место по умолчанию</string>
 <string name="get_weather">Узнать погоду</string>
-<string name="weather_in_location">Погода в %1$s</string>
 <string name="weather_temperature_unit_label">Единица температуры</string>
 <string name="weather_temperature_unit_celsius">Цельсий (°C)</string>
 <string name="weather_temperature_unit_fahrenheit">Фаренгейт (°F)</string>
 <string name="get_currency_value">Получить курс валюты</string>
-<string name="get_time">Узнать время</string>
 <string name="search_in_dictionary">Искать в словаре</string>
 <string name="unit_converter_category_angle">Угол</string>
 <string name="unit_converter_category_area">Площадь</string>
@@ -1166,7 +1170,6 @@
     <string name="unit_converter_enter_conversion_hint">Введите запрос для конвертации (например, 5lbs в kgs)</string>
 <string name="unit_converter_info_title">Конвертер величин</string>
 <string name="unit_converter_invalid_or_unsupported_query">Неверное или неподдерживаемое преобразование</string>
-<string name="world_clock_error_not_recognized">Не удалось обработать запрос времени. Попробуйте указать город, страну, часовой пояс или точное время.</string>
 <string name="world_clock_toggle_desc">Пример: Time in Tokyo</string>
 <string name="world_clock_toggle_title">Мировое время</string>
 
@@ -1244,6 +1247,9 @@
 <string name="widget_world_clock_search_hint">Поиск страны или часового пояса</string>
 <string name="widget_world_clock_no_results">Места не найдены</string>
 <string name="widget_world_clock_edit_name">Изменить название часов</string>
+<string name="widget_world_clock_tap_action">Действие при нажатии</string>
+<string name="widget_world_clock_tap_action_clock">Приложение «Часы»</string>
+<string name="widget_world_clock_tap_action_tip">Нажатие на виджет открывает приложение «Часы», пока вы не выберете другое действие.</string>
 <string name="widget_icon_center">По центру</string>
 <string name="widget_icon_left">Слева</string>
 <string name="widget_icon_off">Выкл.</string>
@@ -1304,6 +1310,8 @@
     <string name="permissions_notification_access_desc">Требуется для значков уведомлений, истории уведомлений и полезных функций «Кратко».</string>
 <string name="permissions_accessibility_lock_screen_title">Специальные возможности</string>
 <string name="permissions_accessibility_lock_screen_desc">Включает жесты, плавающую кнопку и SpeedBump.</string>
+<string name="permissions_microphone_title">Микрофон</string>
+<string name="permissions_microphone_desc">Нужно для голосового ввода прямо в строке поиска: вместо полноэкранного окна — ненавязчивая анимация.</string>
 <string name="permissions_contacts_desc">Требуется для поиска по вашим контактам.</string>
 <string name="permissions_files_desc">Требуется для поиска по вашим документам и другим файлам.</string>
 <string name="permissions_files_title">Доступ к файлам</string>
@@ -1499,7 +1507,6 @@
     <string name="settings_tavily_mode_when_unsupported">Как запасной</string>
     <string name="settings_tavily_mode_always_desc">Используется для веб-поиска со всеми моделями.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Используется, только если выбранная модель не умеет искать в интернете.</string>
-    <string name="settings_weather_no_web_search_warning">Погоде нужны результаты из интернета. Выберите модель с поддержкой веб-поиска или добавьте API-ключ Tavily в разделе «Настройка API-ключа».</string>
     <string name="tavily_search_failed_toast">Веб-поиск Tavily не удался. Ответ без результатов из интернета.</string>
     <string name="search_hint_reminders">Поиск напоминаний…</string>
     <string name="search_hint_bookmarks">Поиск закладок…</string>
