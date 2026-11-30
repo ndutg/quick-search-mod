@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.Build
 import com.tk.quicksearch.R
 import com.tk.quicksearch.pinnedNotifications.PinnedNotifications
+import com.tk.quicksearch.shared.util.isDefaultDigitalAssistant
 import com.tk.quicksearch.search.data.preferences.RATE_QUICK_SEARCH_ENABLED
 import com.tk.quicksearch.search.utils.SearchQueryContext
 
@@ -240,13 +241,7 @@ class AppSettingsRepository(
                 keywords = listOf("github", "code"),
             )
             addPageShortcut(SettingsDetailType.FEATURES_LIST)
-            addNavigation(
-                id = "app_settings_release_notes",
-                titleRes = R.string.settings_release_notes_title,
-                descriptionRes = R.string.settings_release_notes_desc,
-                destination = AppSettingsRouteAction.RELEASE_NOTES,
-                keywords = listOf("what's new", "changelog", "update", "version"),
-            )
+            addPageShortcut(SettingsDetailType.RELEASE_NOTES)
             addNavigation(
                 id = "app_settings_app_language",
                 titleRes = R.string.settings_app_language_title,
@@ -283,6 +278,8 @@ class AppSettingsRepository(
     }
 
     fun hasPinnedNotificationItems(): Boolean = PinnedNotifications.pinnedItems(context).isNotEmpty()
+
+    fun isDefaultAssistant(): Boolean = context.isDefaultDigitalAssistant()
 
     private val descriptionResolver = AppSettingDescriptionResolver(context)
 

@@ -52,6 +52,7 @@ import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.settings.appearanceSettings.AppearanceSettingsSection
 import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.settings.aboutSettings.FeaturesList
+import com.tk.quicksearch.settings.aboutSettings.ReleaseNotesList
 import com.tk.quicksearch.settings.aboutSettings.OpenSourceLicenseEntry
 import com.tk.quicksearch.settings.aboutSettings.OpenSourceLicensesList
 import com.tk.quicksearch.settings.aboutSettings.downloadAndShareFeatures
@@ -143,7 +144,9 @@ internal fun SettingsDetailLevel1Screen(
             state.excludedSettings.isNotEmpty() ||
             state.excludedAppShortcuts.isNotEmpty() ||
             state.excludedOtherItems.isNotEmpty()
-    val shouldForceMonochromeTheme = detailType == SettingsDetailType.FEATURES_LIST
+    val isDocumentPage =
+        detailType == SettingsDetailType.FEATURES_LIST || detailType == SettingsDetailType.RELEASE_NOTES
+    val shouldForceMonochromeTheme = isDocumentPage
     val effectiveAppTheme = if (shouldForceMonochromeTheme) AppTheme.MONOCHROME else state.appTheme
     val effectiveDeviceThemeEnabled = if (shouldForceMonochromeTheme) false else state.deviceThemeEnabled
 
@@ -298,6 +301,7 @@ internal fun SettingsDetailLevel1Screen(
                             onNavigateToBookmarks = {
                                 onNavigateToDetail(SettingsDetailType.BOOKMARKS)
                             },
+                            showAllAppsButton = uiState.showAllAppsButton,
                         )
                     }
 
@@ -446,7 +450,6 @@ internal fun SettingsDetailLevel1Screen(
                             onRequestWallpaperPermission = callbacks.onRequestWallpaperPermission,
                             isSearchEngineCompactMode = state.isSearchEngineCompactMode,
                             searchEngineCompactRowCount = state.searchEngineCompactRowCount,
-                            enabledSearchEngines = enabledSearchEngines,
                             onToggleSearchEngineCompactMode = { enabled ->
                                 callbacks.onApplySettingsCommand(
                                     SettingsCommand.Toggle(
@@ -460,10 +463,22 @@ internal fun SettingsDetailLevel1Screen(
                                     SettingsCommand.SearchEngineCompactRowCount(rowCount),
                                 )
                             },
+                            enabledSearchEngines = enabledSearchEngines,
                             selectedIconPackPackage = state.selectedIconPackPackage,
                             availableIconPacks = state.availableIconPacks,
                             maskUnsupportedIconPackIcons = state.maskUnsupportedIconPackIcons,
                             showAppLabels = state.showAppLabels,
+                            showFullAppNames =
+                                com.tk.quicksearch.search.appSettings.BooleanSettings.FULL_APP_NAMES.setting
+                                    .valueIn(state.booleanSettings),
+                            onToggleFullAppNames = { enabled ->
+                                callbacks.onApplySettingsCommand(
+                                    SettingsCommand.SetBoolean(
+                                        com.tk.quicksearch.search.appSettings.BooleanSettings.FULL_APP_NAMES.setting,
+                                        enabled,
+                                    ),
+                                )
+                            },
                             onToggleAppLabels = { enabled ->
                                 callbacks.onApplySettingsCommand(
                                     SettingsCommand.Toggle(
@@ -624,6 +639,15 @@ internal fun SettingsDetailLevel1Screen(
                         )
                     }
 
+                    SettingsDetailType.RELEASE_NOTES -> {
+                        ReleaseNotesList(
+                            modifier =
+                                Modifier.padding(
+                                    bottom = DesignTokens.SectionTopPadding,
+                                ),
+                        )
+                    }
+
                     SettingsDetailType.OPEN_SOURCE_LICENSES -> {
                         OpenSourceLicensesList(
                             selectedEntry = selectedOpenSourceLicense,
@@ -665,7 +689,7 @@ internal fun SettingsDetailLevel1Screen(
             }
         }
 
-        if (detailType == SettingsDetailType.FEATURES_LIST && scrollState.value > 0) {
+        if (isDocumentPage && scrollState.value > 0) {
             AppFloatingActionButton(
                 onClick = { coroutineScope.launch { scrollState.animateScrollTo(0) } },
                 icon = MaterialSymbols.KeyboardArrowUp,

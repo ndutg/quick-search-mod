@@ -139,6 +139,18 @@ fun SettingsMoreOptions(
     val feedbackItems =
         listOf(
             SettingsCardItem(
+                title = stringResource(R.string.settings_release_notes_title),
+                description = stringResource(R.string.settings_release_notes_desc),
+                icon = MaterialSymbols.RocketLaunch,
+                actionOnPress = onOpenReleaseNotes,
+            ),
+            SettingsCardItem(
+                title = stringResource(R.string.settings_all_quick_search_features),
+                description = stringResource(R.string.settings_all_quick_search_features_desc),
+                icon = MaterialSymbols.FormatListBulleted,
+                actionOnPress = onOpenFeatures,
+            ),
+            SettingsCardItem(
                 title = stringResource(R.string.settings_feedback_send_title),
                 description = stringResource(R.string.settings_feedback_send_desc),
                 icon = MaterialSymbols.Email,
@@ -156,18 +168,6 @@ fun SettingsMoreOptions(
                 iconResId = R.drawable.ic_github,
                 iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
                 actionOnPress = onOpenGitHub,
-            ),
-            SettingsCardItem(
-                title = stringResource(R.string.settings_release_notes_title),
-                description = stringResource(R.string.settings_release_notes_desc),
-                icon = MaterialSymbols.RocketLaunch,
-                actionOnPress = onOpenReleaseNotes,
-            ),
-            SettingsCardItem(
-                title = stringResource(R.string.settings_all_quick_search_features),
-                description = stringResource(R.string.settings_all_quick_search_features_desc),
-                icon = MaterialSymbols.FormatListBulleted,
-                actionOnPress = onOpenFeatures,
             ),
         )
 

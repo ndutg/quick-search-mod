@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import com.tk.quicksearch.search.searchScreen.components.SearchBarWithSettingsButton
+import com.tk.quicksearch.search.searchScreen.components.PersistentSearchBar
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
 import com.tk.quicksearch.shared.ui.components.undoSnackbarAvoidArea
 import androidx.compose.foundation.layout.ime
@@ -317,17 +317,18 @@ internal fun SearchScreenContent(
     val overlayActionTint = surfaceColors.overlayActionTint
     val showInlineNumberPad = numberPad?.isOnScreen == true && !isOverlayPresentation
     val openKeyboardText = stringResource(R.string.action_open_keyboard)
-    val shouldShowOpenKeyboardAction =
+    val openKeyboardActionAllowed =
             expandedSection == ExpandedSection.NONE &&
                     !showBottomSearchBar &&
-                    // An already visible pill stays while the keyboard opens over it, then goes.
-                    (if (isImeTargetVisible) isImeOpening && delayedOpenKeyboardActionVisible else !isImeVisible) &&
                     !isPhysicalKeyboardConnected && !isNumberPadVisible &&
                     canShowOpenKeyboardPill &&
                     hasClosedStartupKeyboardAfterLaunch &&
                     !state.restoreSearchKeyboard &&
                     !isSearchHistoryExpanded && !welcomeMorphRunning() &&
                     LocalOpenPopupTracker.current?.hasOpenPopup != true
+    // An already visible pill stays while the keyboard opens over it, then goes.
+    val shouldShowOpenKeyboardAction = openKeyboardActionAllowed &&
+            (if (isImeTargetVisible) isImeOpening && delayedOpenKeyboardActionVisible else !isImeVisible)
 
     LaunchedEffect(shouldShowOpenKeyboardAction) {
         if (!shouldShowOpenKeyboardAction) {
@@ -515,7 +516,7 @@ internal fun SearchScreenContent(
     val searchFieldModifier = searchBarGeometry.searchFieldModifier
 
     val searchFieldContent: @Composable () -> Unit = {
-        SearchBarWithSettingsButton(
+        PersistentSearchBar(
                 query = state.query,
                 selectRetainedQuery = state.selectRetainedQuery,
                 onSelectRetainedQueryHandled = onSelectRetainedQueryHandled,
@@ -606,7 +607,7 @@ internal fun SearchScreenContent(
     }
 
     val homeWidgetEditGuard = com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard.current
-    val isHomeWidgetEditing = { homeWidgetEditGuard?.isEditing == true }
+    val areHomeGesturesBlocked = { homeWidgetEditGuard?.blocksHomeGestures == true }
     val (onLauncherSwipeUp, onLauncherSwipeDown, bottomBarSwipeModifier) = rememberSearchScreenSwipeActions(
         swipeUpAction = swipeUpAction,
         swipeDownAction = swipeDownAction,
@@ -623,7 +624,7 @@ internal fun SearchScreenContent(
         isImeVisible = isImeVisible,
         searchFocusRequester = searchFocusRequester,
         keyboardController = keyboardController,
-        isGestureBlocked = isHomeWidgetEditing,
+        isGestureBlocked = areHomeGesturesBlocked,
         hasQuery = state.query.isNotBlank(),
     )
 
@@ -708,7 +709,7 @@ internal fun SearchScreenContent(
                 aiSearchState = state.AiSearchState,
                 isOverlayPresentation = isOverlayPresentation,
                 onBottomOneHandedOverscrollUp = {
-                    if (!isHomeWidgetEditing()) {
+                    if (!areHomeGesturesBlocked()) {
                         searchFocusRequester.requestFocus()
                         keyboardController?.show()
                     }
@@ -716,7 +717,7 @@ internal fun SearchScreenContent(
                 onLauncherOverscrollUp = onLauncherSwipeUp,
                 onLauncherOverscrollDown = onLauncherSwipeDown,
                 onHomeDoubleTap = {
-                    if (!isHomeWidgetEditing() && state.query.isBlank()) {
+                    if (!areHomeGesturesBlocked() && state.query.isBlank()) {
                         homeDoubleTapAction.performHomeGesture(
                             homeDoubleTapCustomActionJson,
                             homeDoubleTapAliasTarget,
@@ -773,6 +774,8 @@ internal fun SearchScreenContent(
             showSearchField = showSearchField,
             searchFieldContent = searchFieldContent,
             shouldShowOpenKeyboardAction = shouldShowOpenKeyboardAction,
+            // Home settles the moment the keyboard starts closing, so the band must not wait for it.
+            showOpenKeyboardNavigationBand = openKeyboardActionAllowed && !isImeTargetVisible,
             delayedOpenKeyboardActionVisible = delayedOpenKeyboardActionVisible,
             // The opening keyboard has already covered it; collapsing it again would jump.
             hideOpenKeyboardActionInstantly = isImeTargetVisible,
