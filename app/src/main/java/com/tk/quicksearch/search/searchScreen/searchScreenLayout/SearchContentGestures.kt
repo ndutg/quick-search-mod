@@ -33,6 +33,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.search.searchScreen.hasAnySearchResults
@@ -48,46 +49,69 @@ internal fun rememberSearchContentOverscrollConnection(
     onBottomOneHandedOverscrollUp: () -> Unit,
     onLauncherOverscrollUp: () -> Unit,
     onLauncherOverscrollDown: () -> Unit,
+    /**
+     * Whether the content sits at its visual top (no more room to scroll toward the top edge).
+     * Swipe down only runs for drags that start there, so pulling a long Home back to the top
+     * doesn't fire it partway through the same drag.
+     */
+    isAtVisualTop: () -> Boolean = { true },
 ): NestedScrollConnection {
-    return remember(
-            bottomOneHandedOverscrollEnabled,
-            launcherOverscrollUpEnabled,
-            launcherOverscrollDownEnabled,
-            onBottomOneHandedOverscrollUp,
-            onLauncherOverscrollUp,
-            onLauncherOverscrollDown,
-        ) {
-            object : NestedScrollConnection {
-                override fun onPostScroll(
-                    consumed: Offset,
-                    available: Offset,
-                    source: NestedScrollSource,
-                ): Offset {
-                    if (
-                        bottomOneHandedOverscrollEnabled &&
-                            source == NestedScrollSource.UserInput &&
-                            available.y < -OVERSCROLL_FOCUS_THRESHOLD_PX
-                    ) {
-                        onBottomOneHandedOverscrollUp()
-                    }
-                    if (
-                        launcherOverscrollUpEnabled &&
-                            source == NestedScrollSource.UserInput &&
-                            available.y < -OVERSCROLL_FOCUS_THRESHOLD_PX
-                    ) {
-                        onLauncherOverscrollUp()
-                    }
-                    if (
-                        launcherOverscrollDownEnabled &&
-                            source == NestedScrollSource.UserInput &&
-                            available.y > OVERSCROLL_FOCUS_THRESHOLD_PX
-                    ) {
-                        onLauncherOverscrollDown()
-                    }
-                    return Offset.Zero
+    val oneHandedUpEnabled by rememberUpdatedState(bottomOneHandedOverscrollEnabled)
+    val upEnabled by rememberUpdatedState(launcherOverscrollUpEnabled)
+    val downEnabled by rememberUpdatedState(launcherOverscrollDownEnabled)
+    val onOneHandedUp by rememberUpdatedState(onBottomOneHandedOverscrollUp)
+    val onUp by rememberUpdatedState(onLauncherOverscrollUp)
+    val onDown by rememberUpdatedState(onLauncherOverscrollDown)
+    val atVisualTop by rememberUpdatedState(isAtVisualTop)
+    // One connection for the screen's lifetime, so the per-drag flag survives recomposition
+    // (the callbacks are recreated on every one).
+    return remember {
+        object : NestedScrollConnection {
+            // A drag delivers a scroll event every frame; run the action once per drag, not
+            // on every frame that moves past the threshold.
+            var handledThisDrag = false
+            var dragInProgress = false
+            var dragStartedAtTop = false
+
+            override fun onPreScroll(
+                available: Offset,
+                source: NestedScrollSource,
+            ): Offset {
+                if (source == NestedScrollSource.UserInput && !dragInProgress) {
+                    dragInProgress = true
+                    dragStartedAtTop = atVisualTop()
                 }
+                return Offset.Zero
+            }
+
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource,
+            ): Offset {
+                if (handledThisDrag || source != NestedScrollSource.UserInput) return Offset.Zero
+                when {
+                    available.y < -OVERSCROLL_FOCUS_THRESHOLD_PX -> {
+                        if (oneHandedUpEnabled) onOneHandedUp()
+                        if (upEnabled) onUp()
+                        if (oneHandedUpEnabled || upEnabled) handledThisDrag = true
+                    }
+                    available.y > OVERSCROLL_FOCUS_THRESHOLD_PX && downEnabled && dragStartedAtTop -> {
+                        onDown()
+                        handledThisDrag = true
+                    }
+                }
+                return Offset.Zero
+            }
+
+            // Called when the finger lifts, ending the drag.
+            override suspend fun onPreFling(available: Velocity): Velocity {
+                handledThisDrag = false
+                dragInProgress = false
+                return Velocity.Zero
             }
         }
+    }
 }
 
 internal fun Modifier.searchHistoryExpandedTabSwipe(

@@ -47,58 +47,38 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.settings.shared.*
 import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.components.AppTonalButton
 
+/**
+ * The App Suggestions tabs as one connected group of checkboxes: large outer corners, small inner
+ * ones, split by the segment gap. Pinned isn't listed: that tab always shows.
+ */
 @Composable
-internal fun AppSuggestionTabsDialog(
+internal fun AppSuggestionTabCheckboxes(
     enabledTabs: Set<AppSuggestionTabType>,
     onTabEnabledChange: (AppSuggestionTabType, Boolean) -> Unit,
-    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val tabLabels = rememberAppSuggestionTabLabels()
-    // The Pinned tab is always shown: it holds pinned apps, shortcuts, and folders.
-    val configurableTabs =
-        remember(tabLabels) {
-            listOf(
-                AppSuggestionTabType.RECENTS to requireNotNull(tabLabels[AppSuggestionTabType.RECENTS]),
-                AppSuggestionTabType.NEW_UPDATED to requireNotNull(tabLabels[AppSuggestionTabType.NEW_UPDATED]),
-                AppSuggestionTabType.MOST_USED to requireNotNull(tabLabels[AppSuggestionTabType.MOST_USED]),
-            )
-        }
-
-    AppPickerDrawer(
-        title = stringResource(R.string.app_suggestions_tabs_dialog_title),
-        onDismiss = onDismiss,
-        header = {
-            Text(
-                text = stringResource(R.string.app_suggestions_tabs_dialog_message),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
+    val tabs = listOf(AppSuggestionTabType.RECENTS, AppSuggestionTabType.MOST_USED, AppSuggestionTabType.NEW_UPDATED)
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
     ) {
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth().clip(AppShapes.extraLarge),
-            verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
-        ) {
-            itemsIndexed(configurableTabs, key = { _, tab -> tab.first.name }) { index, (tab, title) ->
-                SegmentedToggleTile(
-                    title = title,
-                    checked = tab in enabledTabs,
-                    onCheckedChange = { onTabEnabledChange(tab, it) },
-                    icon = when (tab) {
-                        AppSuggestionTabType.RECENTS -> MaterialSymbols.History
-                        AppSuggestionTabType.NEW_UPDATED -> MaterialSymbols.Refresh
-                        else -> MaterialSymbols.Apps
-                    },
-                    index = index,
-                    count = configurableTabs.size,
-                )
-            }
+        tabs.forEachIndexed { index, tab ->
+            SettingsNestedCheckbox(
+                label = requireNotNull(tabLabels[tab]),
+                checked = tab in enabledTabs,
+                onCheckedChange = { onTabEnabledChange(tab, it) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = AppShapes.segment(index = index, count = tabs.size, outer = DesignTokens.CornerLarge),
+            )
         }
     }
 }
@@ -111,24 +91,6 @@ internal fun rememberAppSuggestionTabLabels(): Map<AppSuggestionTabType, String>
         AppSuggestionTabType.NEW_UPDATED to stringResource(R.string.app_suggestions_tab_new_updated),
         AppSuggestionTabType.MOST_USED to stringResource(R.string.common_most_used),
     )
-
-internal fun buildAppSuggestionTabsSummary(
-    enabledTabs: Set<AppSuggestionTabType>,
-    labels: Map<AppSuggestionTabType, String>,
-): String {
-    val orderedTabs =
-        listOf(
-            AppSuggestionTabType.PINNED,
-            AppSuggestionTabType.RECENTS,
-            AppSuggestionTabType.NEW_UPDATED,
-            AppSuggestionTabType.MOST_USED,
-        )
-
-    return orderedTabs
-        .filter { it in enabledTabs }
-        .mapNotNull(labels::get)
-        .joinToString(separator = ", ")
-}
 
 @Composable
 private fun TopMatchesCard(
@@ -165,6 +127,12 @@ private fun TopMatchesCard(
                     count = count,
                 )
             }
+            tile(visible = topMatchesEnabled) {
+                TopMatchesLimitSlider(
+                    selectedLimit = topMatchesLimit,
+                    onLimitSelected = onTopMatchesLimitChange,
+                )
+            }
             item(visible = topMatchesEnabled) { index, count ->
                 SettingsSegmentNavigationRow(
                     item = SettingsCardItem(
@@ -175,12 +143,6 @@ private fun TopMatchesCard(
                     ),
                     index = index,
                     count = count,
-                )
-            }
-            tile(visible = topMatchesEnabled) {
-                TopMatchesLimitSlider(
-                    selectedLimit = topMatchesLimit,
-                    onLimitSelected = onTopMatchesLimitChange,
                 )
             }
         }
@@ -232,13 +194,14 @@ private fun TopMatchesLimitSlider(
                 valueLabelWidth = 24.dp,
             ),
         isFirstItem = false,
-        isLastItem = true,
+        isLastItem = false,
         showSwitch = false,
     )
 }
 
+/** Card with buttons that force a refresh of apps, contacts and files. */
 @Composable
-private fun LaunchOptionsCard(
+private fun RefreshDataCard(
     onRefreshApps: (Boolean) -> Unit,
     onRefreshContacts: (Boolean) -> Unit,
     onRefreshFiles: (Boolean) -> Unit,
@@ -372,9 +335,14 @@ fun SearchResultsSettingsSection(
     onNavigateToNotes: () -> Unit,
     onNavigateToReminders: () -> Unit = {},
     onNavigateToBookmarks: () -> Unit = {},
+    showAllAppsButton: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalView.current.context
+    val cardPreferences = remember(context) { UserAppPreferences(context.applicationContext) }
+    var searchOptionsExpanded by remember {
+        mutableStateOf(cardPreferences.isAppearanceCardExpanded(CARD_SEARCH_OPTIONS))
+    }
 
     // Read once when the section is shown, then off the main thread whenever the settings state
     // changes, instead of re-reading every nickname and trigger map on each recomposition.
@@ -558,10 +526,24 @@ fun SearchResultsSettingsSection(
             onNavigateToExcludedItems = onNavigateToExcludedItems,
             onNavigateToNicknames = onNavigateToNicknames,
             onNavigateToTriggers = onNavigateToTriggers,
+            showAllAppsButton = showAllAppsButton,
+            onShowAllAppsButtonToggle = { enabled ->
+                callbacks.onApplySettingsCommand(
+                    SettingsCommand.Toggle(
+                        key = com.tk.quicksearch.search.appSettings.AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON,
+                        enabled = enabled,
+                    ),
+                )
+            },
+            expanded = searchOptionsExpanded,
+            onExpandedChange = { expanded ->
+                searchOptionsExpanded = expanded
+                cardPreferences.setAppearanceCardExpanded(CARD_SEARCH_OPTIONS, expanded)
+            },
             modifier = Modifier.padding(top = DesignTokens.SpacingLarge),
         )
 
-        LaunchOptionsCard(
+        RefreshDataCard(
             onRefreshApps = callbacks.onRefreshApps,
             onRefreshContacts = callbacks.onRefreshContacts,
             onRefreshFiles = callbacks.onRefreshFiles,
@@ -571,6 +553,8 @@ fun SearchResultsSettingsSection(
         )
     }
 }
+
+private const val CARD_SEARCH_OPTIONS = "search_options"
 
 /** Whether any nickname (first) and any trigger (second) is saved. Reads preferences; call sparingly. */
 private fun readSearchCustomizationFlags(context: android.content.Context): Pair<Boolean, Boolean> {

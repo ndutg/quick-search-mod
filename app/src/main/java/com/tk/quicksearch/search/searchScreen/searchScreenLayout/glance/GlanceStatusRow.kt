@@ -44,6 +44,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.HorizontalAlignmentLine
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
+import kotlin.math.roundToInt
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -64,6 +68,26 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 
 internal val GlanceDismissButtonSize = 28.dp
+
+/** The middle of the title's first line, which a row's top-corner buttons line up with. */
+private val TitleFirstLineCenter = HorizontalAlignmentLine(::minOf)
+
+/** Lines a top-corner button's middle up with [TitleFirstLineCenter]. */
+private fun RowScope.alignedWithTitle(): Modifier = Modifier.alignBy { it.measuredHeight / 2 }
+
+/**
+ * Lays a button out at its visual [height] (and [width], when given) and centers its larger touch
+ * target over that slot, so the 48dp target doesn't push the title line or the row taller.
+ */
+internal fun Modifier.glanceCompactSlot(height: Dp, width: Dp? = null): Modifier =
+    layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity))
+        val slotWidth = width?.roundToPx() ?: placeable.width
+        val slotHeight = height.roundToPx()
+        layout(slotWidth, slotHeight) {
+            placeable.place((slotWidth - placeable.width) / 2, (slotHeight - placeable.height) / 2)
+        }
+    }
 
 /** Same height as a search history row, so the home cards line up. */
 private val GlanceRowMinHeight = (QUERY_ROW_ICON_SIZE + QUERY_ROW_VERTICAL_PADDING * 2).dp
@@ -111,7 +135,7 @@ internal fun glanceNeutralPillColors() =
  * The common At a Glance row layout, matching [LowBatteryRow]: a 24dp icon, a title with an
  * optional subtitle and extra content below it, an optional value pill, and an optional [trailing]
  * action or dismiss button outside the row's tap target, centered or, with [dismissAtTop], in the
- * top right corner. [pillWidthText] is the widest value the
+ * top right corner; [titleTrailing] sits right after the title text. [pillWidthText] is the widest value the
  * pill can show; the pill always reserves its width, so a changing value doesn't shift the row.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -142,7 +166,14 @@ internal fun GlanceStatusRow(
     dismissAtTop: Boolean = false,
     belowText: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    /** A small control right after the title text, such as a notification's expand chevron. */
+    titleTrailing: (@Composable () -> Unit)? = null,
     iconSize: Dp = DesignTokens.IconSize,
+    /**
+     * Content below the whole row and outside its tap target, lined up with the text, such as a
+     * notification's buttons and reply field.
+     */
+    footer: (@Composable () -> Unit)? = null,
 ) {
     val verticalPadding = glanceRowVerticalPadding()
     val openSettings = rememberOpenAtAGlanceSettings()
@@ -150,148 +181,193 @@ internal fun GlanceStatusRow(
     val hasMenu = menuItems != null || openSettings != null
     val showOptionsLabel = stringResource(R.string.desc_show_options)
     val haptics = LocalHapticFeedback.current
-    Row(
-        modifier =
-            Modifier.fillMaxWidth().heightIn(min = glanceRowMinHeight(GlanceRowMinHeight)).padding(
-                start = DesignTokens.GlanceRowHorizontalPadding,
-                end = if (onDismiss == null) DesignTokens.GlanceRowHorizontalPadding else 0.dp,
-                top = verticalPadding,
-                bottom = verticalPadding,
-            ),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    // Written while the title measures, then read right after in the same pass; not state.
+    val titleLineCenter = remember { intArrayOf(0) }
+    Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier =
-                Modifier.weight(1f).then(
-                    when {
-                        onClick != null ->
-                            Modifier.combinedClickable(
-                                role = Role.Button,
-                                onClick = onClick,
-                                onLongClickLabel = showOptionsLabel,
-                                onLongClick = if (hasMenu) ({ showMenu = true }) else null,
-                            )
-                        // No tap action, so no ripple on tap: only the long press opens the menu.
-                        hasMenu ->
-                            Modifier
-                                .pointerInput(Unit) {
-                                    detectTapGestures(
-                                        onLongPress = {
-                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            showMenu = true
-                                        },
-                                    )
-                                }.semantics {
-                                    onLongClick(label = showOptionsLabel) {
-                                        showMenu = true
-                                        true
-                                    }
-                                }
-                        else -> Modifier
-                    },
+                Modifier.fillMaxWidth().heightIn(min = glanceRowMinHeight(GlanceRowMinHeight)).padding(
+                    start = DesignTokens.GlanceRowHorizontalPadding,
+                    end = if (onDismiss == null) DesignTokens.GlanceRowHorizontalPadding else 0.dp,
+                    top = verticalPadding,
+                    bottom = if (footer == null) verticalPadding else 0.dp,
                 ),
-            horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) { icon() }
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(DesignTokens.TextColumnSpacing),
+            Row(
+                modifier =
+                    Modifier.weight(1f).then(
+                        if (dismissAtTop) Modifier.alignBy(TitleFirstLineCenter) else Modifier,
+                    ).then(
+                        when {
+                            onClick != null ->
+                                Modifier.combinedClickable(
+                                    role = Role.Button,
+                                    onClick = onClick,
+                                    onLongClickLabel = showOptionsLabel,
+                                    onLongClick = if (hasMenu) ({ showMenu = true }) else null,
+                                )
+                            // No tap action, so no ripple on tap: only the long press opens the menu.
+                            hasMenu ->
+                                Modifier
+                                    .pointerInput(Unit) {
+                                        detectTapGestures(
+                                            onLongPress = {
+                                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                showMenu = true
+                                            },
+                                        )
+                                    }.semantics {
+                                        onLongClick(label = showOptionsLabel) {
+                                            showMenu = true
+                                            true
+                                        }
+                                    }
+                            else -> Modifier
+                        },
+                    ),
+                horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (headline != null) {
-                    Text(
-                        text = headline,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Medium,
-                        color = titleColor,
-                        maxLines = GlanceTextMaxLines,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) { icon() }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(DesignTokens.TextColumnSpacing),
+                ) {
+                    if (headline != null) {
+                        Text(
+                            text = headline,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Medium,
+                            color = titleColor,
+                            maxLines = GlanceTextMaxLines,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    val titleText: @Composable (Modifier) -> Unit = { textModifier ->
+                        Text(
+                            text = title,
+                            style = titleStyle,
+                            color = titleColor,
+                            maxLines = titleMaxLines,
+                            overflow = TextOverflow.Ellipsis,
+                            onTextLayout = { layout ->
+                                titleLineCenter[0] = ((layout.getLineTop(0) + layout.getLineBottom(0)) / 2).roundToInt()
+                            },
+                            modifier =
+                                textModifier.layout { measurable, constraints ->
+                                    val placeable = measurable.measure(constraints)
+                                    layout(
+                                        placeable.width,
+                                        placeable.height,
+                                        mapOf(TitleFirstLineCenter to titleLineCenter[0]),
+                                    ) { placeable.place(0, 0) }
+                                },
+                        )
+                    }
+                    if (titleTrailing == null) {
+                        titleText(Modifier)
+                    } else {
+                        // The control sits right after the title, centered on its first line.
+                        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall)) {
+                            titleText(Modifier.weight(1f, fill = false).alignBy(TitleFirstLineCenter))
+                            Box(modifier = alignedWithTitle()) { titleTrailing() }
+                        }
+                    }
+                    if (subtitle != null) {
+                        Text(
+                            text = subtitle,
+                            style = subtitleStyle,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = GlanceTextMaxLines,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    belowText?.invoke()
                 }
-                Text(
-                    text = title,
-                    style = titleStyle,
-                    color = titleColor,
-                    maxLines = titleMaxLines,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (subtitle != null) {
-                    Text(
-                        text = subtitle,
-                        style = subtitleStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = GlanceTextMaxLines,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                if (pillText != null) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .clip(AppShapes.full)
+                                .background(pillColors.container)
+                                .padding(horizontal = DesignTokens.SpacingMedium, vertical = DesignTokens.SpacingXSmall),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (pillWidthText != null) {
+                            Text(
+                                text = pillWidthText,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                modifier = Modifier.alpha(0f).clearAndSetSemantics {},
+                            )
+                        }
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (pillIcon != null) {
+                                CompositionLocalProvider(LocalContentColor provides pillColors.content) { pillIcon() }
+                            }
+                            Text(
+                                text = pillText,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = pillColors.content,
+                                maxLines = 1,
+                            )
+                        }
+                    }
                 }
-                belowText?.invoke()
+                if (hasMenu) {
+                    AppDropdownMenu(
+                        expanded = showMenu,
+                        onDismissRequest = { showMenu = false },
+                    ) {
+                        val closeMenu = { showMenu = false }
+                        menuItems?.invoke(this, closeMenu)
+                        if (openSettings != null) {
+                            if (menuItems != null) AppDropdownMenuDivider()
+                            AtAGlanceSettingsMenuItem(openSettings = openSettings, closeMenu = closeMenu)
+                        }
+                    }
+                }
             }
-            if (pillText != null) {
+            if (trailing != null) {
                 Box(
                     modifier =
                         Modifier
-                            .clip(AppShapes.full)
-                            .background(pillColors.container)
-                            .padding(horizontal = DesignTokens.SpacingMedium, vertical = DesignTokens.SpacingXSmall),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (pillWidthText != null) {
-                        Text(
-                            text = pillWidthText,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            modifier = Modifier.alpha(0f).clearAndSetSemantics {},
-                        )
-                    }
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        if (pillIcon != null) {
-                            CompositionLocalProvider(LocalContentColor provides pillColors.content) { pillIcon() }
-                        }
-                        Text(
-                            text = pillText,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = pillColors.content,
-                            maxLines = 1,
-                        )
-                    }
-                }
+                            .then(if (dismissAtTop) alignedWithTitle() else Modifier)
+                            .padding(start = DesignTokens.SpacingSmall),
+                ) { trailing() }
             }
-            if (hasMenu) {
-                AppDropdownMenu(
-                    expanded = showMenu,
-                    onDismissRequest = { showMenu = false },
+            if (onDismiss != null) {
+                AppIconButton(
+                    onClick = onDismiss,
+                    tooltip = stringResource(R.string.common_close),
+                    modifier = Modifier.size(GlanceDismissButtonSize),
+                    anchorModifier =
+                        if (dismissAtTop) alignedWithTitle().glanceCompactSlot(GlanceDismissButtonSize) else Modifier,
                 ) {
-                    val closeMenu = { showMenu = false }
-                    menuItems?.invoke(this, closeMenu)
-                    if (openSettings != null) {
-                        if (menuItems != null) AppDropdownMenuDivider()
-                        AtAGlanceSettingsMenuItem(openSettings = openSettings, closeMenu = closeMenu)
-                    }
+                    Icon(
+                        imageVector = MaterialSymbols.Close,
+                        contentDescription = stringResource(R.string.common_close),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(16.dp),
+                    )
                 }
             }
         }
-        if (trailing != null) {
-            Box(modifier = Modifier.padding(start = DesignTokens.SpacingSmall)) { trailing() }
-        }
-        if (onDismiss != null) {
-            AppIconButton(
-                onClick = onDismiss,
-                tooltip = stringResource(R.string.common_close),
-                modifier = Modifier.size(GlanceDismissButtonSize),
-                anchorModifier = if (dismissAtTop) Modifier.align(Alignment.Top) else Modifier,
-            ) {
-                Icon(
-                    imageVector = MaterialSymbols.Close,
-                    contentDescription = stringResource(R.string.common_close),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+        if (footer != null) {
+            Box(
+                modifier =
+                    Modifier.fillMaxWidth().padding(
+                        start = DesignTokens.GlanceRowHorizontalPadding + iconSize + DesignTokens.SpacingMedium,
+                        end = DesignTokens.GlanceRowHorizontalPadding,
+                        bottom = verticalPadding,
+                    ),
+            ) { footer() }
         }
     }
 }

@@ -1,25 +1,20 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.search.searchScreen.numberPad.ProvideSearchNumberPad
 import com.tk.quicksearch.onboarding.welcomeContentReveal
-import androidx.activity.ComponentActivity
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
 import com.tk.quicksearch.widgetsPanel.HomeWidgetEditGuard
 import com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard
 import com.tk.quicksearch.widgetsPanel.homeWidgetEditTapGuard
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.GestureAllAppsDrawer
@@ -41,13 +36,11 @@ import com.tk.quicksearch.search.appSettings.AppSettingResult
 import com.tk.quicksearch.search.deviceSettings.DeviceSetting
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
-import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchRoute
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenStateManagement
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenDialogLogic
 import com.tk.quicksearch.shared.util.ImageAppearanceUtils
-import com.tk.quicksearch.shared.util.setSystemBarsDark
 
 
 @Composable
@@ -190,7 +183,7 @@ fun SearchScreen(
     onDirectDialChoiceSelected: (DirectDialOption, Boolean) -> Unit,
     onDismissDirectDialChoice: () -> Unit,
     onReleaseNotesAcknowledged: () -> Unit,
-    onReleaseNotesViewAllFeatures: () -> Unit = {},
+    onReleaseNotesOpenPage: (SettingsDetailType) -> Unit = {},
     onAccessibilityPermissionDisclaimerDismissed: () -> Unit = {},
     onWebSuggestionClick: (String) -> Unit = {},
     onContactActionHintDismissed: () -> Unit = {},
@@ -357,27 +350,6 @@ fun SearchScreen(
                 null
             }
         }
-
-    val context = LocalContext.current
-    val isSystemDarkTheme = isSystemInDarkTheme()
-    if (!isOverlayPresentation) {
-        val useDarkSystemBarsFromTheme =
-            when (state.appThemeMode) {
-                AppThemeMode.LIGHT -> false
-                AppThemeMode.DARK -> true
-                AppThemeMode.SYSTEM -> isSystemDarkTheme
-            }
-        val useDarkSystemBars = imageBackgroundIsDark ?: useDarkSystemBarsFromTheme
-        val themeSystemBarsDarkState = rememberUpdatedState(useDarkSystemBarsFromTheme)
-        SideEffect {
-            (context as? ComponentActivity)?.setSystemBarsDark(useDarkSystemBars)
-        }
-        DisposableEffect(Unit) {
-            onDispose {
-                (context as? ComponentActivity)?.setSystemBarsDark(themeSystemBarsDarkState.value)
-            }
-        }
-    }
 
     val routeHomeWidgetEditGuard = LocalHomeWidgetEditGuard.current
     val homeWidgetEditGuard = remember(routeHomeWidgetEditGuard) { routeHomeWidgetEditGuard ?: HomeWidgetEditGuard() }
@@ -552,7 +524,7 @@ fun SearchScreen(
         },
         onDismissContactMethods = onDismissContactMethods,
         onReleaseNotesAcknowledged = onReleaseNotesAcknowledged,
-        onReleaseNotesViewAllFeatures = onReleaseNotesViewAllFeatures,
+        onReleaseNotesOpenPage = onReleaseNotesOpenPage,
         onAccessibilityPermissionDisclaimerDismissed =
             onAccessibilityPermissionDisclaimerDismissed,
         onDismissNicknameDialog = { stateResult.setNicknameDialogState(null) },

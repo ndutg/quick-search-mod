@@ -106,6 +106,9 @@ internal object GlanceNotificationsStore {
     private var coveredKeys = emptySet<String>()
     private val appNotificationsLock = Any()
 
+    /** The posted notifications App notifications could show. Guarded by [appNotificationsLock]. */
+    private var postedCandidates = emptyList<AppNotification>()
+
     /** Timers read from custom chronometer views, by notification key, reused until the notification changes. */
     private val remoteTimerCache = mutableMapOf<String, Pair<Long, TimerNotification?>>()
 
@@ -132,7 +135,24 @@ internal object GlanceNotificationsStore {
 
     /** The notifications [filters] matches, newest first, for an At a Glance widget with its own apps and keywords. */
     fun appNotificationsMatching(filters: AppNotificationFilters): List<AppNotification> =
-        AppNotifications.select(appNotificationCandidatesState.value, emptySet(), AppNotificationsConfig(enabled = true, filters))
+        AppNotifications.select(
+            synchronized(appNotificationsLock) { postedCandidates },
+            emptySet(),
+            AppNotificationsConfig(enabled = true, filters),
+        )
+
+    /** A notification App notifications could show, by key. */
+    fun appNotification(key: String?): AppNotification? =
+        key?.let { appNotificationCandidatesState.value.firstOrNull { it.key == key } }
+
+    /**
+     * Publishes the posted candidates and the ones the settings match. Null [config] keeps the
+     * current matches when the settings haven't been read yet.
+     */
+    private fun publishAppNotifications(config: AppNotificationsConfig?) {
+        appNotificationCandidatesState.value = postedCandidates
+        if (config != null) appNotificationsState.value = AppNotifications.select(postedCandidates, emptySet(), config)
+    }
 
     // The listener updates from its rescan thread while dismissals come from the UI, so everything
     // that touches the parsers' and trackers' state holds this object's lock.
@@ -176,18 +196,15 @@ internal object GlanceNotificationsStore {
         val config = AppNotificationsSettings.load(context)
         synchronized(appNotificationsLock) {
             this.coveredKeys = coveredKeys
-            val candidates = AppNotifications.candidates(posted, coveredKeys)
-            appNotificationCandidatesState.value = candidates
-            appNotificationsState.value = AppNotifications.select(candidates, emptySet(), config)
+            postedCandidates = AppNotifications.candidates(posted, coveredKeys)
+            publishAppNotifications(config)
         }
     }
 
     /** Re-matches the posted notifications after App notifications' settings change, from any thread. */
     fun refreshAppNotifications() {
         val config = AppNotificationsSettings.config.value ?: return
-        synchronized(appNotificationsLock) {
-            appNotificationsState.value = AppNotifications.select(appNotificationCandidatesState.value, emptySet(), config)
-        }
+        synchronized(appNotificationsLock) { publishAppNotifications(config) }
     }
 
     /**
@@ -216,8 +233,9 @@ internal object GlanceNotificationsStore {
         AppNotifications.clear()
         synchronized(appNotificationsLock) {
             coveredKeys = emptySet()
-            appNotificationCandidatesState.value = emptyList()
+            postedCandidates = emptyList()
             appNotificationsState.value = emptyList()
+            publishAppNotifications(config = null)
         }
         timersState.value = emptyList()
         progressTracker.clear()
@@ -246,6 +264,7 @@ internal object GlanceNotificationsStore {
         NotificationDotsListenerService.cancelNotification(notification.key)
         synchronized(appNotificationsLock) {
             AppNotifications.dismiss(notification)
+            postedCandidates = postedCandidates.filter { it.key != notification.key }
             appNotificationCandidatesState.value = appNotificationCandidatesState.value.filter { it.key != notification.key }
             appNotificationsState.value = appNotificationsState.value.filter { it.key != notification.key }
         }

@@ -75,7 +75,6 @@ fun SettingsScreen(
     onNavigateToDetail: (SettingsDetailType) -> Unit,
     showReleaseNotesDialog: Boolean,
     releaseNotesVersionName: String?,
-    onOpenReleaseNotes: () -> Unit,
     onReleaseNotesAcknowledged: () -> Unit,
     showAccessibilityPermissionDisclaimer: Boolean,
     onAccessibilityPermissionDisclaimerDismissed: () -> Unit,
@@ -259,7 +258,7 @@ fun SettingsScreen(
                         SettingsCardItem(
                             title = stringResource(R.string.common_ai_provider),
                             description = stringResource(R.string.settings_gemini_api_config_desc),
-                            iconResId = R.drawable.direct_search,
+                            icon = MaterialSymbols.AutoAwesome,
                             actionOnPress = {
                                 onNavigateToDetail(
                                     if (state.hasApiKey) {
@@ -355,7 +354,7 @@ fun SettingsScreen(
             }
 
             SettingsMoreOptions(
-                onOpenReleaseNotes = onOpenReleaseNotes,
+                onOpenReleaseNotes = { onNavigateToDetail(SettingsDetailType.RELEASE_NOTES) },
                 onOpenFeaturesList = { onNavigateToDetail(SettingsDetailType.FEATURES_LIST) },
                 onOpenOssLicenses = { onNavigateToDetail(SettingsDetailType.OPEN_SOURCE_LICENSES) },
             )
@@ -371,9 +370,9 @@ fun SettingsScreen(
         ReleaseNotesDrawer(
             versionName = releaseNotesVersionName,
             onAcknowledge = onReleaseNotesAcknowledged,
-            onViewAllFeatures = {
+            onOpenPage = { page ->
                 onReleaseNotesAcknowledged()
-                onNavigateToDetail(SettingsDetailType.FEATURES_LIST)
+                onNavigateToDetail(page)
             },
         )
     }

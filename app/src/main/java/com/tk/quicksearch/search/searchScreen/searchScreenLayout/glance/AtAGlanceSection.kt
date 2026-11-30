@@ -2,9 +2,12 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.HomeSectionTitle
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.rememberHomeAppearedContentKeys
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.HomeRowExitTransition
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.rememberAnimatedKeyedRows
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -83,6 +86,13 @@ private class RetainedAtAGlanceItems {
 /** At a Glance appears with the same fade as other Home content, at its final height. */
 private val GlanceEnterTransition =
     fadeIn(tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedEasing))
+
+/** A row that arrives while the card is on screen grows open from the top while fading in. */
+private val GlanceRowEnterTransition =
+    expandVertically(
+        animationSpec = tween(durationMillis = AppMotion.DurationMedium, easing = AppMotion.EmphasizedEasing),
+        expandFrom = Alignment.Top,
+    ) + GlanceEnterTransition
 
 private const val AT_A_GLANCE_CARD_APPEARED_KEY = "at-a-glance-card"
 private const val AT_A_GLANCE_ROW_APPEARED_KEY_PREFIX = "at-a-glance-row-"
@@ -199,7 +209,7 @@ internal fun rememberAtAGlanceItems(
             appNotifications?.let { glance ->
                 glance.visible.map { notification ->
                     AtAGlanceItem(key = "app-notification-${notification.key}") {
-                        AppNotificationRow(notification, glance.nowMillis)
+                        AppNotificationRow(notification)
                     }
                 } +
                     listOfNotNull(
@@ -273,7 +283,7 @@ internal fun AtAGlanceRows(
 ) {
     val dividerColor = SearchResultCardDefaults.dividerColor(showWallpaperBackground)
     val segmented = segmentedRowsActive()
-    val rows = rememberAnimatedGlanceRows(items)
+    val rows = rememberAnimatedKeyedRows(items, AT_A_GLANCE_ROW_APPEARED_KEY_PREFIX) { it.key }
     if (rows.isEmpty()) return
     // Segment shapes count only the rows that are staying, so the neighbors of a dismissed row
     // round their outer corners while it collapses instead of snapping once it is gone. A leaving
@@ -285,11 +295,11 @@ internal fun AtAGlanceRows(
     Column(modifier = Modifier.fillMaxWidth()) {
         if (dividerBefore && !segmented) HorizontalDivider(modifier = Modifier.compactEdgeToEdge(), color = dividerColor)
         rows.forEachIndexed { index, row ->
-            key(row.item.key) {
+            key(row.key) {
                 AnimatedVisibility(
                     visibleState = row.visibility,
-                    enter = GlanceEnterTransition,
-                    exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
+                    enter = GlanceRowEnterTransition,
+                    exit = HomeRowExitTransition,
                 ) {
                     Column {
                         if (index > 0 && !segmented) {
@@ -311,69 +321,6 @@ internal fun AtAGlanceRows(
         }
         if (dividerAfter && !segmented) HorizontalDivider(modifier = Modifier.compactEdgeToEdge(), color = dividerColor)
     }
-}
-
-private class AnimatedGlanceRow(
-    val item: AtAGlanceItem,
-    val visibility: MutableTransitionState<Boolean>,
-)
-
-/** The rows last shown by [rememberAnimatedGlanceRows]; not snapshot state, only read while composing. */
-private class AnimatedGlanceRows {
-    var rows: List<AnimatedGlanceRow> = emptyList()
-    var initialized = false
-    val seenKeys = mutableSetOf<String>()
-}
-
-/**
- * [items] with the rows that just left kept in their old places until they finish collapsing, so
- * a dismissed row shrinks away and new rows (such as the ones "Show more" unfolds) fade in. Rows
- * present the first time the group is shown appear without animating.
- */
-@Composable
-private fun rememberAnimatedGlanceRows(items: List<AtAGlanceItem>): List<AnimatedGlanceRow> {
-    val holder = remember { AnimatedGlanceRows() }
-    val appearedKeys = rememberHomeAppearedContentKeys()
-    val previous = holder.rows.associateBy { it.item.key }
-    fun rowFor(item: AtAGlanceItem): AnimatedGlanceRow {
-        val visibility =
-            previous[item.key]?.visibility ?: run {
-                // A row that already appeared in this activity, now reloading after a page switch,
-                // shows at once; one that arrives while this group is on screen still grows in.
-                val firstInThisGroup = holder.seenKeys.add(item.key)
-                val appearedBefore = !appearedKeys.add(AT_A_GLANCE_ROW_APPEARED_KEY_PREFIX + item.key)
-                MutableTransitionState(!holder.initialized || (firstInThisGroup && appearedBefore))
-                    .apply { targetState = true }
-            }
-        return AnimatedGlanceRow(item, visibility)
-    }
-    val currentIndex = items.withIndex().associate { (index, item) -> item.key to index }
-    val merged = mutableListOf<AnimatedGlanceRow>()
-    val emitted = mutableSetOf<String>()
-    var next = 0
-    for (old in holder.rows) {
-        val index = currentIndex[old.item.key]
-        if (index != null) {
-            while (next <= index) {
-                val item = items[next++]
-                if (emitted.add(item.key)) merged += rowFor(item)
-            }
-        } else {
-            // Reading the transition state here recomposes once the row has finished leaving.
-            val gone = !old.visibility.targetState && old.visibility.isIdle
-            if (!gone && emitted.add(old.item.key)) merged += old
-        }
-    }
-    while (next < items.size) {
-        val item = items[next++]
-        if (emitted.add(item.key)) merged += rowFor(item)
-    }
-    holder.rows = merged
-    holder.initialized = true
-    SideEffect {
-        merged.forEach { row -> row.visibility.targetState = row.item.key in currentIndex }
-    }
-    return merged
 }
 
 /**
@@ -476,8 +423,6 @@ internal fun NowPlayingCard(
     glance: NowPlayingGlance,
     showWallpaperBackground: Boolean,
     showTitle: Boolean = false,
-    /** The album color gradient setting ([com.tk.quicksearch.search.appSettings.BooleanSettings.NOW_PLAYING_ALBUM_TINT]). */
-    albumTint: Boolean = true,
 ) {
     val visibility = remember { MutableTransitionState(true) }
     val currentDismiss by rememberUpdatedState(glance.dismiss)
@@ -503,7 +448,7 @@ internal fun NowPlayingCard(
             AtAGlanceCardShell(
                 showWallpaperBackground = showWallpaperBackground,
                 contentTint = rememberAlbumArtTint(
-                        albumArt = glance.albumArt.takeIf { albumTint },
+                        albumArt = glance.albumArt,
                         trackKey = glance.title to glance.subtitle,
                     ),
             ) {

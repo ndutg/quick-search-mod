@@ -13,6 +13,8 @@ internal data class AppNotification(
     val text: String?,
     val postTime: Long,
     val contentIntent: PendingIntent?,
+    /** The notification's own buttons, such as Reply or Mark as read. */
+    val actions: List<AppNotificationAction> = emptyList(),
 ) {
     /** What keywords are matched against. */
     val searchText: String get() = listOfNotNull(title, text).joinToString("\n")
@@ -100,18 +102,34 @@ internal object AppNotifications {
     private fun StatusBarNotification.toAppNotification(): AppNotification? {
         val extras = notification.extras ?: return null
         fun CharSequence?.clean() = this?.toString()?.trim()?.takeIf(String::isNotEmpty)
-        val lastMessage =
+        val style =
             runCatching { NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification) }
                 .getOrNull()
-                ?.messages
-                ?.lastOrNull()
+        val messages = style?.messages.orEmpty()
+        // A message without a sender, or from the style's user, is one the user sent, such as a reply.
+        val selfName = style?.user?.name.clean()
+        fun NotificationCompat.MessagingStyle.Message.sender() = person?.name.clean()
+        fun NotificationCompat.MessagingStyle.Message.isFromUser() = person == null || sender() == selfName
+        // After the user replies, some apps re-post the chat titled with the user's own name ("You"),
+        // so a one-to-one chat is titled by the latest message from someone else.
         val title =
             extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE).clean()
+                ?: messages.lastOrNull { !it.isFromUser() }?.sender()
                 ?: extras.getCharSequence(Notification.EXTRA_TITLE).clean()
+        // A chat app posts one notification per conversation and adds each new message to it, so
+        // show its latest messages, one per line, not just the last. The sender is left out when
+        // it is the conversation's title (a one-to-one chat), and named in a group or for the
+        // user's own replies.
         val body =
-            lastMessage?.let { message ->
-                listOfNotNull(message.person?.name.clean(), message.text.clean()).joinToString(": ").ifEmpty { null }
-            } ?: extras.getCharSequence(Notification.EXTRA_BIG_TEXT).clean()
+            messages
+                .takeLast(MAX_MESSAGES)
+                .mapNotNull { message ->
+                    val text = message.text.clean() ?: return@mapNotNull null
+                    val sender = if (message.isFromUser()) selfName else message.sender()
+                    if (sender == null || sender == title) text else "$sender: $text"
+                }.joinToString("\n")
+                .ifEmpty { null }
+                ?: extras.getCharSequence(Notification.EXTRA_BIG_TEXT).clean()
                 ?: extras.getCharSequence(Notification.EXTRA_TEXT).clean()
         if (title == null && body == null) return null
         return AppNotification(
@@ -121,8 +139,12 @@ internal object AppNotifications {
             text = body,
             postTime = postTime,
             contentIntent = notification.contentIntent,
+            actions = notificationActions(notification),
         )
     }
+
+    /** Latest messages of a conversation shown, as the shade shows a few before folding the rest. */
+    private const val MAX_MESSAGES = 5
 
     private val SKIPPED_CATEGORIES =
         setOf(
