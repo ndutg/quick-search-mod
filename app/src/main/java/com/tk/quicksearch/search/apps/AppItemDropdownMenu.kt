@@ -1,10 +1,6 @@
 package com.tk.quicksearch.search.apps
 
-import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
-import com.tk.quicksearch.search.appSettings.AppSettingsTarget
 import com.tk.quicksearch.shared.ui.theme.AppShapes
-import androidx.compose.foundation.background
-import androidx.compose.ui.text.style.TextAlign
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -14,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,9 +22,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,6 +65,7 @@ import com.tk.quicksearch.search.apps.swipeGestures.AppSwipeGestures
 import com.tk.quicksearch.search.apps.swipeGestures.rememberAppSwipeActions
 import com.tk.quicksearch.shared.ui.components.ItemMenuLongPressOption
 import com.tk.quicksearch.shared.ui.components.ItemMenuPopup
+import com.tk.quicksearch.shared.ui.components.TipBanner
 import com.tk.quicksearch.shared.ui.components.ItemMenuRow
 import com.tk.quicksearch.shared.ui.components.ItemMenuTile
 import com.tk.quicksearch.shared.ui.components.itemMenuRemoveOption
@@ -126,20 +119,12 @@ fun AppItemDropdownMenu(
             }
         }
     }
-    val versionName by produceState<String?>(
-        initialValue = null,
-        key1 = expanded,
-        key2 = appInfo.packageName,
-    ) {
-        if (expanded) {
-            value = withContext(Dispatchers.IO) {
-                runCatching {
-                    @Suppress("DEPRECATION")
-                    context.packageManager.getPackageInfo(appInfo.packageName, 0).versionName
-                }.getOrNull()?.takeIf { it.isNotBlank() }
-            }
-        }
+    val appDetails = rememberAppDetails(appInfo, enabled = expanded)
+    // Shown on every open until dismissed; never again after that.
+    val detailsHintShownOnOpen = remember(expanded) {
+        !UserAppPreferences(context).hasSeenAppMenuDetailsHint()
     }
+    var showDetailsHint by remember(expanded) { mutableStateOf(detailsHintShownOnOpen) }
     val isCurrentApp = appInfo.packageName == context.packageName
     val isLaunchableApp = appInfo.hasLaunchIntent
     val notificationAction =
@@ -160,7 +145,9 @@ fun AppItemDropdownMenu(
         mutableStateOf(AppLock.isLocked(context, appInfo.packageName))
     }
     val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
-    val openAppSettingDestination = LocalOpenAppSettingDestination.current
+    // LocalOpenAppSettingDestination is provided only by the search route.
+    val isOnSearchScreen = LocalOpenAppSettingDestination.current != null
+    val allAppsDrawer = LocalAllAppsDrawerController.current
     val authenticate = LocalAppLockAuthenticator.current
     val authenticateWithDeviceCredential = LocalAppLockCredentialAuthenticator.current
     // Non-null while the explainer is up; true when it followed the user first turning it on.
@@ -399,11 +386,12 @@ fun AppItemDropdownMenu(
                 destructive = true,
             ))
         }
-        openAppSettingDestination?.let { openDestination ->
+        // Only on the search screen, which owns the drawer, and not from inside the drawer itself.
+        if (isOnSearchScreen && !allAppsDrawer.isOpen) {
             add(ItemMenuRow(
-                label = stringResource(R.string.action_manage_all_apps),
-                icon = { Icon(imageVector = MaterialSymbols.Settings, contentDescription = null) },
-                onClick = { onDismiss(); openDestination(AppSettingsTarget.Page(SettingsDetailType.APP_MANAGEMENT)) },
+                label = stringResource(R.string.settings_app_shortcuts_filter_all_apps),
+                icon = { Icon(imageVector = MaterialSymbols.Apps, contentDescription = null) },
+                onClick = { onDismiss(); allAppsDrawer.open() },
                 iconOnly = true,
             ))
         }
@@ -498,7 +486,33 @@ fun AppItemDropdownMenu(
             buttonRows = listOf(speedBumpAndLockButtons, splitAndIconButtons, swipeButtons),
             rows = appearanceRows + launchRows,
             footer = footerButtons,
-            caption = { AppPackageCaption(packageName = appInfo.packageName, versionName = versionName) },
+            // Stays composed after dismissal so the banner can animate out.
+            caption =
+                if (detailsHintShownOnOpen) {
+                    {
+                        TipBanner(
+                            text = stringResource(R.string.app_menu_details_hint),
+                            icon = MaterialSymbols.Swipe,
+                            onDismiss = {
+                                showDetailsHint = false
+                                UserAppPreferences(context).setHasSeenAppMenuDetailsHint(true)
+                            },
+                        )
+                    }
+                } else {
+                    null
+                },
+            captionVisible = showDetailsHint,
+            detailsPage = {
+                appDetails?.let { details ->
+                    AppDetailsContent(
+                        details = details,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = DesignTokens.SpacingLarge, vertical = DesignTokens.SpacingSmall),
+                    )
+                }
+            },
         )
     }
 
@@ -516,77 +530,6 @@ fun AppItemDropdownMenu(
             onDismiss = { showIconPicker.value = false },
         )
     }
-}
-
-/**
- * The package name, with the app's version in a subtle pill below it, centered at the bottom of the menu.
- * Either line is ellipsized when too long; tapping the caption toggles both to their full text over multiple lines.
- */
-@Composable
-private fun AppPackageCaption(packageName: String, versionName: String?) {
-    val style = MaterialTheme.typography.labelSmall
-    val color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = AppColors.ContentHighAlpha)
-    var isExpanded by remember(packageName, versionName) { mutableStateOf(false) }
-    var isPackageTruncated by remember(packageName) { mutableStateOf(false) }
-    var isVersionTruncated by remember(versionName) { mutableStateOf(false) }
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(
-                enabled = isExpanded || isPackageTruncated || isVersionTruncated,
-                interactionSource = null,
-                indication = null,
-                role = Role.Button,
-            ) { isExpanded = !isExpanded },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-    ) {
-        ExpandableCaptionText(
-            text = packageName,
-            style = style,
-            color = color,
-            expanded = isExpanded,
-            onTruncatedChange = { isPackageTruncated = it },
-        )
-        versionName?.let {
-            ExpandableCaptionText(
-                text = stringResource(R.string.app_menu_version, it),
-                style = style,
-                color = color,
-                expanded = isExpanded,
-                onTruncatedChange = { truncated -> isVersionTruncated = truncated },
-                modifier = Modifier
-                    .clip(if (isExpanded) AppShapes.medium else AppShapes.full)
-                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.TintFaintAlpha))
-                    .padding(horizontal = DesignTokens.SpacingSmall, vertical = 2.dp),
-            )
-        }
-    }
-}
-
-/** One centered caption line capped at 300dp: ellipsized when collapsed, wrapped in full when expanded. */
-@Composable
-private fun ExpandableCaptionText(
-    text: String,
-    style: TextStyle,
-    color: Color,
-    expanded: Boolean,
-    onTruncatedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        text = text,
-        style = style,
-        color = color,
-        textAlign = TextAlign.Center,
-        maxLines = if (expanded) Int.MAX_VALUE else 1,
-        softWrap = expanded,
-        overflow = if (expanded) TextOverflow.Clip else TextOverflow.Ellipsis,
-        onTextLayout = { layout ->
-            if (!expanded) onTruncatedChange(layout.hasVisualOverflow || layout.isLineEllipsized(0))
-        },
-        modifier = Modifier.widthIn(max = 300.dp).then(modifier),
-    )
 }
 
 /** Small popup shown on long press of an assigned Swipe up / Swipe down button. */
