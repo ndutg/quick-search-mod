@@ -8,7 +8,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkHorizontally
-import com.tk.quicksearch.shared.ui.components.AppFloatingActionButton
+import com.tk.quicksearch.shared.ui.components.AppFloatingToolbar
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -25,7 +25,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.core.VisibilityThreshold
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
@@ -43,6 +44,8 @@ import com.tk.quicksearch.search.apps.swipeGestures.appSwipeGestures
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -97,8 +100,9 @@ import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.models.AppInfo
-import com.tk.quicksearch.shared.ui.components.AppExtendedFloatingActionButton
-import com.tk.quicksearch.shared.ui.components.AppFabTone
+import com.tk.quicksearch.shared.ui.components.AppButton
+import com.tk.quicksearch.shared.ui.components.AppButtonSize
+import com.tk.quicksearch.shared.ui.components.AppButtonTone
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
 import com.tk.quicksearch.shared.ui.components.AppPickerDrawer
@@ -170,7 +174,7 @@ internal fun AllAppsDrawer(
     }
     // Search mode swaps the sort row for a search field; the list filters in the current order.
     var isSearching by remember { mutableStateOf(false) }
-    var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
+    val searchQuery = rememberTextFieldState()
     val searchFocusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
@@ -178,10 +182,12 @@ internal fun AllAppsDrawer(
         focusManager.clearFocus()
         keyboardController?.hide()
         isSearching = false
-        searchQuery = TextFieldValue("")
+        searchQuery.clearText()
     }
     val normalizedQuery =
-        remember(searchQuery.text) { SearchTextNormalizer.normalizeForSearch(searchQuery.text.trim()) }
+        searchQuery.text.toString().let { query ->
+            remember(query) { SearchTextNormalizer.normalizeForSearch(query.trim()) }
+        }
     // Normalized names are built once off the main thread; typing then only runs substring checks.
     val normalizedNames by
         produceState(emptyMap<String, String>(), apps) {
@@ -308,8 +314,7 @@ internal fun AllAppsDrawer(
                     if (searching) {
                         val headerTransition = transition
                         AllAppsSearchRow(
-                            query = searchQuery,
-                            onQueryChange = { searchQuery = it },
+                            queryState = searchQuery,
                             focusRequester = searchFocusRequester,
                             isSettled = {
                                 headerTransition.currentState == EnterExitState.Visible && !headerTransition.isRunning
@@ -327,7 +332,8 @@ internal fun AllAppsDrawer(
                             onOptionSelected = {
                                 hapticConfirm(view)()
                                 preferences.uiPreferences.setAllAppsSortOption(it)
-                                selectedSort = selectedSort?.copy(first = it)
+                                preferences.uiPreferences.setAllAppsSortAscending(it.defaultAscending)
+                                selectedSort = it to it.defaultAscending
                             },
                             isAscending = isSortAscending,
                             onAscendingChange = {
@@ -399,8 +405,7 @@ internal fun AllAppsDrawer(
                     columns = GridCells.Fixed(getAppGridColumns(phoneColumnOverride = 4)),
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(
-                        bottom = if (!isSelecting) 0.dp else
-                            DesignTokens.FloatingActionHeight + DesignTokens.SpacingLarge * 2,
+                        bottom = if (!isSelecting) 0.dp else SelectionToolbarAreaHeight,
                     ),
                     horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
                     verticalArrangement = Arrangement.spacedBy(AllAppsDialogRowSpacing),
@@ -509,7 +514,29 @@ internal fun AllAppsDrawer(
                     thumbEndOutset = DesignTokens.ContentHorizontalPadding - DesignTokens.SpacingSmall,
                     onDragFractionChange = { scrollbarDragFraction = it },
             )
-            // Selection actions: uninstall (once something is picked) with a cancel button to its right.
+            // Fade the grid into the sheet behind the toolbar so its labels stay readable.
+            AnimatedVisibility(
+                visible = isSelecting,
+                modifier = Modifier.align(Alignment.BottomCenter),
+                enter = fadeIn(tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)),
+                exit = fadeOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)),
+            ) {
+                val sheetColor = AppColors.DialogBackground
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(SelectionToolbarAreaHeight + DesignTokens.Spacing40)
+                            .background(
+                                Brush.verticalGradient(
+                                    0f to sheetColor.copy(alpha = 0f),
+                                    0.45f to sheetColor.copy(alpha = 0.9f),
+                                    1f to sheetColor,
+                                ),
+                            ),
+                )
+            }
+            // Selection actions: one floating toolbar pill with uninstall (once something is picked) and cancel.
             AnimatedVisibility(
                 visible = isSelecting,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(DesignTokens.SpacingLarge),
@@ -520,10 +547,7 @@ internal fun AllAppsDrawer(
                     fadeOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
                         scaleOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing), targetScale = SelectionActionsStartScale),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
-                ) {
+                AppFloatingToolbar {
                     AnimatedVisibility(
                         visible = currentSelection.isNotEmpty(),
                         enter =
@@ -536,7 +560,7 @@ internal fun AllAppsDrawer(
                         // Keep the last count on screen while the button shrinks away.
                         var lastCount by remember { mutableStateOf(currentSelection.size) }
                         if (currentSelection.isNotEmpty()) lastCount = currentSelection.size
-                        AppExtendedFloatingActionButton(
+                        AppButton(
                             onClick = {
                                 val selectedApps = (sortedDisplayedApps + privateSpaceState.apps)
                                     .filter { it.launchCountKey() in currentSelection }
@@ -546,22 +570,29 @@ internal fun AllAppsDrawer(
                                     isSelecting = false
                                 }
                             },
-                            text = stringResource(R.string.settings_app_uninstall_selected_format, lastCount),
-                            icon = MaterialSymbols.DeleteOutline,
-                            tone = AppFabTone.Error,
                             enabled = !batchUninstall.isBusy,
-                        )
+                            tone = AppButtonTone.Error,
+                            size = AppButtonSize.Medium,
+                            icon = MaterialSymbols.DeleteOutline,
+                        ) {
+                            Text(stringResource(R.string.settings_app_uninstall_selected_format, lastCount))
+                        }
                     }
-                    AppFloatingActionButton(
+                    AppIconButton(
                         onClick = {
                             hapticConfirm(view)()
                             isSelecting = false
                             selectedKeys = emptySet()
                         },
-                        icon = MaterialSymbols.Close,
-                        contentDescription = stringResource(R.string.dialog_cancel),
-                        tone = AppFabTone.Tonal,
-                    )
+                        tooltip = stringResource(R.string.dialog_cancel),
+                        modifier = Modifier.size(DesignTokens.FloatingActionHeight),
+                    ) {
+                        Icon(
+                            imageVector = MaterialSymbols.Close,
+                            contentDescription = stringResource(R.string.dialog_cancel),
+                            modifier = Modifier.size(DesignTokens.IconSize),
+                        )
+                    }
                 }
             }
         }
@@ -570,6 +601,10 @@ internal fun AllAppsDrawer(
 
 /** Grid scale at the start of the sort fade-through; it grows to full size as it fades in. */
 private const val SortRevealStartScale = 0.96f
+
+/** Space the selection toolbar takes at the bottom of the grid: the 64dp pill and its margins. */
+private val SelectionToolbarAreaHeight =
+    DesignTokens.FloatingActionHeight + DesignTokens.SpacingXSmall * 2 + DesignTokens.SpacingLarge * 2
 
 /** Scale the selection actions grow from and shrink to as selection starts and ends. */
 private const val SelectionActionsStartScale = 0.8f
@@ -688,7 +723,7 @@ internal fun AllAppsDialogGridItem(
                 if (!isSelecting) {
                     AppNotificationBadge(count = notificationBadges.countFor(app), showCount = notificationBadges.showCount)
                 } else if (uninstallSelectionEnabled) {
-                    UninstallSelectionBadge(selected = isSelected)
+                    UninstallSelectionBadge(selected = isSelected, tileColor = tileColor)
                 }
             }
             Text(

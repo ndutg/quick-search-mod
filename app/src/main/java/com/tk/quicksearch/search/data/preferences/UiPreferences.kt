@@ -22,16 +22,34 @@ data class CompactLayoutPriorUi(
 /** Preferences for UI-related settings such as layout, messaging app, banners, etc. */
 class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
     internal fun getAllAppsSortOption(): AppSortOption {
+        migrateLegacyAllAppsUsageSort()
         val savedOption = prefs.getString(KEY_ALL_APPS_SORT_OPTION, null)
-        return AppSortOption.entries.firstOrNull { it.name == savedOption } ?: AppSortOption.NAME
+        return AppSortOption.fromSavedName(savedOption) ?: AppSortOption.NAME
     }
 
     internal fun setAllAppsSortOption(option: AppSortOption) =
         prefs.edit().putString(KEY_ALL_APPS_SORT_OPTION, option.name).apply()
 
-    internal fun isAllAppsSortAscending(): Boolean = getBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, true)
+    internal fun isAllAppsSortAscending(): Boolean {
+        migrateLegacyAllAppsUsageSort()
+        return getBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, true)
+    }
 
     internal fun setAllAppsSortAscending(ascending: Boolean) = setBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, ascending)
+
+    /** Most Used and Least Used were saved ascending; they become Usage in the order they showed. */
+    private fun migrateLegacyAllAppsUsageSort() {
+        val ascending =
+            when (prefs.getString(KEY_ALL_APPS_SORT_OPTION, null)) {
+                "MOST_USED" -> !getBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, true)
+                "LEAST_USED" -> getBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, true)
+                else -> return
+            }
+        prefs.edit()
+            .putString(KEY_ALL_APPS_SORT_OPTION, AppSortOption.USAGE.name)
+            .putBoolean(KEY_ALL_APPS_SORT_ASCENDING, ascending)
+            .apply()
+    }
 
     fun isCurrencyConverterEnabled(): Boolean =
             getBooleanPref(UiPreferences.KEY_CURRENCY_CONVERTER_ENABLED, true)
@@ -485,6 +503,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_HAS_SEEN_CONTACT_ACTION_HINT = "has_seen_contact_action_hint"
         const val KEY_HAS_SEEN_OVERLAY_ASSISTANT_TIP = "has_seen_overlay_assistant_tip"
         const val KEY_HAS_SEEN_SETTINGS_SEARCH_TIP = "has_seen_settings_search_tip"
+        const val KEY_HAS_SEEN_APP_MENU_DETAILS_HINT = "has_seen_app_menu_details_hint"
         // Section preferences keys
         const val KEY_DISABLED_SECTIONS = "disabled_sections"
 
