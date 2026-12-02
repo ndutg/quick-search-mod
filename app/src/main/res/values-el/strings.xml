@@ -831,6 +831,7 @@
     <string name="settings_app_language_desc">Τρέχον: %1$s</string>
     <string name="settings_app_language_picker_title">Επιλογή γλώσσας εφαρμογής</string>
     <string name="settings_app_language_system_default">Προεπιλογή συστήματος</string>
+    <string name="settings_app_language_voice_search_english">Χρήση Αγγλικών για φωνητική αναζήτηση</string>
     <string name="settings_launcher_icon_reset_default">Επαναφορά στο προεπιλεγμένο</string>
     <string name="settings_launcher_icon_title">Αλλαγή εικονιδίου εφαρμογής</string>
     <string name="settings_search_bar_style_title">Γραμμή αναζήτησης</string>
@@ -1360,6 +1361,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">Αυτόματο κλείσιμο της εφαρμογής μετά το άνοιγμα ενός αποτελέσματος</string>
     <string name="auto_close_overlay_toggle_title">Αυτόματο κλείσιμο εφαρμογής</string>
+    <string name="open_keyboard_button_toggle_title">Κουμπί ανοίγματος πληκτρολογίου</string>
+    <string name="open_keyboard_button_toggle_desc">Εμφάνιση κουμπιού ανοίγματος πληκτρολογίου και μικροφώνου όταν το πληκτρολόγιο δεν είναι ανοιχτό.</string>
     <string name="excluded_item_type_app_results">Εφαρμογή (Αποτελέσματα)</string>
     <string name="excluded_item_type_app_shortcut">Συντόμευση εφαρμογής</string>
     <string name="excluded_item_type_app_suggestions">Εφαρμογή (Προτάσεις)</string>

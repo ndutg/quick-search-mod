@@ -831,6 +831,7 @@
     <string name="settings_app_language_desc">Actual: %1$s</string>
     <string name="settings_app_language_picker_title">Elegir idioma de la aplicación</string>
     <string name="settings_app_language_system_default">Predeterminado del sistema</string>
+    <string name="settings_app_language_voice_search_english">Usar inglés para la búsqueda por voz</string>
     <string name="settings_launcher_icon_reset_default">Restablecer valores predeterminados</string>
     <string name="settings_launcher_icon_title">Cambiar icono de la app</string>
     <string name="settings_search_bar_style_title">Barra de búsqueda</string>
@@ -1360,6 +1361,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">Cierra automáticamente la app después de abrir un resultado</string>
     <string name="auto_close_overlay_toggle_title">Cierre automático de la app</string>
+    <string name="open_keyboard_button_toggle_title">Botón Abrir teclado</string>
+    <string name="open_keyboard_button_toggle_desc">Mostrar el botón de abrir teclado y micrófono cuando el teclado no está abierto.</string>
     <string name="excluded_item_type_app_results">App (Resultados)</string>
     <string name="excluded_item_type_app_shortcut">Acceso directo de app</string>
     <string name="excluded_item_type_app_suggestions">App (Sugerencias)</string>

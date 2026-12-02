@@ -863,6 +863,7 @@
     <string name="settings_app_language_desc">Bieżący: %1$s</string>
     <string name="settings_app_language_picker_title">Wybierz język aplikacji</string>
     <string name="settings_app_language_system_default">Domyślny systemowy</string>
+    <string name="settings_app_language_voice_search_english">Używaj angielskiego w wyszukiwaniu głosowym</string>
     <string name="settings_launcher_icon_reset_default">Przywróć domyślną</string>
     <string name="settings_launcher_icon_title">Zmień ikonę aplikacji</string>
     <string name="settings_search_bar_style_title">Pasek wyszukiwania</string>
@@ -1405,6 +1406,8 @@ www.google.com/search?q={{query}}</string>
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">Automatycznie zamykaj aplikację po otwarciu wyniku</string>
     <string name="auto_close_overlay_toggle_title">Autozamykanie aplikacji</string>
+    <string name="open_keyboard_button_toggle_title">Przycisk otwierania klawiatury</string>
+    <string name="open_keyboard_button_toggle_desc">Pokazuj przycisk otwierania klawiatury i mikrofonu, gdy klawiatura nie jest otwarta.</string>
     <string name="excluded_item_type_app_results">Aplikacja (Wyniki)</string>
     <string name="excluded_item_type_app_shortcut">Skrót aplikacji</string>
     <string name="excluded_item_type_app_suggestions">Aplikacja (Sugestie)</string>

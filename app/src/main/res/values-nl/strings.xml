@@ -864,6 +864,7 @@
     <string name="settings_app_language_desc">Huidig: %1$s</string>
     <string name="settings_app_language_picker_title">App-taal kiezen</string>
     <string name="settings_app_language_system_default">Systeemstandaard</string>
+    <string name="settings_app_language_voice_search_english">Engels gebruiken voor zoeken met spraak</string>
     <string name="settings_launcher_icon_reset_default">Herstellen naar standaard</string>
     <string name="settings_launcher_icon_title">App-icoon wijzigen</string>
     <string name="settings_search_bar_style_title">Zoekbalk</string>
@@ -1414,6 +1415,8 @@ www.google.com/search?q={{query}}</string>
 
     <string name="auto_close_overlay_toggle_desc">Sluit de app automatisch nadat een resultaat is geopend</string>
     <string name="auto_close_overlay_toggle_title">App automatisch sluiten</string>
+    <string name="open_keyboard_button_toggle_title">Knop Toetsenbord openen</string>
+    <string name="open_keyboard_button_toggle_desc">Toon de knop voor toetsenbord en microfoon als het toetsenbord niet open is.</string>
     <string name="excluded_item_type_app_results">App (Resultaten)</string>
     <string name="excluded_item_type_app_shortcut">App-snelkoppeling</string>
     <string name="excluded_item_type_app_suggestions">App (Suggesties)</string>
