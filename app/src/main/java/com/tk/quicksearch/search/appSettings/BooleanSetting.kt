@@ -61,6 +61,26 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("keyboard", "mic", "voice", "button", "pill"),
         ),
     ),
+    COMPACT_PINNED_CONTACTS(
+        BooleanSetting(
+            preferenceKey = "compact_pinned_contacts",
+            defaultValue = true,
+            searchId = "app_toggle_compact_pinned_contacts",
+            titleRes = R.string.settings_compact_pinned_contacts_title,
+            descriptionRes = R.string.settings_compact_pinned_contacts_desc,
+            keywords = listOf("contacts", "pinned", "grid", "compact", "home"),
+        ),
+    ),
+    COMPACT_PINNED_CONTACT_LABELS(
+        BooleanSetting(
+            preferenceKey = "compact_pinned_contact_labels",
+            defaultValue = true,
+            searchId = "app_toggle_compact_pinned_contact_labels",
+            titleRes = R.string.settings_compact_pinned_contact_labels_title,
+            descriptionRes = R.string.settings_compact_pinned_contact_labels_desc,
+            keywords = listOf("contacts", "pinned", "grid", "names", "labels"),
+        ),
+    ),
 }
 
 internal val registeredBooleanSettings: List<BooleanSetting>

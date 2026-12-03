@@ -240,6 +240,8 @@
     <string name="dialog_edit_amazon_domain_message">अपने देश के लिए Amazon डोमेन अपडेट करें।</string>
     <string name="dialog_edit_amazon_domain_title">Amazon डोमेन संपादित करें</string>
     <string name="dialog_gemini_model_picker_title">मॉडल चुनें</string>
+    <string name="ai_search_multi_model_action">कई मॉडल से खोजें</string>
+    <string name="ai_search_multi_model_search">खोजें</string>
     <string name="dialog_nickname_message">\"%1$s\" के लिए एक या अधिक निकनेम दर्ज करें, उन्हें कॉमा से अलग करें। आप इनमें से किसी भी निकनेम से इसे खोज सकेंगे।</string>
     <string name="dialog_ok">जारी रखें</string>
     <string name="dialog_okay">ठीक है</string>
@@ -850,6 +852,11 @@
     <string name="settings_pinned_sections_order_title">पिन किए गए सेक्शन का क्रम</string>
     <string name="settings_pinned_sections_order_desc">होम पर पिन किए गए सेक्शन का क्रम बदलें</string>
     <string name="settings_pinned_sections_order_dialog_info">होम पर पिन किए गए सेक्शन का क्रम बदलने के लिए दबाकर रखें और खींचें।</string>
+    <string name="settings_compact_pinned_contacts_title">कॉम्पैक्ट पिन किए गए संपर्क</string>
+    <string name="settings_compact_pinned_contacts_desc">पिन किए गए संपर्कों को ग्रिड व्यू में दिखाएं</string>
+    <string name="settings_compact_pinned_contact_labels_title">पिन किए गए संपर्कों के लेबल</string>
+    <string name="settings_compact_pinned_contact_labels_desc">कॉम्पैक्ट पिन किए गए संपर्क ग्रिड में संपर्कों के नीचे नाम दिखाएं</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">लेबल दिखाएं</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">ऐप ग्रिड में पिन किए गए ऐप शॉर्टकट</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">पिन किए गए ऐप शॉर्टकट को ऐप ग्रिड में ऐप्स के साथ दिखाएं।</string>
     <string name="settings_more_options_desc">विविध कस्टमाइज़ेशन विकल्प</string>
