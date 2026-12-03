@@ -240,6 +240,8 @@
     <string name="dialog_edit_amazon_domain_message">Aktualisiere die Amazon-Domain für dein Land.</string>
     <string name="dialog_edit_amazon_domain_title">Amazon-Domain bearbeiten</string>
     <string name="dialog_gemini_model_picker_title">Modell auswählen</string>
+    <string name="ai_search_multi_model_action">Mit mehreren Modellen suchen</string>
+    <string name="ai_search_multi_model_search">Suchen</string>
     <string name="dialog_nickname_message">Gib einen oder mehrere Spitznamen für „%1$s“ ein, getrennt durch Kommas. Du kannst dann mit jedem davon suchen.</string>
     <string name="dialog_ok">Weiter</string>
     <string name="dialog_okay">OK</string>
@@ -850,6 +852,11 @@
     <string name="settings_pinned_sections_order_title">Reihenfolge angehefteter Bereiche</string>
     <string name="settings_pinned_sections_order_desc">Angeheftete Bereiche auf dem Startbildschirm neu anordnen</string>
     <string name="settings_pinned_sections_order_dialog_info">Gedrückt halten und ziehen, um die Reihenfolge der angehefteten Bereiche auf dem Startbildschirm zu ändern.</string>
+    <string name="settings_compact_pinned_contacts_title">Kompakte angeheftete Kontakte</string>
+    <string name="settings_compact_pinned_contacts_desc">Angeheftete Kontakte in einer Rasteransicht anzeigen</string>
+    <string name="settings_compact_pinned_contact_labels_title">Beschriftungen angehefteter Kontakte</string>
+    <string name="settings_compact_pinned_contact_labels_desc">Namen unter den Kontakten im kompakten Raster angehefteter Kontakte anzeigen</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">Beschriftungen anzeigen</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">Angeheftete App-Verknüpfungen im App-Raster</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">Angeheftete App-Verknüpfungen zusammen mit Apps im App-Raster anzeigen.</string>
     <string name="settings_more_options_desc">Verschiedene Anpassungsoptionen</string>

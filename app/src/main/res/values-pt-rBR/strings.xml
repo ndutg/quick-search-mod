@@ -240,6 +240,8 @@
     <string name="dialog_edit_amazon_domain_message">Atualize o domínio da Amazon para o seu país.</string>
     <string name="dialog_edit_amazon_domain_title">Editar domínio da Amazon</string>
     <string name="dialog_gemini_model_picker_title">Selecionar modelo</string>
+    <string name="ai_search_multi_model_action">Pesquisar com vários modelos</string>
+    <string name="ai_search_multi_model_search">Pesquisar</string>
     <string name="dialog_nickname_message">Insira um ou mais apelidos para "%1$s", separados por vírgulas. Você poderá pesquisar por ele usando qualquer um deles.</string>
     <string name="dialog_ok">Continuar</string>
     <string name="dialog_okay">Entendi</string>
@@ -850,6 +852,11 @@
     <string name="settings_pinned_sections_order_title">Ordem das seções fixadas</string>
     <string name="settings_pinned_sections_order_desc">Reordene as seções fixadas na tela inicial</string>
     <string name="settings_pinned_sections_order_dialog_info">Toque e segure e arraste para alterar a ordem das seções fixadas na tela inicial.</string>
+    <string name="settings_compact_pinned_contacts_title">Contatos fixados compactos</string>
+    <string name="settings_compact_pinned_contacts_desc">Mostrar contatos fixados em grade</string>
+    <string name="settings_compact_pinned_contact_labels_title">Rótulos dos contatos fixados</string>
+    <string name="settings_compact_pinned_contact_labels_desc">Mostrar nomes abaixo dos contatos na grade compacta de contatos fixados</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">Mostrar rótulos</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">Atalhos de apps fixados na grade de apps</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">Mostrar atalhos de apps fixados na grade de apps junto com os apps.</string>
     <string name="settings_more_options_desc">Opções diversas de personalização</string>

@@ -362,6 +362,28 @@ internal fun SettingsDetailLevel1Screen(
                                     ),
                                 )
                             },
+                            compactPinnedContacts =
+                                com.tk.quicksearch.search.appSettings.BooleanSettings.COMPACT_PINNED_CONTACTS.setting
+                                    .valueIn(state.booleanSettings),
+                            onToggleCompactPinnedContacts = { enabled ->
+                                callbacks.onApplySettingsCommand(
+                                    SettingsCommand.SetBoolean(
+                                        com.tk.quicksearch.search.appSettings.BooleanSettings.COMPACT_PINNED_CONTACTS.setting,
+                                        enabled,
+                                    ),
+                                )
+                            },
+                            compactPinnedContactLabels =
+                                com.tk.quicksearch.search.appSettings.BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting
+                                    .valueIn(state.booleanSettings),
+                            onToggleCompactPinnedContactLabels = { enabled ->
+                                callbacks.onApplySettingsCommand(
+                                    SettingsCommand.SetBoolean(
+                                        com.tk.quicksearch.search.appSettings.BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting,
+                                        enabled,
+                                    ),
+                                )
+                            },
                             showStatusBar = state.showStatusBar,
                             onToggleShowStatusBar = { enabled ->
                                 callbacks.onApplySettingsCommand(

@@ -9,6 +9,11 @@ import com.tk.quicksearch.search.data.preferences.actionKey
 import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
+import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
+import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
+import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -59,6 +64,10 @@ fun AppearanceSettingsSection(
         onHomePinnedSectionOrderChange: (List<SearchSection>) -> Unit,
         pinnedAppShortcutsInAppGrid: Boolean,
         onTogglePinnedAppShortcutsInAppGrid: (Boolean) -> Unit,
+        compactPinnedContacts: Boolean,
+        onToggleCompactPinnedContacts: (Boolean) -> Unit,
+        compactPinnedContactLabels: Boolean,
+        onToggleCompactPinnedContactLabels: (Boolean) -> Unit,
         showStatusBar: Boolean,
         onToggleShowStatusBar: (Boolean) -> Unit,
         searchChromeBlurEnabled: Boolean,
@@ -340,7 +349,7 @@ fun AppearanceSettingsSection(
                         pinnedCardExpanded = expanded
                         gesturePreferences.setAppearanceCardExpanded(CARD_PINNED, expanded)
                     },
-                    tileCount = if (unifiedPinnedItemsEnabled) 3 else 4,
+                    tileCount = if (unifiedPinnedItemsEnabled) 4 else 5,
                     firstTileContent = null,
             ) {
                 AnimatedSegmentedTiles(firstIndex = 1) {
@@ -368,6 +377,30 @@ fun AppearanceSettingsSection(
                                 )
                             },
                         )
+                    }
+                    tile(key = "compact_pinned_contacts") {
+                        // Compact Pinned Contacts, with the labels option nested below while it's on.
+                        Column {
+                            SettingsToggleRow(
+                                    title = stringResource(R.string.settings_compact_pinned_contacts_title),
+                                    subtitle = stringResource(R.string.settings_compact_pinned_contacts_desc),
+                                    checked = compactPinnedContacts,
+                                    onCheckedChange = onToggleCompactPinnedContacts,
+                            )
+                            SettingsRevealVisibility(visible = compactPinnedContacts) {
+                                SettingsNestedCheckbox(
+                                        label = stringResource(R.string.settings_compact_pinned_contact_labels_checkbox_label),
+                                        checked = compactPinnedContactLabels,
+                                        onCheckedChange = onToggleCompactPinnedContactLabels,
+                                        modifier =
+                                                Modifier.padding(
+                                                        start = SegmentedTileToggleHorizontalPadding,
+                                                        end = SegmentedTileToggleHorizontalPadding,
+                                                        bottom = SegmentedTileContentPadding,
+                                                ),
+                                )
+                            }
+                        }
                     }
                     tile(key = "pinned_shortcuts_in_grid") {
                         SettingsToggleRow(
