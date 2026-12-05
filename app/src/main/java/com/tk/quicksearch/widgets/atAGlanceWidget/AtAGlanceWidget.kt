@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.atAGlanceWidget
 
+import com.tk.quicksearch.widgets.utils.WidgetMaterialYou
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.Configuration
@@ -88,6 +89,9 @@ internal object AtAGlanceWidgetDimens {
     val MANEUVER_ICON_SIZE = 24.dp
     val MANEUVER_BADGE_SIZE = 16.dp
     val MANEUVER_BADGE_OVERHANG = 4.dp
+
+    /** Between a navigation's arrival block and its divider, as home's 16dp. */
+    val ETA_DIVIDER_SPACING = 16.dp
 
     // Home's bodyMedium, bodySmall, bodyLarge, headlineSmall, labelMedium and labelSmall.
     val TITLE_FONT_SIZE = 14.sp
@@ -222,7 +226,7 @@ class AtAGlanceWidget : GlanceAppWidget() {
                 // Day/night colors let the launcher switch the card with the system theme.
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
                     GlanceModifier
-                        .background(DayNightColorProvider(day = dayColors.background, night = nightColors.background))
+                        .background(WidgetMaterialYou.backgroundProvider(config, dayColors.background, nightColors.background))
                         .cornerRadius(config.borderRadiusDp.dp)
                 // Corner radii need Android 12+ in Glance, so older versions draw the card as a bitmap.
                 else ->

@@ -76,6 +76,7 @@
     <string name="action_app_shortcuts_settings">Ustawienia skrótów aplikacji</string>
     <string name="action_files_settings">Ustawienia plików</string>
     <string name="action_at_a_glance_settings">Ustawienia W skrócie</string>
+    <string name="glance_navigation_eta">Przyjazd</string>
     <string name="action_contacts_settings">Ustawienia kontaktów</string>
     <string name="action_lock_app">Zablokuj</string>
     <string name="action_unlock_app">Odblokuj</string>
@@ -787,6 +788,7 @@
     <string name="settings_font_card_desc">Rozmiar czcionki, czcionka systemowa, kolor tekstu itp.</string>
     <string name="settings_theme_card_desc">Tryb ciemny, kolor akcentu, Material You itp.</string>
     <string name="settings_background_card_desc">Tapeta, własny obraz, rozmycie itp.</string>
+    <string name="settings_background_overlay_unavailable">Tryb nakładki zawsze używa motywu jako tła</string>
     <string name="settings_search_bar_card_desc">Kolory, obramowanie, narożniki itp.</string>
     <string name="settings_result_cards_card_desc">Zaokrąglenie narożników, przezroczystość, rozmycie itp.</string>
     <string name="settings_layout_card_desc">Styl wyszukiwarek, układ kompaktowy itp.</string>
@@ -796,7 +798,7 @@
     <string name="settings_search_options_card_desc">Sugestie aplikacji, historia wyszukiwania itp.</string>
     <string name="settings_more_options_apps_card_desc">Kropki powiadomień, blokada aplikacji itp.</string>
     <string name="settings_more_options_search_card_desc">Podpowiedzi wyszukiwania, otwieranie klawiatury itp.</string>
-    <string name="settings_search_engine_options_card_desc">Alias po zapytaniu, otwieranie wyników w itp.</string>
+    <string name="settings_search_engine_options_card_desc">Wybierz, gdzie otwierać wyniki wyszukiwania</string>
     <string name="settings_calendar_options_card_desc">Otwieranie wydarzeń w, minione wydarzenia itp.</string>
     <string name="settings_compact_layout_desc">Układ bez kart na ekranie głównym i w wyszukiwaniu, aby zmieścić więcej treści na ekranie</string>
     <string name="settings_cache_cleared_toast">Pamięć podręczna wyczyszczona. Odbudowywanie indeksu aplikacji…</string>
@@ -1076,7 +1078,10 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_gemini_api_key_saving">Zapisywanie...</string>
     <string name="settings_model_picker_search_hint">Szukaj modeli</string>
     <string name="settings_model_picker_more_models_hint">Wyświetlane są najnowsze modele. Wyszukaj, aby znaleźć inne.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Uruchamiaj wyszukiwarkę także po dodaniu aliasu na końcu zapytania.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Uruchamiaj aliasy także po wpisaniu ich na końcu zapytania</string>
+    <string name="settings_alias_suffix_space_required">Wymagaj spacji po aliasie</string>
+    <string name="dialog_alias_info_search_type_start_or_end">Wpisz ten alias na początku lub końcu zapytania, aby uruchomić wyszukiwanie %1$s.</string>
+    <string name="dialog_alias_info_tool_start_or_end">Wpisz ten alias na początku lub końcu zapytania, aby przejść do trybu %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias po zapytaniu</string>
     <string name="settings_search_engine_options_title">Opcje wyszukiwarki</string>
     <string name="settings_search_options_title">Opcje wyszukiwania</string>
