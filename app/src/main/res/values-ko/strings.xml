@@ -71,6 +71,7 @@
     <string name="action_app_shortcuts_settings">앱 바로가기 설정</string>
     <string name="action_files_settings">파일 설정</string>
     <string name="action_at_a_glance_settings">한눈에 보기 설정</string>
+    <string name="glance_navigation_eta">도착</string>
     <string name="action_contacts_settings">연락처 설정</string>
     <string name="action_lock_app">잠그기</string>
     <string name="action_unlock_app">잠금 해제</string>
@@ -746,6 +747,7 @@
     <string name="settings_font_card_desc">글자 크기, 시스템 글꼴, 글자 색상 등</string>
     <string name="settings_theme_card_desc">다크 모드, 강조 색상, Material You 등</string>
     <string name="settings_background_card_desc">배경화면, 맞춤 이미지, 흐림 효과 등</string>
+    <string name="settings_background_overlay_unavailable">오버레이 모드는 항상 테마를 배경으로 사용합니다</string>
     <string name="settings_search_bar_card_desc">색상, 테두리, 모서리 등</string>
     <string name="settings_result_cards_card_desc">모서리 둥글기, 투명도, 흐림 효과 등</string>
     <string name="settings_layout_card_desc">검색 엔진 스타일, 간결한 레이아웃 등</string>
@@ -755,7 +757,7 @@
     <string name="settings_search_options_card_desc">앱 추천, 검색 기록 등</string>
     <string name="settings_more_options_apps_card_desc">알림 점, 앱 잠금 등</string>
     <string name="settings_more_options_search_card_desc">검색 힌트, 키보드 열기 등</string>
-    <string name="settings_search_engine_options_card_desc">검색어 뒤에 별칭 입력, 결과를 열 앱 등</string>
+    <string name="settings_search_engine_options_card_desc">검색 결과를 열 위치 선택</string>
     <string name="settings_calendar_options_card_desc">일정을 열 앱, 지난 일정 등</string>
     <string name="settings_compact_layout_desc">홈과 검색에서 카드 배경을 없애 화면에 더 많은 콘텐츠를 표시합니다.</string>
     <string name="settings_cache_cleared_toast">캐시를 지웠습니다. 앱 색인을 다시 만드는 중…</string>
@@ -1033,7 +1035,10 @@
     <string name="settings_gemini_api_key_saving">저장 중…</string>
     <string name="settings_model_picker_search_hint">모델 검색</string>
     <string name="settings_model_picker_more_models_hint">최신 모델을 표시하고 있습니다. 다른 모델을 찾으려면 검색하세요.</string>
-    <string name="settings_search_engine_alias_suffix_desc">검색어 뒤에 별칭을 입력해도 해당 검색 엔진이 실행됩니다.</string>
+    <string name="settings_search_engine_alias_suffix_desc">검색어 뒤에 별칭을 입력해도 별칭이 실행됩니다</string>
+    <string name="settings_alias_suffix_space_required">별칭 뒤에 공백 필요</string>
+    <string name="dialog_alias_info_search_type_start_or_end">검색어 앞이나 뒤에 이 별칭을 입력하면 %1$s 검색이 시작됩니다.</string>
+    <string name="dialog_alias_info_tool_start_or_end">검색어 앞이나 뒤에 이 별칭을 입력하면 %1$s 모드로 전환됩니다.</string>
     <string name="settings_search_engine_alias_suffix_title">검색어 뒤에 별칭 입력</string>
     <string name="settings_search_engine_options_title">검색 엔진 옵션</string>
     <string name="settings_search_options_title">검색 옵션</string>

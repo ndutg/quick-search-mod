@@ -54,7 +54,7 @@ fun AtAGlanceWidgetPreview(
     launcherContentScale: Float = 1f,
 ) {
     val context = LocalContext.current
-    val colors = NoteWidgetColors.forWidget(state, isSystemDark = isSystemInDarkTheme())
+    val colors = NoteWidgetColors.forWidget(state, isSystemDark = isSystemInDarkTheme(), LocalContext.current)
     // The app's font size setting scales this screen's text, but launchers draw the widget at the
     // system font scale only, so the preview drops the app's multiplier to match. Some launchers
     // also shrink the widget's content to their grid, so the rows are scaled the same way.
@@ -123,8 +123,10 @@ private fun PreviewRow(
         modifier = Modifier.fillMaxWidth().padding(vertical = AtAGlanceWidgetDimens.ROW_VERTICAL_PADDING),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PreviewIcon(row.icon, colors)
-        Spacer(modifier = Modifier.width(AtAGlanceWidgetDimens.ICON_TEXT_SPACING))
+        row.icon?.let { icon ->
+            PreviewIcon(icon, colors)
+            Spacer(modifier = Modifier.width(AtAGlanceWidgetDimens.ICON_TEXT_SPACING))
+        }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = row.title,

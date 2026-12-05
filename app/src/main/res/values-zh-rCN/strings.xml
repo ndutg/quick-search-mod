@@ -77,6 +77,7 @@
     <string name="action_app_shortcuts_settings">应用快捷方式设置</string>
     <string name="action_files_settings">文件设置</string>
     <string name="action_at_a_glance_settings">一览设置</string>
+    <string name="glance_navigation_eta">到达</string>
     <string name="action_contacts_settings">联系人设置</string>
     <string name="action_lock_app">锁定</string>
     <string name="action_unlock_app">解锁</string>
@@ -743,6 +744,7 @@
     <string name="settings_font_card_desc">字体大小、系统字体、文字颜色等</string>
     <string name="settings_theme_card_desc">深色模式、强调色、Material You 等</string>
     <string name="settings_background_card_desc">壁纸、自定义图片、模糊等</string>
+    <string name="settings_background_overlay_unavailable">悬浮窗模式始终使用主题作为背景</string>
     <string name="settings_search_bar_card_desc">颜色、边框、圆角等</string>
     <string name="settings_result_cards_card_desc">圆角半径、透明度、模糊等</string>
     <string name="settings_layout_card_desc">搜索引擎样式、紧凑布局等</string>
@@ -752,7 +754,7 @@
     <string name="settings_search_options_card_desc">应用建议、搜索历史等</string>
     <string name="settings_more_options_apps_card_desc">通知圆点、应用锁等</string>
     <string name="settings_more_options_search_card_desc">搜索提示、打开键盘等</string>
-    <string name="settings_search_engine_options_card_desc">查询后的别名、结果打开方式等</string>
+    <string name="settings_search_engine_options_card_desc">选择搜索结果的打开方式</string>
     <string name="settings_calendar_options_card_desc">事件打开方式、过去的事件等</string>
     <string name="settings_compact_layout_desc">主屏幕和搜索采用无卡片布局，让屏幕显示更多内容</string>
     <string name="settings_cache_cleared_toast">缓存已清除。正在重新构建应用索引\u2026</string>
@@ -1023,7 +1025,10 @@
     <string name="settings_gemini_api_key_saving">正在保存...</string>
     <string name="settings_model_picker_search_hint">搜索模型</string>
     <string name="settings_model_picker_more_models_hint">正在显示最新模型。搜索以查找其他模型。</string>
-    <string name="settings_search_engine_alias_suffix_desc">在查询内容的末尾加上别名时也触发该搜索引擎。</string>
+    <string name="settings_search_engine_alias_suffix_desc">在查询内容的末尾输入别名时也会触发</string>
+    <string name="settings_alias_suffix_space_required">别名后需要空格</string>
+    <string name="dialog_alias_info_search_type_start_or_end">在查询内容的开头或末尾输入此别名，即可触发 %1$s 搜索。</string>
+    <string name="dialog_alias_info_tool_start_or_end">在查询内容的开头或末尾输入此别名，即可进入 %1$s 模式。</string>
     <string name="settings_search_engine_alias_suffix_title">查询后别名</string>
     <string name="settings_search_engine_options_title">搜索引擎选项</string>
     <string name="settings_search_options_title">搜索选项</string>

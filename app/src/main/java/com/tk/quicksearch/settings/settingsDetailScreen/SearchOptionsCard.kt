@@ -113,6 +113,10 @@ internal fun SearchOptionsCard(
     onNavigateToTriggers: () -> Unit,
     showAllAppsButton: Boolean,
     onShowAllAppsButtonToggle: (Boolean) -> Unit,
+    aliasSuffixEnabled: Boolean,
+    onAliasSuffixToggle: (Boolean) -> Unit,
+    aliasTriggerAfterSpaceEnabled: Boolean,
+    onAliasTriggerAfterSpaceToggle: (Boolean) -> Unit,
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
@@ -273,6 +277,34 @@ internal fun SearchOptionsCard(
                     leadingIcon = MaterialSymbols.Apps,
                     showDivider = false,
                 )
+            }
+            tile {
+                // While on, the space requirement shows as a nested checkbox below the toggle.
+                Column {
+                    SettingsToggleRow(
+                        title = stringResource(R.string.settings_search_engine_alias_suffix_title),
+                        subtitle = stringResource(R.string.settings_search_engine_alias_suffix_desc),
+                        checked = aliasSuffixEnabled,
+                        onCheckedChange = onAliasSuffixToggle,
+                        leadingIcon = MaterialSymbols.Keyboard,
+                        showDivider = false,
+                    )
+                    SettingsRevealVisibility(visible = aliasSuffixEnabled) {
+                        SettingsNestedCheckbox(
+                            label = stringResource(R.string.settings_alias_suffix_space_required),
+                            checked = aliasTriggerAfterSpaceEnabled,
+                            onCheckedChange = onAliasTriggerAfterSpaceToggle,
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        start = SegmentedTileToggleHorizontalPadding,
+                                        end = SegmentedTileToggleHorizontalPadding,
+                                        bottom = SegmentedTileContentPadding,
+                                    ),
+                        )
+                    }
+                }
             }
             tile(visible = pinnedNotificationItems.isNotEmpty()) {
                 SearchOptionsNavigationRow(
