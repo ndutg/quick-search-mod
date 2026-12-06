@@ -1043,6 +1043,7 @@
     <string name="settings_search_engine_display_title">搜索引擎样式</string>
     <string name="settings_search_engines_desc">管理搜索引擎并重新调整其顺序</string>
     <string name="settings_search_engines_more_search_engines">更多搜索引擎</string>
+    <string name="settings_search_engines_default_hint">没有结果时，按 Enter 键会使用此列表顶部的搜索引擎进行搜索。</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
@@ -1343,6 +1344,10 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave 浏览器</string>
     <string name="browser_in_app_name">内置浏览器</string>
+    <string name="in_app_browser_open_in_browser">在浏览器中打开</string>
+    <string name="in_app_browser_copy_link">复制链接</string>
+    <string name="in_app_browser_unblock_ads">取消拦截广告</string>
+    <string name="in_app_browser_block_ads">拦截广告</string>
     <string name="open_with_engine">使用 %1$s 打开</string>
     <string name="search_engine_ai_mode">AI 模式</string>
     <string name="search_engine_brave">Brave 搜索</string>

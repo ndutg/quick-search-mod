@@ -1053,6 +1053,7 @@
     <string name="settings_search_engine_display_title">검색 엔진 스타일</string>
     <string name="settings_search_engines_desc">검색 엔진 관리 및 순서 변경</string>
     <string name="settings_search_engines_more_search_engines">검색 엔진 더보기</string>
+    <string name="settings_search_engines_default_hint">결과가 없을 때 Enter를 누르면 이 목록의 맨 위 검색 엔진으로 검색합니다.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
@@ -1355,6 +1356,10 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave 브라우저</string>
     <string name="browser_in_app_name">앱 내 브라우저</string>
+    <string name="in_app_browser_open_in_browser">브라우저에서 열기</string>
+    <string name="in_app_browser_copy_link">링크 복사</string>
+    <string name="in_app_browser_unblock_ads">광고 차단 해제</string>
+    <string name="in_app_browser_block_ads">광고 차단</string>
     <string name="open_with_engine">%1$s에서 열기</string>
     <string name="search_engine_ai_mode">AI 모드</string>
     <string name="search_engine_brave">Brave 검색</string>

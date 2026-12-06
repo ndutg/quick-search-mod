@@ -1114,6 +1114,7 @@
     <string name="settings_search_engine_display_title">مظهر محركات البحث</string>
     <string name="settings_search_engines_desc">إدارة وإعادة ترتيب محركات البحث</string>
     <string name="settings_search_engines_more_search_engines">المزيد من محركات البحث</string>
+    <string name="settings_search_engines_default_hint">عند عدم وجود نتائج، يؤدي الضغط على Enter إلى البحث باستخدام أول محرك بحث في هذه القائمة.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
@@ -1419,6 +1420,10 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">In-App Browser</string>
+    <string name="in_app_browser_open_in_browser">فتح في المتصفح</string>
+    <string name="in_app_browser_copy_link">نسخ الرابط</string>
+    <string name="in_app_browser_unblock_ads">إلغاء حظر الإعلانات</string>
+    <string name="in_app_browser_block_ads">حظر الإعلانات</string>
     <string name="open_with_engine">فتح باستخدام %1$s</string>
     <string name="search_engine_ai_mode">AI mode</string>
     <string name="search_engine_brave">Brave Search</string>

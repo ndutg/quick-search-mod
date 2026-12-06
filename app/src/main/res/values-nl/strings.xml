@@ -1095,6 +1095,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_search_engine_display_title">Zoekmachinestijl</string>
     <string name="settings_search_engines_desc">Zoekmachines beheren en herschikken</string>
     <string name="settings_search_engines_more_search_engines">Meer zoekmachines</string>
+    <string name="settings_search_engines_default_hint">Als er geen resultaten zijn, zoek je met Enter via de bovenste zoekmachine in deze lijst.</string>
 
     
     <!-- ============================================================================
@@ -1408,6 +1409,10 @@ www.google.com/search?q={{query}}</string>
 
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">In-app browser</string>
+    <string name="in_app_browser_open_in_browser">Openen in browser</string>
+    <string name="in_app_browser_copy_link">Link kopiëren</string>
+    <string name="in_app_browser_unblock_ads">Advertenties toestaan</string>
+    <string name="in_app_browser_block_ads">Advertenties blokkeren</string>
     <string name="open_with_engine">Openen met %1$s</string>
     <string name="search_engine_ai_mode">AI-modus</string>
     <string name="search_engine_brave">Brave</string>

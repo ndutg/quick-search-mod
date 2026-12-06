@@ -22,7 +22,7 @@ fun AppDialogSurface(
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
         DialogWindowIgnoresHostKeyboardEffect(hostKeyboardOpen)
         Surface(
-            modifier = modifier,
+            modifier = modifier.dialogEdgeGlow(AppShapes.extraLarge),
             shape = AppShapes.extraLarge,
             color = AppColors.DialogBackground,
             content = content,
