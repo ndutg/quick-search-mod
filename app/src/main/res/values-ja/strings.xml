@@ -1064,6 +1064,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_search_engine_display_title">検索エンジンの表示形式</string>
     <string name="settings_search_engines_desc">検索エンジンの管理と並べ替え</string>
     <string name="settings_search_engines_more_search_engines">その他の検索エンジン</string>
+    <string name="settings_search_engines_default_hint">結果がないときに Enter を押すと、このリストの一番上の検索エンジンで検索します。</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
@@ -1366,6 +1367,10 @@ www.google.com/search?q={{query}}</string>
          ============================================================================ -->
     <string name="browser_brave_name">Braveブラウザ</string>
     <string name="browser_in_app_name">アプリ内ブラウザ</string>
+    <string name="in_app_browser_open_in_browser">ブラウザで開く</string>
+    <string name="in_app_browser_copy_link">リンクをコピー</string>
+    <string name="in_app_browser_unblock_ads">広告のブロックを解除</string>
+    <string name="in_app_browser_block_ads">広告をブロック</string>
     <string name="open_with_engine">%1$sで開く</string>
     <string name="search_engine_ai_mode">AIモード</string>
     <string name="search_engine_brave">Brave Search</string>

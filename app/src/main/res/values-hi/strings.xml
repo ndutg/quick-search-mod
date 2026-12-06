@@ -1057,6 +1057,7 @@
     <string name="settings_search_engine_display_title">सर्च इंजन शैली</string>
     <string name="settings_search_engines_desc">सर्च इंजनों को प्रबंधित करें और उनका क्रम बदलें</string>
     <string name="settings_search_engines_more_search_engines">और सर्च इंजन</string>
+    <string name="settings_search_engines_default_hint">कोई परिणाम न होने पर Enter दबाने से इस सूची के सबसे ऊपर वाले सर्च इंजन से खोज होगी।</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
@@ -1358,6 +1359,10 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave ब्राउज़र</string>
     <string name="browser_in_app_name">इन-ऐप ब्राउज़र</string>
+    <string name="in_app_browser_open_in_browser">ब्राउज़र में खोलें</string>
+    <string name="in_app_browser_copy_link">लिंक कॉपी करें</string>
+    <string name="in_app_browser_unblock_ads">विज्ञापन अनब्लॉक करें</string>
+    <string name="in_app_browser_block_ads">विज्ञापन ब्लॉक करें</string>
     <string name="open_with_engine">%1$s के साथ खोलें</string>
     <string name="search_engine_ai_mode">AI मोड</string>
     <string name="search_engine_brave">Brave Search</string>

@@ -1057,6 +1057,7 @@
 <string name="settings_search_engine_display_title">Style des moteurs de recherche</string>
 <string name="settings_search_engines_desc">Gérer et réorganiser les moteurs de recherche</string>
 <string name="settings_search_engines_more_search_engines">Plus de moteurs de recherche</string>
+<string name="settings_search_engines_default_hint">S’il n’y a aucun résultat, appuyer sur Entrée lance la recherche avec le premier moteur de cette liste.</string>
 
 <!-- ============================================================================
      Settings - Backup, Feedback &amp; About
@@ -1358,6 +1359,10 @@
      ============================================================================ -->
 <string name="browser_brave_name">Navigateur Brave</string>
 <string name="browser_in_app_name">Navigateur intégré</string>
+<string name="in_app_browser_open_in_browser">Ouvrir dans le navigateur</string>
+<string name="in_app_browser_copy_link">Copier le lien</string>
+<string name="in_app_browser_unblock_ads">Débloquer les pubs</string>
+<string name="in_app_browser_block_ads">Bloquer les pubs</string>
 <string name="open_with_engine">Ouvrir avec %1$s</string>
 <string name="search_engine_ai_mode">Mode AI</string>
 <string name="search_engine_brave">Brave Search</string>

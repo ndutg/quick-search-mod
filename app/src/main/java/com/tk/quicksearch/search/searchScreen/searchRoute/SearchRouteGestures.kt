@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.inAppBrowser.InAppBrowserRequests
 import com.tk.quicksearch.search.data.preferences.HomeGesture
 import com.tk.quicksearch.search.data.preferences.SwipeDirection
 import android.app.Activity
@@ -324,7 +325,6 @@ internal fun rememberRouteGestures(
         )
     val pageSwipeController = LocalPageSwipeController.current
     val latestHomeSwipe by rememberUpdatedState(handleHomeHorizontalSwipe)
-    val hasQuery by rememberUpdatedState(uiState.query.isNotBlank())
     // No page or two-finger swipes while a Home widget is in edit mode. Checked when the gesture
     // runs rather than by swapping modifiers, so entering edit mode never disturbs the touch that
     // long-pressed the widget and is now dragging it.
@@ -335,14 +335,14 @@ internal fun rememberRouteGestures(
                 thresholdPx = SWIPE_NAVIGATION_THRESHOLD_PX,
                 targetFor = { direction ->
                     when {
-                        homeWidgetEditGuard.blocksHomeGestures || hasQuery -> null
+                        homeWidgetEditGuard.blocksHomeGestures -> null
                         direction > 0 ->
                             RootDestination.WidgetsPanel.takeIf { rightSwipeAction() == SwipeGestureAction.WIDGETS_PANEL }
                         else -> RootDestination.Settings.takeIf { swipeActions[1] == SwipeGestureAction.SETTINGS }
                     }
                 },
                 onSwipe = { direction ->
-                    if (!homeWidgetEditGuard.blocksHomeGestures && !hasQuery) latestHomeSwipe(
+                    if (!homeWidgetEditGuard.blocksHomeGestures) latestHomeSwipe(
                         if (direction > 0) HomeHorizontalSwipe.RIGHT else HomeHorizontalSwipe.LEFT,
                     )
                 },
@@ -358,11 +358,23 @@ internal fun rememberRouteGestures(
     LaunchedEffect(shouldAutoCloseSearchSurface, isOverlayPresentation) {
         viewModel.externalNavigationEvent.collect {
             if (!shouldAutoCloseSearchSurface) return@collect
+            // A page opened in the In-App Browser drawer is shown on this screen, so Quick Search
+            // stays open, both while the drawer is up and after it closes.
+            if (InAppBrowserRequests.request.value != null) return@collect
             if (isOverlayPresentation) {
                 onOverlayDismissRequest?.invoke()
             } else {
                 onCloseAppRequest?.invoke()
             }
+        }
+    }
+
+    // Closing the In-App Browser drawer brings back the search's query, selected.
+    LaunchedEffect(viewModel) {
+        var drawerWasOpen = false
+        InAppBrowserRequests.request.collect { request ->
+            if (drawerWasOpen && request == null) viewModel.handleInAppBrowserClosed()
+            drawerWasOpen = request != null
         }
     }
 

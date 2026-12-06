@@ -164,7 +164,8 @@ fun AppBottomPopup(
                                 }
                             },
                         )
-                        .padding(DesignTokens.SpacingSmall),
+                        .padding(DesignTokens.SpacingSmall)
+                        .dialogEdgeGlow(AppShapes.extraLarge),
                 shape = AppShapes.extraLarge,
                 color = containerColor,
                 contentColor = MaterialTheme.colorScheme.onSurface,

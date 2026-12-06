@@ -1057,6 +1057,7 @@
     <string name="settings_search_engine_display_title">Suchmaschinen-Stil</string>
     <string name="settings_search_engines_desc">Suchmaschinen verwalten und neu anordnen</string>
     <string name="settings_search_engines_more_search_engines">Weitere Suchmaschinen</string>
+    <string name="settings_search_engines_default_hint">Wenn es keine Ergebnisse gibt, sucht die Eingabetaste mit der obersten Suchmaschine in dieser Liste.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
@@ -1358,6 +1359,10 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">In-App-Browser</string>
+    <string name="in_app_browser_open_in_browser">Im Browser öffnen</string>
+    <string name="in_app_browser_copy_link">Link kopieren</string>
+    <string name="in_app_browser_unblock_ads">Werbung zulassen</string>
+    <string name="in_app_browser_block_ads">Werbung blockieren</string>
     <string name="open_with_engine">Mit %1$s öffnen</string>
     <string name="search_engine_ai_mode">KI-Modus</string>
     <string name="search_engine_brave">Brave Search</string>

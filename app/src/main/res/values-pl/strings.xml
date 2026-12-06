@@ -1096,6 +1096,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_search_engine_display_title">Styl wyszukiwarek</string>
     <string name="settings_search_engines_desc">Zarządzaj wyszukiwarkami i zmieniaj ich kolejność</string>
     <string name="settings_search_engines_more_search_engines">Więcej wyszukiwarek</string>
+    <string name="settings_search_engines_default_hint">Gdy nie ma wyników, naciśnięcie Enter wyszukuje za pomocą pierwszej wyszukiwarki na tej liście.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
@@ -1401,6 +1402,10 @@ www.google.com/search?q={{query}}</string>
          ============================================================================ -->
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">Przeglądarka w aplikacji</string>
+    <string name="in_app_browser_open_in_browser">Otwórz w przeglądarce</string>
+    <string name="in_app_browser_copy_link">Kopiuj link</string>
+    <string name="in_app_browser_unblock_ads">Odblokuj reklamy</string>
+    <string name="in_app_browser_block_ads">Blokuj reklamy</string>
     <string name="open_with_engine">Otwórz w: %1$s</string>
     <string name="search_engine_ai_mode">Tryb AI</string>
     <string name="search_engine_brave">Brave Search</string>

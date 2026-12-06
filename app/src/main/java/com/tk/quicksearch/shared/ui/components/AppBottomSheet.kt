@@ -2,6 +2,7 @@ package com.tk.quicksearch.shared.ui.components
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -33,9 +34,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -44,6 +48,8 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
  * @param swipeToDismissEnabled When false, the sheet can't be dragged at all and the drag handle
  *   is hidden; it can still be closed with the back gesture or the `dismiss` passed to [content].
  * @param dismissOnClickOutside Whether tapping the scrim closes the sheet.
+ * @param dismissOnBackPress Whether the back gesture closes the sheet. When false, a `BackHandler`
+ *   in [content] can still use back for its own navigation.
  * @param onFullyExpanded Called once the open animation has settled.
  * @param onDismissStarted Called as soon as the sheet starts closing (back gesture, `dismiss`,
  *   scrim tap or swipe), before the close animation finishes and [onDismissRequest] is called.
@@ -63,6 +69,7 @@ fun AppBottomSheet(
     onDismissRequest: () -> Unit,
     swipeToDismissEnabled: Boolean = true,
     dismissOnClickOutside: Boolean = true,
+    dismissOnBackPress: Boolean = true,
     onFullyExpanded: (() -> Unit)? = null,
     onDismissStarted: (() -> Unit)? = null,
     scrimColor: Color = BottomSheetDefaults.ScrimColor,
@@ -104,6 +111,17 @@ fun AppBottomSheet(
                 .only(WindowInsetsSides.Bottom + WindowInsetsSides.Top)
         }
 
+    // On AMOLED the black sheet needs an edge glow to stand apart from the black screen behind it.
+    // The sheet's own frame can be taller than the visible drawer, so the glow is drawn by a
+    // background behind the content instead.
+    val usesDialogBackground = background == null
+    val sheetBackground: (@Composable () -> Unit)? =
+        background ?: if (LocalAmoledThemeActive.current) {
+            { GlowingSheetBackground() }
+        } else {
+            null
+        }
+
     ReportOpenPopupEffect()
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -112,34 +130,34 @@ fun AppBottomSheet(
         scrimColor = scrimColor,
         properties =
             ModalBottomSheetProperties(
-                shouldDismissOnBackPress = true,
+                shouldDismissOnBackPress = dismissOnBackPress,
                 shouldDismissOnClickOutside = dismissOnClickOutside,
             ),
         shape = AppShapes.drawerSheet,
-        containerColor = if (background == null) AppColors.DialogBackground else Color.Transparent,
+        containerColor = if (sheetBackground == null) AppColors.DialogBackground else Color.Transparent,
         tonalElevation = 0.dp,
         contentColor = MaterialTheme.colorScheme.onSurface,
         dragHandle =
-            if (swipeToDismissEnabled && background == null) {
+            if (swipeToDismissEnabled && sheetBackground == null) {
                 { DragHandle() }
             } else {
                 null
             },
         // With a background, the handle and the bottom inset move inside it so it covers them too.
         contentWindowInsets =
-            if (background == null) {
+            if (sheetBackground == null) {
                 { sheetInsets }
             } else {
                 { WindowInsets(0) }
             },
         content = {
-            if (background == null) {
+            if (sheetBackground == null) {
                 CompositionLocalProvider(LocalSegmentedTileContainerColor provides AppColors.DrawerTileBackground) {
                     content(dismiss)
                 }
             } else {
                 Box {
-                    Box(modifier = Modifier.matchParentSize()) { background() }
+                    Box(modifier = Modifier.matchParentSize()) { sheetBackground() }
                     Column(
                         modifier =
                             Modifier
@@ -149,11 +167,35 @@ fun AppBottomSheet(
                         if (swipeToDismissEnabled) {
                             Box(modifier = Modifier.align(Alignment.CenterHorizontally)) { DragHandle() }
                         }
-                        content(dismiss)
+                        if (usesDialogBackground) {
+                            CompositionLocalProvider(
+                                LocalSegmentedTileContainerColor provides AppColors.DrawerTileBackground,
+                            ) { content(dismiss) }
+                        } else {
+                            content(dismiss)
+                        }
                     }
                 }
             }
         },
+    )
+}
+
+/** Dialog-colored sheet fill with the edge glow along its top and sides; the bottom edge is pushed off-screen. */
+@Composable
+private fun GlowingSheetBackground() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clipToBounds()
+            .layout { measurable, constraints ->
+                val extra = DesignTokens.SpacingMedium.roundToPx()
+                val height = constraints.maxHeight + extra
+                val placeable = measurable.measure(constraints.copy(minHeight = height, maxHeight = height))
+                layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, 0) }
+            }
+            .background(AppColors.DialogBackground, AppShapes.drawerSheet)
+            .dialogEdgeGlow(AppShapes.drawerSheet),
     )
 }
 
