@@ -152,4 +152,4 @@ internal fun OverlaySplitLayout(
  */
 internal fun SearchUiState.forOverlayBackground(): SearchUiState =
     // The Home text colour is picked for the wallpaper; over the overlay's cards it could be unreadable.
-    copy(homeTextColorOverride = null) // mod: keep the chosen wallpaper in overlay mode
+    (if (backgroundSource == BackgroundSource.THEME) copy(homeTextColorOverride = null) else this) // mod: keep the chosen wallpaper in overlay mode, with Home's text colour (Patch 8)
