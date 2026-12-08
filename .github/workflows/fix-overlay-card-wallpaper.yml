@@ -1,0 +1,167 @@
+name: Fix Overlay Card Wallpaper
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout restore-wallpaper-feature
+        uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+      - name: Write patch script
+        run: |
+          cat > /tmp/patch4d.py << 'PYEOF'
+          import re
+          import sys
+
+          def add_imports(s, imports):
+              for imp in imports:
+                  if not re.search("^" + re.escape(imp) + "$", s, re.M):
+                      s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+              return s
+
+          # ---------- OverlayRoot.kt: replace Patch 4b with a wallpaper source ----------
+          root = "app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt"
+          s = open(root).read()
+          new_marker = "mod: overlay wallpaper source (Patch 4d)"
+
+          if new_marker not in s:
+              old_block = re.compile(
+                  r"                        // mod: draw the chosen wallpaper behind the overlay\n.*?\n                        \}\n\n",
+                  re.S,
+              )
+              new_block = (
+                  "                        // " + new_marker + "\n"
+                  "                        val modOverlayWallpaper =\n"
+                  "                            if (uiState.backgroundSource != BackgroundSource.THEME) {\n"
+                  "                                rememberSharedPageWallpaper(\n"
+                  "                                    state = uiState,\n"
+                  "                                    viewModel = viewModel,\n"
+                  "                                    coveredBySettings = false,\n"
+                  "                                ).imageBitmap\n"
+                  "                            } else {\n"
+                  "                                null\n"
+                  "                            }\n"
+                  "                        SideEffect { ModOverlayWallpaper.bitmap = modOverlayWallpaper }\n"
+                  "                        DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }\n"
+                  "\n"
+              )
+              if len(old_block.findall(s)) == 1:
+                  s = old_block.sub(lambda m: new_block, s)
+                  print("OK: replaced Patch 4b block")
+              else:
+                  anchor = "                        // Pinned & At a Glance mode wraps its content"
+                  if s.count(anchor) != 1:
+                      print("ERROR: no Patch 4b block and no anchor in OverlayRoot.kt")
+                      sys.exit(1)
+                  s = s.replace(anchor, new_block + anchor)
+                  print("OK: inserted wallpaper source")
+              s = add_imports(s, [
+                  "import androidx.compose.runtime.SideEffect",
+                  "import androidx.compose.runtime.DisposableEffect",
+                  "import com.tk.quicksearch.search.core.BackgroundSource",
+                  "import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper",
+              ])
+              open(root, "w").write(s)
+          else:
+              print("OK: OverlayRoot.kt already patched")
+
+          # ---------- OverlayCardSurfaces.kt: draw wallpaper inside cards ----------
+          cards = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
+          s = open(cards).read()
+          card_marker = "mod: wallpaper inside overlay cards (Patch 4d)"
+
+          if card_marker not in s:
+              a1 = "    return this\n        .drawWithCache {"
+              a2 = "                drawPath(outline, fill)\n"
+              if s.count(a1) != 1 or s.count(a2) != 1:
+                  print("ERROR: overlayCard anchors found " + str(s.count(a1)) + "/" + str(s.count(a2)) + " times")
+                  sys.exit(1)
+
+              s = s.replace(a1,
+                  "    // " + card_marker + "\n"
+                  "    val modBitmap = ModOverlayWallpaper.bitmap\n"
+                  "    val modView = LocalView.current\n"
+                  "    val modPos = remember { mutableStateOf(Offset.Zero) }\n"
+                  "    return this\n"
+                  "        .onGloballyPositioned { modPos.value = it.positionInWindow() }\n"
+                  "        .drawWithCache {")
+              s = s.replace(a2,
+                  "                if (modBitmap != null) {\n"
+                  "                    clipPath(outline) {\n"
+                  "                        modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)\n"
+                  "                    }\n"
+                  "                }\n"
+                  + a2)
+
+              s = s.rstrip("\n") + (
+                  "\n\n"
+                  "// mod: shared wallpaper for overlay cards (Patch 4d)\n"
+                  "object ModOverlayWallpaper {\n"
+                  "    var bitmap by mutableStateOf<ImageBitmap?>(null)\n"
+                  "}\n"
+                  "\n"
+                  "private fun DrawScope.modDrawWallpaper(bmp: ImageBitmap, pos: Offset, winW: Int, winH: Int) {\n"
+                  "    if (winW <= 0 || winH <= 0 || bmp.width <= 0 || bmp.height <= 0) return\n"
+                  "    val scale = maxOf(winW.toFloat() / bmp.width, winH.toFloat() / bmp.height)\n"
+                  "    val w = (bmp.width * scale).roundToInt()\n"
+                  "    val h = (bmp.height * scale).roundToInt()\n"
+                  "    val left = ((winW - w) / 2f - pos.x).roundToInt()\n"
+                  "    val top = (-pos.y).roundToInt()\n"
+                  "    drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h))\n"
+                  "}\n"
+              )
+              s = add_imports(s, [
+                  "import androidx.compose.runtime.getValue",
+                  "import androidx.compose.runtime.setValue",
+                  "import androidx.compose.runtime.mutableStateOf",
+                  "import androidx.compose.runtime.remember",
+                  "import androidx.compose.ui.geometry.Offset",
+                  "import androidx.compose.ui.graphics.ImageBitmap",
+                  "import androidx.compose.ui.graphics.drawscope.DrawScope",
+                  "import androidx.compose.ui.graphics.drawscope.clipPath",
+                  "import androidx.compose.ui.layout.onGloballyPositioned",
+                  "import androidx.compose.ui.layout.positionInWindow",
+                  "import androidx.compose.ui.platform.LocalView",
+                  "import androidx.compose.ui.unit.IntOffset",
+                  "import androidx.compose.ui.unit.IntSize",
+                  "import kotlin.math.roundToInt",
+              ])
+              open(cards, "w").write(s)
+              print("OK: overlay cards patched")
+          else:
+              print("OK: OverlayCardSurfaces.kt already patched")
+          PYEOF
+
+      - name: Run patch
+        run: python3 /tmp/patch4d.py
+
+      - name: Show result
+        run: |
+          grep -n -A 14 "Patch 4d" app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt
+          grep -n "Patch 4d\|modDrawWallpaper\|onGloballyPositioned" app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt
+          grep -c "mod: draw the chosen wallpaper behind the overlay" app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt || echo "Patch 4b removed"
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "mod: draw wallpaper inside overlay cards, not full screen (Patch 4d)"
+            git push origin restore-wallpaper-feature
+          fi
