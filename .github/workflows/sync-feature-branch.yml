@@ -151,52 +151,48 @@ jobs:
 
           card = "app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt"
           s = open(card).read()
-          edits = [
+          for old, new in [
               ("expanded = expanded && !overlayModeEnabled,", "expanded = expanded,"),
               ("enabled = !overlayModeEnabled,", "enabled = true, // mod: allow Home Background in overlay mode"),
-          ]
-          for old, new in edits:
+          ]:
               if s.count(old) == 1:
                   s = s.replace(old, new)
                   print("Re-applied: " + new)
           open(card, "w").write(s)
           PYEOF
 
-      - name: Patch 4c - Translucent overlay cards
+      - name: Patch 5 - Gentle blur curve (Home and settings preview)
         run: |
           python3 << 'PYEOF'
-          import re
+          MAX = "UiPreferences.MAX_WALLPAPER_BLUR_RADIUS"
 
-          path = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
+          path = "app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt"
           s = open(path).read()
-          marker = "mod: translucent overlay cards over wallpaper"
-          old = "    val fill = tones.card\n"
-
-          if marker in s:
-              print("Patch 4c survived the merge")
-          elif s.count(old) != 1:
-              print("WARNING: Patch 4c anchor not found - send me OverlayCardSurfaces.kt")
+          old = "val blurRadius = wallpaperBlurRadius.coerceIn(0f, " + MAX + ")"
+          if "mod: gentle blur curve (Patch 5)" in s:
+              print("Patch 5 (Home) survived the merge")
+          elif s.count(old) == 1:
+              open(path, "w").write(s.replace(old, old + ".let { it * it / " + MAX + " } // mod: gentle blur curve (Patch 5)"))
+              print("Re-applied Patch 5 (Home)")
           else:
-              new = (
-                  "    // " + marker + "\n"
-                  "    val fill =\n"
-                  "        if (LocalIsSystemWallpaperActive.current) {\n"
-                  "            tones.card.copy(alpha = if (LocalAppIsDarkTheme.current) 0.70f else 0.90f)\n"
-                  "        } else {\n"
-                  "            tones.card\n"
-                  "        }\n"
-              )
-              s = s.replace(old, new)
-              imp = "import com.tk.quicksearch.shared.ui.theme.LocalIsSystemWallpaperActive"
-              if not re.search("^" + re.escape(imp) + "$", s, re.M):
-                  s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
-              open(path, "w").write(s)
-              print("Re-applied Patch 4c")
+              print("WARNING: Patch 5 Home anchor not found - send me SearchScreenBackground.kt")
+
+          path = "app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt"
+          s = open(path).read()
+          old = "Modifier.blur(wallpaperBlurRadius.dp)"
+          new = "Modifier.blur((wallpaperBlurRadius * wallpaperBlurRadius / " + MAX + ").dp)"
+          if new in s:
+              print("Patch 5 (preview) survived the merge")
+          elif old in s:
+              open(path, "w").write(s.replace(old, new))
+              print("Re-applied Patch 5 (preview)")
+          else:
+              print("WARNING: Patch 5 preview anchor not found - send me WallpaperCard.kt")
           PYEOF
 
-      - name: Patch 4d - Wallpaper inside overlay cards
+      - name: Patches 4c-4i, 5 and 6 - Overlay wallpaper, blur, tint and frosted widgets
         run: |
-          cat > /tmp/patch4d.py << 'PYEOF'
+          cat > /tmp/overlay.py << 'PYEOF'
           import re
 
           def add_imports(s, imports):
@@ -205,117 +201,303 @@ jobs:
                       s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
               return s
 
-          # OverlayRoot.kt: wallpaper source (also removes any old Patch 4b layer)
-          root = "app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt"
-          s = open(root).read()
-          new_marker = "mod: overlay wallpaper source (Patch 4d)"
+          MAX = "UiPreferences.MAX_WALLPAPER_BLUR_RADIUS"
 
-          if new_marker in s:
-              print("Patch 4d (source) survived the merge")
-          else:
-              new_block = (
-                  "                        // " + new_marker + "\n"
-                  "                        val modOverlayWallpaper =\n"
-                  "                            if (uiState.backgroundSource != BackgroundSource.THEME) {\n"
-                  "                                rememberSharedPageWallpaper(\n"
-                  "                                    state = uiState,\n"
-                  "                                    viewModel = viewModel,\n"
-                  "                                    coveredBySettings = false,\n"
-                  "                                ).imageBitmap\n"
-                  "                            } else {\n"
-                  "                                null\n"
-                  "                            }\n"
-                  "                        SideEffect { ModOverlayWallpaper.bitmap = modOverlayWallpaper }\n"
-                  "                        DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }\n"
-                  "\n"
-              )
-              old_4b = re.compile(
-                  r"                        // mod: draw the chosen wallpaper behind the overlay\n.*?\n                        \}\n\n",
-                  re.S,
-              )
-              anchor = "                        // Pinned & At a Glance mode wraps its content"
-              if len(old_4b.findall(s)) == 1:
-                  s = old_4b.sub(lambda m: new_block, s)
-                  print("Replaced old Patch 4b with Patch 4d source")
-              elif s.count(anchor) == 1:
-                  s = s.replace(anchor, new_block + anchor)
-                  print("Re-applied Patch 4d (source)")
-              else:
-                  print("WARNING: Patch 4d anchor not found - send me OverlayRoot.kt")
-              s = add_imports(s, [
-                  "import androidx.compose.runtime.SideEffect",
-                  "import androidx.compose.runtime.DisposableEffect",
-                  "import com.tk.quicksearch.search.core.BackgroundSource",
-                  "import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper",
-              ])
-              open(root, "w").write(s)
-
-          # OverlayCardSurfaces.kt: draw wallpaper inside each card
+          # ---------------- OverlayCardSurfaces.kt ----------------
           cards = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
           s = open(cards).read()
-          card_marker = "mod: wallpaper inside overlay cards (Patch 4d)"
 
-          if card_marker in s:
-              print("Patch 4d (cards) survived the merge")
+          # Patch 4c: translucent fill (used when no wallpaper is drawn in the card)
+          if "mod: translucent overlay cards over wallpaper" in s:
+              print("Patch 4c survived the merge")
+          elif s.count("    val fill = tones.card\n") == 1:
+              s = s.replace("    val fill = tones.card\n",
+                  "    // mod: translucent overlay cards over wallpaper\n"
+                  "    val fill =\n"
+                  "        if (LocalIsSystemWallpaperActive.current) {\n"
+                  "            tones.card.copy(alpha = if (LocalAppIsDarkTheme.current) 0.70f else 0.90f)\n"
+                  "        } else {\n"
+                  "            tones.card\n"
+                  "        }\n")
+              print("Re-applied Patch 4c")
+          else:
+              print("WARNING: Patch 4c anchor not found - send me OverlayCardSurfaces.kt")
+
+          # Patches 4d + 4i: wallpaper inside cards with Home's scrim and tint
+          if "mod: wallpaper inside overlay cards (Patch 4d)" in s:
+              print("Patch 4d/4i (cards) survived the merge")
           else:
               a1 = "    return this\n        .drawWithCache {"
-              a2 = "                drawPath(outline, fill)\n"
-              if s.count(a1) != 1 or s.count(a2) != 1:
+              draw = re.compile(r"^( *)drawPath\(outline, fill\)\n", re.M)
+              if s.count(a1) != 1 or len(draw.findall(s)) != 1:
                   print("WARNING: Patch 4d card anchors not found - send me OverlayCardSurfaces.kt")
               else:
                   s = s.replace(a1,
-                      "    // " + card_marker + "\n"
+                      "    // mod: wallpaper inside overlay cards (Patch 4d)\n"
                       "    val modBitmap = ModOverlayWallpaper.bitmap\n"
+                      "    val modTintAlpha = ModOverlayWallpaper.tintAlpha\n"
+                      "    val modTintColor = AppColors.WallpaperOverlayTint\n"
                       "    val modView = LocalView.current\n"
                       "    val modPos = remember { mutableStateOf(Offset.Zero) }\n"
                       "    return this\n"
                       "        .onGloballyPositioned { modPos.value = it.positionInWindow() }\n"
                       "        .drawWithCache {")
-                  s = s.replace(a2,
-                      "                if (modBitmap != null) {\n"
-                      "                    clipPath(outline) {\n"
-                      "                        modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)\n"
-                      "                    }\n"
-                      "                }\n"
-                      + a2)
-                  if "object ModOverlayWallpaper" not in s:
-                      s = s.rstrip("\n") + (
-                          "\n\n"
-                          "// mod: shared wallpaper for overlay cards (Patch 4d)\n"
-                          "object ModOverlayWallpaper {\n"
-                          "    var bitmap by mutableStateOf<ImageBitmap?>(null)\n"
-                          "}\n"
-                          "\n"
-                          "private fun DrawScope.modDrawWallpaper(bmp: ImageBitmap, pos: Offset, winW: Int, winH: Int) {\n"
-                          "    if (winW <= 0 || winH <= 0 || bmp.width <= 0 || bmp.height <= 0) return\n"
-                          "    val scale = maxOf(winW.toFloat() / bmp.width, winH.toFloat() / bmp.height)\n"
-                          "    val w = (bmp.width * scale).roundToInt()\n"
-                          "    val h = (bmp.height * scale).roundToInt()\n"
-                          "    val left = ((winW - w) / 2f - pos.x).roundToInt()\n"
-                          "    val top = (-pos.y).roundToInt()\n"
-                          "    drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h))\n"
-                          "}\n"
+                  def repl(m):
+                      i = m.group(1)
+                      return (
+                          i + "if (modBitmap != null) {\n"
+                          + i + "    clipPath(outline) {\n"
+                          + i + "        modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)\n"
+                          + i + "    }\n"
+                          + i + "    // mod: Home's scrim and tint (Patch 4i)\n"
+                          + i + "    drawPath(outline, Color.Black.copy(alpha = 0.3f))\n"
+                          + i + "    drawPath(outline, modTintColor.copy(alpha = modTintAlpha))\n"
+                          + i + "} else {\n"
+                          + i + "    drawPath(outline, fill)\n"
+                          + i + "}\n"
                       )
-                  s = add_imports(s, [
-                      "import androidx.compose.runtime.getValue",
-                      "import androidx.compose.runtime.setValue",
-                      "import androidx.compose.runtime.mutableStateOf",
-                      "import androidx.compose.runtime.remember",
-                      "import androidx.compose.ui.geometry.Offset",
-                      "import androidx.compose.ui.graphics.ImageBitmap",
-                      "import androidx.compose.ui.graphics.drawscope.DrawScope",
-                      "import androidx.compose.ui.graphics.drawscope.clipPath",
-                      "import androidx.compose.ui.layout.onGloballyPositioned",
-                      "import androidx.compose.ui.layout.positionInWindow",
-                      "import androidx.compose.ui.platform.LocalView",
-                      "import androidx.compose.ui.unit.IntOffset",
-                      "import androidx.compose.ui.unit.IntSize",
-                      "import kotlin.math.roundToInt",
-                  ])
-                  open(cards, "w").write(s)
-                  print("Re-applied Patch 4d (cards)")
+                  s = draw.sub(repl, s)
+                  print("Re-applied Patch 4d/4i (cards)")
+
+          # Patches 4d, 4f, 4g, 4i: helper code at the end of the file
+          if "object ModOverlayWallpaper" in s:
+              print("Overlay helpers survived the merge")
+          else:
+              s = s.rstrip("\n") + "\n\n" + '''// mod: shared wallpaper for overlay cards (Patch 4d)
+          object ModOverlayWallpaper {
+              var bitmap by mutableStateOf<ImageBitmap?>(null)
+              var tintAlpha by mutableStateOf(0f)
+          }
+
+          private fun DrawScope.modDrawWallpaper(bmp: ImageBitmap, pos: Offset, winW: Int, winH: Int) {
+              if (winW <= 0 || winH <= 0 || bmp.width <= 0 || bmp.height <= 0) return
+              val scale = maxOf(winW.toFloat() / bmp.width, winH.toFloat() / bmp.height)
+              val w = (bmp.width * scale).roundToInt()
+              val h = (bmp.height * scale).roundToInt()
+              val left = ((winW - w) / 2f - pos.x).roundToInt()
+              val top = (-pos.y).roundToInt()
+              drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h), filterQuality = FilterQuality.High)
+          }
+
+          // mod: fast blur (Patch 4g) - always works on a small copy
+          fun modBlurBitmap(src: ImageBitmap, radiusPx: Float): ImageBitmap {
+              if (radiusPx < 1f) return src
+              return runCatching {
+                  val raw = src.asAndroidBitmap()
+                  val base =
+                      if (raw.config?.name == "HARDWARE") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw
+                  val scale = (720f / maxOf(base.width, base.height)).coerceAtMost(1f)
+                  var bmp =
+                      if (scale < 1f) {
+                          android.graphics.Bitmap.createScaledBitmap(
+                              base,
+                              (base.width * scale).roundToInt().coerceAtLeast(1),
+                              (base.height * scale).roundToInt().coerceAtLeast(1),
+                              true,
+                          )
+                      } else {
+                          base
+                      }
+                  var r = radiusPx * scale
+                  while (r > 12f && bmp.width > 64 && bmp.height > 64) {
+                      bmp = android.graphics.Bitmap.createScaledBitmap(bmp, bmp.width / 2, bmp.height / 2, true)
+                      r /= 2f
+                  }
+                  val ri = r.roundToInt()
+                  if (ri < 1) return@runCatching bmp.asImageBitmap()
+                  modBoxBlur(bmp.copy(android.graphics.Bitmap.Config.ARGB_8888, true), ri.coerceAtMost(25)).asImageBitmap()
+              }.getOrDefault(src)
+          }
+
+          // mod: smooth blur helpers (Patch 4f)
+          private fun modBoxBlur(bmp: android.graphics.Bitmap, r: Int): android.graphics.Bitmap {
+              val w = bmp.width
+              val h = bmp.height
+              val px = IntArray(w * h)
+              val tmp = IntArray(w * h)
+              bmp.getPixels(px, 0, w, 0, 0, w, h)
+              repeat(3) {
+                  modBoxPass(px, tmp, w, h, r, horizontal = true)
+                  modBoxPass(tmp, px, w, h, r, horizontal = false)
+              }
+              bmp.setPixels(px, 0, w, 0, 0, w, h)
+              return bmp
+          }
+
+          private fun modBoxPass(src: IntArray, dst: IntArray, w: Int, h: Int, r: Int, horizontal: Boolean) {
+              val lines = if (horizontal) h else w
+              val len = if (horizontal) w else h
+              val div = 2 * r + 1
+              for (line in 0 until lines) {
+                  fun idx(i: Int): Int {
+                      val c = i.coerceIn(0, len - 1)
+                      return if (horizontal) line * w + c else c * w + line
+                  }
+                  var a = 0
+                  var rr = 0
+                  var g = 0
+                  var b = 0
+                  for (i in -r..r) {
+                      val c = src[idx(i)]
+                      a += c ushr 24
+                      rr += (c shr 16) and 0xFF
+                      g += (c shr 8) and 0xFF
+                      b += c and 0xFF
+                  }
+                  for (i in 0 until len) {
+                      dst[idx(i)] = ((a / div) shl 24) or ((rr / div) shl 16) or ((g / div) shl 8) or (b / div)
+                      val cOut = src[idx(i - r)]
+                      val cIn = src[idx(i + r + 1)]
+                      a += (cIn ushr 24) - (cOut ushr 24)
+                      rr += ((cIn shr 16) and 0xFF) - ((cOut shr 16) and 0xFF)
+                      g += ((cIn shr 8) and 0xFF) - ((cOut shr 8) and 0xFF)
+                      b += (cIn and 0xFF) - (cOut and 0xFF)
+                  }
+              }
+          }
+          '''.replace("\n          ", "\n")
+              print("Re-applied overlay helpers")
+
+          s = add_imports(s, [
+              "import androidx.compose.runtime.getValue",
+              "import androidx.compose.runtime.setValue",
+              "import androidx.compose.runtime.mutableStateOf",
+              "import androidx.compose.runtime.remember",
+              "import androidx.compose.ui.geometry.Offset",
+              "import androidx.compose.ui.graphics.Color",
+              "import androidx.compose.ui.graphics.FilterQuality",
+              "import androidx.compose.ui.graphics.ImageBitmap",
+              "import androidx.compose.ui.graphics.asAndroidBitmap",
+              "import androidx.compose.ui.graphics.asImageBitmap",
+              "import androidx.compose.ui.graphics.drawscope.DrawScope",
+              "import androidx.compose.ui.graphics.drawscope.clipPath",
+              "import androidx.compose.ui.layout.onGloballyPositioned",
+              "import androidx.compose.ui.layout.positionInWindow",
+              "import androidx.compose.ui.platform.LocalView",
+              "import androidx.compose.ui.unit.IntOffset",
+              "import androidx.compose.ui.unit.IntSize",
+              "import com.tk.quicksearch.shared.ui.theme.AppColors",
+              "import com.tk.quicksearch.shared.ui.theme.LocalIsSystemWallpaperActive",
+              "import kotlin.math.roundToInt",
+          ])
+          open(cards, "w").write(s)
+
+          # ---------------- OverlayRoot.kt ----------------
+          root = "app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt"
+          s = open(root).read()
+
+          if "mod: overlay wallpaper source (Patch 4d)" in s:
+              print("Patch 4d/4e/4g/4i/5/6 (OverlayRoot) survived the merge")
+          else:
+              b = open("app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchPageBackdrop.kt").read()
+              m = re.search(r"wallpaperBlurRadius\s*=\s*(state\.[\w.]+)", b)
+              anchor = "                        // Pinned & At a Glance mode wraps its content"
+              if not m:
+                  print("WARNING: blur value not found in SearchPageBackdrop.kt - send me that file")
+              elif s.count(anchor) != 1:
+                  print("WARNING: OverlayRoot anchor not found - send me OverlayRoot.kt")
+              else:
+                  blur = "uiState" + m.group(1)[len("state"):]
+                  block = (
+                      "                        // mod: overlay wallpaper source (Patch 4d)\n"
+                      "                        val modOverlayWallpaper =\n"
+                      "                            if (uiState.backgroundSource != BackgroundSource.THEME) {\n"
+                      "                                rememberSharedPageWallpaper(\n"
+                      "                                    state = uiState,\n"
+                      "                                    viewModel = viewModel,\n"
+                      "                                    coveredBySettings = false,\n"
+                      "                                ).imageBitmap\n"
+                      "                            } else {\n"
+                      "                                null\n"
+                      "                            }\n"
+                      "                        // mod: blurred overlay wallpaper (Patch 4e)\n"
+                      "                        val modBlurPx = (" + blur + ").let { it * it / " + MAX + " } * 0.57f * LocalDensity.current.density // mod: gentle blur curve (Patch 5)\n"
+                      "                        val modBlurred =\n"
+                      "                            produceState<ImageBitmap?>(null, modOverlayWallpaper, modBlurPx) { // mod: background blur (Patch 4g)\n"
+                      "                                value = modOverlayWallpaper?.let { bmp ->\n"
+                      "                                    withContext(Dispatchers.Default) { modBlurBitmap(bmp, modBlurPx) }\n"
+                      "                                }\n"
+                      "                            }.value\n"
+                      "                        SideEffect {\n"
+                      "                            ModOverlayWallpaper.bitmap = modBlurred\n"
+                      "                            ModOverlayWallpaper.tintAlpha = uiState.wallpaperBackgroundAlpha.coerceIn(0f, 1f)\n"
+                      "                        }\n"
+                      "                        DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }\n"
+                      "                        // mod: frosted widgets in overlay (Patch 6)\n"
+                      "                        PublishFrostedWallpaper(\n"
+                      "                            wallpaperBitmap = modOverlayWallpaper,\n"
+                      "                            enabled = modOverlayWallpaper != null,\n"
+                      "                            tint = AppColors.WallpaperOverlayTint.copy(alpha = uiState.wallpaperBackgroundAlpha.coerceIn(0f, 1f)),\n"
+                      "                            alpha = 1f,\n"
+                      "                        )\n"
+                      "                        if (modOverlayWallpaper != null) {\n"
+                      "                            Box(Modifier.fillMaxSize().frostedWallpaperAnchor(LocalFrostedCardSource.current))\n"
+                      "                        }\n"
+                  )
+                  s = s.replace(anchor, block + anchor)
+                  print("Re-applied Patch 4d/4e/4g/4i/5/6 (OverlayRoot)")
+
+          s = add_imports(s, [
+              "import androidx.compose.foundation.layout.Box",
+              "import androidx.compose.foundation.layout.fillMaxSize",
+              "import androidx.compose.runtime.DisposableEffect",
+              "import androidx.compose.runtime.SideEffect",
+              "import androidx.compose.runtime.produceState",
+              "import androidx.compose.runtime.remember",
+              "import androidx.compose.ui.graphics.ImageBitmap",
+              "import androidx.compose.ui.platform.LocalDensity",
+              "import com.tk.quicksearch.search.core.BackgroundSource",
+              "import com.tk.quicksearch.search.data.preferences.UiPreferences",
+              "import com.tk.quicksearch.search.searchScreen.LocalFrostedCardSource",
+              "import com.tk.quicksearch.search.searchScreen.PublishFrostedWallpaper",
+              "import com.tk.quicksearch.search.searchScreen.frostedWallpaperAnchor",
+              "import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper",
+              "import com.tk.quicksearch.shared.ui.theme.AppColors",
+              "import kotlinx.coroutines.Dispatchers",
+              "import kotlinx.coroutines.withContext",
+          ])
+          open(root, "w").write(s)
           PYEOF
-          python3 /tmp/patch4d.py
+          python3 /tmp/overlay.py
+
+      - name: Patch 7 - Overlay cards use Home's frosted card colours
+        run: |
+          python3 << 'PYEOF'
+          import re, subprocess
+
+          MARK = "ModOverlayWallpaper.bitmap != null"
+          IMP = "import com.tk.quicksearch.overlay.ModOverlayWallpaper"
+          names = ["LocalOverlayResultCardColor", "LocalOverlayDividerColor"]
+
+          files = subprocess.run(
+              ["grep", "-rlE", "(" + "|".join(names) + ") provides", "app/src/main/java"],
+              capture_output=True, text=True).stdout.split()
+
+          total = 0
+          for path in files:
+              s = open(path).read()
+              lines = s.split("\n")
+              changed = False
+              for i, line in enumerate(lines):
+                  for n in names:
+                      m = re.match(r"^(\s*" + n + r" provides )(.+?)(,?)\s*$", line)
+                      if m and MARK not in line:
+                          lines[i] = m.group(1) + "(if (" + MARK + ") null else " + m.group(2) + ")" + m.group(3)
+                          changed = True
+                          total += 1
+              if changed:
+                  s = "\n".join(lines)
+                  if "package com.tk.quicksearch.overlay\n" not in s and not re.search("^" + re.escape(IMP) + "$", s, re.M):
+                      s = s.replace("\nimport ", "\n" + IMP + "\nimport ", 1)
+                  open(path, "w").write(s)
+
+          if total:
+              print("Re-applied Patch 7 on " + str(total) + " line(s)")
+          elif files:
+              print("Patch 7 survived the merge")
+          else:
+              print("WARNING: Patch 7 targets not found - send me this log")
+          PYEOF
 
       - name: Commit re-applied patches
         run: |
@@ -328,23 +510,29 @@ jobs:
 
       - name: Verify patches
         run: |
+          J=app/src/main/java/com/tk/quicksearch
           check() {
-            if eval "$2"; then
-              echo "OK      - $1"
-            else
-              echo "MISSING - $1"
-            fi
+            if eval "$2"; then echo "OK      - $1"; else echo "MISSING - $1"; fi
           }
-          check "Patch 1  READ_MEDIA_IMAGES" 'grep -q READ_MEDIA_IMAGES app/src/main/AndroidManifest.xml'
-          check "Patch 2  scrim" 'grep -q "Dark scrim for text readability" app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt'
-          check "Patch 2  single Color import" '[ "$(grep -c "^import androidx.compose.ui.graphics.Color$" app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt)" = "1" ]'
-          check "Patch 3  unfreeze refresh" 'grep -A3 onPackageChanged app/src/main/java/com/tk/quicksearch/search/data/AppsRepository.kt | grep -q invalidate'
-          check "Patch 4  overlay unlock" 'grep -q "mod: keep the chosen wallpaper in overlay mode" app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt'
-          check "Patch 4  settings enabled" 'grep -q "mod: allow Home Background in overlay mode" app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt'
-          check "Patch 4c overlay cards" 'grep -q "mod: translucent overlay cards over wallpaper" app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt'
-          check "Patch 4d wallpaper source" 'grep -q "mod: overlay wallpaper source (Patch 4d)" app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt'
-          check "Patch 4d wallpaper in cards" 'grep -q "mod: wallpaper inside overlay cards (Patch 4d)" app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt'
-          check "Old Patch 4b removed" '! grep -q "mod: draw the chosen wallpaper behind the overlay" app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt'
+          check "Patch 1  READ_MEDIA_IMAGES"          'grep -q READ_MEDIA_IMAGES app/src/main/AndroidManifest.xml'
+          check "Patch 2  scrim"                      'grep -q "Dark scrim for text readability" $J/search/searchScreen/SearchScreenBackground.kt'
+          check "Patch 2  single Color import"        '[ "$(grep -c "^import androidx.compose.ui.graphics.Color$" $J/search/searchScreen/SearchScreenBackground.kt)" = "1" ]'
+          check "Patch 3  unfreeze refresh"           'grep -A3 onPackageChanged $J/search/data/AppsRepository.kt | grep -q invalidate'
+          check "Patch 4  overlay unlock"             'grep -q "mod: keep the chosen wallpaper in overlay mode" $J/search/searchScreen/OverlaySplitLayout.kt'
+          check "Patch 4  settings enabled"           'grep -q "mod: allow Home Background in overlay mode" $J/settings/appearanceSettings/WallpaperCard.kt'
+          check "Patch 4c translucent fill"           'grep -q "mod: translucent overlay cards over wallpaper" $J/overlay/OverlayCardSurfaces.kt'
+          check "Patch 4d wallpaper source"           'grep -q "mod: overlay wallpaper source (Patch 4d)" $J/overlay/OverlayRoot.kt'
+          check "Patch 4d wallpaper in cards"         'grep -q "mod: wallpaper inside overlay cards (Patch 4d)" $J/overlay/OverlayCardSurfaces.kt'
+          check "Patch 4e overlay blur"               'grep -q "mod: blurred overlay wallpaper (Patch 4e)" $J/overlay/OverlayRoot.kt'
+          check "Patch 4f smooth blur"                'grep -q "fun modBoxBlur" $J/overlay/OverlayCardSurfaces.kt'
+          check "Patch 4g background blur"            'grep -q "Patch 4g" $J/overlay/OverlayRoot.kt && grep -q "Patch 4g" $J/overlay/OverlayCardSurfaces.kt'
+          check "Patch 4i Home scrim and tint"        'grep -q "Patch 4i" $J/overlay/OverlayCardSurfaces.kt && grep -q "ModOverlayWallpaper.tintAlpha =" $J/overlay/OverlayRoot.kt'
+          check "Patch 5  Home blur curve"            'grep -q "mod: gentle blur curve (Patch 5)" $J/search/searchScreen/SearchScreenBackground.kt'
+          check "Patch 5  preview blur curve"         'grep -q "wallpaperBlurRadius \* wallpaperBlurRadius" $J/settings/appearanceSettings/WallpaperCard.kt'
+          check "Patch 5  overlay blur curve"         'grep -q "mod: gentle blur curve (Patch 5)" $J/overlay/OverlayRoot.kt'
+          check "Patch 6  frosted widgets"            'grep -q "mod: frosted widgets in overlay (Patch 6)" $J/overlay/OverlayRoot.kt'
+          check "Patch 7  Home card colours"          'grep -rq "ModOverlayWallpaper.bitmap != null) null else" app/src/main/java'
+          check "Old Patch 4b removed"                '! grep -q "mod: draw the chosen wallpaper behind the overlay" $J/overlay/OverlayRoot.kt'
 
       - name: Push
         run: |
