@@ -1,5 +1,6 @@
 package com.tk.quicksearch.overlay
 
+import com.tk.quicksearch.search.data.preferences.UiPreferences
 import androidx.compose.runtime.SideEffect
 import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper
 import com.tk.quicksearch.search.searchScreen.SearchPageBackdrop
@@ -346,7 +347,7 @@ fun OverlayRoot(
                                 null
                             }
                         // mod: blurred overlay wallpaper (Patch 4e)
-                        val modBlurPx = uiState.wallpaperBlurRadius * LocalDensity.current.density
+                        val modBlurPx = (uiState.wallpaperBlurRadius).let { it * it / UiPreferences.MAX_WALLPAPER_BLUR_RADIUS } * 0.57f * LocalDensity.current.density // mod: gentle blur curve (Patch 5)
                         val modBlurred =
                             remember(modOverlayWallpaper, modBlurPx) {
                                 modOverlayWallpaper?.let { modBlurBitmap(it, modBlurPx) }

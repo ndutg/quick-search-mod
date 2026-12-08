@@ -300,7 +300,7 @@ fun WallpaperCard(
                                                 Modifier.fillMaxSize()
                                                         .then(
                                                                 if (isWallpaperSourceSelected) {
-                                                                    Modifier.blur(wallpaperBlurRadius.dp)
+                                                                    Modifier.blur((wallpaperBlurRadius * wallpaperBlurRadius / UiPreferences.MAX_WALLPAPER_BLUR_RADIUS).dp)
                                                                 } else {
                                                                     Modifier
                                                                 },
@@ -363,7 +363,7 @@ fun WallpaperCard(
                                             Modifier.fillMaxSize()
                                                     .then(
                                                             if (isCustomSourceSelected) {
-                                                                Modifier.blur(wallpaperBlurRadius.dp)
+                                                                Modifier.blur((wallpaperBlurRadius * wallpaperBlurRadius / UiPreferences.MAX_WALLPAPER_BLUR_RADIUS).dp)
                                                             } else {
                                                                 Modifier
                                                             },

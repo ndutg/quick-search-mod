@@ -62,7 +62,7 @@ internal fun SearchScreenBackground(
 
     val hasWallpaperLayer = showWallpaperBackground && wallpaperBitmap != null
     val overlayAlpha = wallpaperBackgroundAlpha.coerceIn(0f, 1f)
-    val blurRadius = wallpaperBlurRadius.coerceIn(0f, UiPreferences.MAX_WALLPAPER_BLUR_RADIUS)
+    val blurRadius = wallpaperBlurRadius.coerceIn(0f, UiPreferences.MAX_WALLPAPER_BLUR_RADIUS).let { it * it / UiPreferences.MAX_WALLPAPER_BLUR_RADIUS } // mod: gentle blur curve (Patch 5)
     val fallbackAlpha = fallbackBackgroundAlpha.coerceIn(0f, 1f)
     val backgroundTransitionDuration = backgroundTransitionDurationMillis.coerceAtLeast(0)
 
