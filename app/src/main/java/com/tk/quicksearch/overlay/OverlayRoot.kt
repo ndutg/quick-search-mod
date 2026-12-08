@@ -1,5 +1,7 @@
 package com.tk.quicksearch.overlay
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import com.tk.quicksearch.search.data.preferences.UiPreferences
 import androidx.compose.runtime.SideEffect
 import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper
@@ -349,9 +351,11 @@ fun OverlayRoot(
                         // mod: blurred overlay wallpaper (Patch 4e)
                         val modBlurPx = (uiState.wallpaperBlurRadius).let { it * it / UiPreferences.MAX_WALLPAPER_BLUR_RADIUS } * 0.57f * LocalDensity.current.density // mod: gentle blur curve (Patch 5)
                         val modBlurred =
-                            remember(modOverlayWallpaper, modBlurPx) {
-                                modOverlayWallpaper?.let { modBlurBitmap(it, modBlurPx) }
-                            }
+                            produceState<ImageBitmap?>(null, modOverlayWallpaper, modBlurPx) { // mod: background blur (Patch 4g)
+                                value = modOverlayWallpaper?.let { bmp ->
+                                    withContext(Dispatchers.Default) { modBlurBitmap(bmp, modBlurPx) }
+                                }
+                            }.value
                         SideEffect { ModOverlayWallpaper.bitmap = modBlurred }
                         DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }
 

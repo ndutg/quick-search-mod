@@ -171,21 +171,33 @@ private fun DrawScope.modDrawWallpaper(bmp: ImageBitmap, pos: Offset, winW: Int,
     drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h), filterQuality = FilterQuality.High)
 }
 
-// mod: smooth blur for the overlay wallpaper (Patch 4f)
+// mod: fast blur (Patch 4g) - always works on a small copy
 fun modBlurBitmap(src: ImageBitmap, radiusPx: Float): ImageBitmap {
     if (radiusPx < 1f) return src
     return runCatching {
         val raw = src.asAndroidBitmap()
+        val base =
+            if (raw.config?.name == "HARDWARE") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw
+        val scale = (720f / maxOf(base.width, base.height)).coerceAtMost(1f)
         var bmp =
-  if (raw.config?.name == "HARDWARE") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw
-        val targetFactor = (radiusPx / 8f).coerceIn(1f, 16f)
-        var factor = 1f
-        while (factor * 2f <= targetFactor && bmp.width > 64 && bmp.height > 64) {
-  bmp = android.graphics.Bitmap.createScaledBitmap(bmp, bmp.width / 2, bmp.height / 2, true)
-  factor *= 2f
+            if (scale < 1f) {
+                android.graphics.Bitmap.createScaledBitmap(
+                    base,
+                    (base.width * scale).roundToInt().coerceAtLeast(1),
+                    (base.height * scale).roundToInt().coerceAtLeast(1),
+                    true,
+                )
+            } else {
+                base
+            }
+        var r = radiusPx * scale
+        while (r > 12f && bmp.width > 64 && bmp.height > 64) {
+            bmp = android.graphics.Bitmap.createScaledBitmap(bmp, bmp.width / 2, bmp.height / 2, true)
+            r /= 2f
         }
-        val r = (radiusPx / factor).roundToInt().coerceIn(1, 25)
-        modBoxBlur(bmp.copy(android.graphics.Bitmap.Config.ARGB_8888, true), r).asImageBitmap()
+        val ri = r.roundToInt()
+        if (ri < 1) return@runCatching bmp.asImageBitmap()
+        modBoxBlur(bmp.copy(android.graphics.Bitmap.Config.ARGB_8888, true), ri.coerceAtMost(25)).asImageBitmap()
     }.getOrDefault(src)
 }
 
