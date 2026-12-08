@@ -1,5 +1,6 @@
 package com.tk.quicksearch.overlay
 
+import androidx.compose.runtime.SideEffect
 import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper
 import com.tk.quicksearch.search.searchScreen.SearchPageBackdrop
 import com.tk.quicksearch.R
@@ -333,23 +334,19 @@ fun OverlayRoot(
                                 )
                         }
 
-                        // mod: draw the chosen wallpaper behind the overlay
-                        if (uiState.backgroundSource != BackgroundSource.THEME) {
-                            val modOverlayWallpaper =
+                        // mod: overlay wallpaper source (Patch 4d)
+                        val modOverlayWallpaper =
+                            if (uiState.backgroundSource != BackgroundSource.THEME) {
                                 rememberSharedPageWallpaper(
                                     state = uiState,
                                     viewModel = viewModel,
                                     coveredBySettings = false,
-                                )
-                            SearchPageBackdrop(
-                                state = uiState,
-                                imageBitmap = modOverlayWallpaper.imageBitmap,
-                                useImageBackground = modOverlayWallpaper.imageBitmap != null,
-                                useSystemWallpaperBackdrop = false,
-                                useMonoThemeFallback = false,
-                                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = overlayEntryProgress },
-                            )
-                        }
+                                ).imageBitmap
+                            } else {
+                                null
+                            }
+                        SideEffect { ModOverlayWallpaper.bitmap = modOverlayWallpaper }
+                        DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }
 
                         // Pinned & At a Glance mode wraps its content and hangs just below the status
                         // bar as a bubble pointing at the notch the user tapped.

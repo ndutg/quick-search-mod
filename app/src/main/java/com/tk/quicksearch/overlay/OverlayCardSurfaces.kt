@@ -1,5 +1,17 @@
 package com.tk.quicksearch.overlay
 
+import kotlin.math.roundToInt
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.tk.quicksearch.shared.ui.theme.LocalIsSystemWallpaperActive
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.Composable
@@ -60,11 +72,21 @@ fun Modifier.overlayCard(
         }
     val isDark = LocalAppIsDarkTheme.current
     val showHighlight = isDark && tones.showTopEdgeHighlight
+    // mod: wallpaper inside overlay cards (Patch 4d)
+    val modBitmap = ModOverlayWallpaper.bitmap
+    val modView = LocalView.current
+    val modPos = remember { mutableStateOf(Offset.Zero) }
     return this
+        .onGloballyPositioned { modPos.value = it.positionInWindow() }
         .drawWithCache {
             val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
             onDrawBehind {
                 if (!isDark) drawCardShadow(outline)
+                if (modBitmap != null) {
+                    clipPath(outline) {
+                        modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)
+                    }
+                }
                 drawPath(outline, fill)
                 if (showHighlight) clipPath(outline) { drawCardHighlight(outline) }
             }
@@ -129,4 +151,19 @@ internal fun Modifier.overlayCardFinish(shape: Shape): Modifier {
             if (showHighlight) clipPath(outline) { drawCardHighlight(outline) }
         }
     }
+}
+
+// mod: shared wallpaper for overlay cards (Patch 4d)
+object ModOverlayWallpaper {
+    var bitmap by mutableStateOf<ImageBitmap?>(null)
+}
+
+private fun DrawScope.modDrawWallpaper(bmp: ImageBitmap, pos: Offset, winW: Int, winH: Int) {
+    if (winW <= 0 || winH <= 0 || bmp.width <= 0 || bmp.height <= 0) return
+    val scale = maxOf(winW.toFloat() / bmp.width, winH.toFloat() / bmp.height)
+    val w = (bmp.width * scale).roundToInt()
+    val h = (bmp.height * scale).roundToInt()
+    val left = ((winW - w) / 2f - pos.x).roundToInt()
+    val top = (-pos.y).roundToInt()
+    drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h))
 }
