@@ -1,0 +1,122 @@
+name: Fix Overlay Blur
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout restore-wallpaper-feature
+        uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+      - name: Write patch script
+        run: |
+          cat > /tmp/patch4e.py << 'PYEOF'
+          import re
+          import sys
+
+          def add_imports(s, imports):
+              for imp in imports:
+                  if not re.search("^" + re.escape(imp) + "$", s, re.M):
+                      s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+              return s
+
+          # Find how Home passes the blur value, so we read the same field
+          backdrop = "app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchPageBackdrop.kt"
+          b = open(backdrop).read()
+          m = re.search(r"wallpaperBlurRadius\s*=\s*(state\.[\w.]+)", b)
+          if not m:
+              print("ERROR: could not find how Home passes wallpaperBlurRadius - send me this log")
+              print("\n".join(l for l in b.split("\n") if "lur" in l))
+              sys.exit(1)
+          blur_expr = "uiState" + m.group(1)[len("state"):]
+          print("Blur value: " + blur_expr)
+
+          # OverlayRoot.kt: blur the overlay wallpaper copy
+          root = "app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt"
+          s = open(root).read()
+          marker = "mod: blurred overlay wallpaper (Patch 4e)"
+          if marker in s:
+              print("OK: OverlayRoot.kt already patched")
+          else:
+              old = "                        SideEffect { ModOverlayWallpaper.bitmap = modOverlayWallpaper }\n"
+              if s.count(old) != 1:
+                  print("ERROR: Patch 4d SideEffect line not found - is Patch 4d applied?")
+                  sys.exit(1)
+              new = (
+                  "                        // " + marker + "\n"
+                  "                        val modBlurPx = " + blur_expr + " * LocalDensity.current.density\n"
+                  "                        val modBlurred =\n"
+                  "                            remember(modOverlayWallpaper, modBlurPx) {\n"
+                  "                                modOverlayWallpaper?.let { modBlurBitmap(it, modBlurPx) }\n"
+                  "                            }\n"
+                  "                        SideEffect { ModOverlayWallpaper.bitmap = modBlurred }\n"
+              )
+              s = s.replace(old, new)
+              s = add_imports(s, [
+                  "import androidx.compose.runtime.remember",
+                  "import androidx.compose.ui.platform.LocalDensity",
+              ])
+              open(root, "w").write(s)
+              print("OK: OverlayRoot.kt patched")
+
+          # OverlayCardSurfaces.kt: the blur helper
+          cards = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
+          s = open(cards).read()
+          if "fun modBlurBitmap" in s:
+              print("OK: blur helper already present")
+          else:
+              s = s.rstrip("\n") + (
+                  "\n\n"
+                  "// mod: cheap blur for the overlay wallpaper (Patch 4e)\n"
+                  "fun modBlurBitmap(src: ImageBitmap, radiusPx: Float): ImageBitmap {\n"
+                  "    if (radiusPx < 1f) return src\n"
+                  "    return runCatching {\n"
+                  "        val raw = src.asAndroidBitmap()\n"
+                  "        val base =\n"
+                  "            if (raw.config?.name == \"HARDWARE\") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw\n"
+                  "        val factor = (radiusPx / 2f).coerceIn(1f, 48f)\n"
+                  "        val w = (base.width / factor).toInt().coerceAtLeast(1)\n"
+                  "        val h = (base.height / factor).toInt().coerceAtLeast(1)\n"
+                  "        val small = android.graphics.Bitmap.createScaledBitmap(base, w, h, true)\n"
+                  "        android.graphics.Bitmap.createScaledBitmap(small, base.width, base.height, true).asImageBitmap()\n"
+                  "    }.getOrDefault(src)\n"
+                  "}\n"
+              )
+              s = add_imports(s, [
+                  "import androidx.compose.ui.graphics.asAndroidBitmap",
+                  "import androidx.compose.ui.graphics.asImageBitmap",
+              ])
+              open(cards, "w").write(s)
+              print("OK: blur helper added")
+          PYEOF
+
+      - name: Run patch
+        run: python3 /tmp/patch4e.py
+
+      - name: Show result
+        run: |
+          grep -n -A 6 "Patch 4e" app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "mod: apply Blur setting to overlay wallpaper (Patch 4e)"
+            git push origin restore-wallpaper-feature
+          fi
