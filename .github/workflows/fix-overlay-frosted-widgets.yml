@@ -1,0 +1,88 @@
+name: Fix Overlay Frosted Widgets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout restore-wallpaper-feature
+        uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+      - name: Write patch script
+        run: |
+          cat > /tmp/patch6.py << 'PYEOF'
+          import re
+          import sys
+
+          path = "app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt"
+          s = open(path).read()
+          marker = "mod: frosted widgets in overlay (Patch 6)"
+
+          if marker in s:
+              print("OK: Patch 6 already applied")
+              sys.exit(0)
+
+          anchor = "                        DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }\n"
+          if s.count(anchor) != 1:
+              print("ERROR: Patch 4d anchor found " + str(s.count(anchor)) + " times - is Patch 4d applied?")
+              sys.exit(1)
+
+          block = (
+              "                        // " + marker + "\n"
+              "                        PublishFrostedWallpaper(\n"
+              "                            wallpaperBitmap = modOverlayWallpaper,\n"
+              "                            enabled = modOverlayWallpaper != null,\n"
+              "                            tint = AppColors.WallpaperOverlayTint.copy(alpha = uiState.wallpaperBackgroundAlpha.coerceIn(0f, 1f)),\n"
+              "                            alpha = 1f,\n"
+              "                        )\n"
+              "                        if (modOverlayWallpaper != null) {\n"
+              "                            Box(Modifier.fillMaxSize().frostedWallpaperAnchor(LocalFrostedCardSource.current))\n"
+              "                        }\n"
+          )
+          s = s.replace(anchor, anchor + block)
+
+          for imp in [
+              "import com.tk.quicksearch.search.searchScreen.PublishFrostedWallpaper",
+              "import com.tk.quicksearch.search.searchScreen.LocalFrostedCardSource",
+              "import com.tk.quicksearch.search.searchScreen.frostedWallpaperAnchor",
+              "import com.tk.quicksearch.shared.ui.theme.AppColors",
+              "import androidx.compose.foundation.layout.Box",
+              "import androidx.compose.foundation.layout.fillMaxSize",
+          ]:
+              if not re.search("^" + re.escape(imp) + "$", s, re.M):
+                  s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+
+          open(path, "w").write(s)
+          print("OK: Patch 6 applied")
+          PYEOF
+
+      - name: Run patch
+        run: python3 /tmp/patch6.py
+
+      - name: Show result
+        run: |
+          grep -n -A 10 "Patch 6" app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "mod: frosted widget cards in overlay (Patch 6)"
+            git push origin restore-wallpaper-feature
+          fi
