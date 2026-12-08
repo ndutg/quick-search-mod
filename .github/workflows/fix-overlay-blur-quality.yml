@@ -1,0 +1,140 @@
+name: Fix Overlay Blur Quality
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout restore-wallpaper-feature
+        uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+      - name: Write patch script
+        run: |
+          cat > /tmp/patch4f.py << 'PYEOF'
+          import re
+          import sys
+
+          path = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
+          s = open(path).read()
+          marker = "mod: smooth blur for the overlay wallpaper (Patch 4f)"
+
+          if marker in s:
+              print("OK: Patch 4f already applied")
+              sys.exit(0)
+
+          old_fn = re.compile(r"// mod: cheap blur for the overlay wallpaper \(Patch 4e\)\n.*?\}\.getOrDefault\(src\)\n\}\n", re.S)
+          if len(old_fn.findall(s)) != 1:
+              print("ERROR: Patch 4e blur function not found - is Patch 4e applied?")
+              sys.exit(1)
+
+          new_fn = r'''// mod: smooth blur for the overlay wallpaper (Patch 4f)
+          fun modBlurBitmap(src: ImageBitmap, radiusPx: Float): ImageBitmap {
+              if (radiusPx < 1f) return src
+              return runCatching {
+                  val raw = src.asAndroidBitmap()
+                  var bmp =
+                      if (raw.config?.name == "HARDWARE") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw
+                  val targetFactor = (radiusPx / 8f).coerceIn(1f, 16f)
+                  var factor = 1f
+                  while (factor * 2f <= targetFactor && bmp.width > 64 && bmp.height > 64) {
+                      bmp = android.graphics.Bitmap.createScaledBitmap(bmp, bmp.width / 2, bmp.height / 2, true)
+                      factor *= 2f
+                  }
+                  val r = (radiusPx / factor).roundToInt().coerceIn(1, 25)
+                  modBoxBlur(bmp.copy(android.graphics.Bitmap.Config.ARGB_8888, true), r).asImageBitmap()
+              }.getOrDefault(src)
+          }
+
+          private fun modBoxBlur(bmp: android.graphics.Bitmap, r: Int): android.graphics.Bitmap {
+              val w = bmp.width
+              val h = bmp.height
+              val px = IntArray(w * h)
+              val tmp = IntArray(w * h)
+              bmp.getPixels(px, 0, w, 0, 0, w, h)
+              repeat(3) {
+                  modBoxPass(px, tmp, w, h, r, horizontal = true)
+                  modBoxPass(tmp, px, w, h, r, horizontal = false)
+              }
+              bmp.setPixels(px, 0, w, 0, 0, w, h)
+              return bmp
+          }
+
+          private fun modBoxPass(src: IntArray, dst: IntArray, w: Int, h: Int, r: Int, horizontal: Boolean) {
+              val lines = if (horizontal) h else w
+              val len = if (horizontal) w else h
+              val div = 2 * r + 1
+              for (line in 0 until lines) {
+                  fun idx(i: Int): Int {
+                      val c = i.coerceIn(0, len - 1)
+                      return if (horizontal) line * w + c else c * w + line
+                  }
+                  var a = 0
+                  var rr = 0
+                  var g = 0
+                  var b = 0
+                  for (i in -r..r) {
+                      val c = src[idx(i)]
+                      a += c ushr 24
+                      rr += (c shr 16) and 0xFF
+                      g += (c shr 8) and 0xFF
+                      b += c and 0xFF
+                  }
+                  for (i in 0 until len) {
+                      dst[idx(i)] = ((a / div) shl 24) or ((rr / div) shl 16) or ((g / div) shl 8) or (b / div)
+                      val cOut = src[idx(i - r)]
+                      val cIn = src[idx(i + r + 1)]
+                      a += (cIn ushr 24) - (cOut ushr 24)
+                      rr += ((cIn shr 16) and 0xFF) - ((cOut shr 16) and 0xFF)
+                      g += ((cIn shr 8) and 0xFF) - ((cOut shr 8) and 0xFF)
+                      b += (cIn and 0xFF) - (cOut and 0xFF)
+                  }
+              }
+          }
+          '''
+          new_fn = "\n".join(line[10:] if line.startswith("          ") else line for line in new_fn.split("\n"))
+          s = old_fn.sub(lambda m: new_fn, s)
+
+          old_draw = "drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h))"
+          if s.count(old_draw) != 1:
+              print("ERROR: drawImage line not found")
+              sys.exit(1)
+          s = s.replace(old_draw, "drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h), filterQuality = FilterQuality.High)")
+
+          imp = "import androidx.compose.ui.graphics.FilterQuality"
+          if not re.search("^" + re.escape(imp) + "$", s, re.M):
+              s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+
+          open(path, "w").write(s)
+          print("OK: Patch 4f applied")
+          PYEOF
+
+      - name: Run patch
+        run: python3 /tmp/patch4f.py
+
+      - name: Show result
+        run: |
+          grep -n "Patch 4f\|fun modBoxBlur\|FilterQuality.High" app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "mod: smooth blur for overlay wallpaper (Patch 4f)"
+            git push origin restore-wallpaper-feature
+          fi
