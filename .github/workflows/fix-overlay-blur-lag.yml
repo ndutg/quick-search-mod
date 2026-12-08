@@ -1,0 +1,138 @@
+name: Fix Overlay Blur Lag
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout restore-wallpaper-feature
+        uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+      - name: Write patch script
+        run: |
+          cat > /tmp/patch4g.py << 'PYEOF'
+          import re
+          import sys
+
+          def add_imports(s, imports):
+              for imp in imports:
+                  if not re.search("^" + re.escape(imp) + "$", s, re.M):
+                      s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+              return s
+
+          ok = True
+
+          # 1. OverlayRoot.kt: run the blur in the background
+          root = "app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt"
+          s = open(root).read()
+          if "mod: background blur (Patch 4g)" in s:
+              print("OK: OverlayRoot.kt already patched")
+          else:
+              pat = re.compile(
+                  r"remember\(modOverlayWallpaper, modBlurPx\) \{\s*"
+                  r"modOverlayWallpaper\?\.let \{ modBlurBitmap\(it, modBlurPx\) \}\s*\}"
+              )
+              if len(pat.findall(s)) != 1:
+                  print("ERROR: Patch 4e blur block not found in OverlayRoot.kt")
+                  ok = False
+              else:
+                  new = (
+                      "produceState<ImageBitmap?>(null, modOverlayWallpaper, modBlurPx) { // mod: background blur (Patch 4g)\n"
+                      "                                value = modOverlayWallpaper?.let { bmp ->\n"
+                      "                                    withContext(Dispatchers.Default) { modBlurBitmap(bmp, modBlurPx) }\n"
+                      "                                }\n"
+                      "                            }.value"
+                  )
+                  s = pat.sub(lambda m: new, s)
+                  s = add_imports(s, [
+                      "import androidx.compose.runtime.produceState",
+                      "import androidx.compose.ui.graphics.ImageBitmap",
+                      "import kotlinx.coroutines.Dispatchers",
+                      "import kotlinx.coroutines.withContext",
+                  ])
+                  open(root, "w").write(s)
+                  print("OK: OverlayRoot.kt patched")
+
+          # 2. OverlayCardSurfaces.kt: always shrink before blurring
+          cards = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
+          s = open(cards).read()
+          if "mod: fast blur (Patch 4g)" in s:
+              print("OK: OverlayCardSurfaces.kt already patched")
+          else:
+              pat = re.compile(
+                  r"// mod: smooth blur for the overlay wallpaper \(Patch 4f\)\nfun modBlurBitmap.*?\n\}\n(?=\nprivate fun modBoxBlur)",
+                  re.S,
+              )
+              if len(pat.findall(s)) != 1:
+                  print("ERROR: Patch 4f blur function not found in OverlayCardSurfaces.kt")
+                  ok = False
+              else:
+                  new = (
+                      "// mod: fast blur (Patch 4g) - always works on a small copy\n"
+                      "fun modBlurBitmap(src: ImageBitmap, radiusPx: Float): ImageBitmap {\n"
+                      "    if (radiusPx < 1f) return src\n"
+                      "    return runCatching {\n"
+                      "        val raw = src.asAndroidBitmap()\n"
+                      "        val base =\n"
+                      "            if (raw.config?.name == \"HARDWARE\") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw\n"
+                      "        val scale = (720f / maxOf(base.width, base.height)).coerceAtMost(1f)\n"
+                      "        var bmp =\n"
+                      "            if (scale < 1f) {\n"
+                      "                android.graphics.Bitmap.createScaledBitmap(\n"
+                      "                    base,\n"
+                      "                    (base.width * scale).roundToInt().coerceAtLeast(1),\n"
+                      "                    (base.height * scale).roundToInt().coerceAtLeast(1),\n"
+                      "                    true,\n"
+                      "                )\n"
+                      "            } else {\n"
+                      "                base\n"
+                      "            }\n"
+                      "        var r = radiusPx * scale\n"
+                      "        while (r > 12f && bmp.width > 64 && bmp.height > 64) {\n"
+                      "            bmp = android.graphics.Bitmap.createScaledBitmap(bmp, bmp.width / 2, bmp.height / 2, true)\n"
+                      "            r /= 2f\n"
+                      "        }\n"
+                      "        val ri = r.roundToInt()\n"
+                      "        if (ri < 1) return@runCatching bmp.asImageBitmap()\n"
+                      "        modBoxBlur(bmp.copy(android.graphics.Bitmap.Config.ARGB_8888, true), ri.coerceAtMost(25)).asImageBitmap()\n"
+                      "    }.getOrDefault(src)\n"
+                      "}\n"
+                  )
+                  s = pat.sub(lambda m: new, s)
+                  open(cards, "w").write(s)
+                  print("OK: OverlayCardSurfaces.kt patched")
+
+          if not ok:
+              sys.exit(1)
+          PYEOF
+
+      - name: Run patch
+        run: python3 /tmp/patch4g.py
+
+      - name: Show result
+        run: |
+          grep -rn "Patch 4g" app/src/main/java --include="*.kt"
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "mod: fast background blur for overlay wallpaper (Patch 4g)"
+            git push origin restore-wallpaper-feature
+          fi
