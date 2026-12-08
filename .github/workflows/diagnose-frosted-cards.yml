@@ -1,0 +1,28 @@
+name: Diagnose Frosted Cards
+
+on:
+  workflow_dispatch:
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+
+      - name: Frosted card source definition and users
+        run: |
+          grep -rn "LocalFrostedCardSource\|PublishFrostedWallpaper\|FrostedCardSource" app/src/main/java --include="*.kt" | head -40
+
+      - name: PublishFrostedWallpaper definition
+        run: |
+          grep -rn -A 30 "fun PublishFrostedWallpaper" app/src/main/java --include="*.kt"
+
+      - name: FrostedCardSource class
+        run: |
+          grep -rn -A 20 "class FrostedCardSource\|val LocalFrostedCardSource" app/src/main/java --include="*.kt"
+
+      - name: How Home passes publishFrostedCards
+        run: |
+          grep -rn "publishFrostedCards" app/src/main/java --include="*.kt"
