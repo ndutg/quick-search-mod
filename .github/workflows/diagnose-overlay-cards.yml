@@ -1,0 +1,22 @@
+name: Diagnose Overlay Cards
+
+on:
+  workflow_dispatch:
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+
+      - name: rememberOverlaySurfaceTones
+        run: grep -rn -A 40 "fun rememberOverlaySurfaceTones" app/src/main/java --include="*.kt"
+
+      - name: overlayCard modifier
+        run: grep -rn -A 25 "fun Modifier.overlayCard" app/src/main/java --include="*.kt"
+
+      - name: How Home makes its cards translucent
+        run: |
+          grep -rn -i "resultCardAlpha\|cardTransparency\|cardAlpha\|surfaceAlpha" app/src/main/java --include="*.kt" | head -30
