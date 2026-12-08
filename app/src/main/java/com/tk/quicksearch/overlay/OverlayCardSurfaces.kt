@@ -1,5 +1,6 @@
 package com.tk.quicksearch.overlay
 
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import kotlin.math.roundToInt
@@ -167,20 +168,69 @@ private fun DrawScope.modDrawWallpaper(bmp: ImageBitmap, pos: Offset, winW: Int,
     val h = (bmp.height * scale).roundToInt()
     val left = ((winW - w) / 2f - pos.x).roundToInt()
     val top = (-pos.y).roundToInt()
-    drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h))
+    drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h), filterQuality = FilterQuality.High)
 }
 
-// mod: cheap blur for the overlay wallpaper (Patch 4e)
+// mod: smooth blur for the overlay wallpaper (Patch 4f)
 fun modBlurBitmap(src: ImageBitmap, radiusPx: Float): ImageBitmap {
     if (radiusPx < 1f) return src
     return runCatching {
         val raw = src.asAndroidBitmap()
-        val base =
-            if (raw.config?.name == "HARDWARE") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw
-        val factor = (radiusPx / 2f).coerceIn(1f, 48f)
-        val w = (base.width / factor).toInt().coerceAtLeast(1)
-        val h = (base.height / factor).toInt().coerceAtLeast(1)
-        val small = android.graphics.Bitmap.createScaledBitmap(base, w, h, true)
-        android.graphics.Bitmap.createScaledBitmap(small, base.width, base.height, true).asImageBitmap()
+        var bmp =
+  if (raw.config?.name == "HARDWARE") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw
+        val targetFactor = (radiusPx / 8f).coerceIn(1f, 16f)
+        var factor = 1f
+        while (factor * 2f <= targetFactor && bmp.width > 64 && bmp.height > 64) {
+  bmp = android.graphics.Bitmap.createScaledBitmap(bmp, bmp.width / 2, bmp.height / 2, true)
+  factor *= 2f
+        }
+        val r = (radiusPx / factor).roundToInt().coerceIn(1, 25)
+        modBoxBlur(bmp.copy(android.graphics.Bitmap.Config.ARGB_8888, true), r).asImageBitmap()
     }.getOrDefault(src)
+}
+
+private fun modBoxBlur(bmp: android.graphics.Bitmap, r: Int): android.graphics.Bitmap {
+    val w = bmp.width
+    val h = bmp.height
+    val px = IntArray(w * h)
+    val tmp = IntArray(w * h)
+    bmp.getPixels(px, 0, w, 0, 0, w, h)
+    repeat(3) {
+        modBoxPass(px, tmp, w, h, r, horizontal = true)
+        modBoxPass(tmp, px, w, h, r, horizontal = false)
+    }
+    bmp.setPixels(px, 0, w, 0, 0, w, h)
+    return bmp
+}
+
+private fun modBoxPass(src: IntArray, dst: IntArray, w: Int, h: Int, r: Int, horizontal: Boolean) {
+    val lines = if (horizontal) h else w
+    val len = if (horizontal) w else h
+    val div = 2 * r + 1
+    for (line in 0 until lines) {
+        fun idx(i: Int): Int {
+  val c = i.coerceIn(0, len - 1)
+  return if (horizontal) line * w + c else c * w + line
+        }
+        var a = 0
+        var rr = 0
+        var g = 0
+        var b = 0
+        for (i in -r..r) {
+  val c = src[idx(i)]
+  a += c ushr 24
+  rr += (c shr 16) and 0xFF
+  g += (c shr 8) and 0xFF
+  b += c and 0xFF
+        }
+        for (i in 0 until len) {
+  dst[idx(i)] = ((a / div) shl 24) or ((rr / div) shl 16) or ((g / div) shl 8) or (b / div)
+  val cOut = src[idx(i - r)]
+  val cIn = src[idx(i + r + 1)]
+  a += (cIn ushr 24) - (cOut ushr 24)
+  rr += ((cIn shr 16) and 0xFF) - ((cOut shr 16) and 0xFF)
+  g += ((cIn shr 8) and 0xFF) - ((cOut shr 8) and 0xFF)
+  b += (cIn and 0xFF) - (cOut and 0xFF)
+        }
+    }
 }
