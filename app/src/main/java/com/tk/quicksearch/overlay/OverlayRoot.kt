@@ -1,5 +1,7 @@
 package com.tk.quicksearch.overlay
 
+import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper
+import com.tk.quicksearch.search.searchScreen.SearchPageBackdrop
 import com.tk.quicksearch.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -329,6 +331,24 @@ fun OverlayRoot(
                                                         .graphicsLayer { alpha = overlayEntryProgress }
                                                         .background(Color.Black.copy(alpha = scrimAlpha)),
                                 )
+                        }
+
+                        // mod: draw the chosen wallpaper behind the overlay
+                        if (uiState.backgroundSource != BackgroundSource.THEME) {
+                            val modOverlayWallpaper =
+                                rememberSharedPageWallpaper(
+                                    state = uiState,
+                                    viewModel = viewModel,
+                                    coveredBySettings = false,
+                                )
+                            SearchPageBackdrop(
+                                state = uiState,
+                                imageBitmap = modOverlayWallpaper.imageBitmap,
+                                useImageBackground = modOverlayWallpaper.imageBitmap != null,
+                                useSystemWallpaperBackdrop = false,
+                                useMonoThemeFallback = false,
+                                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = overlayEntryProgress },
+                            )
                         }
 
                         // Pinned & At a Glance mode wraps its content and hangs just below the status
