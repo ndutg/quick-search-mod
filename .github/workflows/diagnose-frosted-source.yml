@@ -1,0 +1,34 @@
+name: Diagnose Frosted Source
+
+on:
+  workflow_dispatch:
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+
+      - name: Frosted source definition
+        run: |
+          F=$(grep -rl "val LocalFrostedCardSource" app/src/main/java)
+          echo "File: $F"
+          cat "$F"
+
+      - name: setContentWithFrostedCards
+        run: |
+          grep -rn -A 25 "fun .*setContentWithFrostedCards" app/src/main/java --include="*.kt"
+
+      - name: PublishFrostedWallpaper
+        run: |
+          grep -rn -A 30 "fun PublishFrostedWallpaper" app/src/main/java --include="*.kt"
+
+      - name: How widget cards read the source
+        run: |
+          grep -rn -B 3 -A 20 "LocalFrostedCardSource.current" app/src/main/java --include="*.kt" | head -120
+
+      - name: Where the overlay window sets its content
+        run: |
+          grep -rn "setContent\|ComposeView" app/src/main/java/com/tk/quicksearch/overlay/ --include="*.kt"
