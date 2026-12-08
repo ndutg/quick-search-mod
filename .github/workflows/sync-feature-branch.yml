@@ -28,26 +28,21 @@ jobs:
           echo "=== Commits to merge ==="
           git log --oneline restore-wallpaper-feature..origin/main | head -30
 
-      - name: Attempt merge with smart conflict resolution
+      - name: Merge upstream (conflicts resolved to upstream)
         run: |
-          echo "=== Attempting merge ==="
           if git merge origin/main --no-edit; then
             echo "Merge completed cleanly"
           else
-            echo "Conflicts detected - taking upstream for all conflicted files..."
-            CONFLICTED=$(git diff --name-only --diff-filter=U)
-            echo "Conflicted files:"
-            echo "$CONFLICTED"
-            for f in $CONFLICTED; do
-              echo "  Taking upstream version of: $f"
+            echo "Conflicts detected - taking upstream for all conflicted files"
+            for f in $(git diff --name-only --diff-filter=U); do
+              echo "  Taking upstream: $f"
               git checkout --theirs "$f"
               git add "$f"
             done
             git commit --no-edit
-            echo "Merge completed - all conflicts resolved to upstream"
           fi
-          
-      - name: Keep feature-branch workflow files (avoid workflow-scope push error)
+
+      - name: Keep feature-branch workflow files
         run: |
           git checkout origin/restore-wallpaper-feature -- .github/ 2>/dev/null || true
           git add .github/ 2>/dev/null || true
@@ -55,150 +50,225 @@ jobs:
             echo "No workflow file changes to revert"
           else
             git commit -m "chore: keep feature-branch workflow files during sync"
-            echo "Reverted workflow files to feature-branch versions"
           fi
 
-      - name: Re-apply patch 1 - READ_MEDIA_IMAGES in manifest
+      - name: Patch 1 - READ_MEDIA_IMAGES
         run: |
           FILE="app/src/main/AndroidManifest.xml"
           if grep -q "READ_MEDIA_IMAGES" "$FILE"; then
-            echo "READ_MEDIA_IMAGES already present"
+            echo "Patch 1 survived the merge"
           else
-            echo "Re-adding READ_MEDIA_IMAGES permission"
             sed -i 's|<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"|<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />\n    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"|' "$FILE"
+            echo "Re-applied Patch 1"
           fi
-          echo -n "Verification: "
-          grep -q "READ_MEDIA_IMAGES" "$FILE" && echo "OK" || echo "FAILED"
 
-      - name: Re-apply patch 2 - Dark scrim in SearchScreenBackground.kt
+      - name: Patch 2 - Dark scrim
         run: |
           python3 << 'PYEOF'
-          file_path = "app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt"
-          with open(file_path, "r") as f:
-              content = f.read()
+          import re
 
-          if "Dark scrim for text readability" in content:
-              print("Scrim already present")
+          path = "app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt"
+          s = open(path).read()
+          color_import = "import androidx.compose.ui.graphics.Color"
+
+          if "Dark scrim for text readability" in s:
+              print("Patch 2 survived the merge")
           else:
-              import re
-              has_color = re.search(r'^import androidx\.compose\.ui\.graphics\.Color$', content, re.MULTILINE)
-              if not has_color:
-                  content = content.replace(
-                      "import com.tk.quicksearch.shared.ui.theme.DesignTokens",
-                      "import com.tk.quicksearch.shared.ui.theme.DesignTokens\nimport androidx.compose.ui.graphics.Color"
-                  )
-                  print("Added Color import")
-
               anchor = "                // Tint overlay (dark mode: darken, light mode: lighten)"
-              scrim = """                // Dark scrim for text readability over any wallpaper
-                Box(
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .background(Color.Black.copy(alpha = 0.3f))
-                            .graphicsLayer(alpha = wallpaperLayerAlpha),
-                )
-
-                // Tint overlay (dark mode: darken, light mode: lighten)"""
-
-              if anchor in content:
-                  content = content.replace(anchor, scrim)
-                  print("Added scrim before tint overlay")
+              scrim = (
+                  "                // Dark scrim for text readability over any wallpaper\n"
+                  "                Box(\n"
+                  "                    modifier =\n"
+                  "                        Modifier\n"
+                  "                            .fillMaxSize()\n"
+                  "                            .background(Color.Black.copy(alpha = 0.3f))\n"
+                  "                            .graphicsLayer(alpha = wallpaperLayerAlpha),\n"
+                  "                )\n"
+                  "\n"
+              )
+              if anchor in s:
+                  s = s.replace(anchor, scrim + anchor)
+                  print("Re-applied Patch 2")
               else:
-                  print("WARNING: Could not find tint overlay anchor - scrim NOT applied")
-                  print("Upstream may have refactored SearchScreenBackground.kt - manual check needed")
+                  print("WARNING: Patch 2 anchor not found - send me SearchScreenBackground.kt")
 
-              with open(file_path, "w") as f:
-                  f.write(content)
+          if not re.search(r"^import androidx\.compose\.ui\.graphics\.Color$", s, re.M):
+              s = s.replace(
+                  "import com.tk.quicksearch.shared.ui.theme.DesignTokens",
+                  "import com.tk.quicksearch.shared.ui.theme.DesignTokens\n" + color_import,
+              )
+
+          out, seen = [], False
+          for line in s.split("\n"):
+              if line.strip() == color_import:
+                  if seen:
+                      continue
+                  seen = True
+              out.append(line)
+          open(path, "w").write("\n".join(out))
           PYEOF
-          echo -n "Verification: "
-          grep -q "Dark scrim for text readability" app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt && echo "OK" || echo "NEEDS MANUAL CHECK"
 
-      - name: Re-apply patch 3 - App refresh on unfreeze
+      - name: Patch 3 - App refresh on unfreeze
         run: |
           python3 << 'PYEOF'
-          file_path = "app/src/main/java/com/tk/quicksearch/search/data/AppsRepository.kt"
-          with open(file_path, "r") as f:
-              content = f.read()
-
-          old_changed = "override fun onPackageChanged(packageName: String, user: UserHandle) = Unit"
-          new_changed = (
-              "override fun onPackageChanged(packageName: String, user: UserHandle) =\n"
-              "                    invalidate(AppCatalogChange.forPackage(packageName, user, isRemoval = false))"
-          )
-          if old_changed in content:
-              content = content.replace(old_changed, new_changed)
-              print("Re-applied onPackageChanged patch")
-          elif "isRemoval = false))" in content and "onPackageChanged" in content:
-              print("onPackageChanged already patched")
-          else:
-              print("WARNING: onPackageChanged anchor not found - upstream may have changed it")
-
-          old_avail = "override fun onPackagesAvailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) = Unit"
-          new_avail = (
-              "override fun onPackagesAvailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) =\n"
-              "                    packageNames.forEach { invalidate(AppCatalogChange.forPackage(it, user, isRemoval = false)) }"
-          )
-          if old_avail in content:
-              content = content.replace(old_avail, new_avail)
-              print("Re-applied onPackagesAvailable patch")
-          elif "packageNames.forEach { invalidate" in content:
-              print("onPackagesAvailable already patched")
-          else:
-              print("WARNING: onPackagesAvailable anchor not found - upstream may have changed it")
-
-          with open(file_path, "w") as f:
-              f.write(content)
+          path = "app/src/main/java/com/tk/quicksearch/search/data/AppsRepository.kt"
+          s = open(path).read()
+          edits = [
+              (
+                  "override fun onPackageChanged(packageName: String, user: UserHandle) = Unit",
+                  "override fun onPackageChanged(packageName: String, user: UserHandle) =\n"
+                  "                    invalidate(AppCatalogChange.forPackage(packageName, user, isRemoval = false))",
+              ),
+              (
+                  "override fun onPackagesAvailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) = Unit",
+                  "override fun onPackagesAvailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) =\n"
+                  "                    packageNames.forEach { invalidate(AppCatalogChange.forPackage(it, user, isRemoval = false)) }",
+              ),
+          ]
+          changed = False
+          for old, new in edits:
+              if old in s:
+                  s = s.replace(old, new)
+                  changed = True
+          open(path, "w").write(s)
+          print("Re-applied Patch 3" if changed else "Patch 3 survived the merge")
           PYEOF
-          echo -n "Verification: "
-          grep -q "packageNames.forEach { invalidate" app/src/main/java/com/tk/quicksearch/search/data/AppsRepository.kt && echo "OK" || echo "NEEDS MANUAL CHECK"
+
+      - name: Patch 4 - Unlock wallpaper in overlay mode
+        run: |
+          python3 << 'PYEOF'
+          overlay = "app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt"
+          s = open(overlay).read()
+          old = "copy(backgroundSource = BackgroundSource.THEME, showWallpaperBackground = false, homeTextColorOverride = null)"
+          if "mod: keep the chosen wallpaper in overlay mode" in s:
+              print("Patch 4 (overlay lock) survived the merge")
+          elif old in s:
+              s = s.replace(old, "copy(homeTextColorOverride = null) // mod: keep the chosen wallpaper in overlay mode")
+              open(overlay, "w").write(s)
+              print("Re-applied Patch 4 (overlay lock)")
+          else:
+              print("WARNING: Patch 4 overlay anchor not found - send me OverlaySplitLayout.kt")
+
+          card = "app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt"
+          s = open(card).read()
+          edits = [
+              ("expanded = expanded && !overlayModeEnabled,", "expanded = expanded,"),
+              ("enabled = !overlayModeEnabled,", "enabled = true, // mod: allow Home Background in overlay mode"),
+          ]
+          for old, new in edits:
+              if s.count(old) == 1:
+                  s = s.replace(old, new)
+                  print("Re-applied: " + new)
+          open(card, "w").write(s)
+          PYEOF
+
+      - name: Patch 4b - Wallpaper behind overlay
+        run: |
+          python3 << 'PYEOF'
+          import re
+
+          path = "app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt"
+          s = open(path).read()
+          marker = "mod: draw the chosen wallpaper behind the overlay"
+          anchor = "                        // Pinned & At a Glance mode wraps its content"
+
+          if marker in s:
+              print("Patch 4b survived the merge")
+          elif s.count(anchor) != 1:
+              print("WARNING: Patch 4b anchor not found - send me OverlayRoot.kt")
+          else:
+              block = (
+                  "                        // mod: draw the chosen wallpaper behind the overlay\n"
+                  "                        if (uiState.backgroundSource != BackgroundSource.THEME) {\n"
+                  "                            val modOverlayWallpaper =\n"
+                  "                                rememberSharedPageWallpaper(\n"
+                  "                                    state = uiState,\n"
+                  "                                    viewModel = viewModel,\n"
+                  "                                    coveredBySettings = false,\n"
+                  "                                )\n"
+                  "                            SearchPageBackdrop(\n"
+                  "                                state = uiState,\n"
+                  "                                imageBitmap = modOverlayWallpaper.imageBitmap,\n"
+                  "                                useImageBackground = modOverlayWallpaper.imageBitmap != null,\n"
+                  "                                useSystemWallpaperBackdrop = false,\n"
+                  "                                useMonoThemeFallback = false,\n"
+                  "                                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = overlayEntryProgress },\n"
+                  "                            )\n"
+                  "                        }\n"
+                  "\n"
+              )
+              s = s.replace(anchor, block + anchor)
+              for imp in [
+                  "import com.tk.quicksearch.search.core.BackgroundSource",
+                  "import com.tk.quicksearch.search.searchScreen.SearchPageBackdrop",
+                  "import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper",
+              ]:
+                  if not re.search("^" + re.escape(imp) + "$", s, re.M):
+                      s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+              open(path, "w").write(s)
+              print("Re-applied Patch 4b")
+          PYEOF
+
+      - name: Patch 4c - Translucent overlay cards
+        run: |
+          python3 << 'PYEOF'
+          import re
+
+          path = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
+          s = open(path).read()
+          marker = "mod: translucent overlay cards over wallpaper"
+          old = "    val fill = tones.card\n"
+
+          if marker in s:
+              print("Patch 4c survived the merge")
+          elif s.count(old) != 1:
+              print("WARNING: Patch 4c anchor not found - send me OverlayCardSurfaces.kt")
+          else:
+              new = (
+                  "    // " + marker + "\n"
+                  "    val fill =\n"
+                  "        if (LocalIsSystemWallpaperActive.current) {\n"
+                  "            tones.card.copy(alpha = if (LocalAppIsDarkTheme.current) 0.70f else 0.90f)\n"
+                  "        } else {\n"
+                  "            tones.card\n"
+                  "        }\n"
+              )
+              s = s.replace(old, new)
+              imp = "import com.tk.quicksearch.shared.ui.theme.LocalIsSystemWallpaperActive"
+              if not re.search("^" + re.escape(imp) + "$", s, re.M):
+                  s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+              open(path, "w").write(s)
+              print("Re-applied Patch 4c")
+          PYEOF
 
       - name: Commit re-applied patches
         run: |
           git add -A
           if git diff --cached --quiet; then
-            echo "No patch re-application needed (patches survived merge)"
+            echo "All patches survived the merge"
           else
             git commit -m "chore: re-apply mod patches after upstream sync"
-            echo "Re-applied patches committed"
           fi
 
-      - name: Verify final state
+      - name: Verify patches
         run: |
-          echo "=== Custom patches check ==="
-          FAIL=0
-
-          echo -n "Patch 1 - READ_MEDIA_IMAGES in manifest: "
-          if grep -q "READ_MEDIA_IMAGES" app/src/main/AndroidManifest.xml; then
-            echo "OK"
-          else
-            echo "MISSING"; FAIL=1
-          fi
-
-          echo -n "Patch 2 - Dark scrim in SearchScreenBackground.kt: "
-          if grep -q "Dark scrim for text readability" app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt; then
-            echo "OK"
-          else
-            echo "MISSING (upstream may have refactored the file)"; FAIL=1
-          fi
-
-          echo -n "Patch 3 - App refresh on unfreeze: "
-          if grep -q "packageNames.forEach { invalidate" app/src/main/java/com/tk/quicksearch/search/data/AppsRepository.kt; then
-            echo "OK"
-          else
-            echo "MISSING (upstream may have refactored the file)"; FAIL=1
-          fi
-
-          echo ""
-          if [ "$FAIL" = "0" ]; then
-            echo "All 3 patches present"
-          else
-            echo "WARNING: One or more patches missing - review before relying on the build"
-          fi
+          check() {
+            if eval "$2"; then
+              echo "OK      - $1"
+            else
+              echo "MISSING - $1"
+            fi
+          }
+          check "Patch 1  READ_MEDIA_IMAGES" 'grep -q READ_MEDIA_IMAGES app/src/main/AndroidManifest.xml'
+          check "Patch 2  scrim" 'grep -q "Dark scrim for text readability" app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt'
+          check "Patch 2  single Color import" '[ "$(grep -c "^import androidx.compose.ui.graphics.Color$" app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchScreenBackground.kt)" = "1" ]'
+          check "Patch 3  unfreeze refresh" 'grep -A3 onPackageChanged app/src/main/java/com/tk/quicksearch/search/data/AppsRepository.kt | grep -q invalidate'
+          check "Patch 4  overlay unlock" 'grep -q "mod: keep the chosen wallpaper in overlay mode" app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt'
+          check "Patch 4  settings enabled" 'grep -q "mod: allow Home Background in overlay mode" app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt'
+          check "Patch 4b overlay backdrop" 'grep -q "mod: draw the chosen wallpaper behind the overlay" app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt'
+          check "Patch 4c overlay cards" 'grep -q "mod: translucent overlay cards over wallpaper" app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt'
 
       - name: Push
         run: |
           git push origin restore-wallpaper-feature
-          echo ""
-          echo "restore-wallpaper-feature synced and pushed"
-          echo "APK build will auto-trigger"
+          echo "Synced. Run Build Quick Search APK if it doesn't start automatically."
