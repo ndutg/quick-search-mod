@@ -1,5 +1,6 @@
 package com.tk.quicksearch.overlay
 
+import com.tk.quicksearch.shared.ui.theme.LocalIsSystemWallpaperActive
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -50,7 +51,13 @@ fun Modifier.overlayCard(
 ): Modifier {
     if (!enabled || !LocalOverlayCards.current) return this
     val tones = LocalOverlaySurfaceTones.current ?: return this
-    val fill = tones.card
+    // mod: translucent overlay cards over wallpaper
+    val fill =
+        if (LocalIsSystemWallpaperActive.current) {
+            tones.card.copy(alpha = if (LocalAppIsDarkTheme.current) 0.70f else 0.90f)
+        } else {
+            tones.card
+        }
     val isDark = LocalAppIsDarkTheme.current
     val showHighlight = isDark && tones.showTopEdgeHighlight
     return this
