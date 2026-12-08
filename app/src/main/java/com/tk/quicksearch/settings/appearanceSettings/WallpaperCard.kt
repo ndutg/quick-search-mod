@@ -176,9 +176,9 @@ fun WallpaperCard(
             title = stringResource(R.string.settings_wallpaper_card_title),
             icon = MaterialSymbols.Image,
             description = stringResource(R.string.settings_background_card_desc),
-            expanded = expanded && !overlayModeEnabled,
+            expanded = expanded,
             onExpandedChange = onExpandedChange,
-            enabled = !overlayModeEnabled,
+            enabled = true, // mod: allow Home Background in overlay mode
             onDisabledClick = { AppMessages.show(context, R.string.settings_background_overlay_unavailable) },
             tileCount = 1,
             modifier = modifier,
