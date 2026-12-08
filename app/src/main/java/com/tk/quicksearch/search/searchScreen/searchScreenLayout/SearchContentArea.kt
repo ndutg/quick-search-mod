@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
+import com.tk.quicksearch.overlay.ModOverlayWallpaper
 import com.tk.quicksearch.search.searchScreen.rememberImeSettledHeight
 import com.tk.quicksearch.search.searchScreen.rememberImeTargetVisible
 import com.tk.quicksearch.search.searchScreen.extendAboveImeSlide
@@ -286,8 +287,8 @@ internal fun SearchContentArea(
         }
     val canChangeImageBackground = state.showWallpaperBackground
     CompositionLocalProvider(
-        LocalOverlayResultCardColor provides overlayCardColor,
-        LocalOverlayDividerColor provides overlayDividerTint,
+        LocalOverlayResultCardColor provides (if (ModOverlayWallpaper.bitmap != null) null else overlayCardColor),
+        LocalOverlayDividerColor provides (if (ModOverlayWallpaper.bitmap != null) null else overlayDividerTint),
         LocalOverlayActionColor provides overlayActionTint,
     ) {
         BoxWithConstraints(
