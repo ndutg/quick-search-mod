@@ -345,7 +345,13 @@ fun OverlayRoot(
                             } else {
                                 null
                             }
-                        SideEffect { ModOverlayWallpaper.bitmap = modOverlayWallpaper }
+                        // mod: blurred overlay wallpaper (Patch 4e)
+                        val modBlurPx = uiState.wallpaperBlurRadius * LocalDensity.current.density
+                        val modBlurred =
+                            remember(modOverlayWallpaper, modBlurPx) {
+                                modOverlayWallpaper?.let { modBlurBitmap(it, modBlurPx) }
+                            }
+                        SideEffect { ModOverlayWallpaper.bitmap = modBlurred }
                         DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }
 
                         // Pinned & At a Glance mode wraps its content and hangs just below the status

@@ -1,5 +1,7 @@
 package com.tk.quicksearch.overlay
 
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import kotlin.math.roundToInt
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.IntOffset
@@ -166,4 +168,19 @@ private fun DrawScope.modDrawWallpaper(bmp: ImageBitmap, pos: Offset, winW: Int,
     val left = ((winW - w) / 2f - pos.x).roundToInt()
     val top = (-pos.y).roundToInt()
     drawImage(bmp, dstOffset = IntOffset(left, top), dstSize = IntSize(w, h))
+}
+
+// mod: cheap blur for the overlay wallpaper (Patch 4e)
+fun modBlurBitmap(src: ImageBitmap, radiusPx: Float): ImageBitmap {
+    if (radiusPx < 1f) return src
+    return runCatching {
+        val raw = src.asAndroidBitmap()
+        val base =
+            if (raw.config?.name == "HARDWARE") raw.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else raw
+        val factor = (radiusPx / 2f).coerceIn(1f, 48f)
+        val w = (base.width / factor).toInt().coerceAtLeast(1)
+        val h = (base.height / factor).toInt().coerceAtLeast(1)
+        val small = android.graphics.Bitmap.createScaledBitmap(base, w, h, true)
+        android.graphics.Bitmap.createScaledBitmap(small, base.width, base.height, true).asImageBitmap()
+    }.getOrDefault(src)
 }
