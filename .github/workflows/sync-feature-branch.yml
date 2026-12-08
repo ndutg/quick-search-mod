@@ -134,20 +134,35 @@ jobs:
           print("Re-applied Patch 3" if changed else "Patch 3 survived the merge")
           PYEOF
 
-      - name: Patch 4 - Unlock wallpaper in overlay mode
+      - name: Patches 4 and 8 - Unlock wallpaper in overlay mode, keep Home's text colour
         run: |
           python3 << 'PYEOF'
           overlay = "app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt"
           s = open(overlay).read()
-          old = "copy(backgroundSource = BackgroundSource.THEME, showWallpaperBackground = false, homeTextColorOverride = null)"
-          if "mod: keep the chosen wallpaper in overlay mode" in s:
-              print("Patch 4 (overlay lock) survived the merge")
-          elif old in s:
-              s = s.replace(old, "copy(homeTextColorOverride = null) // mod: keep the chosen wallpaper in overlay mode")
+
+          upstream = "copy(backgroundSource = BackgroundSource.THEME, showWallpaperBackground = false, homeTextColorOverride = null)"
+          patch4_only = "copy(homeTextColorOverride = null) // mod: keep the chosen wallpaper in overlay mode"
+          final = (
+              "(if (backgroundSource == BackgroundSource.THEME) copy(homeTextColorOverride = null) else this)"
+              " // mod: keep the chosen wallpaper in overlay mode, with Home's text colour (Patch 8)"
+          )
+
+          if "(Patch 8)" in s:
+              print("Patches 4 and 8 survived the merge")
+          elif s.count(patch4_only) == 1:
+              s = s.replace(patch4_only, final)
               open(overlay, "w").write(s)
-              print("Re-applied Patch 4 (overlay lock)")
+              print("Upgraded Patch 4 to include Patch 8")
+          elif s.count(upstream) == 1:
+              i = s.index(upstream)
+              if i > 0 and s[i - 1] == ".":
+                  print("WARNING: upstream changed how this line is written - send me OverlaySplitLayout.kt")
+              else:
+                  s = s.replace(upstream, final)
+                  open(overlay, "w").write(s)
+                  print("Re-applied Patches 4 and 8")
           else:
-              print("WARNING: Patch 4 overlay anchor not found - send me OverlaySplitLayout.kt")
+              print("WARNING: Patch 4/8 anchor not found - send me OverlaySplitLayout.kt")
 
           card = "app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt"
           s = open(card).read()
@@ -532,6 +547,7 @@ jobs:
           check "Patch 5  overlay blur curve"         'grep -q "mod: gentle blur curve (Patch 5)" $J/overlay/OverlayRoot.kt'
           check "Patch 6  frosted widgets"            'grep -q "mod: frosted widgets in overlay (Patch 6)" $J/overlay/OverlayRoot.kt'
           check "Patch 7  Home card colours"          'grep -rq "ModOverlayWallpaper.bitmap != null) null else" app/src/main/java'
+          check "Patch 8  Home text colour"           'grep -q "(Patch 8)" $J/search/searchScreen/OverlaySplitLayout.kt'
           check "Old Patch 4b removed"                '! grep -q "mod: draw the chosen wallpaper behind the overlay" $J/overlay/OverlayRoot.kt'
 
       - name: Push
