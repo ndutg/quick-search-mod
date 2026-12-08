@@ -1,0 +1,45 @@
+name: Dump Overlay Card Style
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+
+      - name: Collect
+        run: |
+          mkdir -p dump
+          J=app/src/main/java/com/tk/quicksearch
+          {
+            echo "##### OverlayRoot.kt after Patch 6 #####"
+            N=$(grep -n "frosted widgets in overlay (Patch 6)" $J/overlay/OverlayRoot.kt | cut -d: -f1)
+            sed -n "${N},$((N+140))p" $J/overlay/OverlayRoot.kt
+
+            echo "##### Card style definition #####"
+            F=$(grep -rl "val LocalResultCardStyle" app/src/main/java)
+            echo "File: $F"; cat "$F"
+
+            echo "##### Where card style and overlay tones are provided #####"
+            grep -rn "LocalResultCardStyle provides\|LocalOverlaySurfaceTones provides\|LocalOverlayCards provides" app/src/main/java --include="*.kt"
+
+            echo "##### Overlay surface tones #####"
+            F=$(grep -rl "fun rememberOverlaySurfaceTones" app/src/main/java)
+            echo "File: $F"; cat "$F"
+
+            echo "##### Widget card colours #####"
+            grep -rn -B 2 -A 8 "frostedCardBackground(AppShapes.widgetPanelCard)" $J/widgetsPanel/ --include="*.kt"
+
+            echo "##### Code that changes look when LocalOverlayCards is on #####"
+            grep -rn "LocalOverlayCards.current" app/src/main/java --include="*.kt"
+          } > dump/overlay-card-style.txt
+          wc -l dump/overlay-card-style.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: overlay-card-style
+          path: dump/overlay-card-style.txt
