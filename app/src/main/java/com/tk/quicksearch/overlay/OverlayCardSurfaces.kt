@@ -1,5 +1,6 @@
 package com.tk.quicksearch.overlay
 
+import com.tk.quicksearch.shared.ui.theme.AppColors
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -77,6 +78,7 @@ fun Modifier.overlayCard(
     val showHighlight = isDark && tones.showTopEdgeHighlight
     // mod: wallpaper inside overlay cards (Patch 4d)
     val modBitmap = ModOverlayWallpaper.bitmap
+    val modTintAlpha = ModOverlayWallpaper.tintAlpha
     val modView = LocalView.current
     val modPos = remember { mutableStateOf(Offset.Zero) }
     return this
@@ -89,8 +91,12 @@ fun Modifier.overlayCard(
                     clipPath(outline) {
                         modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)
                     }
+                    // mod: Home's scrim and tint (Patch 4i)
+                    drawPath(outline, Color.Black.copy(alpha = 0.3f))
+                    drawPath(outline, AppColors.WallpaperOverlayTint.copy(alpha = modTintAlpha))
+                } else {
+                    drawPath(outline, fill)
                 }
-                drawPath(outline, fill)
                 if (showHighlight) clipPath(outline) { drawCardHighlight(outline) }
             }
         }
@@ -159,6 +165,7 @@ internal fun Modifier.overlayCardFinish(shape: Shape): Modifier {
 // mod: shared wallpaper for overlay cards (Patch 4d)
 object ModOverlayWallpaper {
     var bitmap by mutableStateOf<ImageBitmap?>(null)
+    var tintAlpha by mutableStateOf(0f)
 }
 
 private fun DrawScope.modDrawWallpaper(bmp: ImageBitmap, pos: Offset, winW: Int, winH: Int) {

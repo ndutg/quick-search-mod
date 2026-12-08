@@ -359,7 +359,10 @@ fun OverlayRoot(
                                     withContext(Dispatchers.Default) { modBlurBitmap(bmp, modBlurPx) }
                                 }
                             }.value
-                        SideEffect { ModOverlayWallpaper.bitmap = modBlurred }
+                        SideEffect {
+                            ModOverlayWallpaper.bitmap = modBlurred
+                            ModOverlayWallpaper.tintAlpha = uiState.wallpaperBackgroundAlpha.coerceIn(0f, 1f)
+                        }
                         DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }
                         // mod: frosted widgets in overlay (Patch 6)
                         PublishFrostedWallpaper(
