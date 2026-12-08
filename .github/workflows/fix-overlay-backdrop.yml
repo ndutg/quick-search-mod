@@ -1,0 +1,96 @@
+name: Fix Overlay Backdrop
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout restore-wallpaper-feature
+        uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+      - name: Write patch script
+        run: |
+          cat > /tmp/patch4b.py << 'PYEOF'
+          import re
+          import sys
+
+          path = "app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt"
+          s = open(path).read()
+          marker = "mod: draw the chosen wallpaper behind the overlay"
+
+          if marker in s:
+              print("OK: Patch 4b already applied")
+              sys.exit(0)
+
+          anchor = "                        // Pinned & At a Glance mode wraps its content"
+          count = s.count(anchor)
+          if count != 1:
+              print("ERROR: anchor found " + str(count) + " times - not patching")
+              sys.exit(1)
+
+          block = (
+              "                        // mod: draw the chosen wallpaper behind the overlay\n"
+              "                        if (uiState.backgroundSource != BackgroundSource.THEME) {\n"
+              "                            val modOverlayWallpaper =\n"
+              "                                rememberSharedPageWallpaper(\n"
+              "                                    state = uiState,\n"
+              "                                    viewModel = viewModel,\n"
+              "                                    coveredBySettings = false,\n"
+              "                                )\n"
+              "                            SearchPageBackdrop(\n"
+              "                                state = uiState,\n"
+              "                                imageBitmap = modOverlayWallpaper.imageBitmap,\n"
+              "                                useImageBackground = modOverlayWallpaper.imageBitmap != null,\n"
+              "                                useSystemWallpaperBackdrop = false,\n"
+              "                                useMonoThemeFallback = false,\n"
+              "                                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = overlayEntryProgress },\n"
+              "                            )\n"
+              "                        }\n"
+              "\n"
+          )
+          s = s.replace(anchor, block + anchor)
+
+          imports = [
+              "import com.tk.quicksearch.search.core.BackgroundSource",
+              "import com.tk.quicksearch.search.searchScreen.SearchPageBackdrop",
+              "import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper",
+          ]
+          for imp in imports:
+              if not re.search("^" + re.escape(imp) + "$", s, re.M):
+                  s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+                  print("Added: " + imp)
+
+          open(path, "w").write(s)
+          print("OK: Patch 4b applied")
+          PYEOF
+
+      - name: Run patch
+        run: python3 /tmp/patch4b.py
+
+      - name: Show result
+        run: |
+          grep -n -A 17 "mod: draw the chosen wallpaper behind the overlay" app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "mod: draw chosen wallpaper behind the overlay (Patch 4b)"
+            git push origin restore-wallpaper-feature
+          fi
