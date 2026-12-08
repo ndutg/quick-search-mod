@@ -1,0 +1,32 @@
+name: Diagnose Overlay Panel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+
+      - name: OverlaySplitLayout - background and surface code
+        run: |
+          F=app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt
+          grep -n -i "background\|surface\|color\|alpha\|Card(\|Box(\|clip\|shape\|SearchScreenBackground\|forOverlayBackground" "$F" | head -80
+
+      - name: Where the overlay draws SearchScreenBackground
+        run: |
+          grep -rn "SearchScreenBackground(" app/src/main/java --include="*.kt"
+          echo ""
+          grep -rn -B 3 -A 12 "SearchScreenBackground(" app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt app/src/main/java/com/tk/quicksearch/overlay/ --include="*.kt" 2>/dev/null | head -80
+
+      - name: Overlay theme intensity and panel colour
+        run: |
+          grep -rn -i "OverlayThemeIntensity\|overlayThemeIntensity\|OVERLAY_THEME_INTENSITY\|overlayPanel\|OverlayPanel\|overlaySurface" app/src/main/java --include="*.kt" | head -40
+
+      - name: Recent overlay commits
+        run: |
+          git fetch origin main --depth=200 2>/dev/null || true
+          git log origin/main --oneline -15 -- app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt app/src/main/java/com/tk/quicksearch/overlay/
