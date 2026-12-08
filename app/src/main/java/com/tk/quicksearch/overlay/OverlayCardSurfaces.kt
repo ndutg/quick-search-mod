@@ -79,6 +79,7 @@ fun Modifier.overlayCard(
     // mod: wallpaper inside overlay cards (Patch 4d)
     val modBitmap = ModOverlayWallpaper.bitmap
     val modTintAlpha = ModOverlayWallpaper.tintAlpha
+    val modTintColor = AppColors.WallpaperOverlayTint
     val modView = LocalView.current
     val modPos = remember { mutableStateOf(Offset.Zero) }
     return this
@@ -93,7 +94,7 @@ fun Modifier.overlayCard(
                     }
                     // mod: Home's scrim and tint (Patch 4i)
                     drawPath(outline, Color.Black.copy(alpha = 0.3f))
-                    drawPath(outline, AppColors.WallpaperOverlayTint.copy(alpha = modTintAlpha))
+                    drawPath(outline, modTintColor.copy(alpha = modTintAlpha))
                 } else {
                     drawPath(outline, fill)
                 }
