@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
@@ -36,6 +37,7 @@ import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.appSettings.AppSettingResult
 import com.tk.quicksearch.search.deviceSettings.DeviceSetting
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
+import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchRoute
@@ -62,6 +64,7 @@ fun SearchScreen(
     onAppInfoClick: (AppInfo) -> Unit,
     onUninstallClick: (AppInfo) -> Unit,
     onHideApp: (AppInfo) -> Unit,
+    onHideAppFromAllApps: (AppInfo) -> Unit,
     onPinApp: (AppInfo) -> Unit,
     onUnpinApp: (AppInfo) -> Unit,
     onReorderPinnedApps: (List<AppInfo>) -> Unit,
@@ -198,8 +201,7 @@ fun SearchScreen(
     onOpenToolsSettings: () -> Unit = {},
     onOpenCustomToolSettings: (String) -> Unit = {},
     onConsumeContactActionRequest: () -> Unit = {},
-    onDeleteRecentItem: (RecentSearchEntry) -> Unit = {},
-    onClearRecentItems: () -> Unit = {},
+    searchHistoryActions: SearchHistoryActions = SearchHistoryActions(),
     onCurrencyConversionClick: () -> Unit = {},
     onDictionarySearchClick: () -> Unit = {},
     onWeatherSearchClick: () -> Unit = {},
@@ -442,8 +444,7 @@ fun SearchScreen(
             onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
             onOpenAiSearchConfigure = onOpenAiSearchConfigure,
             onAiFollowUpSubmit = onAiFollowUpSubmit,
-            onDeleteRecentItem = onDeleteRecentItem,
-            onClearRecentItems = onClearRecentItems,
+            searchHistoryActions = searchHistoryActions,
             onGeminiModelInfoClick = {
                 val cardsState = stateResult.effectiveStateForCards
                 val customToolId = cardsState.detectedCustomToolId
@@ -508,8 +509,12 @@ fun SearchScreen(
     } // CompositionLocalProvider(LocalImageBackgroundIsDark)
 
     // Dialogs (outside SearchScreenContent, so they need the AMOLED flag themselves)
-    CompositionLocalProvider(LocalAmoledThemeActive provides rememberSearchSurfaceColors(state).amoledSurfacesActive) {
-        GestureAllAppsDrawer(params = stateResult.sectionParams.appsParams)
+    val dialogSurfaceColors = rememberSearchSurfaceColors(state)
+    CompositionLocalProvider(
+        LocalAmoledThemeActive provides dialogSurfaceColors.amoledSurfacesActive,
+        LocalAmoledPopupsActive provides dialogSurfaceColors.amoledPopupsActive,
+    ) {
+        GestureAllAppsDrawer(params = stateResult.sectionParams.appsParams, onHideApp = onHideAppFromAllApps)
         SearchScreenDialogLogic(
             state = state,
             nicknameDialogState = stateResult.nicknameDialogState,

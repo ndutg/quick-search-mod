@@ -51,7 +51,7 @@
     <item>Искать в файлах</item>
     <item>События календаря</item>
     <item>Искать в приложениях</item>
-    <item>Искать в ярлыках приложений</item>
+    <item>@string/section_app_shortcuts</item>
     <item>Искать в настройках</item>
     <!-- These examples should not be translated -->
     <item>5 USD to INR</item>
@@ -261,6 +261,7 @@
 <string name="permission_settings_dialog_title">Требуется разрешение «%1$s»</string>
 <string name="toast_excluded_from_results">Элемент «%1$s» скрыт из результатов</string>
 <string name="toast_excluded_from_suggestions">Элемент «%1$s» скрыт из подсказок</string>
+<string name="toast_excluded_from_all_apps">Элемент «%1$s» скрыт из всех приложений</string>
 
 <!-- ============================================================================
      Accessibility
@@ -923,6 +924,7 @@
 <string name="settings_tools_info_examples_header">Вот несколько примеров того, что можно ввести в поисковой строке</string>
 <string name="settings_tools_title">Инструменты</string>
 <string name="settings_at_a_glance_title">Кратко</string>
+<string name="home_section_title_with_count">%1$s (%2$d)</string>
 <string name="custom_info_title">Своя информация</string>
 <string name="custom_info_edit_title">Изменить данные</string>
 <string name="custom_info_prompt">Запрос</string>
@@ -1326,6 +1328,9 @@
 <string name="widget_decrease_height">Уменьшить высоту</string>
 <string name="widgets_panel_lock_layout">Заблокировать расположение</string>
 <string name="widgets_panel_unlock_layout">Разблокировать расположение</string>
+<string name="widgets_panel_reorder_pages">Изменить порядок страниц</string>
+<string name="widgets_panel_reorder_pages_info">Перетащите, чтобы изменить порядок. Верхняя страница показывается первой.</string>
+<string name="widgets_panel_page_number">Страница %1$d</string>
 <string name="widgets_panel_page_zone_previous">Предыдущая страница</string>
 <string name="widgets_panel_page_zone_next">Следующая страница</string>
 <string name="widgets_panel_page_zone_new">Новая страница</string>
@@ -1335,6 +1340,7 @@
 <string name="widgets_picker_widget_count">%1$d виджетов</string>
 <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
 <string name="widget_add_to_stack">Добавить в стопку</string>
+<string name="widget_stack_widgets">Сложить виджеты в стопку</string>
 <string name="widget_stack_picker_empty">Нет виджетов такого размера.</string>
 <string name="widget_stack_picker_subtitle">Виджеты, которые поместятся в эту стопку</string>
 <string name="widget_reorder_stack">Изменить порядок стопки</string>
@@ -1418,6 +1424,7 @@
 <string name="excluded_item_type_app_results">Приложение (в результатах)</string>
 <string name="excluded_item_type_app_shortcut">Ярлык приложения</string>
 <string name="excluded_item_type_app_suggestions">Приложение (в подсказках)</string>
+<string name="excluded_item_type_app_all_apps">Приложение (во всех приложениях)</string>
 <string name="excluded_item_type_setting">Настройка</string>
 <string name="excluded_item_type_search_result">Результат поиска</string>
 <string name="permission_required_title">Требуется разрешение</string>
@@ -1551,13 +1558,14 @@
     <string name="home_flashlight_on">Фонарик включен</string>
     <string name="home_wifi_sign_in">Войдите в сеть Wi-Fi</string>
     <string name="home_turn_off">Выключить</string>
-    <string name="settings_tavily_title">Tavily для веб-поиска</string>
-    <string name="settings_tavily_desc">Добавьте API-ключ Tavily, чтобы добавить веб-поиск моделям, которые его не поддерживают.</string>
     <string name="settings_tavily_mode_always">Всегда</string>
     <string name="settings_tavily_mode_when_unsupported">Как запасной</string>
     <string name="settings_tavily_mode_always_desc">Используется для веб-поиска со всеми моделями.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Используется, только если выбранная модель не умеет искать в интернете.</string>
-    <string name="tavily_search_failed_toast">Веб-поиск Tavily не удался. Ответ без результатов из интернета.</string>
+    <string name="settings_web_search_providers_desc">Настройте поискового провайдера, чтобы дать моделям ИИ доступ к интернету</string>
+    <string name="settings_web_search_provider_in_use">Использовать для веб-поиска</string>
+    <string name="settings_web_search_mode_title">Когда искать</string>
+    <string name="web_search_failed_toast">Не удалось выполнить веб-поиск. Ответ без результатов из интернета.</string>
     <string name="search_hint_reminders">Поиск напоминаний…</string>
     <string name="search_hint_bookmarks">Поиск закладок…</string>
     <string name="search_section_reminders_toggle_desc">Включить или выключить поиск напоминаний</string>

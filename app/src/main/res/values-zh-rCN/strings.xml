@@ -51,7 +51,7 @@
         <item >搜索文件</item>
         <item >日历日程</item>
         <item >搜索应用</item>
-        <item >搜索应用快捷方式</item>
+        <item >@string/section_app_shortcuts</item>
         <item >搜索设置</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>
@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">需要 %1$s 权限</string>
     <string name="toast_excluded_from_results">%1$s 已从结果中隐藏</string>
     <string name="toast_excluded_from_suggestions">%1$s 已从建议中隐藏</string>
+    <string name="toast_excluded_from_all_apps">%1$s 已从所有应用中隐藏</string>
 
     <!-- ============================================================================
          Accessibility
@@ -887,6 +888,7 @@
     <string name="settings_tools_info_examples_header">以下是您可以在搜索栏中尝试输入的一些示例</string>
     <string name="settings_tools_title">实用工具</string>
     <string name="settings_at_a_glance_title">一览</string>
+    <string name="home_section_title_with_count">%1$s（%2$d）</string>
     <string name="custom_info_title">自定义信息</string>
     <string name="custom_info_edit_title">编辑详情</string>
     <string name="custom_info_prompt">提示词</string>
@@ -1281,6 +1283,9 @@
     <string name="widget_decrease_height">减小高度</string>
     <string name="widgets_panel_lock_layout">锁定布局</string>
     <string name="widgets_panel_unlock_layout">解锁布局</string>
+    <string name="widgets_panel_reorder_pages">重新排列页面</string>
+    <string name="widgets_panel_reorder_pages_info">拖动以重新排列。最上面的页面会最先显示。</string>
+    <string name="widgets_panel_page_number">第 %1$d 页</string>
     <string name="widgets_panel_page_zone_previous">上一页</string>
     <string name="widgets_panel_page_zone_next">下一页</string>
     <string name="widgets_panel_page_zone_new">新页面</string>
@@ -1290,6 +1295,7 @@
     <string name="widgets_picker_widget_count">%1$d 个小部件</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">添加到堆叠</string>
+    <string name="widget_stack_widgets">堆叠小组件</string>
     <string name="widget_stack_picker_empty">没有适合此尺寸的小组件。</string>
     <string name="widget_stack_picker_subtitle">可放入此堆叠的小组件</string>
     <string name="widget_reorder_stack">重新排列堆叠</string>
@@ -1373,6 +1379,7 @@
     <string name="excluded_item_type_app_results">应用 (搜索结果)</string>
     <string name="excluded_item_type_app_shortcut">应用快捷方式</string>
     <string name="excluded_item_type_app_suggestions">应用 (桌面建议)</string>
+    <string name="excluded_item_type_app_all_apps">应用 (所有应用)</string>
     <string name="excluded_item_type_setting">设置项</string>
     <string name="excluded_item_type_search_result">搜索结果</string>
     <string name="permission_required_title">需要相关权限</string>
@@ -1491,13 +1498,14 @@
     <string name="home_flashlight_on">手电筒已开启</string>
     <string name="home_wifi_sign_in">登录 WLAN 网络</string>
     <string name="home_turn_off">关闭</string>
-    <string name="settings_tavily_title">用于网页搜索的 Tavily</string>
-    <string name="settings_tavily_desc">添加 Tavily API 密钥，为不支持网页搜索的模型添加网页搜索功能。</string>
     <string name="settings_tavily_mode_always">始终</string>
     <string name="settings_tavily_mode_when_unsupported">作为备用</string>
     <string name="settings_tavily_mode_always_desc">所有模型都使用它进行网页搜索。</string>
     <string name="settings_tavily_mode_when_unsupported_desc">仅在所选模型无法进行网页搜索时使用。</string>
-    <string name="tavily_search_failed_toast">Tavily 网页搜索失败，将在没有网页结果的情况下回答。</string>
+    <string name="settings_web_search_providers_desc">设置搜索服务商，让 AI 模型能够访问互联网</string>
+    <string name="settings_web_search_provider_in_use">用于网页搜索</string>
+    <string name="settings_web_search_mode_title">何时搜索</string>
+    <string name="web_search_failed_toast">网页搜索失败。将在没有网页结果的情况下回答。</string>
     <string name="search_hint_reminders">搜索提醒…</string>
     <string name="search_hint_bookmarks">搜索书签…</string>
     <string name="search_section_reminders_toggle_desc">开启或关闭提醒搜索</string>

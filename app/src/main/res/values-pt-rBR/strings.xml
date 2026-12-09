@@ -51,7 +51,7 @@
         <item >Pesquisar arquivos</item>
         <item >Eventos do calendário</item>
         <item >Pesquisar apps</item>
-        <item >Pesquisar atalhos de apps</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Pesquisar configurações</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>
@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">Permissão de %1$s necessária</string>
     <string name="toast_excluded_from_results">%1$s ocultado dos resultados</string>
     <string name="toast_excluded_from_suggestions">%1$s ocultado das sugestões</string>
+    <string name="toast_excluded_from_all_apps">%1$s ocultado de Todos os apps</string>
 
     <!-- ============================================================================
          Accessibility
@@ -899,6 +900,7 @@
     <string name="settings_tools_info_examples_header">Aqui estão alguns exemplos de coisas que você pode perguntar na barra de pesquisa</string>
     <string name="settings_tools_title">Ferramentas</string>
     <string name="settings_at_a_glance_title">Visão rápida</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Informações personalizadas</string>
     <string name="custom_info_edit_title">Editar detalhes</string>
     <string name="custom_info_prompt">Prompt</string>
@@ -1296,6 +1298,9 @@
     <string name="widget_decrease_height">Diminuir a altura</string>
     <string name="widgets_panel_lock_layout">Bloquear layout</string>
     <string name="widgets_panel_unlock_layout">Desbloquear layout</string>
+    <string name="widgets_panel_reorder_pages">Reordenar páginas</string>
+    <string name="widgets_panel_reorder_pages_info">Arraste para reordenar. A página do topo é mostrada primeiro.</string>
+    <string name="widgets_panel_page_number">Página %1$d</string>
     <string name="widgets_panel_page_zone_previous">Página anterior</string>
     <string name="widgets_panel_page_zone_next">Próxima página</string>
     <string name="widgets_panel_page_zone_new">Nova página</string>
@@ -1305,6 +1310,7 @@
     <string name="widgets_picker_widget_count">%1$d widgets</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">Adicionar à pilha</string>
+    <string name="widget_stack_widgets">Empilhar widgets</string>
     <string name="widget_stack_picker_empty">Nenhum widget cabe neste tamanho.</string>
     <string name="widget_stack_picker_subtitle">Widgets que cabem nesta pilha</string>
     <string name="widget_reorder_stack">Reordenar pilha</string>
@@ -1388,6 +1394,7 @@
     <string name="excluded_item_type_app_results">App (Resultados)</string>
     <string name="excluded_item_type_app_shortcut">Atalho de app</string>
     <string name="excluded_item_type_app_suggestions">App (Sugestões)</string>
+    <string name="excluded_item_type_app_all_apps">App (Todos os apps)</string>
     <string name="excluded_item_type_setting">Configuração</string>
     <string name="excluded_item_type_search_result">Resultado da pesquisa</string>
     <string name="permission_required_title">Permissão necessária</string>
@@ -1506,13 +1513,14 @@
     <string name="home_flashlight_on">A lanterna está acesa</string>
     <string name="home_wifi_sign_in">Faça login na rede Wi-Fi</string>
     <string name="home_turn_off">Desativar</string>
-    <string name="settings_tavily_title">Tavily para pesquisa na web</string>
-    <string name="settings_tavily_desc">Adicione uma chave de API do Tavily para dar pesquisa na web aos modelos que não oferecem suporte.</string>
     <string name="settings_tavily_mode_always">Sempre</string>
     <string name="settings_tavily_mode_when_unsupported">Como alternativa</string>
     <string name="settings_tavily_mode_always_desc">Usado para pesquisa na web com todos os modelos.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Usado apenas quando o modelo selecionado não consegue pesquisar na web.</string>
-    <string name="tavily_search_failed_toast">A pesquisa na web do Tavily falhou. Respondendo sem resultados da web.</string>
+    <string name="settings_web_search_providers_desc">Configure um provedor de pesquisa para dar aos modelos de IA acesso à internet</string>
+    <string name="settings_web_search_provider_in_use">Usar para pesquisa na web</string>
+    <string name="settings_web_search_mode_title">Quando pesquisar</string>
+    <string name="web_search_failed_toast">A pesquisa na web falhou. Respondendo sem resultados da web.</string>
     <string name="search_hint_reminders">Pesquisar lembretes…</string>
     <string name="search_hint_bookmarks">Buscar favoritos…</string>
     <string name="search_section_reminders_toggle_desc">Ativar ou desativar a pesquisa de lembretes</string>

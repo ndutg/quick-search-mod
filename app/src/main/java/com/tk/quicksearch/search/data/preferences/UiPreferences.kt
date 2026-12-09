@@ -412,6 +412,8 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_RESULT_CARD_CORNER_RADIUS_DP = "result_card_corner_radius_dp"
         const val KEY_RESULT_CARD_TRANSPARENCY = "result_card_transparency"
         const val KEY_RESULT_CARD_BLUR_ENABLED = "result_card_blur_enabled"
+        const val KEY_RESULT_CARD_BORDER_WIDTH_DP = "result_card_border_width_dp"
+        const val KEY_RESULT_CARD_BORDER_COLOR_ARGB = "result_card_border_color_argb"
         const val KEY_BACKGROUND_SOURCE = "background_source"
         const val KEY_CUSTOM_IMAGE_URI = "custom_image_uri"
         const val KEY_SELECTED_ICON_PACK = "selected_icon_pack"
@@ -496,6 +498,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_DISABLED_SEARCH_ENGINES_EXPANDED = "disabled_search_engines_expanded"
         const val KEY_HOME_PINNED_SECTION_EXPANDED_PREFIX = "home_pinned_section_expanded_"
         const val KEY_UNIFIED_PINNED_ITEMS_EXPANDED = "unified_pinned_items_expanded"
+        const val KEY_AT_A_GLANCE_EXPANDED = "at_a_glance_expanded"
         const val KEY_INSTANT_STARTUP_SURFACE_ENABLED = "instant_startup_surface_v1"
         const val KEY_HAS_SEEN_SEARCH_BAR_WELCOME = "has_seen_search_bar_welcome"
         const val KEY_FORCE_SEARCH_BAR_WELCOME_ON_NEXT_OPEN =

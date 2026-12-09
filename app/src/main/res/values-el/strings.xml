@@ -51,7 +51,7 @@
         <item >Αναζήτηση αρχείων</item>
         <item >Συμβάντα ημερολογίου</item>
         <item >Αναζήτηση εφαρμογών</item>
-        <item >Αναζήτηση συντομεύσεων εφαρμογών</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Αναζήτηση ρυθμίσεων</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>
@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">Απαιτείται άδεια %1$s</string>
     <string name="toast_excluded_from_results">Το %1$s αποκρύφτηκε από τα αποτελέσματα</string>
     <string name="toast_excluded_from_suggestions">Το %1$s αποκρύφτηκε από τις προτάσεις</string>
+    <string name="toast_excluded_from_all_apps">Το %1$s αποκρύφτηκε από την ενότητα «Όλες οι εφαρμογές»</string>
 
     <!-- ============================================================================
          Accessibility
@@ -899,6 +900,7 @@
     <string name="settings_tools_info_examples_header">Ακολουθούν μερικά παραδείγματα για το τι μπορείτε να ζητήσετε στη γραμμή αναζήτησης</string>
     <string name="settings_tools_title">Εργαλεία</string>
     <string name="settings_at_a_glance_title">Με μια ματιά</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Προσαρμοσμένες πληροφορίες</string>
     <string name="custom_info_edit_title">Επεξεργασία λεπτομερειών</string>
     <string name="custom_info_prompt">Προτροπή</string>
@@ -1296,6 +1298,9 @@
     <string name="widget_decrease_height">Μείωση ύψους</string>
     <string name="widgets_panel_lock_layout">Κλείδωμα διάταξης</string>
     <string name="widgets_panel_unlock_layout">Ξεκλείδωμα διάταξης</string>
+    <string name="widgets_panel_reorder_pages">Αναδιάταξη σελίδων</string>
+    <string name="widgets_panel_reorder_pages_info">Σύρετε για αναδιάταξη. Η επάνω σελίδα εμφανίζεται πρώτη.</string>
+    <string name="widgets_panel_page_number">Σελίδα %1$d</string>
     <string name="widgets_panel_page_zone_previous">Προηγούμενη σελίδα</string>
     <string name="widgets_panel_page_zone_next">Επόμενη σελίδα</string>
     <string name="widgets_panel_page_zone_new">Νέα σελίδα</string>
@@ -1305,6 +1310,7 @@
     <string name="widgets_picker_widget_count">%1$d widgets</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">Προσθήκη στη στοίβα</string>
+    <string name="widget_stack_widgets">Στοίβαξη widget</string>
     <string name="widget_stack_picker_empty">Κανένα widget δεν χωράει σε αυτό το μέγεθος.</string>
     <string name="widget_stack_picker_subtitle">Widget που χωράνε σε αυτή τη στοίβα</string>
     <string name="widget_reorder_stack">Αναδιάταξη στοίβας</string>
@@ -1388,6 +1394,7 @@
     <string name="excluded_item_type_app_results">Εφαρμογή (Αποτελέσματα)</string>
     <string name="excluded_item_type_app_shortcut">Συντόμευση εφαρμογής</string>
     <string name="excluded_item_type_app_suggestions">Εφαρμογή (Προτάσεις)</string>
+    <string name="excluded_item_type_app_all_apps">Εφαρμογή (Όλες οι εφαρμογές)</string>
     <string name="excluded_item_type_setting">Ρύθμιση</string>
     <string name="excluded_item_type_search_result">Αποτέλεσμα αναζήτησης</string>
     <string name="permission_required_title">Απαιτείται άδεια</string>
@@ -1506,13 +1513,14 @@
     <string name="home_flashlight_on">Ο φακός είναι αναμμένος</string>
     <string name="home_wifi_sign_in">Συνδεθείτε στο δίκτυο Wi-Fi</string>
     <string name="home_turn_off">Απενεργοποίηση</string>
-    <string name="settings_tavily_title">Tavily για αναζήτηση ιστού</string>
-    <string name="settings_tavily_desc">Προσθέστε κλειδί API του Tavily για υποστήριξη αναζήτησης ιστού σε μοντέλα που δεν την υποστηρίζουν.</string>
     <string name="settings_tavily_mode_always">Πάντα</string>
     <string name="settings_tavily_mode_when_unsupported">Ως εφεδρεία</string>
     <string name="settings_tavily_mode_always_desc">Χρησιμοποιείται για αναζήτηση ιστού με κάθε μοντέλο.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Χρησιμοποιείται μόνο όταν το επιλεγμένο μοντέλο δεν μπορεί να κάνει αναζήτηση ιστού.</string>
-    <string name="tavily_search_failed_toast">Η αναζήτηση ιστού Tavily απέτυχε. Απάντηση χωρίς αποτελέσματα ιστού.</string>
+    <string name="settings_web_search_providers_desc">Ρυθμίστε πάροχο αναζήτησης για τα μοντέλα AI ώστε να έχουν πρόσβαση στο διαδίκτυο</string>
+    <string name="settings_web_search_provider_in_use">Χρήση για αναζήτηση στον ιστό</string>
+    <string name="settings_web_search_mode_title">Πότε γίνεται αναζήτηση</string>
+    <string name="web_search_failed_toast">Η αναζήτηση στον ιστό απέτυχε. Απάντηση χωρίς αποτελέσματα ιστού.</string>
     <string name="search_hint_reminders">Αναζήτηση υπενθυμίσεων…</string>
     <string name="search_hint_bookmarks">Αναζήτηση σελιδοδεικτών…</string>
     <string name="search_section_reminders_toggle_desc">Ενεργοποίηση ή απενεργοποίηση αναζήτησης υπενθυμίσεων</string>

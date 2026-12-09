@@ -403,6 +403,7 @@ abstract class BasePreferences(
         // App preferences keys
         const val KEY_HIDDEN_SUGGESTIONS = "hidden_packages_suggestions"
         const val KEY_HIDDEN_RESULTS = "hidden_packages_results"
+        const val KEY_HIDDEN_ALL_APPS = "hidden_packages_all_apps"
         const val KEY_PINNED = "pinned_packages"
         const val KEY_PINNED_APP_ORDER = "pinned_app_order"
         const val KEY_APP_ICON_OVERRIDE_PREFIX = "app_icon_override_"
@@ -521,8 +522,10 @@ abstract class BasePreferences(
         const val KEY_AI_SEARCH_LLM_PROVIDER = "direct_search_llm_provider"
         const val KEY_CUSTOM_LLM_PROVIDERS = "custom_llm_providers"
 
-        // Tavily web search preferences keys
+        // AI web search provider keys. The Tavily names predate Keenable and stay for compatibility.
         const val KEY_TAVILY_API_KEY = "tavily_api_key"
+        const val KEY_KEENABLE_API_KEY = "keenable_api_key"
+        const val KEY_WEB_SEARCH_PROVIDER = "web_search_provider"
         const val KEY_TAVILY_WEB_SEARCH_MODE = "tavily_web_search_mode"
 
         // Usage permission banner preferences keys
@@ -537,6 +540,7 @@ abstract class BasePreferences(
         // Recent queries preferences keys
         const val KEY_RECENT_QUERIES = "recent_queries"
         const val KEY_RECENT_QUERIES_ENABLED = "recent_queries_enabled"
+        const val KEY_SEARCH_HISTORY_SELECTED_TAB = "search_history_selected_tab"
         const val KEY_FUZZY_SEARCH_ENABLED = "fuzzy_search_enabled"
         const val KEY_SECONDARY_RANKING_SIGNAL = "secondary_ranking_signal"
         const val KEY_RECENT_RESULT_OPENS = "recent_result_opens"

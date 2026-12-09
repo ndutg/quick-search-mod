@@ -51,7 +51,7 @@
         <item >फाइलें खोजें</item>
         <item >कैलेंडर इवेंट्स</item>
         <item >ऐप्स खोजें</item>
-        <item >ऐप शॉर्टकट्स खोजें</item>
+        <item >@string/section_app_shortcuts</item>
         <item >सेटिंग्स खोजें</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>
@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">%1$s अनुमति आवश्यक</string>
     <string name="toast_excluded_from_results">%1$s को परिणामों से छिपाया गया</string>
     <string name="toast_excluded_from_suggestions">%1$s को सुझावों से छिपाया गया</string>
+    <string name="toast_excluded_from_all_apps">%1$s को सभी ऐप्स से छिपाया गया</string>
 
     <!-- ============================================================================
          Accessibility
@@ -899,6 +900,7 @@
     <string name="settings_tools_info_examples_header">यहां कुछ उदाहरण हैं जिन्हें आप सर्च बार में पूछ सकते हैं</string>
     <string name="settings_tools_title">टूल्स</string>
     <string name="settings_at_a_glance_title">एक नज़र में</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">कस्टम जानकारी</string>
     <string name="custom_info_edit_title">विवरण संपादित करें</string>
     <string name="custom_info_prompt">प्रॉम्प्ट</string>
@@ -1296,6 +1298,9 @@
     <string name="widget_decrease_height">ऊँचाई घटाएँ</string>
     <string name="widgets_panel_lock_layout">लेआउट लॉक करें</string>
     <string name="widgets_panel_unlock_layout">लेआउट अनलॉक करें</string>
+    <string name="widgets_panel_reorder_pages">पेजों का क्रम बदलें</string>
+    <string name="widgets_panel_reorder_pages_info">क्रम बदलने के लिए खींचें। सबसे ऊपर वाला पेज पहले दिखता है।</string>
+    <string name="widgets_panel_page_number">पेज %1$d</string>
     <string name="widgets_panel_page_zone_previous">पिछला पेज</string>
     <string name="widgets_panel_page_zone_next">अगला पेज</string>
     <string name="widgets_panel_page_zone_new">नया पेज</string>
@@ -1305,6 +1310,7 @@
     <string name="widgets_picker_widget_count">%1$d विजेट्स</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">स्टैक में जोड़ें</string>
+    <string name="widget_stack_widgets">विजेट स्टैक करें</string>
     <string name="widget_stack_picker_empty">इस आकार में कोई विजेट फ़िट नहीं होता।</string>
     <string name="widget_stack_picker_subtitle">इस स्टैक में फ़िट हो सकने वाले विजेट</string>
     <string name="widget_reorder_stack">स्टैक का क्रम बदलें</string>
@@ -1388,6 +1394,7 @@
     <string name="excluded_item_type_app_results">ऐप (परिणाम)</string>
     <string name="excluded_item_type_app_shortcut">ऐप शॉर्टकट</string>
     <string name="excluded_item_type_app_suggestions">ऐप (सुझाव)</string>
+    <string name="excluded_item_type_app_all_apps">ऐप (सभी ऐप्स)</string>
     <string name="excluded_item_type_setting">सेटिंग</string>
     <string name="excluded_item_type_search_result">खोज परिणाम</string>
     <string name="permission_required_title">अनुमति आवश्यक</string>
@@ -1506,13 +1513,14 @@
     <string name="home_flashlight_on">फ़्लैशलाइट चालू है</string>
     <string name="home_wifi_sign_in">Wi-Fi नेटवर्क में साइन इन करें</string>
     <string name="home_turn_off">बंद करें</string>
-    <string name="settings_tavily_title">वेब सर्च के लिए Tavily</string>
-    <string name="settings_tavily_desc">जो मॉडल वेब सर्च सपोर्ट नहीं करते, उनमें वेब सर्च जोड़ने के लिए Tavily API कुंजी जोड़ें।</string>
     <string name="settings_tavily_mode_always">हमेशा</string>
     <string name="settings_tavily_mode_when_unsupported">बैकअप के रूप में</string>
     <string name="settings_tavily_mode_always_desc">हर मॉडल के साथ वेब सर्च के लिए उपयोग होता है।</string>
     <string name="settings_tavily_mode_when_unsupported_desc">केवल तब उपयोग होता है जब चुना गया मॉडल वेब सर्च नहीं कर सकता।</string>
-    <string name="tavily_search_failed_toast">Tavily वेब सर्च विफल रहा। वेब परिणामों के बिना उत्तर दिया जा रहा है।</string>
+    <string name="settings_web_search_providers_desc">AI मॉडल को इंटरनेट तक पहुंच देने के लिए खोज प्रदाता सेट करें</string>
+    <string name="settings_web_search_provider_in_use">वेब खोज के लिए उपयोग करें</string>
+    <string name="settings_web_search_mode_title">कब खोजें</string>
+    <string name="web_search_failed_toast">वेब खोज विफल रही। वेब परिणामों के बिना उत्तर दिया जा रहा है।</string>
     <string name="search_hint_reminders">रिमाइंडर खोजें…</string>
     <string name="search_hint_bookmarks">बुकमार्क खोजें…</string>
     <string name="search_section_reminders_toggle_desc">रिमाइंडर खोज चालू या बंद करें</string>
