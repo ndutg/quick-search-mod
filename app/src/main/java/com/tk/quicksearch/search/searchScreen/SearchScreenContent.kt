@@ -49,6 +49,7 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
+import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.searchScreen.components.cornerRadius
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -121,8 +122,7 @@ internal fun SearchScreenContent(
         onCustomizeSearchEnginesClick: () -> Unit = {},
         onOpenAiSearchConfigure: () -> Unit = {},
         onAiFollowUpSubmit: (String) -> Unit = {},
-        onDeleteRecentItem: (RecentSearchEntry) -> Unit = {},
-        onClearRecentItems: () -> Unit = {},
+        searchHistoryActions: SearchHistoryActions = SearchHistoryActions(),
         onGeminiModelInfoClick: () -> Unit = {},
         onCurrencyConversionClick: () -> Unit = {},
         onDictionarySearchClick: () -> Unit = {},
@@ -224,8 +224,14 @@ internal fun SearchScreenContent(
     val isImeTargetVisible by rememberImeTargetVisible()
     val isImeOpening by rememberImeOpening()
     LaunchedEffect(isImeVisible) {
-        if (isImeVisible) {
-            StartupTrace.mark("QS.Home.KeyboardVisible")
+        if (isImeVisible) StartupTrace.mark("QS.Home.KeyboardVisible")
+    }
+    // Startup holds Home content and heavy phases until the keyboard reaches full height, so that
+    // work doesn't compete with the slide for frames.
+    val isImeSettled by remember { derivedStateOf { isImeVisible && !isImeOpening } }
+    LaunchedEffect(isImeSettled) {
+        if (isImeSettled) {
+            StartupTrace.mark("QS.Home.KeyboardSettled")
             onStartupKeyboardVisible()
         }
     }
@@ -314,7 +320,6 @@ internal fun SearchScreenContent(
                 state.searchBarStyle
             }
     val surfaceColors = rememberSearchSurfaceColors(state)
-    val amoledSurfacesActive = surfaceColors.amoledSurfacesActive
     val searchColorTheme = surfaceColors.searchColorTheme
     val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.row ?: surfaceColors.overlayCardColor
     val overlayDividerTint = surfaceColors.overlayDividerTint
@@ -623,7 +628,8 @@ internal fun SearchScreenContent(
 
     CompositionLocalProvider(
         LocalSearchColorTheme provides searchColorTheme,
-        LocalAmoledThemeActive provides amoledSurfacesActive,
+        LocalAmoledThemeActive provides surfaceColors.amoledSurfacesActive,
+        com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive provides surfaceColors.amoledPopupsActive,
         LocalSearchResultQuery provides state.query.trim(),
         // The split overlay's results stay inside their own card instead of reaching under the bars.
         LocalInsetCardBackdrop provides searchBarGeometry.insetCardBackdrop.takeUnless { isOverlayPresentation && showSearchField },
@@ -659,8 +665,7 @@ internal fun SearchScreenContent(
                 onSearchEngineLongPress = onSearchEngineLongPress,
                 onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
                 onOpenAiSearchConfigure = onOpenAiSearchConfigure,
-                onDeleteRecentItem = onDeleteRecentItem,
-                onClearRecentItems = onClearRecentItems,
+                searchHistoryActions = searchHistoryActions,
                 onGeminiModelInfoClick = onGeminiModelInfoClick,
                 onSearchHistoryExpandedChange = { isSearchHistoryExpanded = it },
                 searchHistoryCollapseRequestKey = searchHistoryCollapseRequestKey,
@@ -772,6 +777,7 @@ internal fun SearchScreenContent(
         OverlaySplitLayout(
             barAtBottom = showBottomSearchBar,
             bottomChromeHasOwnCard = useInsetEngineStrip,
+            compactEnginePill = state.isSearchEngineCompactMode && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded,
             contentMayBeEmpty = state.query.isBlank() && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded,
             searchBar =
                 if (showBottomSearchBar) null else { { Box(Modifier.fillMaxWidth().then(bottomBarSwipeModifier)) { searchFieldContent() } } },

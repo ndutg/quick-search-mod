@@ -51,7 +51,7 @@
         <item >Dateien durchsuchen</item>
         <item >Kalendertermine</item>
         <item >Apps durchsuchen</item>
-        <item >App-Verknüpfungen durchsuchen</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Einstellungen durchsuchen</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>
@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">Berechtigung %1$s erforderlich</string>
     <string name="toast_excluded_from_results">%1$s aus den Ergebnissen ausgeblendet</string>
     <string name="toast_excluded_from_suggestions">%1$s aus den Vorschlägen ausgeblendet</string>
+    <string name="toast_excluded_from_all_apps">%1$s aus „Alle Apps“ ausgeblendet</string>
 
     <!-- ============================================================================
          Accessibility
@@ -899,6 +900,7 @@
     <string name="settings_tools_info_examples_header">Hier sind einige Beispiele, was du in der Suchleiste eingeben kannst</string>
     <string name="settings_tools_title">Tools</string>
     <string name="settings_at_a_glance_title">Auf einen Blick</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Eigene Infos</string>
     <string name="custom_info_edit_title">Details bearbeiten</string>
     <string name="custom_info_prompt">Prompt</string>
@@ -1296,6 +1298,9 @@
     <string name="widget_decrease_height">Höhe verkleinern</string>
     <string name="widgets_panel_lock_layout">Layout sperren</string>
     <string name="widgets_panel_unlock_layout">Layout entsperren</string>
+    <string name="widgets_panel_reorder_pages">Seiten neu anordnen</string>
+    <string name="widgets_panel_reorder_pages_info">Zum Neuanordnen ziehen. Die oberste Seite wird zuerst angezeigt.</string>
+    <string name="widgets_panel_page_number">Seite %1$d</string>
     <string name="widgets_panel_page_zone_previous">Vorherige Seite</string>
     <string name="widgets_panel_page_zone_next">Nächste Seite</string>
     <string name="widgets_panel_page_zone_new">Neue Seite</string>
@@ -1305,6 +1310,7 @@
     <string name="widgets_picker_widget_count">%1$d Widgets</string>
     <string name="widgets_picker_widget_grid_size">%1$d × %2$d</string>
     <string name="widget_add_to_stack">Zum Stapel hinzufügen</string>
+    <string name="widget_stack_widgets">Widgets stapeln</string>
     <string name="widget_stack_picker_empty">Keine Widgets passen in diese Größe.</string>
     <string name="widget_stack_picker_subtitle">Widgets, die in diesen Stapel passen</string>
     <string name="widget_reorder_stack">Stapel neu anordnen</string>
@@ -1388,6 +1394,7 @@
     <string name="excluded_item_type_app_results">App (Ergebnisse)</string>
     <string name="excluded_item_type_app_shortcut">App-Verknüpfung</string>
     <string name="excluded_item_type_app_suggestions">App (Vorschläge)</string>
+    <string name="excluded_item_type_app_all_apps">App (Alle Apps)</string>
     <string name="excluded_item_type_setting">Einstellung</string>
     <string name="excluded_item_type_search_result">Suchergebnis</string>
     <string name="permission_required_title">Berechtigung erforderlich</string>
@@ -1506,13 +1513,14 @@
     <string name="home_flashlight_on">Taschenlampe ist an</string>
     <string name="home_wifi_sign_in">Im WLAN anmelden</string>
     <string name="home_turn_off">Ausschalten</string>
-    <string name="settings_tavily_title">Tavily für die Websuche</string>
-    <string name="settings_tavily_desc">Füge einen Tavily-API-Schlüssel hinzu, um Modellen ohne Websuche eine Websuche zu ermöglichen.</string>
     <string name="settings_tavily_mode_always">Immer</string>
     <string name="settings_tavily_mode_when_unsupported">Als Fallback</string>
     <string name="settings_tavily_mode_always_desc">Wird bei jedem Modell für die Websuche verwendet.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Wird nur verwendet, wenn das gewählte Modell keine Websuche unterstützt.</string>
-    <string name="tavily_search_failed_toast">Tavily-Websuche fehlgeschlagen. Antwort ohne Webergebnisse.</string>
+    <string name="settings_web_search_providers_desc">Richte einen Suchanbieter für KI-Modelle ein, um ihnen Zugriff auf das Internet zu geben</string>
+    <string name="settings_web_search_provider_in_use">Für die Websuche verwenden</string>
+    <string name="settings_web_search_mode_title">Wann suchen</string>
+    <string name="web_search_failed_toast">Websuche fehlgeschlagen. Antwort ohne Webergebnisse.</string>
     <string name="search_hint_reminders">Erinnerungen durchsuchen…</string>
     <string name="search_hint_bookmarks">Lesezeichen durchsuchen…</string>
     <string name="search_section_reminders_toggle_desc">Erinnerungssuche ein- oder ausschalten</string>

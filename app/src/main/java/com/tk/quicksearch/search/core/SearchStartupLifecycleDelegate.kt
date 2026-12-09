@@ -169,6 +169,7 @@ internal class SearchStartupLifecycleDelegate(
     internal val setDirectDialEnabled: (Boolean, Boolean) -> Unit,
     internal val isQueryActive: () -> Boolean,
     internal val rerunCurrentQuery: () -> Unit,
+    internal val rerunCurrentQueryResolvingAliases: () -> Unit,
     internal val startupSnapshotProvider: () -> com.tk.quicksearch.search.startup.StartupSurfaceSnapshot?,
 ) {
     internal var optionalStartupJob: Job? = null
@@ -222,16 +223,9 @@ internal class SearchStartupLifecycleDelegate(
 
     /**
      * A search opened in the In-App Browser drawer leaves this screen running, so [handleOnStop]
-     * never runs. When the drawer closes, keep the query and select it, as returning from another
-     * app does.
+     * never runs. When the drawer closes, apply the same query handling as leaving for another app.
      */
-    fun handleInAppBrowserClosed() {
-        if (!stateAccess.pendingNavigationClear) return
-        stateAccess.pendingNavigationClear = false
-        if (resultsStateProvider().query.isNotEmpty()) {
-            updateConfigState { it.copy(selectRetainedQuery = true) }
-        }
-    }
+    fun handleInAppBrowserClosed() = handleOnStop()
 
     fun handleOnResume() {
         val startupComplete = stateAccess.isStartupComplete
@@ -578,6 +572,9 @@ internal class SearchStartupLifecycleDelegate(
                 state.copy(searchEnginesState = searchEnginesState)
             }
             StartupTrace.mark("QS.Home.SearchEnginesPublished")
+            // Aliases, shortcuts and search targets only exist from here on: a query typed before
+            // this point was searched, and checked for an alias, without them.
+            withContext(Dispatchers.Main) { rerunCurrentQueryResolvingAliases() }
 
             val visibleSearchTargetIconPackages =
                 searchEngineManager

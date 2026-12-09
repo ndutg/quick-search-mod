@@ -46,7 +46,7 @@
         <item>파일 검색</item>
         <item>캘린더 일정</item>
         <item>앱 검색</item>
-        <item>앱 바로가기 검색</item>
+        <item>@string/section_app_shortcuts</item>
         <item>설정 검색</item>
         <item>5 USD to INR</item>
         <item>5 lbs in kgs</item>
@@ -257,6 +257,7 @@
     <string name="permission_settings_dialog_title">%1$s 권한 필요</string>
     <string name="toast_excluded_from_results">%1$s 숨김 (검색 결과)</string>
     <string name="toast_excluded_from_suggestions">%1$s 숨김 (추천)</string>
+    <string name="toast_excluded_from_all_apps">%1$s 숨김 (모든 앱)</string>
 
     <!-- ============================================================================
          Accessibility
@@ -890,6 +891,7 @@
     <string name="settings_tools_info_examples_header">검색창에 입력할 수 있는 예시입니다.</string>
     <string name="settings_tools_title">도구</string>
     <string name="settings_at_a_glance_title">한눈에 보기</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">맞춤 정보</string>
     <string name="custom_info_edit_title">세부정보 편집</string>
     <string name="custom_info_prompt">프롬프트</string>
@@ -1024,13 +1026,14 @@
     <string name="settings_gemini_api_config_desc">AI 검색과 도구에 사용할 AI 제공업체를 설정합니다.</string>
     <string name="settings_gemini_api_desc">AI 제공업체 설정</string>
     <string name="settings_gemini_api_key_paste_hint">눌러서 키 붙여넣기</string>
-    <string name="settings_tavily_title">Tavily 웹 검색</string>
-    <string name="settings_tavily_desc">웹 검색을 지원하지 않는 모델에서 웹 검색을 사용하려면 Tavily API 키를 추가하세요.</string>
     <string name="settings_tavily_mode_always">항상</string>
     <string name="settings_tavily_mode_when_unsupported">지원하지 않을 때</string>
     <string name="settings_tavily_mode_always_desc">모든 모델의 웹 검색에 사용합니다.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">선택한 모델이 웹 검색을 지원하지 않을 때만 사용합니다.</string>
-    <string name="tavily_search_failed_toast">Tavily 웹 검색에 실패했습니다. 웹 검색 결과 없이 답변합니다.</string>
+    <string name="settings_web_search_providers_desc">검색 제공업체를 설정하여 AI 모델이 인터넷에 액세스할 수 있게 합니다</string>
+    <string name="settings_web_search_provider_in_use">웹 검색에 사용</string>
+    <string name="settings_web_search_mode_title">검색 시점</string>
+    <string name="web_search_failed_toast">웹 검색에 실패했습니다. 웹 결과 없이 답변합니다.</string>
     <string name="settings_gemini_api_key_reset">키 재설정</string>
     <string name="settings_gemini_api_key_saving">저장 중…</string>
     <string name="settings_model_picker_search_hint">모델 검색</string>
@@ -1293,6 +1296,9 @@
     <string name="widget_decrease_height">높이 줄이기</string>
     <string name="widgets_panel_lock_layout">레이아웃 잠그기</string>
     <string name="widgets_panel_unlock_layout">레이아웃 잠금 해제</string>
+    <string name="widgets_panel_reorder_pages">페이지 순서 변경</string>
+    <string name="widgets_panel_reorder_pages_info">드래그하여 순서를 바꾸세요. 맨 위 페이지가 먼저 표시됩니다.</string>
+    <string name="widgets_panel_page_number">%1$d페이지</string>
     <string name="widgets_panel_page_zone_previous">이전 페이지</string>
     <string name="widgets_panel_page_zone_next">다음 페이지</string>
     <string name="widgets_panel_page_zone_new">새 페이지</string>
@@ -1302,6 +1308,7 @@
     <string name="widgets_picker_widget_count">위젯 %1$d개</string>
     <string name="widgets_picker_widget_grid_size">%1$d × %2$d</string>
     <string name="widget_add_to_stack">스택에 추가</string>
+    <string name="widget_stack_widgets">위젯 쌓기</string>
     <string name="widget_stack_picker_empty">이 크기에 맞는 위젯이 없습니다.</string>
     <string name="widget_stack_picker_subtitle">이 스택에 넣을 수 있는 위젯</string>
     <string name="widget_reorder_stack">스택 순서 변경</string>
@@ -1387,6 +1394,7 @@
     <string name="excluded_item_type_app_results">앱(검색 결과)</string>
     <string name="excluded_item_type_app_shortcut">앱 바로가기</string>
     <string name="excluded_item_type_app_suggestions">앱(추천)</string>
+    <string name="excluded_item_type_app_all_apps">앱(모든 앱)</string>
     <string name="excluded_item_type_setting">설정</string>
     <string name="excluded_item_type_search_result">검색 결과</string>
     <string name="permission_required_title">권한 필요</string>

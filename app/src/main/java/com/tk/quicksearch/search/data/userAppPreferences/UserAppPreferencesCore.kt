@@ -23,7 +23,6 @@ import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInpu
 import com.tk.quicksearch.shared.util.isPhysicalKeyboardConnected
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
-import com.tk.quicksearch.tools.aiSearch.TavilyWebSearchMode
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 internal const val AI_STARTUP_PREFS_NAME = "ai_startup_state"
@@ -58,7 +57,7 @@ open class UserAppPreferencesCore(protected val context: Context) {
     protected val searchEnginePreferences by lazy { SearchEnginePreferences(context) }
     protected val aliasPreferences by lazy { AliasPreferences(context) }
     protected val customLlmProviderPreferences by lazy { CustomLlmProviderPreferences(context) }
-    protected val tavilyPreferences by lazy { TavilyPreferences(context) }
+    protected val webSearchPreferences by lazy { WebSearchPreferences(context) }
     protected val llmPreferences by lazy { LlmPreferences(context) }
     val uiPreferences by lazy { UiPreferences(context) }
     protected val amazonPreferences by lazy { AmazonPreferences(context) }
@@ -121,6 +120,8 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun getResultHiddenPackages(): Set<String> = appPreferences.getResultHiddenPackages()
 
+    fun getAllAppsHiddenPackages(): Set<String> = appPreferences.getAllAppsHiddenPackages()
+
     fun getPinnedPackages(): Set<String> = appPreferences.getPinnedPackages()
 
     fun getPinnedPackageOrder(): List<String> = appPreferences.getPinnedPackageOrder()
@@ -139,6 +140,12 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun unhidePackageInResults(packageName: String): Set<String> =
             appPreferences.unhidePackageInResults(packageName)
+
+    fun hidePackageInAllApps(packageName: String): Set<String> =
+            appPreferences.hidePackageInAllApps(packageName)
+
+    fun unhidePackageInAllApps(packageName: String): Set<String> =
+            appPreferences.unhidePackageInAllApps(packageName)
 
     fun pinPackage(packageName: String): Set<String> = appPreferences.pinPackage(packageName)
 
@@ -165,6 +172,8 @@ open class UserAppPreferencesCore(protected val context: Context) {
             appPreferences.clearAllHiddenAppsInSuggestions()
 
     fun clearAllHiddenAppsInResults(): Set<String> = appPreferences.clearAllHiddenAppsInResults()
+
+    fun clearAllHiddenAppsInAllApps(): Set<String> = appPreferences.clearAllHiddenAppsInAllApps()
 
     fun getAppLaunchCount(packageName: String): Int = appPreferences.getAppLaunchCount(packageName)
 

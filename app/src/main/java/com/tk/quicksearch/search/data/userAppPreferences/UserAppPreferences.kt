@@ -17,7 +17,6 @@ import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInpu
 import com.tk.quicksearch.shared.util.isPhysicalKeyboardConnected
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
-import com.tk.quicksearch.tools.aiSearch.TavilyWebSearchMode
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 /** User-facing preference facade, grouped across the core and feature preference classes. */
@@ -297,6 +296,12 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
 
     fun setRecentQueriesEnabled(enabled: Boolean) =
             recentSearchesPreferences.setRecentQueriesEnabled(enabled)
+
+    fun getSearchHistorySelectedTab(): com.tk.quicksearch.search.searchHistory.SearchHistoryTab =
+            recentSearchesPreferences.getSelectedTab()
+
+    fun setSearchHistorySelectedTab(tab: com.tk.quicksearch.search.searchHistory.SearchHistoryTab) =
+            recentSearchesPreferences.setSelectedTab(tab)
 
     fun isFuzzySearchEnabled(): Boolean = uiPreferences.isFuzzySearchEnabled()
 

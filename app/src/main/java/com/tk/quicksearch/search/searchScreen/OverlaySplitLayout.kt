@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.SearchUiState
+import com.tk.quicksearch.searchEngines.inline.InsetSearchBarGeometry
+import com.tk.quicksearch.overlay.LocalOverlayCardBorders
 import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
@@ -44,6 +46,12 @@ private val OverlayCardGap = DesignTokens.SpacingSmall
 // Pinned items and At a Glance come from many independent sources, so an empty Home is read from
 // the measured content: with nothing in it, the content area is only its own padding.
 private val EMPTY_CONTENT_MAX_HEIGHT = 64.dp
+/**
+ * Below this the results have nothing in them but their padding (about 18dp), which happens for a
+ * moment while typing, between one set of results leaving and the next (or the no-results message,
+ * about 64dp) arriving. The shortest real content, a single row, is well above it.
+ */
+private val NO_CONTENT_MAX_HEIGHT = DesignTokens.SpacingHuge
 
 /** How long the results card holds its size still after it appears before changes animate. */
 private const val CARD_SETTLE_MS = 600L
@@ -54,7 +62,8 @@ private const val CARD_SETTLE_MS = 600L
  * they do on the regular search screen.
  *
  * The results card wraps its content up to the space left, and is left out entirely while Home has
- * nothing to show ([contentMayBeEmpty] says the results can't be what's showing).
+ * nothing to show ([contentMayBeEmpty] says the results can't be what's showing), or while the
+ * results are momentarily empty between one query's results and the next.
  */
 @Composable
 internal fun OverlaySplitLayout(
@@ -62,6 +71,8 @@ internal fun OverlaySplitLayout(
     contentMayBeEmpty: Boolean,
     /** The bottom search bar's compact engine card is its own card; nothing goes behind the rest. */
     bottomChromeHasOwnCard: Boolean,
+    /** The compact engine strip leads the bottom chrome as a pill, so the chrome takes the cards' width. */
+    compactEnginePill: Boolean,
     searchBar: (@Composable () -> Unit)?,
     content: @Composable (Modifier) -> Unit,
     bottomChrome: @Composable () -> Unit,
@@ -81,7 +92,10 @@ internal fun OverlaySplitLayout(
 
             var contentHeightPx by remember { mutableIntStateOf(-1) }
             val emptyMaxPx = with(LocalDensity.current) { EMPTY_CONTENT_MAX_HEIGHT.roundToPx() }
-            val showContentCard = !(contentMayBeEmpty && contentHeightPx in 0 until emptyMaxPx)
+            val noContentMaxPx = with(LocalDensity.current) { NO_CONTENT_MAX_HEIGHT.roundToPx() }
+            // An empty card would show as a bare sliver of padding and outline, so it steps aside.
+            val showContentCard =
+                contentHeightPx !in 0 until (if (contentMayBeEmpty) emptyMaxPx else noContentMaxPx)
             // Home's items land a moment after the overlay opens. The card takes its size straight
             // away then, instead of growing into it in view; changes animate once it has settled, or
             // as soon as the user starts typing (or clears the query), whichever comes first.
@@ -107,7 +121,12 @@ internal fun OverlaySplitLayout(
                         // Kept composed and measured while hidden, so it can tell when Home fills up.
                         .graphicsLayer { alpha = cardAlpha }
                         // Before the size animation, so the card's fill follows it frame by frame.
-                        .overlayCard(AppShapes.extraLarge, enabled = showContentCard || cardAlpha > 0f)
+                        .overlayCard(
+                            AppShapes.extraLarge,
+                            enabled = showContentCard || cardAlpha > 0f,
+                            translucent = true,
+                            border = LocalOverlayCardBorders.current.results,
+                        )
                         .then(
                             if (sizeChangesAnimate) {
                                 Modifier.animateContentSize(
@@ -127,16 +146,26 @@ internal fun OverlaySplitLayout(
                 content(Modifier.fillMaxWidth().onSizeChanged { contentHeightPx = it.height })
             }
         }
-        if (barAtBottom && !bottomChromeHasOwnCard) {
+        if (barAtBottom && bottomChromeHasOwnCard) {
+            // The bottom search bar and the compact engines share one card, the same width as the
+            // results card. The card reaches a little past its slot on each side; inset the slot to match.
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Column(cardWidthModifier.padding(horizontal = InsetSearchBarGeometry.ContainerHorizontalExtension)) {
+                    bottomChrome()
+                }
+            }
+        } else if (barAtBottom || compactEnginePill) {
             // The bottom search bar floats as its own card, the same width as the results card,
-            // like the top bar does; the pills around it sit on the dimmed backdrop.
+            // like the top bar does, and the compact engine strip floats as a pill of that width
+            // (SearchEngineSection); the pills around them sit on the dimmed backdrop.
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Column(cardWidthModifier) { bottomChrome() }
             }
         } else {
             Box(
                 modifier =
-                    Modifier.fillMaxWidth().overlayCard(RectangleShape, enabled = !bottomChromeHasOwnCard),
+                    Modifier.fillMaxWidth()
+                        .overlayCard(RectangleShape, enabled = !bottomChromeHasOwnCard),
             ) {
                 // Same inset as the regular search screen, so full-bleed strips reach the edges.
                 Column(Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingLarge)) { bottomChrome() }

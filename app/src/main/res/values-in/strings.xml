@@ -50,7 +50,7 @@
         <item >Cari File</item>
         <item >Acara Kalender</item>
         <item >Cari Aplikasi</item>
-        <item >Cari Pintasan Aplikasi</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Cari Pengaturan</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>
@@ -262,6 +262,7 @@
     <string name="permission_settings_dialog_title">Izin %1$s Diperlukan</string>
     <string name="toast_excluded_from_results">%1$s disembunyikan dari hasil</string>
     <string name="toast_excluded_from_suggestions">%1$s disembunyikan dari saran</string>
+    <string name="toast_excluded_from_all_apps">%1$s disembunyikan dari Semua Aplikasi</string>
 
     <!-- ============================================================================
          Accessibility
@@ -902,6 +903,7 @@
     <string name="settings_tools_info_examples_header">Berikut beberapa contoh yang dapat Anda tanyakan di bilah pencarian</string>
     <string name="settings_tools_title">Alat</string>
     <string name="settings_at_a_glance_title">Sekilas</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Info Kustom</string>
     <string name="custom_info_edit_title">Edit Detail</string>
     <string name="custom_info_prompt">Prompt</string>
@@ -1298,6 +1300,9 @@
     <string name="widget_decrease_height">Kurangi tinggi</string>
     <string name="widgets_panel_lock_layout">Kunci tata letak</string>
     <string name="widgets_panel_unlock_layout">Buka kunci tata letak</string>
+    <string name="widgets_panel_reorder_pages">Urutkan Ulang Halaman</string>
+    <string name="widgets_panel_reorder_pages_info">Seret untuk mengurutkan ulang. Halaman teratas ditampilkan lebih dulu.</string>
+    <string name="widgets_panel_page_number">Halaman %1$d</string>
     <string name="widgets_panel_page_zone_previous">Halaman sebelumnya</string>
     <string name="widgets_panel_page_zone_next">Halaman berikutnya</string>
     <string name="widgets_panel_page_zone_new">Halaman baru</string>
@@ -1307,6 +1312,7 @@
     <string name="widgets_picker_widget_count">%1$d widget</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">Tambahkan ke Tumpukan</string>
+    <string name="widget_stack_widgets">Tumpuk Widget</string>
     <string name="widget_stack_picker_empty">Tidak ada widget yang muat di ukuran ini.</string>
     <string name="widget_stack_picker_subtitle">Widget yang muat di tumpukan ini</string>
     <string name="widget_reorder_stack">Ubah Urutan Tumpukan</string>
@@ -1392,6 +1398,7 @@
     <string name="excluded_item_type_app_results">Aplikasi (Hasil)</string>
     <string name="excluded_item_type_app_shortcut">Pintasan Aplikasi</string>
     <string name="excluded_item_type_app_suggestions">Aplikasi (Saran)</string>
+    <string name="excluded_item_type_app_all_apps">Aplikasi (Semua Aplikasi)</string>
     <string name="excluded_item_type_setting">Pengaturan</string>
     <string name="excluded_item_type_search_result">Hasil Penelusuran</string>
     <string name="permission_required_title">Izin diperlukan</string>
@@ -1500,13 +1507,14 @@
     <string name="home_flashlight_on">Senter menyala</string>
     <string name="home_wifi_sign_in">Masuk ke jaringan Wi-Fi</string>
     <string name="home_turn_off">Nonaktifkan</string>
-    <string name="settings_tavily_title">Tavily untuk Penelusuran Web</string>
-    <string name="settings_tavily_desc">Tambahkan kunci API Tavily untuk menambahkan penelusuran web pada model yang tidak mendukungnya.</string>
     <string name="settings_tavily_mode_always">Selalu</string>
     <string name="settings_tavily_mode_when_unsupported">Sebagai cadangan</string>
     <string name="settings_tavily_mode_always_desc">Digunakan untuk penelusuran web dengan semua model.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Hanya digunakan jika model yang dipilih tidak dapat menelusuri web.</string>
-    <string name="tavily_search_failed_toast">Penelusuran web Tavily gagal. Menjawab tanpa hasil web.</string>
+    <string name="settings_web_search_providers_desc">Siapkan penyedia penelusuran agar model AI dapat mengakses internet</string>
+    <string name="settings_web_search_provider_in_use">Gunakan untuk penelusuran web</string>
+    <string name="settings_web_search_mode_title">Kapan menelusuri</string>
+    <string name="web_search_failed_toast">Penelusuran web gagal. Menjawab tanpa hasil web.</string>
     <string name="search_hint_reminders">Cari pengingat…</string>
     <string name="search_hint_bookmarks">Cari bookmark…</string>
     <string name="search_section_reminders_toggle_desc">Aktifkan atau nonaktifkan pencarian pengingat</string>

@@ -52,7 +52,7 @@
         <item>ابحث عن الملفات</item>
         <item>أحداث التقويم</item>
         <item>ابحث عن التطبيقات</item>
-        <item>ابحث في اختصارات التطبيقات</item>
+        <item>@string/section_app_shortcuts</item>
         <item>ابحث في الإعدادات</item>
         <!-- These examples should not be translated -->
         <item>5 USD to INR</item>
@@ -262,6 +262,7 @@
     <string name="permission_settings_dialog_title">مطلوب إذن %1$s</string>
     <string name="toast_excluded_from_results">تم إخفاء %1$s من النتائج</string>
     <string name="toast_excluded_from_suggestions">تم إخفاء %1$s من الاقتراحات</string>
+    <string name="toast_excluded_from_all_apps">تم إخفاء %1$s من جميع التطبيقات</string>
 
     <!-- ============================================================================
          Accessibility
@@ -948,6 +949,7 @@
     <string name="settings_tools_info_examples_header">أمثلة للبحث السريع في شريط البحث</string>
     <string name="settings_tools_title">الأدوات</string>
     <string name="settings_at_a_glance_title">نظرة سريعة</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">معلومات مخصصة</string>
     <string name="custom_info_edit_title">تعديل التفاصيل</string>
     <string name="custom_info_prompt">المطالبة</string>
@@ -1357,6 +1359,9 @@
     <string name="widget_decrease_height">تقليل الارتفاع</string>
     <string name="widgets_panel_lock_layout">قفل التخطيط</string>
     <string name="widgets_panel_unlock_layout">إلغاء قفل التخطيط</string>
+    <string name="widgets_panel_reorder_pages">إعادة ترتيب الصفحات</string>
+    <string name="widgets_panel_reorder_pages_info">اسحب لإعادة الترتيب. تظهر الصفحة العلوية أولاً.</string>
+    <string name="widgets_panel_page_number">الصفحة %1$d</string>
     <string name="widgets_panel_page_zone_previous">الصفحة السابقة</string>
     <string name="widgets_panel_page_zone_next">الصفحة التالية</string>
     <string name="widgets_panel_page_zone_new">صفحة جديدة</string>
@@ -1366,6 +1371,7 @@
     <string name="widgets_picker_widget_count">%1$d من عناصر واجهة المستخدم</string>
     <string name="widgets_picker_widget_grid_size">%1$d × %2$d</string>
     <string name="widget_add_to_stack">إضافة إلى المجموعة</string>
+    <string name="widget_stack_widgets">تجميع الأدوات</string>
     <string name="widget_stack_picker_empty">لا توجد أدوات تناسب هذا الحجم.</string>
     <string name="widget_stack_picker_subtitle">الأدوات التي يمكن أن تتسع في هذه المجموعة</string>
     <string name="widget_reorder_stack">إعادة ترتيب المجموعة</string>
@@ -1449,6 +1455,7 @@
     <string name="excluded_item_type_app_results">التطبيقات (النتائج)</string>
     <string name="excluded_item_type_app_shortcut">اختصارات التطبيقات</string>
     <string name="excluded_item_type_app_suggestions">التطبيقات (الاقتراحات)</string>
+    <string name="excluded_item_type_app_all_apps">التطبيقات (جميع التطبيقات)</string>
     <string name="excluded_item_type_setting">الإعدادات</string>
     <string name="excluded_item_type_search_result">نتيجة بحث</string>
     <string name="permission_required_title">مطلوب إذن</string>
@@ -1589,13 +1596,14 @@
     <string name="home_flashlight_on">المصباح مُضاء</string>
     <string name="home_wifi_sign_in">سجّل الدخول إلى شبكة Wi-Fi</string>
     <string name="home_turn_off">إيقاف</string>
-    <string name="settings_tavily_title">Tavily للبحث على الويب</string>
-    <string name="settings_tavily_desc">أضف مفتاح Tavily API لإضافة دعم البحث على الويب للنماذج التي لا تدعمه.</string>
     <string name="settings_tavily_mode_always">دائمًا</string>
     <string name="settings_tavily_mode_when_unsupported">كبديل احتياطي</string>
     <string name="settings_tavily_mode_always_desc">يُستخدم للبحث على الويب مع كل النماذج.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">يُستخدم فقط عندما لا يستطيع النموذج المحدد البحث على الويب.</string>
-    <string name="tavily_search_failed_toast">فشل البحث على الويب عبر Tavily. تتم الإجابة بدون نتائج الويب.</string>
+    <string name="settings_web_search_providers_desc">أعدّ مزوّد بحث لنماذج الذكاء الاصطناعي لمنحها إمكانية الوصول إلى الإنترنت</string>
+    <string name="settings_web_search_provider_in_use">الاستخدام للبحث على الويب</string>
+    <string name="settings_web_search_mode_title">متى يتم البحث</string>
+    <string name="web_search_failed_toast">فشل البحث على الويب. ستتم الإجابة بدون نتائج الويب.</string>
     <string name="search_hint_reminders">البحث في التذكيرات…</string>
     <string name="search_hint_bookmarks">البحث في الإشارات المرجعية…</string>
     <string name="search_section_reminders_toggle_desc">تشغيل البحث في التذكيرات أو إيقافه</string>

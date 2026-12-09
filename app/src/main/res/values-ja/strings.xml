@@ -51,7 +51,7 @@
         <item >ファイルを検索</item>
         <item >カレンダーの予定</item>
         <item >アプリを検索</item>
-        <item >アプリのショートカットを検索</item>
+        <item >@string/section_app_shortcuts</item>
         <item >設定を検索</item>
         <item >5 USD to INR</item>
         <item >5 lbs in kgs</item>
@@ -262,6 +262,7 @@
     <string name="permission_settings_dialog_title">%1$s の権限が必要です</string>
     <string name="toast_excluded_from_results">%1$s を検索結果から非表示にしました</string>
     <string name="toast_excluded_from_suggestions">%1$s を候補から非表示にしました</string>
+    <string name="toast_excluded_from_all_apps">%1$s をすべてのアプリから非表示にしました</string>
 
     <!-- ============================================================================
          Accessibility
@@ -905,6 +906,7 @@
     <string name="settings_tools_info_examples_header">検索バーに入力できる質問の例です</string>
     <string name="settings_tools_title">ツール</string>
     <string name="settings_at_a_glance_title">ひと目で確認</string>
+    <string name="home_section_title_with_count">%1$s（%2$d）</string>
     <string name="custom_info_title">カスタム情報</string>
     <string name="custom_info_edit_title">詳細を編集</string>
     <string name="custom_info_prompt">プロンプト</string>
@@ -1304,6 +1306,9 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_decrease_height">高さを減らす</string>
     <string name="widgets_panel_lock_layout">レイアウトをロック</string>
     <string name="widgets_panel_unlock_layout">レイアウトのロックを解除</string>
+    <string name="widgets_panel_reorder_pages">ページを並べ替え</string>
+    <string name="widgets_panel_reorder_pages_info">ドラッグして並べ替えます。一番上のページが最初に表示されます。</string>
+    <string name="widgets_panel_page_number">%1$d ページ</string>
     <string name="widgets_panel_page_zone_previous">前のページ</string>
     <string name="widgets_panel_page_zone_next">次のページ</string>
     <string name="widgets_panel_page_zone_new">新しいページ</string>
@@ -1313,6 +1318,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widgets_picker_widget_count">%1$d個のウィジェット</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">スタックに追加</string>
+    <string name="widget_stack_widgets">ウィジェットをスタック</string>
     <string name="widget_stack_picker_empty">このサイズに収まるウィジェットはありません。</string>
     <string name="widget_stack_picker_subtitle">このスタックに収まるウィジェット</string>
     <string name="widget_reorder_stack">スタックを並べ替え</string>
@@ -1398,6 +1404,7 @@ www.google.com/search?q={{query}}</string>
     <string name="excluded_item_type_app_results">アプリ（検索結果）</string>
     <string name="excluded_item_type_app_shortcut">アプリのショートカット</string>
     <string name="excluded_item_type_app_suggestions">アプリ（候補）</string>
+    <string name="excluded_item_type_app_all_apps">アプリ（すべてのアプリ）</string>
     <string name="excluded_item_type_setting">設定</string>
     <string name="excluded_item_type_search_result">検索結果</string>
     <string name="permission_required_title">権限が必要です</string>
@@ -1508,13 +1515,14 @@ www.google.com/search?q={{query}}</string>
     <string name="home_flashlight_on">ライトがオン</string>
     <string name="home_wifi_sign_in">Wi-Fi ネットワークにログイン</string>
     <string name="home_turn_off">オフにする</string>
-    <string name="settings_tavily_title">ウェブ検索用 Tavily</string>
-    <string name="settings_tavily_desc">Tavily API キーを追加すると、ウェブ検索に対応していないモデルでもウェブ検索を利用できます。</string>
     <string name="settings_tavily_mode_always">常に</string>
     <string name="settings_tavily_mode_when_unsupported">代替として</string>
     <string name="settings_tavily_mode_always_desc">すべてのモデルでウェブ検索に使用します。</string>
     <string name="settings_tavily_mode_when_unsupported_desc">選択したモデルがウェブ検索できない場合のみ使用します。</string>
-    <string name="tavily_search_failed_toast">Tavily のウェブ検索に失敗しました。ウェブ結果なしで回答します。</string>
+    <string name="settings_web_search_providers_desc">検索プロバイダを設定して、AI モデルがインターネットにアクセスできるようにします</string>
+    <string name="settings_web_search_provider_in_use">ウェブ検索に使用</string>
+    <string name="settings_web_search_mode_title">検索するタイミング</string>
+    <string name="web_search_failed_toast">ウェブ検索に失敗しました。ウェブの結果なしで回答します。</string>
     <string name="search_hint_reminders">リマインダーを検索…</string>
     <string name="search_hint_bookmarks">ブックマークを検索…</string>
     <string name="search_section_reminders_toggle_desc">リマインダー検索のオン/オフを切り替えます</string>
