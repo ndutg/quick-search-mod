@@ -33,11 +33,25 @@ jobs:
           if git merge origin/main --no-edit; then
             echo "Merge completed cleanly"
           else
-            echo "Conflicts detected - taking upstream for all conflicted files"
+            echo "Conflicts detected - resolving"
             for f in $(git diff --name-only --diff-filter=U); do
-              echo "  Taking upstream: $f"
-              git checkout --theirs "$f"
-              git add "$f"
+              if [[ "$f" == .github/* ]]; then
+                if git cat-file -e ":2:$f" 2>/dev/null; then
+                  echo "  Keeping feature-branch workflow: $f"
+                  git checkout --ours -- "$f"
+                  git add "$f"
+                else
+                  echo "  Removing workflow: $f"
+                  git rm -q -f "$f"
+                fi
+              elif git cat-file -e ":3:$f" 2>/dev/null; then
+                echo "  Taking upstream: $f"
+                git checkout --theirs -- "$f"
+                git add "$f"
+              else
+                echo "  Deleted upstream, removing: $f"
+                git rm -q -f "$f"
+              fi
             done
             git commit --no-edit
           fi
