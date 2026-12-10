@@ -4,6 +4,7 @@ import android.content.Context
 import com.tk.quicksearch.search.data.preferences.BookmarkPreferences
 import com.tk.quicksearch.search.models.BookmarkInfo
 import com.tk.quicksearch.search.utils.PreparedSearchText
+import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.searchEngines.IN_APP_BROWSER_PACKAGE
@@ -76,33 +77,29 @@ class BookmarkRepository(context: Context) {
     fun hasBookmarks(): Boolean = ensureLoaded().isNotEmpty()
 
     /**
-     * Bookmarks whose name or host matches [query], best match first, at most [resultLimit]. Names
+     * Loads the bookmark catalog and builds its normalized search index ahead of the first
+     * keystroke. Safe to call from a background thread.
+     */
+    fun prewarmSearchIndex() {
+        indexOf(ensureLoaded()).searchEntries
+    }
+
+    /**
+     * Bookmarks whose name or host matches [queryContext], best match first, at most [resultLimit]. Names
      * and hosts are normalized once per bookmark list rather than on every keystroke.
      */
     fun search(
-        query: String,
+        queryContext: SearchQueryContext,
         resultLimit: Int = Int.MAX_VALUE,
+        ensureActive: () -> Unit = {},
     ): List<BookmarkInfo> {
-        val normalizedQuery = SearchTextNormalizer.normalizeForSearch(query.trim())
-        if (normalizedQuery.isBlank() || resultLimit <= 0) return emptyList()
-        val tokens = normalizedQuery.split(' ').filter { it.isNotBlank() }
-        val compactQuery = SearchTextNormalizer.compactForSearch(normalizedQuery)
-        return indexOf(ensureLoaded())
-            .searchEntries
-            .mapNotNull { entry ->
-                val namePriority =
-                    SearchRankingUtils.calculateMatchPriority(entry.name, normalizedQuery, tokens, compactQuery)
-                val hostPriority =
-                    SearchRankingUtils.calculateMatchPriority(entry.host, normalizedQuery, tokens, compactQuery)
-                val priority = minOf(namePriority, hostPriority)
-                if (SearchRankingUtils.isOtherMatch(priority)) null else entry to priority
-            }
-            .sortedWith(
-                compareBy<Pair<BookmarkSearchEntry, Int>> { it.second }
-                    .thenBy { it.first.sortName },
-            )
-            .take(resultLimit)
-            .map { it.first.bookmark }
+        if (queryContext.normalizedQuery.isBlank() || resultLimit <= 0) return emptyList()
+        return searchEntries(
+            entries = indexOf(ensureLoaded()).searchEntries,
+            queryContext = queryContext,
+            resultLimit = resultLimit,
+            ensureActive = ensureActive,
+        )
     }
 
     /**
@@ -379,11 +376,10 @@ class BookmarkRepository(context: Context) {
         val version: Long,
     )
 
-    private class BookmarkSearchEntry(
+    internal class BookmarkSearchEntry(
         val bookmark: BookmarkInfo,
         val name: PreparedSearchText,
         val host: PreparedSearchText,
-        val sortName: String,
     )
 
     /** Lookups derived from one published bookmark list, built on first use. */
@@ -397,7 +393,6 @@ class BookmarkRepository(context: Context) {
                     bookmark = bookmark,
                     name = SearchTextNormalizer.prepareForSearch(bookmark.name),
                     host = SearchTextNormalizer.prepareForSearch(BookmarkUrls.displayHost(bookmark.url)),
-                    sortName = bookmark.name.lowercase(Locale.getDefault()),
                 )
             }
         }
@@ -418,6 +413,37 @@ class BookmarkRepository(context: Context) {
         @Volatile private var isLoaded = false
 
         @Volatile private var bookmarkIndex: BookmarkIndex? = null
+
+        /** [entries] are in published (name) order, so each match type keeps alphabetical order. */
+        internal fun searchEntries(
+            entries: List<BookmarkSearchEntry>,
+            queryContext: SearchQueryContext,
+            resultLimit: Int,
+            ensureActive: () -> Unit = {},
+        ): List<BookmarkInfo> {
+            val normalizedQuery = queryContext.normalizedQuery
+            if (normalizedQuery.isBlank() || resultLimit <= 0) return emptyList()
+            val tokens = queryContext.tokens
+            val compactQuery = queryContext.compactQuery
+            return SearchRankingUtils.takeBestMatchesInOrder(
+                items = entries,
+                limit = resultLimit,
+                ensureActive = ensureActive,
+                priorityOf = { entry ->
+                    val namePriority =
+                        SearchRankingUtils.calculateMatchPriority(entry.name, normalizedQuery, tokens, compactQuery)
+                    if (namePriority == SearchRankingUtils.PRIORITY_STARTS_WITH) {
+                        namePriority
+                    } else {
+                        minOf(
+                            namePriority,
+                            SearchRankingUtils.calculateMatchPriority(entry.host, normalizedQuery, tokens, compactQuery),
+                        )
+                    }
+                },
+                resultOf = { it.bookmark },
+            )
+        }
 
         private val databaseExecutor =
             Executors.newSingleThreadExecutor { runnable ->

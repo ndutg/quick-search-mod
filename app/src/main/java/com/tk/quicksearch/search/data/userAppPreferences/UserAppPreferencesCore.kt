@@ -629,12 +629,16 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun getAllFileNicknames(): Map<String, String> = nicknamePreferences.getAllFileNicknames()
 
+    fun getAllFileNicknamesById(): Map<Long, String> = nicknamePreferences.getAllFileNicknamesById()
+
     fun getFileNickname(uri: String): String? = nicknamePreferences.getFileNickname(uri)
 
     fun setFileNickname(
             uri: String,
             nickname: String?,
     ) = nicknamePreferences.setFileNickname(uri, nickname)
+
+    fun getAllSettingNicknames(): Map<String, String> = nicknamePreferences.getAllSettingNicknames()
 
     fun getSettingNickname(id: String): String? = nicknamePreferences.getSettingNickname(id)
 
@@ -645,18 +649,41 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     /** Finds contact IDs that have nicknames matching the query. */
     fun findContactsWithMatchingNickname(query: String): Set<Long> =
-            nicknamePreferences.findContactsWithMatchingNickname(query) +
-                    triggerPreferences.findContactsWithMatchingTrigger(query)
+            mergeSets(
+                    nicknamePreferences.findContactsWithMatchingNickname(query),
+                    triggerPreferences.findContactsWithMatchingTrigger(query),
+            )
 
     /** Finds file URIs that have nicknames matching the query. */
     fun findFilesWithMatchingNickname(query: String): Set<String> =
-            nicknamePreferences.findFilesWithMatchingNickname(query) +
-                    triggerPreferences.findFilesWithMatchingTrigger(query)
+            mergeSets(
+                    nicknamePreferences.findFilesWithMatchingNickname(query),
+                    triggerPreferences.findFilesWithMatchingTrigger(query),
+            )
+
+    /** Finds settings that have triggers matching the query. */
+    fun findSettingsWithMatchingTrigger(query: String): Set<String> =
+            triggerPreferences.findSettingsWithMatchingTrigger(query)
 
     /** Finds settings that have nicknames matching the query. */
     fun findSettingsWithMatchingNickname(query: String): Set<String> =
-            nicknamePreferences.findSettingsWithMatchingNickname(query) +
-                    triggerPreferences.findSettingsWithMatchingTrigger(query)
+            mergeSets(
+                    nicknamePreferences.findSettingsWithMatchingNickname(query),
+                    triggerPreferences.findSettingsWithMatchingTrigger(query),
+            )
+
+    private fun <T> mergeSets(
+            first: Set<T>,
+            second: Set<T>,
+    ): Set<T> =
+            when {
+                first.isEmpty() -> second
+                second.isEmpty() -> first
+                else -> HashSet<T>(first.size + second.size).apply {
+                    addAll(first)
+                    addAll(second)
+                }
+            }
 
     /** Finds calendar event IDs that have nicknames matching the query. */
     fun findCalendarEventsWithMatchingNickname(query: String): Set<Long> =
@@ -738,7 +765,7 @@ open class UserAppPreferencesCore(protected val context: Context) {
             aliasPreferences.getAllAliasWordsById() - NotedEndAlias.all.map { it.aliasTargetId }.toSet() +
                 NotedEndAlias.activeAliasesById(context)
 
-    fun hasAnyTriggerItems(): Boolean = getAllTriggerWordsById().isNotEmpty()
+    fun hasAnyTriggerItems(): Boolean = triggerPreferences.hasAnyTrigger()
 
     fun findNotesWithMatchingTrigger(query: String): Set<Long> =
             triggerPreferences.findNotesWithMatchingTrigger(query)
