@@ -1,43 +1,50 @@
 package com.tk.quicksearch.search.apps
 
-import com.tk.quicksearch.search.utils.DefaultSearchMatcher
-import com.tk.quicksearch.search.utils.SearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
+import com.tk.quicksearch.search.utils.SearchTextCache
 
 object AppSearchPolicy {
     private const val INITIALS_MATCH_PRIORITY = SearchRankingUtils.PRIORITY_CONTAINS
     private const val ABBREVIATION_MATCH_PRIORITY = SearchRankingUtils.PRIORITY_CONTAINS
 
+    /** Match priority of an app against [query], from fields prepared once per catalog load. */
     fun matchPriority(
-        appName: String,
-        searchAliases: List<String> = emptyList(),
+        prepared: PreparedAppSearchData,
         nickname: String?,
         query: SearchQueryContext,
-        initials: List<String> = emptyList(),
-        abbreviationTargets: List<String> = emptyList(),
-        matcher: SearchMatcher = DefaultSearchMatcher,
+        textCache: SearchTextCache? = null,
     ): Int {
-        val basePriority = matcher.match(primaryText = appName, query = query, nickname = nickname)
-        val bestTextPriority =
-            searchAliases.fold(basePriority) { priority, alias ->
-                minOf(priority, matcher.match(primaryText = alias, query = query))
+        var bestTextPriority =
+            minOf(
+                SearchRankingUtils.calculateMatchPriority(prepared.preparedName, query),
+                SearchRankingUtils.calculateNicknamePriority(nickname, query, textCache),
+            )
+        if (bestTextPriority != SearchRankingUtils.PRIORITY_STARTS_WITH) {
+            val aliases = prepared.preparedAliases
+            for (i in 0 until aliases.size) {
+                val aliasPriority = SearchRankingUtils.calculateMatchPriority(aliases[i], query)
+                if (aliasPriority < bestTextPriority) {
+                    bestTextPriority = aliasPriority
+                    if (bestTextPriority == SearchRankingUtils.PRIORITY_STARTS_WITH) break
+                }
             }
-        if (matcher.isMatch(bestTextPriority)) return bestTextPriority
-
-        if (initials.isNotEmpty() && matcher.isMatch(matcher.matchAny(query, *initials.toTypedArray()))) {
-            return INITIALS_MATCH_PRIORITY
         }
-        if (AppNameAbbreviation.matches(query, abbreviationTargets, nickname)) {
+        if (hasMatch(bestTextPriority)) return bestTextPriority
+
+        val preparedInitials = prepared.preparedInitials
+        for (i in 0 until preparedInitials.size) {
+            if (hasMatch(SearchRankingUtils.calculateMatchPriority(preparedInitials[i], query))) {
+                return INITIALS_MATCH_PRIORITY
+            }
+        }
+        if (AppNameAbbreviation.matches(query, prepared.abbreviationTargets, nickname, textCache)) {
             return ABBREVIATION_MATCH_PRIORITY
         }
         return bestTextPriority
     }
 
-    fun hasMatch(
-        priority: Int,
-        matcher: SearchMatcher = DefaultSearchMatcher,
-    ): Boolean = matcher.isMatch(priority)
+    fun hasMatch(priority: Int): Boolean = !SearchRankingUtils.isOtherMatch(priority)
 
     fun areAllQueryTokensCovered(
         query: SearchQueryContext,

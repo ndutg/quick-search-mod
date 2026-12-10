@@ -8,8 +8,8 @@ import com.tk.quicksearch.search.appSettings.AppSettingsSearchHandler
 import com.tk.quicksearch.search.apps.AppSearchPerformanceLogger
 import com.tk.quicksearch.search.contacts.ContactSearchPolicy
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
+import com.tk.quicksearch.search.data.appShortcutRepository.prefetchShortcutIcons
 import com.tk.quicksearch.search.data.CalendarRepository
-import com.tk.quicksearch.search.data.preferences.CalendarPreferences
 import com.tk.quicksearch.search.data.ContactRepository
 import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.withQueryCancellation
@@ -39,12 +39,20 @@ import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.shared.util.isLowRamDevice
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlin.math.roundToInt
 import com.tk.quicksearch.searchEngines.SecondarySearchDataSource
 import com.tk.quicksearch.search.noted.withoutQuickNoteWhileNoted
 
@@ -67,16 +75,43 @@ class UnifiedSearchHandler(
                 private const val LOW_RAM_ALIAS_RESULT_LIMIT = 150
                 // Settings, app settings, shortcuts, and bookmarks are in-memory catalogs; alias mode shows every match.
                 private const val ALIAS_CATALOG_RESULT_LIMIT = 1_000
+                private const val SHORTCUT_ICON_DP = 32f
+                private const val SHORTCUT_ICON_PREFETCH_COUNT = 6
+                private val CPU_BOUND_SECTIONS =
+                        setOf(
+                                SearchSection.APP_SHORTCUTS,
+                                SearchSection.SETTINGS,
+                                SearchSection.APP_SETTINGS,
+                        )
         }
 
         private val isLowRamDevice by lazy { isLowRamDevice(context) }
-        private val calendarPreferences by lazy { CalendarPreferences(context) }
+        private val shortcutIconSizePx by lazy {
+                (SHORTCUT_ICON_DP * context.resources.displayMetrics.density).roundToInt().coerceAtLeast(1)
+        }
+        private val shortcutIconPrefetchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        private val shortcutIconPrefetchLock = Any()
+        private var shortcutIconPrefetchJob: Job? = null
         private val reminderRepository by lazy { ReminderRepository(context) }
         private val bookmarkRepository by lazy { BookmarkRepository(context) }
         private val notedRepository by lazy { com.tk.quicksearch.search.noted.NotedRepository(context) }
         private val resultRanker = UnifiedResultRanker(userPreferences)
-        private val contactSectionSearch =
-                ContactSectionSearch(contactRepository, userPreferences, searchOperations, resultRanker)
+        private val calendarSectionSearch by lazy {
+                CalendarSectionSearch(calendarRepository, userPreferences)
+        }
+        private val contactSectionSearch by lazy {
+                ContactSectionSearch(context, isLowRamDevice, contactRepository, userPreferences)
+        }
+        private val fileSectionSearch by lazy {
+                FileSectionSearch(
+                        context = context,
+                        isLowRamDevice = isLowRamDevice,
+                        fileRepository = fileRepository,
+                        fileSearchHandler = fileSearchHandler,
+                        resultRanker = resultRanker,
+                        userPreferences = userPreferences,
+                )
+        }
 
         override suspend fun performSearch(
                 query: String,
@@ -157,24 +192,19 @@ class UnifiedSearchHandler(
                         val fileResultLimit =
                                 if (isFilesAliasSearch) aliasResultLimit
                                 else FileSearchHandler.FILE_SEARCH_RESULT_LIMIT
-                        val contactFuzzyPolicy =
-                                FuzzySearchPolicyResolver.effectivePolicy(
-                                        section = SearchSection.CONTACTS,
-                                        query = queryContext.normalizedQuery,
-                                        isLowRamDevice = isLowRamDevice,
-                                )
-                        val fileFuzzyPolicy =
+                        val fileFuzzyPolicy by lazy(LazyThreadSafetyMode.NONE) {
                                 FuzzySearchPolicyResolver.effectivePolicy(
                                         section = SearchSection.FILES,
                                         query = fileQueryContext.normalizedQuery,
                                         isLowRamDevice = isLowRamDevice,
                                 )
-                        val contactFuzzyCandidateLimit = contactFuzzyPolicy.candidateLimit
-                        val fileFuzzyCandidateLimit = fileFuzzyPolicy.candidateLimit
-                        val canUseFileFuzzySearch =
-                                enableFuzzyFileSearch &&
-                                        fileFuzzyPolicy.enabled
-                        val nicknameOnlyFileUriHydrationLimit = fileResultLimit * 2
+                        }
+                        val fileFuzzyCandidateLimit by lazy(LazyThreadSafetyMode.NONE) {
+                                fileFuzzyPolicy.candidateLimit
+                        }
+                        val canUseFileFuzzySearch by lazy(LazyThreadSafetyMode.NONE) {
+                                enableFuzzyFileSearch && fileFuzzyPolicy.enabled
+                        }
                         val calendarResultLimit = if (isCalendarAliasSearch) aliasResultLimit else 25
                         val settingsResultLimit =
                                 if (aliasSection == SearchSection.SETTINGS) ALIAS_CATALOG_RESULT_LIMIT
@@ -186,33 +216,6 @@ class UnifiedSearchHandler(
                                 if (aliasSection == SearchSection.APP_SHORTCUTS) ALIAS_CATALOG_RESULT_LIMIT
                                 else APP_SHORTCUT_RESULT_LIMIT
 
-                        // Read all per-query preferences once to avoid repeated SharedPreferences
-                        // I/O.
-                        val excludedContactIds =
-                                if (canSearchContacts) userPreferences.getExcludedContactIds()
-                                else emptySet()
-                        val allowNumberSearch =
-                                canSearchContacts && userPreferences.isNumberSearchEnabled()
-                        val useFuzzyContactSearch =
-                                enableFuzzyContactSearch &&
-                                        contactFuzzyPolicy.enabled &&
-                                        !(allowNumberSearch && queryContext.normalizedQuery.any(Char::isDigit))
-                        val excludedFileUris =
-                                if (canSearchFiles) userPreferences.getExcludedFileUris()
-                                else emptySet()
-                        val excludedFileExtensions =
-                                if (canSearchFiles) userPreferences.getExcludedFileExtensions()
-                                else emptySet()
-                        val excludedCalendarEventIds =
-                                if (canSearchCalendar)
-                                        userPreferences.getExcludedCalendarEventIds()
-                                else emptySet()
-                        val folderWhitelistPatterns =
-                                if (canSearchFiles) userPreferences.getFolderWhitelistPatterns()
-                                else emptySet()
-                        val folderBlacklistPatterns =
-                                if (canSearchFiles) userPreferences.getFolderBlacklistPatterns()
-                                else emptySet()
                         val recencyIndex =
                                 userPreferences.getRecentResultRecencyIndex()
                         val secondaryRankingSignal = userPreferences.getSecondaryRankingSignal()
@@ -239,99 +242,74 @@ class UnifiedSearchHandler(
 
                         coroutineScope {
                                 val sectionSearchSpecBySection =
-                                        mapOf(
-                                                SearchSection.CONTACTS to
-                                                        contactSectionSearch.sectionSpec(
-                                                                shouldSearch = canSearchContacts,
-                                                                request =
-                                                                        ContactSectionSearch.Request(
-                                                                                queryContext = queryContext,
-                                                                                excludedContactIds = excludedContactIds,
-                                                                                resultLimit = contactResultLimit,
-                                                                                enableFuzzyMatching = useFuzzyContactSearch,
-                                                                                fuzzyCandidateLimit = contactFuzzyCandidateLimit,
-                                                                                fuzzyMinScore = contactFuzzyPolicy.minimumScore,
-                                                                                fuzzyMaxEditDistance =
-                                                                                        contactFuzzyPolicy.maximumEditDistance,
-                                                                                allowNumberSearch = allowNumberSearch,
-                                                                                recencyIndex = recencyIndex,
-                                                                                secondaryRankingSignal = secondaryRankingSignal,
-                                                                        ),
-                                                                onResults = { contactResults = it },
-                                                        ),
-                                                SearchSection.FILES to
-                                                        SectionSearchSpec(
-                                                                section = SearchSection.FILES,
-                                                                shouldSearch = canSearchFiles,
-                                                                search = {
-                                                                        SectionSearchResultPayload.Files(
-                                                                                withQueryCancellation { cancellationSignal ->
-                                                                                fileSearchHandler.searchFiles(
-                                                                                        fileQueryContext,
-                                                                                        enabledFileTypes,
-                                                                                        excludedFileUris,
-                                                                                        excludedFileExtensions,
-                                                                                        folderWhitelistPatterns,
-                                                                                        folderBlacklistPatterns,
-                                                                                        showFolders,
-                                                                                        showSystemFiles,
-                                                                                        recencyIndex.fileScores,
-                                                                                        recencyIndex.fileOpenCounts,
-                                                                                        secondaryRankingSignal,
-                                                                                        includeFuzzyCandidates =
-                                                                                                canUseFileFuzzySearch,
-                                                                                        resultLimit =
-                                                                                                fileResultLimit,
-                                                                                        fuzzyCandidateLimit =
-                                                                                                fileFuzzyCandidateLimit,
+                                        buildMap<SearchSection, SectionSearchSpec> {
+                                                if (canSearchContacts) {
+                                                        val contactFuzzyPolicy =
+                                                                FuzzySearchPolicyResolver.effectivePolicy(
+                                                                        section = SearchSection.CONTACTS,
+                                                                        query = queryContext.normalizedQuery,
+                                                                        isLowRamDevice = isLowRamDevice,
+                                                                )
+                                                        val excludedContactIds =
+                                                                userPreferences.getExcludedContactIds()
+                                                        val allowNumberSearch =
+                                                                userPreferences.isNumberSearchEnabled()
+                                                        val useFuzzyContactSearch =
+                                                                enableFuzzyContactSearch &&
+                                                                        contactFuzzyPolicy.enabled &&
+                                                                        !(allowNumberSearch && queryContext.normalizedQuery.any(Char::isDigit))
+                                                        put(
+                                                                SearchSection.CONTACTS,
+                                                                contactSectionSearch.sectionSpec(
+                                                                        shouldSearch = true,
+                                                                        request =
+                                                                                ContactSectionSearch.Request(
+                                                                                        queryContext = queryContext,
+                                                                                        excludedContactIds = excludedContactIds,
+                                                                                        resultLimit = contactResultLimit,
+                                                                                        isAliasSearch = isContactsAliasSearch,
+                                                                                        enableFuzzyMatching = useFuzzyContactSearch,
+                                                                                        fuzzyCandidateLimit = contactFuzzyPolicy.candidateLimit,
+                                                                                        fuzzyMinScore = contactFuzzyPolicy.minimumScore,
+                                                                                        fuzzyMaxEditDistance =
+                                                                                                contactFuzzyPolicy.maximumEditDistance,
+                                                                                        allowNumberSearch = allowNumberSearch,
+                                                                                        recencyIndex = recencyIndex,
+                                                                                        secondaryRankingSignal = secondaryRankingSignal,
+                                                                                ),
+                                                                        onResults = { contactResults = it },
+                                                                ),
+                                                        )
+                                                }
+                                                if (canSearchFiles) {
+                                                        put(
+                                                                SearchSection.FILES,
+                                                                fileSectionSearch.sectionSpec(
+                                                                        shouldSearch = true,
+                                                                        request =
+                                                                                FileSectionSearch.Request(
+                                                                                        queryContext = fileQueryContext,
                                                                                         extensionQuery = fileExtensionQuery,
-                                                                                        cancellationSignal = cancellationSignal,
-                                                                                )
-                                                                                }
-                                                                        )
-                                                                },
-                                                                applyResult = { payload ->
-                                                                        if (payload is SectionSearchResultPayload.Files) {
-                                                                                val nicknameResults =
-                                                                                        findNicknameOnlyFiles(
-                                                                                                payload.results,
-                                                                                                fileQueryContext,
-                                                                                                enabledFileTypes,
-                                                                                                canSearchFiles && !isExtensionOnlyFileQuery,
-                                                                                                excludedFileUris,
-                                                                                                excludedFileExtensions,
-                                                                                                folderWhitelistPatterns,
-                                                                                                folderBlacklistPatterns,
-                                                                                                showFolders,
-                                                                                                showSystemFiles,
-                                                                                                nicknameOnlyFileUriHydrationLimit,
-                                                                                        ).filter {
-                                                                                                fileExtensionQuery?.matchesFileName(it.displayName, it.isDirectory) != false
-                                                                                        }
-                                                                                fileResults =
-                                                                                        if (isExtensionOnlyFileQuery) payload.results
-                                                                                        else resultRanker.filterAndRankFiles(
-                                                                                                payload.results + nicknameResults,
-                                                                                                fileQueryContext,
-                                                                                                recencyIndex.fileScores,
-                                                                                                recencyIndex.fileOpenCounts,
-                                                                                                secondaryRankingSignal,
-                                                                                                canUseFileFuzzySearch,
-                                                                                                fileFuzzyPolicy.minimumScore,
+                                                                                        isExtensionOnlyQuery = isExtensionOnlyFileQuery,
+                                                                                        enabledFileTypes = enabledFileTypes,
+                                                                                        showFolders = showFolders,
+                                                                                        showSystemFiles = showSystemFiles,
+                                                                                        resultLimit = fileResultLimit,
+                                                                                        isAliasSearch = isFilesAliasSearch,
+                                                                                        enableFuzzyMatching = canUseFileFuzzySearch,
+                                                                                        fuzzyCandidateLimit = fileFuzzyCandidateLimit,
+                                                                                        fuzzyMinScore = fileFuzzyPolicy.minimumScore,
+                                                                                        fuzzyMaxEditDistance =
                                                                                                 fileFuzzyPolicy.maximumEditDistance,
-                                                                                                fileResultLimit,
-                                                                                        )
-                                                                                UnifiedSectionSearchResult.Files(
-                                                                                        fileResults
-                                                                                )
-                                                                        } else {
-                                                                                UnifiedSectionSearchResult.Skipped(
-                                                                                        SearchSection.FILES
-                                                                                )
-                                                                        }
-                                                                },
-                                                        ),
-                                                SearchSection.SETTINGS to
+                                                                                        recencyIndex = recencyIndex,
+                                                                                        secondaryRankingSignal = secondaryRankingSignal,
+                                                                                ),
+                                                                        onResults = { fileResults = it },
+                                                                ),
+                                                        )
+                                                }
+                                                put(
+                                                        SearchSection.SETTINGS,
                                                         SectionSearchSpec(
                                                                 section = SearchSection.SETTINGS,
                                                                 shouldSearch = canSearchSettings,
@@ -362,55 +340,25 @@ class UnifiedSearchHandler(
                                                                         }
                                                                 },
                                                         ),
-                                                SearchSection.CALENDAR to
-                                                        SectionSearchSpec(
-                                                                section = SearchSection.CALENDAR,
-                                                                shouldSearch = canSearchCalendar,
-                                                                search = {
-                                                                        SectionSearchResultPayload.Calendar(
-                                                                                calendarRepository.searchFutureEventsByTitle(
-                                                                                        query =
-                                                                                                queryContext.normalizedQuery,
-                                                                                        limit =
-                                                                                                calendarResultLimit *
-                                                                                                        4,
-                                                                                        includePastEvents =
-                                                                                                calendarPreferences.getIncludePastEvents(),
-                                                                                ).filterNot {
-                                                                                        excludedCalendarEventIds.contains(
-                                                                                                it.eventId
-                                                                                        )
-                                                                                }
-                                                                        )
-                                                                },
-                                                                applyResult = { payload ->
-                                                                        if (payload is SectionSearchResultPayload.Calendar) {
-                                                                                val nicknameResults =
-                                                                                        findNicknameOnlyCalendarEvents(
-                                                                                                displayNameEvents = payload.results,
-                                                                                                queryContext = queryContext,
-                                                                                                canSearchCalendar = canSearchCalendar,
-                                                                                                excludedCalendarEventIds = excludedCalendarEventIds,
-                                                                                        )
-                                                                                calendarMatches =
-                                                                                        resultRanker.filterAndRankCalendarEvents(
-                                                                                                events = payload.results + nicknameResults,
-                                                                                                queryContext = queryContext,
-                                                                                                recencyIndex = recencyIndex,
-                                                                                                secondaryRankingSignal = secondaryRankingSignal,
-                                                                                                resultLimit = calendarResultLimit,
-                                                                                        )
-                                                                                UnifiedSectionSearchResult.Calendar(
-                                                                                        calendarMatches
-                                                                                )
-                                                                        } else {
-                                                                                UnifiedSectionSearchResult.Skipped(
-                                                                                        SearchSection.CALENDAR
-                                                                                )
-                                                                        }
-                                                                },
-                                                        ),
-                                                SearchSection.APP_SETTINGS to
+                                                )
+                                                if (canSearchCalendar) {
+                                                        put(
+                                                                SearchSection.CALENDAR,
+                                                                calendarSectionSearch.sectionSpec(
+                                                                        shouldSearch = true,
+                                                                        request =
+                                                                                CalendarSectionSearch.Request(
+                                                                                        queryContext = queryContext,
+                                                                                        resultLimit = calendarResultLimit,
+                                                                                        recencyIndex = recencyIndex,
+                                                                                        secondaryRankingSignal = secondaryRankingSignal,
+                                                                                ),
+                                                                        onResults = { calendarMatches = it },
+                                                                ),
+                                                        )
+                                                }
+                                                put(
+                                                        SearchSection.APP_SETTINGS,
                                                         SectionSearchSpec(
                                                                 section = SearchSection.APP_SETTINGS,
                                                                 shouldSearch = canSearchAppSettings,
@@ -445,7 +393,9 @@ class UnifiedSearchHandler(
                                                                         }
                                                                 },
                                                         ),
-                                                SearchSection.REMINDERS to
+                                                )
+                                                put(
+                                                        SearchSection.REMINDERS,
                                                         SectionSearchSpec(
                                                                 section = SearchSection.REMINDERS,
                                                                 shouldSearch = canSearchReminders,
@@ -475,7 +425,9 @@ class UnifiedSearchHandler(
                                                                         }
                                                                 },
                                                         ),
-                                                SearchSection.NOTES to
+                                                )
+                                                put(
+                                                        SearchSection.NOTES,
                                                         SectionSearchSpec(
                                                                 section = SearchSection.NOTES,
                                                                 shouldSearch = canSearchNotes,
@@ -509,7 +461,9 @@ class UnifiedSearchHandler(
                                                                         }
                                                                 },
                                                         ),
-                                                SearchSection.BOOKMARKS to
+                                                )
+                                                put(
+                                                        SearchSection.BOOKMARKS,
                                                         SectionSearchSpec(
                                                                 section = SearchSection.BOOKMARKS,
                                                                 shouldSearch = canSearchBookmarks,
@@ -532,7 +486,9 @@ class UnifiedSearchHandler(
                                                                         }
                                                                 },
                                                         ),
-                                                SearchSection.NOTED to
+                                                )
+                                                put(
+                                                        SearchSection.NOTED,
                                                         SectionSearchSpec(
                                                                 section = SearchSection.NOTED,
                                                                 shouldSearch = canSearchNoted,
@@ -550,11 +506,14 @@ class UnifiedSearchHandler(
                                                                         }
                                                                 },
                                                         ),
-                                                SearchSection.APP_SHORTCUTS to
+                                                )
+                                                put(
+                                                        SearchSection.APP_SHORTCUTS,
                                                         SectionSearchSpec(
                                                                 section = SearchSection.APP_SHORTCUTS,
                                                                 shouldSearch = canSearchAppShortcuts,
                                                                 search = {
+                                                                        val coroutineContext = currentCoroutineContext()
                                                                         SectionSearchResultPayload.AppShortcuts(
                                                                                 appShortcutSearchHandler.searchShortcuts(
                                                                                         queryContext,
@@ -564,6 +523,7 @@ class UnifiedSearchHandler(
                                                                                         enableFuzzyMatching =
                                                                                                 enableFuzzyAppShortcutSearch,
                                                                                         resultLimit = appShortcutResultLimit,
+                                                                                        ensureActive = { coroutineContext.ensureActive() },
                                                                                 )
                                                                         )
                                                                 },
@@ -571,6 +531,7 @@ class UnifiedSearchHandler(
                                                                         if (payload is SectionSearchResultPayload.AppShortcuts) {
                                                                                 appShortcutMatches =
                                                                                         payload.results
+                                                                                scheduleShortcutIconPrefetch(appShortcutMatches)
                                                                                 UnifiedSectionSearchResult.AppShortcuts(
                                                                                         appShortcutMatches
                                                                                 )
@@ -581,25 +542,30 @@ class UnifiedSearchHandler(
                                                                         }
                                                                 },
                                                         ),
-                                        )
+                                                )
+                                        }
 
                                 val sectionSearchSpecs =
                                         SearchSectionRegistry.secondarySearchDefinitions.mapNotNull {
-                                                sectionSearchSpecBySection[it.section]
+                                                sectionSearchSpecBySection[it.section]?.takeIf { spec -> spec.shouldSearch }
                                         }
 
                                 sectionSearchSpecs
                                         .map { spec ->
-                                                async {
+                                                val dispatcher =
+                                                        if (spec.section in CPU_BOUND_SECTIONS) {
+                                                                Dispatchers.Default
+                                                        } else {
+                                                                EmptyCoroutineContext
+                                                        }
+                                                async(dispatcher) {
                                                         val delayMillis =
                                                                 sectionSearchDelayMillis[spec.section] ?: 0L
-                                                        if (spec.shouldSearch && delayMillis > 0L) {
+                                                        if (delayMillis > 0L) {
                                                                 delay(delayMillis)
                                                         }
                                                         val sectionStartedAt = SystemClock.elapsedRealtime()
-                                                        val payload =
-                                                                if (spec.shouldSearch) spec.search()
-                                                                else SectionSearchResultPayload.Skipped
+                                                        val payload = spec.search()
                                                         val result = spec.applyResult(payload)
                                                         AppSearchPerformanceLogger.logTiming(
                                                                 event = "secondarySectionReady",
@@ -645,79 +611,15 @@ class UnifiedSearchHandler(
 
         private fun shouldSkipSearch(query: String): Boolean = query.isBlank()
 
-        private suspend fun findNicknameOnlyFiles(
-                displayNameFiles: List<DeviceFile>,
-                queryContext: SearchQueryContext,
-                enabledFileTypes: Set<FileType>,
-                canSearchFiles: Boolean,
-                excludedFileUris: Set<String>,
-                excludedFileExtensions: Set<String>,
-                folderWhitelistPatterns: Set<String>,
-                folderBlacklistPatterns: Set<String>,
-                showFolders: Boolean,
-                showSystemFiles: Boolean,
-                nicknameOnlyFileUriHydrationLimit: Int,
-        ): List<DeviceFile> {
-                if (!canSearchFiles) return emptyList()
-
-                val nicknameMatchingUris =
-                        userPreferences.findFilesWithMatchingNickname(queryContext.normalizedQuery).filterNot {
-                                excludedFileUris.contains(it)
-                        }
-
-                if (nicknameMatchingUris.isEmpty()) return emptyList()
-
-                val displayNameMatchedUris = displayNameFiles.map { it.uri.toString() }.toSet()
-                val nicknameOnlyUris =
-                        nicknameMatchingUris.filterNot { displayNameMatchedUris.contains(it) }
-                val limitedNicknameOnlyUris =
-                        nicknameOnlyUris.take(nicknameOnlyFileUriHydrationLimit)
-                // The same visibility rules as display-name matches.
-                val isVisible =
-                        FileSearchAlgorithm.visibilityPredicate(
-                                enabledFileTypes = enabledFileTypes,
-                                excludedFileUris = excludedFileUris,
-                                excludedFileExtensions = excludedFileExtensions,
-                                folderWhitelistPatterns = folderWhitelistPatterns,
-                                folderBlacklistPatterns = folderBlacklistPatterns,
-                                showFolders = showFolders,
-                                showSystemFiles = showSystemFiles,
-                        )
-
-                return if (limitedNicknameOnlyUris.isNotEmpty()) {
-                        fileRepository.getFilesByUris(limitedNicknameOnlyUris.toSet()).filter { file ->
-                                isVisible(file) && file.displayName.contains(".")
-                        }
-                } else {
-                        emptyList()
-                }
-        }
-
-        private suspend fun findNicknameOnlyCalendarEvents(
-                displayNameEvents: List<CalendarEventInfo>,
-                queryContext: SearchQueryContext,
-                canSearchCalendar: Boolean,
-                excludedCalendarEventIds: Set<Long>,
-        ): List<CalendarEventInfo> {
-                if (!canSearchCalendar) return emptyList()
-
-                val nicknameMatchingEventIds =
-                        userPreferences.findCalendarEventsWithMatchingNickname(queryContext.normalizedQuery).filterNot {
-                                excludedCalendarEventIds.contains(it)
-                        }
-                if (nicknameMatchingEventIds.isEmpty()) return emptyList()
-
-                val displayNameMatchedIds = displayNameEvents.map { it.eventId }.toSet()
-                val nicknameOnlyIds =
-                        nicknameMatchingEventIds.filterNot { displayNameMatchedIds.contains(it) }
-
-                return if (nicknameOnlyIds.isNotEmpty()) {
-                        calendarRepository.getEventsByIdsForSearch(
-                                ids = nicknameOnlyIds.filter { it > 0L }.toSet(),
-                                includePastEvents = calendarPreferences.getIncludePastEvents(),
-                        )
-                } else {
-                        emptyList()
+        private fun scheduleShortcutIconPrefetch(matches: List<StaticShortcut>) {
+                if (isLowRamDevice || matches.isEmpty()) return
+                val targets = matches.take(SHORTCUT_ICON_PREFETCH_COUNT)
+                synchronized(shortcutIconPrefetchLock) {
+                        shortcutIconPrefetchJob?.cancel()
+                        shortcutIconPrefetchJob =
+                                shortcutIconPrefetchScope.launch {
+                                        prefetchShortcutIcons(context, targets, shortcutIconSizePx)
+                                }
                 }
         }
 }
