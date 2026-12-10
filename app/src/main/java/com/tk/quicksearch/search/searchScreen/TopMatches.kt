@@ -14,9 +14,9 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.appSettings.AppSettingResult
+import com.tk.quicksearch.search.appShortcuts.PreparedAppShortcutData
 import com.tk.quicksearch.search.appShortcuts.AppShortcutSearchPolicy
-import com.tk.quicksearch.search.apps.AppNameAbbreviation
-import com.tk.quicksearch.search.apps.AppSearchInitials
+import com.tk.quicksearch.search.apps.PreparedAppSearchData
 import com.tk.quicksearch.search.apps.AppSearchPolicy
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.core.SearchSection
@@ -42,8 +42,12 @@ import com.tk.quicksearch.search.searchScreen.components.predictedSubmitHighligh
 import com.tk.quicksearch.search.searchScreen.components.topPredictedRowContainer
 import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlightedText
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
+import com.tk.quicksearch.search.utils.CachedSearchMatcher
+import com.tk.quicksearch.search.utils.DefaultSearchMatcher
+import com.tk.quicksearch.search.utils.SearchMatcher
 import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.search.utils.SearchTextCache
 import com.tk.quicksearch.shared.util.hapticConfirm
 
 internal const val APP_ROW_MIN_HEIGHT = 52
@@ -226,6 +230,8 @@ internal fun rememberTopMatches(
     filterStaleCandidates: Boolean = false,
 ): List<TopMatchItem> {
     val inputs = topMatchInputs(renderingState, context, params)
+    val textCache = remember { SearchTextCache() }
+    val matcher = remember(textCache) { CachedSearchMatcher(textCache) }
     return remember(
         query,
         inputs,
@@ -237,6 +243,7 @@ internal fun rememberTopMatches(
         filterStaleCandidates,
     ) {
         if (query.isBlank() || limit <= 0) {
+            textCache.clear()
             emptyList()
         } else {
             buildTopMatches(
@@ -248,6 +255,8 @@ internal fun rememberTopMatches(
                 secondaryRankingSignal = secondaryRankingSignal,
                 otherSearchItemIds = otherSearchItemIds,
                 filterStaleCandidates = filterStaleCandidates,
+                matcher = matcher,
+                textCache = textCache,
             )
         }
     }
@@ -262,6 +271,8 @@ private fun buildTopMatches(
     secondaryRankingSignal: SecondaryRankingSignal,
     otherSearchItemIds: List<OtherSearchItemId>,
     filterStaleCandidates: Boolean,
+    matcher: SearchMatcher = DefaultSearchMatcher,
+    textCache: SearchTextCache? = null,
 ): List<TopMatchItem> {
     val sectionOrder =
         topMatchesSectionOrder.mapIndexed { index, section -> section to index }.toMap()
@@ -317,6 +328,7 @@ private fun buildTopMatches(
                     shortcut = shortcut,
                     nickname = inputs.getShortcutNickname?.invoke(id),
                     query = queryContext,
+                    textCache = textCache,
                 ),
                 sectionOrder = order(SearchSection.APP_SHORTCUTS),
                 secondaryScore = secondaryScore(
@@ -332,9 +344,10 @@ private fun buildTopMatches(
         inputs.contacts.forEachIndexed { index, contact ->
             matches += TopMatchItem.Contact(
                 contact = contact,
-                priority = priority(
-                    contact.displayName,
-                    inputs.getContactNickname(contact.contactId),
+                priority = matcher.match(
+                    primaryText = contact.displayName,
+                    query = queryContext,
+                    nickname = inputs.getContactNickname(contact.contactId),
                 ),
                 sectionOrder = order(SearchSection.CONTACTS),
                 secondaryScore = secondaryScore(
@@ -351,7 +364,11 @@ private fun buildTopMatches(
             val uri = file.uri.toString()
             matches += TopMatchItem.File(
                 file = file,
-                priority = priority(file.displayName, inputs.getFileNickname(uri)),
+                priority = matcher.match(
+                    primaryText = file.displayName,
+                    query = queryContext,
+                    nickname = inputs.getFileNickname(uri),
+                ),
                 sectionOrder = order(SearchSection.FILES),
                 secondaryScore = secondaryScore(
                     secondaryRankingSignal,
@@ -399,9 +416,10 @@ private fun buildTopMatches(
         inputs.calendarEvents.forEachIndexed { index, event ->
             matches += TopMatchItem.Calendar(
                 event = event,
-                priority = priority(
-                    event.title,
-                    inputs.getEventNickname?.invoke(event.eventId),
+                priority = matcher.match(
+                    primaryText = event.title,
+                    query = queryContext,
+                    nickname = inputs.getEventNickname?.invoke(event.eventId),
                 ),
                 sectionOrder = order(SearchSection.CALENDAR),
                 secondaryScore = topMatchSecondaryScore(
@@ -479,24 +497,22 @@ internal fun appTopMatchPriority(
     query: SearchQueryContext,
 ): Int =
     AppSearchPolicy.matchPriority(
-        appName = app.appName,
-        searchAliases = app.searchAliases,
+        prepared = PreparedAppSearchData.from(app),
         nickname = nickname,
         query = query,
-        initials = AppSearchInitials.initialsFor(app),
-        abbreviationTargets = AppNameAbbreviation.targetsFor(app),
     )
 
 internal fun appShortcutTopMatchPriority(
     shortcut: StaticShortcut,
     nickname: String?,
     query: SearchQueryContext,
+    textCache: SearchTextCache? = null,
 ): Int =
     AppShortcutSearchPolicy.matchPriority(
-        displayName = shortcutDisplayName(shortcut),
-        appLabel = shortcut.appLabel,
+        prepared = PreparedAppShortcutData.from(shortcut, textCache),
         nickname = nickname,
         query = query,
+        textCache = textCache,
     )
 
 internal fun filterTopMatchesForActiveQuery(

@@ -302,6 +302,38 @@ internal class SearchHandlerContainer(
         contactRepository.prewarmSearchSnapshot()
     }
 
+    /**
+     * Starts loading the file name index in the background ahead of the first file query. Skipped
+     * on low-RAM devices, or when Files is disabled in both regular search and Top Matches.
+     */
+    fun prewarmFileSearch() {
+        if (isLowRamDevice) return
+        val enabledInResults = SearchSection.FILES !in sectionManager.disabledSections
+        val enabledInTopMatches =
+            userPreferences.isTopMatchesEnabled() &&
+                SearchSection.FILES !in userPreferences.getDisabledTopMatchesSections() &&
+                SearchSection.FILES in userPreferences.getTopMatchesSectionOrder()
+        if (!enabledInResults && !enabledInTopMatches) return
+        fileRepository.prewarmSearchIndex()
+    }
+
+    /**
+     * Starts loading the calendar search rows in the background ahead of the first calendar query.
+     * Skipped on low-RAM devices, or when Calendar is disabled in both regular search and Top Matches.
+     */
+    fun prewarmCalendarSearch() {
+        if (isLowRamDevice) return
+        val enabledInResults = SearchSection.CALENDAR !in sectionManager.disabledSections
+        val enabledInTopMatches =
+            userPreferences.isTopMatchesEnabled() &&
+                SearchSection.CALENDAR !in userPreferences.getDisabledTopMatchesSections() &&
+                SearchSection.CALENDAR in userPreferences.getTopMatchesSectionOrder()
+        if (!enabledInResults && !enabledInTopMatches) return
+        calendarRepository.prewarmSearchRows(
+            includePastEvents = userPreferences.getIncludePastCalendarEvents(),
+        )
+    }
+
     fun initializeServices(
         getPrimaryContactButton: () -> ContactButtonAction,
         getSecondaryContactButton: () -> ContactButtonAction,

@@ -150,6 +150,7 @@ internal class SearchStartupLifecycleDelegate(
     internal val warmSearchableAppsSnapshot: (List<AppInfo>) -> Unit,
     internal val refreshSettingsState: () -> Unit,
     internal val refreshAppShortcutsState: () -> Unit,
+    internal val refreshAppShortcutsStateFromBackground: suspend () -> Unit,
     internal val refreshDerivedState: (Long?, Boolean?) -> Unit,
     internal val refreshPostStartupState: () -> Unit,
     internal val saveStartupSurfaceSnapshotAsync: (Boolean, Boolean) -> Unit,
@@ -399,7 +400,10 @@ internal class SearchStartupLifecycleDelegate(
 
             if (hasCalendar && refreshCalendarData) {
                 // This can run on main from onResume; the load reads the calendar provider.
-                scope.launch(Dispatchers.IO) { loadPinnedAndExcludedCalendarEvents() }
+                scope.launch(Dispatchers.IO) {
+                    loadPinnedAndExcludedCalendarEvents()
+                    handlersProvider().prewarmCalendarSearch()
+                }
             }
 
             sectionManager.refreshDisabledSections()
@@ -448,15 +452,17 @@ internal class SearchStartupLifecycleDelegate(
                 }
                 StartupTrace.mark("QS.Home.PinnedSettingsAvailable")
                 StartupTrace.mark("QS.Home.EnabledSectionsAvailable")
-                // After Home content is ready, so the first contact query skips the full load.
+                // After Home content is ready, so the first contact/file/calendar query skips the full load.
                 handlersProvider().prewarmContactSearch()
+                handlersProvider().prewarmFileSearch()
+                handlersProvider().prewarmCalendarSearch()
             }
 
             // Pinned shortcuts are part of the empty-query home surface. Restore the bounded
             // persisted cache as soon as deferred initialization begins so they do not wait for
             // the long-idle system refresh below.
             if (appShortcutSearchHandler.loadCachedShortcutsOnly()) {
-                withContext(Dispatchers.Main) { refreshAppShortcutsState() }
+                refreshAppShortcutsStateFromBackground()
                 StartupTrace.mark("QS.Home.ShortcutsCacheAvailable")
             }
 
@@ -671,32 +677,20 @@ internal class SearchStartupLifecycleDelegate(
                         availableLlmModelsByProvider = state.availableLlmModelsByProvider,
                     )
                 }
-                val pinnedAppShortcutsState = appShortcutSearchHandler.getPinnedAndExcludedOnly()
-                val iconOverrides = userPreferences.getAllAppShortcutIconOverrides()
-                updateUiState { state ->
-                    state.copy(
-                        allAppShortcuts =
-                            applyAppShortcutIconOverrides(
-                                appShortcutSearchHandler.getAvailableShortcuts(),
-                                iconOverrides,
-                            ),
-                        disabledAppShortcutIds = userPreferences.getDisabledAppShortcutIds(),
-                        pinnedAppShortcuts =
-                            applyAppShortcutIconOverrides(pinnedAppShortcutsState.pinned, iconOverrides),
-                        excludedAppShortcuts =
-                            applyAppShortcutIconOverrides(pinnedAppShortcutsState.excluded, iconOverrides),
-                    )
-                }
-
                 // App settings build themselves lazily on the first matching query. Device
                 // settings do the same on their IO search path. Refresh app shortcuts only in
-                // the long-idle tier; their bounded cache was already loaded above.
+                // the long-idle tier; their bounded cache was already loaded above, and
+                // loadAppShortcuts() refreshes from the system and publishes all shortcut state
+                // off the main thread.
                 loadAppShortcuts()
 
                 // The persisted package is applied to initial state before first render. Keep the
                 // PackageManager scan out of the critical path and only validate/discover packs
                 // after the optional-startup idle window.
                 iconPackHandler.refreshIconPacks()
+                if (!com.tk.quicksearch.shared.util.isLowRamDevice(applicationProvider())) {
+                    iconPackHandler.prefetchTopCatalogAppIcons(appSearchManager.cachedApps)
+                }
                 StartupTrace.mark("QS.Startup.NonessentialRefreshComplete")
             }
 
