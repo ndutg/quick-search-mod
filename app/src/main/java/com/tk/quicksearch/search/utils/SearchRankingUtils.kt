@@ -16,7 +16,7 @@ package com.tk.quicksearch.search.utils
 object SearchRankingUtils {
     internal const val PRIORITY_STARTS_WITH = 1
     private const val PRIORITY_NICKNAME_STARTS_WITH = 2
-    private const val PRIORITY_WORD_STARTS_WITH = 3
+    internal const val PRIORITY_WORD_STARTS_WITH = 3
     const val PRIORITY_CONTAINS = 5
     const val PRIORITY_NO_MATCH = 7
 
@@ -255,6 +255,9 @@ object SearchRankingUtils {
         if (normalizedQuery.isBlank()) return PRIORITY_NO_MATCH
 
         val primaryPriority = calculateMatchPriority(primaryText, normalizedQuery, queryTokens, compactQuery)
+        if (primaryPriority == PRIORITY_STARTS_WITH || nickname.isNullOrBlank()) {
+            return primaryPriority
+        }
         val nicknamePriority =
             bestNicknamePriority(nickname) { alias ->
                 val preparedAlias = SearchTextNormalizer.prepareForSearch(alias)
@@ -277,14 +280,15 @@ object SearchRankingUtils {
         if (query.normalizedQuery.isBlank()) return PRIORITY_NO_MATCH
 
         val primaryPriority = calculateMatchPriority(primaryText, query)
+        if (primaryPriority == PRIORITY_STARTS_WITH || nickname == null) {
+            return primaryPriority
+        }
         val nicknamePriority =
-            nickname?.let {
-                if (isExactNicknameMatch(it, query.normalizedQuery, query.compactQuery)) {
-                    PRIORITY_NICKNAME_STARTS_WITH
-                } else {
-                    toNicknamePriority(calculateMatchPriority(it, query))
-                }
-            } ?: PRIORITY_NO_MATCH
+            if (isExactNicknameMatch(nickname, query.normalizedQuery, query.compactQuery)) {
+                PRIORITY_NICKNAME_STARTS_WITH
+            } else {
+                toNicknamePriority(calculateMatchPriority(nickname, query))
+            }
         return minOf(primaryPriority, nicknamePriority)
     }
 
@@ -336,6 +340,47 @@ object SearchRankingUtils {
     ): Int {
         if (nickname.isNullOrBlank()) return PRIORITY_NO_MATCH
         if (!NicknameUtils.hasMultiple(nickname)) return score(nickname)
-        return NicknameUtils.split(nickname).minOfOrNull(score) ?: PRIORITY_NO_MATCH
+        val aliases = NicknameUtils.split(nickname)
+        var best = PRIORITY_NO_MATCH
+        for (i in aliases.indices) {
+            val priority = score(aliases[i])
+            if (priority < best) {
+                best = priority
+                if (best == PRIORITY_NICKNAME_STARTS_WITH) break
+            }
+        }
+        return best
+    }
+
+    /**
+     * Best [limit] matches of [items], which must already be in tie-break order: starts-with matches
+     * first, then word-starts-with, then contains, each keeping input order. Stops scanning once
+     * [limit] starts-with matches are found. [priorityOf] returns [PRIORITY_NO_MATCH] to skip an item.
+     */
+    internal inline fun <T, R> takeBestMatchesInOrder(
+        items: List<T>,
+        limit: Int,
+        ensureActive: () -> Unit,
+        priorityOf: (T) -> Int,
+        resultOf: (T) -> R,
+    ): List<R> {
+        val startsWith = ArrayList<R>()
+        val wordStartsWith = ArrayList<R>()
+        val contains = ArrayList<R>()
+        for (i in items.indices) {
+            if ((i and 31) == 0) ensureActive()
+            val item = items[i]
+            when (priorityOf(item)) {
+                PRIORITY_STARTS_WITH -> {
+                    startsWith.add(resultOf(item))
+                    if (startsWith.size >= limit) break
+                }
+                PRIORITY_WORD_STARTS_WITH ->
+                    if (startsWith.size + wordStartsWith.size < limit) wordStartsWith.add(resultOf(item))
+                PRIORITY_CONTAINS ->
+                    if (startsWith.size + wordStartsWith.size + contains.size < limit) contains.add(resultOf(item))
+            }
+        }
+        return (startsWith + wordStartsWith + contains).take(limit)
     }
 }
