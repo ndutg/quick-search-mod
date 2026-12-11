@@ -1,14 +1,6 @@
 package com.tk.quicksearch.overlay
 
-import com.tk.quicksearch.search.searchScreen.frostedWallpaperAnchor
-import com.tk.quicksearch.search.searchScreen.LocalFrostedCardSource
-import com.tk.quicksearch.search.searchScreen.PublishFrostedWallpaper
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.Dispatchers
-import com.tk.quicksearch.search.data.preferences.UiPreferences
-import androidx.compose.runtime.SideEffect
-import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper
-import com.tk.quicksearch.search.searchScreen.SearchPageBackdrop
+import com.tk.quicksearch.settings.settingsDetailScreen.RefreshDataDialogHost
 import com.tk.quicksearch.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -340,41 +332,6 @@ fun OverlayRoot(
                                 )
                         }
 
-                        // mod: overlay wallpaper source (Patch 4d)
-                        val modOverlayWallpaper =
-                            if (uiState.backgroundSource != BackgroundSource.THEME) {
-                                rememberSharedPageWallpaper(
-                                    state = uiState,
-                                    viewModel = viewModel,
-                                    coveredBySettings = false,
-                                ).imageBitmap
-                            } else {
-                                null
-                            }
-                        // mod: blurred overlay wallpaper (Patch 4e)
-                        val modBlurPx = (uiState.wallpaperBlurRadius).let { it * it / UiPreferences.MAX_WALLPAPER_BLUR_RADIUS } * 0.57f * LocalDensity.current.density // mod: gentle blur curve (Patch 5)
-                        val modBlurred =
-                            produceState<ImageBitmap?>(null, modOverlayWallpaper, modBlurPx) { // mod: background blur (Patch 4g)
-                                value = modOverlayWallpaper?.let { bmp ->
-                                    withContext(Dispatchers.Default) { modBlurBitmap(bmp, modBlurPx) }
-                                }
-                            }.value
-                        SideEffect {
-                            ModOverlayWallpaper.bitmap = modBlurred
-                            ModOverlayWallpaper.tintAlpha = uiState.wallpaperBackgroundAlpha.coerceIn(0f, 1f)
-                        }
-                        DisposableEffect(Unit) { onDispose { ModOverlayWallpaper.bitmap = null } }
-                        // mod: frosted widgets in overlay (Patch 6)
-                        PublishFrostedWallpaper(
-                            wallpaperBitmap = modOverlayWallpaper,
-                            enabled = modOverlayWallpaper != null,
-                            tint = AppColors.WallpaperOverlayTint.copy(alpha = uiState.wallpaperBackgroundAlpha.coerceIn(0f, 1f)),
-                            alpha = 1f,
-                        )
-                        if (modOverlayWallpaper != null) {
-                            Box(Modifier.fillMaxSize().frostedWallpaperAnchor(LocalFrostedCardSource.current))
-                        }
-
                         // Pinned & At a Glance mode wraps its content and hangs just below the status
                         // bar as a bubble pointing at the notch the user tapped.
                         var glanceContentHeightPx by remember { mutableIntStateOf(-1) }
@@ -638,6 +595,8 @@ fun OverlayRoot(
                                         )
                                 }
                         }
+
+                        RefreshDataDialogHost(viewModel)
 
                         AppUndoSnackbarHost(
                                 hostState = overlaySnackbarHostState,

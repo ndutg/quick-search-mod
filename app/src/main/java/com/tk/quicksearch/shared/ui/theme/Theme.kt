@@ -34,6 +34,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import me.tatarka.google.material.palettes.CorePalette
 import com.tk.quicksearch.search.core.AccentColorMode
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.GlanceRegistrar
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.shared.util.ImageAppearance
 import com.tk.quicksearch.shared.util.WallpaperUtils
@@ -256,15 +257,20 @@ fun QuickSearchTheme(
                     }
                 }
             val filter = IntentFilter(wallpaperChangedAction)
-            ContextCompat.registerReceiver(
-                appContext,
-                receiver,
-                filter,
-                ContextCompat.RECEIVER_NOT_EXPORTED,
-            )
-            onDispose {
-                appContext.unregisterReceiver(receiver)
-            }
+            val dispose =
+                GlanceRegistrar.register(
+                    register = {
+                        ContextCompat.registerReceiver(
+                            appContext,
+                            receiver,
+                            filter,
+                            ContextCompat.RECEIVER_NOT_EXPORTED,
+                        )
+                        true
+                    },
+                    unregister = { appContext.unregisterReceiver(receiver) },
+                )
+            onDispose(dispose)
         }
     }
 

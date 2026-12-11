@@ -9,7 +9,10 @@ import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import android.media.MediaMetadata
 import android.media.session.MediaController
+import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.Handler
+import android.os.Looper
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -211,16 +214,31 @@ private fun rememberLiveNowPlayingGlance(enabled: Boolean): NowPlayingGlance? {
 
     // Not keyed on [enabled]: typing a query hides the card without re-registering the listener.
     DisposableEffect(repository, refreshKey) {
-        if (!repository.hasAccess()) {
-            controller = null
-            return@DisposableEffect onDispose {}
+        val mainHandler = Handler(Looper.getMainLooper())
+        var disposed = false
+        var listener: MediaSessionManager.OnActiveSessionsChangedListener? = null
+        val unregister =
+            GlanceRegistrar.register(
+                register = {
+                    if (!repository.hasAccess()) {
+                        mainHandler.post { if (!disposed) controller = null }
+                        return@register false
+                    }
+                    val initialController = repository.activeController()
+                    mainHandler.post { if (!disposed) controller = initialController }
+                    listener =
+                        repository.registerSessionsListener(mainHandler) {
+                            if (!disposed) controller = repository.activeController()
+                        }
+                    listener != null
+                },
+                unregister = { repository.unregisterSessionsListener(listener) },
+            )
+        onDispose {
+            disposed = true
+            mainHandler.removeCallbacksAndMessages(null)
+            unregister()
         }
-        fun refreshController() {
-            controller = repository.activeController()
-        }
-        refreshController()
-        val listener = repository.registerSessionsListener(::refreshController)
-        onDispose { repository.unregisterSessionsListener(listener) }
     }
 
     DisposableEffect(controller?.sessionToken) {
@@ -230,8 +248,8 @@ private fun rememberLiveNowPlayingGlance(enabled: Boolean): NowPlayingGlance? {
             playbackState = null
             return@DisposableEffect onDispose {}
         }
-        metadata = runCatching { current.metadata }.getOrNull()
-        playbackState = runCatching { current.playbackState }.getOrNull()
+        val mainHandler = Handler(Looper.getMainLooper())
+        var disposed = false
         val callback =
             object : MediaController.Callback() {
                 override fun onPlaybackStateChanged(state: PlaybackState?) {
@@ -247,8 +265,27 @@ private fun rememberLiveNowPlayingGlance(enabled: Boolean): NowPlayingGlance? {
                     controller = null
                 }
             }
-        runCatching { current.registerCallback(callback) }
-        onDispose { runCatching { current.unregisterCallback(callback) } }
+        val unregister =
+            GlanceRegistrar.register(
+                register = {
+                    val initialMetadata = runCatching { current.metadata }.getOrNull()
+                    val initialPlaybackState = runCatching { current.playbackState }.getOrNull()
+                    current.registerCallback(callback, mainHandler)
+                    mainHandler.post {
+                        if (!disposed) {
+                            metadata = initialMetadata
+                            playbackState = initialPlaybackState
+                        }
+                    }
+                    true
+                },
+                unregister = { current.unregisterCallback(callback) },
+            )
+        onDispose {
+            disposed = true
+            mainHandler.removeCallbacksAndMessages(null)
+            unregister()
+        }
     }
 
     val activeController = controller ?: return null
