@@ -17,6 +17,7 @@ import com.tk.quicksearch.search.data.preferences.BootstrapPreferences
 import com.tk.quicksearch.searchEngines.AmazonRegionDetector
 import com.tk.quicksearch.shared.util.WallpaperUtils
 import com.tk.quicksearch.shared.util.MemoryDiagnostics
+import com.tk.quicksearch.widgetsPanel.WidgetsPanelStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -98,7 +99,12 @@ class StartupCoordinator(
             val reconciledFirstLaunch = userPreferences.isFirstLaunch()
             BootstrapPreferences.setFirstLaunch(context, reconciledFirstLaunch)
             if (reconciledFirstLaunch != isFirstLaunch) {
-                activity?.runOnUiThread { activity.recreate() }
+                activity?.runOnUiThread {
+                    // A backup restore was just detected and per-device keys were cleared, so reload
+                    // the ViewModel (which survives recreate) from the cleaned preferences.
+                    viewModel.onSettingsImported()
+                    activity.recreate()
+                }
             }
         }
 
@@ -113,6 +119,9 @@ class StartupCoordinator(
         }
 
         scheduleBackgroundPreload()
+        lifecycleScope.launch(Dispatchers.IO) {
+            WidgetsPanelStore.warmInBackground(context)
+        }
         scheduleUpdateCheck()
 
         lifecycleScope.launch {

@@ -25,6 +25,7 @@ FORMAT_ARG = re.compile(r"%(?:(\d+)\$)?[-#+0,(]*\d*(?:\.\d+)?([a-zA-Z%])")
 PLURAL_QUANTITIES = {
     "en": {"one", "other"},
     "ar": {"zero", "one", "two", "few", "many", "other"},
+    "bn": {"one", "other"},
     "de": {"one", "other"},
     "el": {"one", "other"},
     "es": {"one", "other"},
@@ -38,8 +39,13 @@ PLURAL_QUANTITIES = {
     "pl": {"one", "few", "many", "other"},
     "pt-rBR": {"one", "other"},
     "ru": {"one", "few", "many", "other"},
+    "ta": {"one", "other"},
     "te": {"one", "other"},
+    "th": {"other"},
     "tr": {"one", "other"},
+    "uk": {"one", "few", "many", "other"},
+    "ur": {"one", "other"},
+    "vi": {"other"},
     "zh-rCN": {"other"},
 }
 

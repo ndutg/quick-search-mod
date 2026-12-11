@@ -2,6 +2,7 @@
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
     <locale android:name="ar" />
+    <locale android:name="bn" />
     <locale android:name="de" />
     <locale android:name="el" />
     <locale android:name="es" />
@@ -15,7 +16,12 @@
     <locale android:name="pl" />
     <locale android:name="pt-BR" />
     <locale android:name="ru" />
+    <locale android:name="ta" />
     <locale android:name="te" />
+    <locale android:name="th" />
     <locale android:name="tr" />
+    <locale android:name="uk" />
+    <locale android:name="ur" />
+    <locale android:name="vi" />
     <locale android:name="zh-CN" />
 </locale-config>

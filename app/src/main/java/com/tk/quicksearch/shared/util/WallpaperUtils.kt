@@ -4,10 +4,8 @@ import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
-import android.graphics.drawable.Drawable
 import android.media.ExifInterface
 import android.net.Uri
 import android.os.Build
@@ -25,7 +23,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 private const val MAX_BACKGROUND_BITMAP_DIMENSION = 2400
-private const val MAX_BACKGROUND_BITMAP_PIXELS = 4_000_000
+internal const val MAX_BACKGROUND_BITMAP_PIXELS = 4_000_000
 private const val STARTUP_PREVIEW_MAX_DIMENSION = 720
 private const val STARTUP_PREVIEW_QUALITY = 82
 
@@ -58,6 +56,8 @@ object WallpaperUtils {
     private var cachedOverlayCustomAppearance: ImageAppearance? = null
     private val wallpaperBitmapMutex = Mutex()
     private val customImageBitmapMutex = Mutex()
+    private val wallpaperAppearanceMutex = Mutex()
+    private val customImageAppearanceMutex = Mutex()
 
     sealed class WallpaperLoadResult {
         data class Success(
@@ -479,9 +479,10 @@ object WallpaperUtils {
     ): Bitmap? {
         return try {
             val wallpaperManager = WallpaperManager.getInstance(context)
+            decodeSubsampledSystemWallpaperFile(wallpaperManager, divisor, maxDimension)?.let { return it }
             val wallpaperDrawable = wallpaperManager.drawable
             try {
-                wallpaperDrawable?.toBitmap(divisor, maxDimension)
+                wallpaperDrawable?.toBoundedWallpaperBitmap(divisor, maxDimension)
             } finally {
                 // WallpaperManager keeps the full-size decode in a process-wide cache until told to
                 // forget it, doubling the memory of the copy kept here.
@@ -509,18 +510,26 @@ object WallpaperUtils {
         val currentId = withContext(Dispatchers.IO) { getCurrentSystemWallpaperId(context) }
         fun isCurrent(id: Int?) = currentId == null || id == currentId
         cachedWallpaperAppearance?.takeIf { isCurrent(cachedWallpaperAppearanceId) }?.let { return it }
-        // Analysis samples the image down to a few dozen pixels, so a thumbnail is enough.
-        val bitmap =
-            cachedBitmap?.takeIf { isCurrent(cachedSystemWallpaperId) }
-                ?: withContext(Dispatchers.IO) {
-                    loadUncachedWallpaperBitmap(context, divisor = WALLPAPER_THUMBNAIL_DIVISOR)
-                }
-                ?: return null
-        return withContext(Dispatchers.Default) {
-            ImageAppearanceUtils.analyze(bitmap)
-        }.also { appearance ->
-            cachedWallpaperAppearance = appearance
-            cachedWallpaperAppearanceId = currentId
+        return wallpaperAppearanceMutex.withLock {
+            cachedWallpaperAppearance?.takeIf { isCurrent(cachedWallpaperAppearanceId) }?.let { return@withLock it }
+            // Reuse a cached or in-flight full wallpaper decode rather than triggering a parallel decode.
+            val bitmap =
+                cachedBitmap?.takeIf { isCurrent(cachedSystemWallpaperId) }
+                    ?: (if (wallpaperBitmapMutex.isLocked) {
+                        wallpaperBitmapMutex.withLock { cachedBitmap?.takeIf { isCurrent(cachedSystemWallpaperId) } }
+                    } else {
+                        null
+                    })
+                    ?: withContext(Dispatchers.IO) {
+                        loadUncachedWallpaperBitmap(context, divisor = WALLPAPER_THUMBNAIL_DIVISOR)
+                    }
+                    ?: return@withLock null
+            withContext(Dispatchers.Default) {
+                ImageAppearanceUtils.analyze(bitmap)
+            }.also { appearance ->
+                cachedWallpaperAppearance = appearance
+                cachedWallpaperAppearanceId = currentId
+            }
         }
     }
 
@@ -531,32 +540,37 @@ object WallpaperUtils {
         if (cachedOverlayCustomAppearanceUri == normalizedUri && cachedOverlayCustomAppearance != null) {
             return cachedOverlayCustomAppearance
         }
-        val bitmap =
-            customImageBitmapMutex.withLock {
-                if (cachedOverlayCustomUri == normalizedUri && cachedOverlayCustomBitmap != null) {
-                    cachedOverlayCustomBitmap
-                } else {
-                    withContext(Dispatchers.IO) {
-                        runCatching {
-                            decodeBitmapWithOrientation(context, Uri.parse(normalizedUri))
-                        }.getOrNull()
-                    }?.also { decoded ->
-                        if (cachedOverlayCustomUri != normalizedUri) {
-                            cachedOverlayCustomAppearanceUri = null
-                            cachedOverlayCustomAppearance = null
+        return customImageAppearanceMutex.withLock {
+            if (cachedOverlayCustomAppearanceUri == normalizedUri && cachedOverlayCustomAppearance != null) {
+                return@withLock cachedOverlayCustomAppearance
+            }
+            val bitmap =
+                customImageBitmapMutex.withLock {
+                    if (cachedOverlayCustomUri == normalizedUri && cachedOverlayCustomBitmap != null) {
+                        cachedOverlayCustomBitmap
+                    } else {
+                        withContext(Dispatchers.IO) {
+                            runCatching {
+                                decodeBitmapWithOrientation(context, Uri.parse(normalizedUri))
+                            }.getOrNull()
+                        }?.also { decoded ->
+                            if (cachedOverlayCustomUri != normalizedUri) {
+                                cachedOverlayCustomAppearanceUri = null
+                                cachedOverlayCustomAppearance = null
+                            }
+                            cachedOverlayCustomUri = normalizedUri
+                            cachedOverlayCustomBitmap = decoded
+                            cachedOverlayCustomDivisor = 1
                         }
-                        cachedOverlayCustomUri = normalizedUri
-                        cachedOverlayCustomBitmap = decoded
-                        cachedOverlayCustomDivisor = 1
                     }
-                }
-            } ?: return null
+                } ?: return@withLock null
 
-        return withContext(Dispatchers.Default) {
-            ImageAppearanceUtils.analyze(bitmap)
-        }.also { appearance ->
-            cachedOverlayCustomAppearanceUri = normalizedUri
-            cachedOverlayCustomAppearance = appearance
+            withContext(Dispatchers.Default) {
+                ImageAppearanceUtils.analyze(bitmap)
+            }.also { appearance ->
+                cachedOverlayCustomAppearanceUri = normalizedUri
+                cachedOverlayCustomAppearance = appearance
+            }
         }
     }
 
@@ -748,37 +762,3 @@ object WallpaperUtils {
         return uriPathExtension?.takeIf { it.isNotBlank() }?.lowercase() ?: "jpg"
     }
 }
-
-/**
- * Converts a Drawable to a Bitmap.
- * Uses the drawable's intrinsic dimensions if available, otherwise falls back to standard HD resolution.
- */
-private fun Drawable.toBitmap(
-    divisor: Int = 1,
-    maxDimension: Int = MAX_BACKGROUND_BITMAP_DIMENSION,
-): Bitmap? =
-    runCatching {
-        // Use drawable's intrinsic dimensions if available, otherwise use standard HD resolution.
-        val sourceWidth = intrinsicWidth.takeIf { it > 0 } ?: 1920
-        val sourceHeight = intrinsicHeight.takeIf { it > 0 } ?: 1080
-        val scale =
-            minOf(
-                1f,
-                maxDimension.toFloat() / sourceWidth,
-                maxDimension.toFloat() / sourceHeight,
-                kotlin.math.sqrt(
-                    MAX_BACKGROUND_BITMAP_PIXELS.toFloat() /
-                        (sourceWidth.toFloat() * sourceHeight.toFloat()),
-                ).coerceAtMost(1f),
-            ) / divisor.coerceAtLeast(1)
-        val width = (sourceWidth * scale).toInt().coerceAtLeast(1)
-        val height = (sourceHeight * scale).toInt().coerceAtLeast(1)
-
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        setBounds(0, 0, width, height)
-        draw(canvas)
-        bitmap
-    }.onFailure {
-        Log.w("WallpaperUtils", "Failed to rasterize wallpaper drawable", it)
-    }.getOrNull()

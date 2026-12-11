@@ -40,9 +40,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.tk.quicksearch.app.navigation.excludeFromPageSwipe
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.toRect
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
@@ -198,6 +212,10 @@ fun SearchEngineIconsSection(
         }
     } else {
         val compactTopDividerColor = compactTopDividerColor(showWallpaperBackground)
+        // When the engines scroll sideways, the whole strip (padding included) belongs to that
+        // scroll: a drag starting anywhere on it never becomes a Home page swipe.
+        val engineRowScrolls = enabledEngines.size > EVENLY_SPACED_ENGINE_MAX_COUNT
+        val sectionModifier = if (engineRowScrolls) modifier.excludeFromPageSwipe() else modifier
         val sectionContent: @Composable ColumnScope.() -> Unit = {
             if ((showOnlyToolAction || enabledEngines.isEmpty()) && hasToolAction) {
                 AnimatedVisibility(
@@ -253,16 +271,40 @@ fun SearchEngineIconsSection(
                 style = insetCardStyle ?: rememberInsetCardStyle(SearchBarStyle(), showWallpaperBackground),
                 overlap = insetOverlap,
                 fullBleedFraction = insetFullBleedFraction,
-                modifier = modifier,
+                modifier = sectionModifier,
                 content = sectionContent,
             )
         } else if (LocalOverlayCards.current) {
             // The overlay floats the strip as a pill, as wide as its cards, with the cards' gap below
             // it (to the bottom search bar or the keyboard). Its edge stands in for the top hairline.
-            val pillShape = AppShapes.full
+            // Once the hosted quick-action row (Number Keyboard, Call, …) shows below the engines,
+            // the corners ease to the compact engine + bottom search bar card's radius.
+            var footerShown by remember { mutableStateOf(false) }
+            val cardFraction by
+                animateFloatAsState(
+                    targetValue = if (footerShown) 1f else 0f,
+                    animationSpec = tween(durationMillis = AppMotion.DurationStandard, easing = AppMotion.EmphasizedEasing),
+                    label = "overlayEngineStripCorners",
+                )
+            // A second engine row must not make the pill rounder: keep the one-row pill's corners.
+            val itemsPerRow = calculateItemsPerRow()
+            val showsEngineRows = !((showOnlyToolAction || enabledEngines.isEmpty()) && hasToolAction)
+            val extraRowHeight =
+                if (showsEngineRows && compactRowCount >= 2 &&
+                    enabledEngines.size > EVENLY_SPACED_ENGINE_MAX_COUNT &&
+                    enabledEngines.size > itemsPerRow
+                ) {
+                    SearchEngineSectionConstants.ICON_SIZE + SearchEngineSectionConstants.ROW_SPACING
+                } else {
+                    0.dp
+                }
+            val pillShape =
+                remember(cardFraction, extraRowHeight) {
+                    PillToCardShape(cardFraction, OverlayEngineCardCornerRadius, extraRowHeight)
+                }
             Surface(
                 modifier =
-                    modifier
+                    sectionModifier
                         .padding(bottom = DesignTokens.SpacingSmall)
                         .overlayCard(pillShape),
                 // The pill takes the overlay cards' tone from overlayCard, as the search bar does.
@@ -271,12 +313,17 @@ fun SearchEngineIconsSection(
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     sectionContent()
-                    LocalSearchEngineAreaFooter.current?.invoke(this)
+                    LocalSearchEngineAreaFooter.current?.let { footer ->
+                        Column(
+                            modifier = Modifier.fillMaxWidth().onSizeChanged { footerShown = it.height > 0 },
+                            content = footer,
+                        )
+                    }
                 }
             }
         } else {
             Surface(
-                modifier = modifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),
+                modifier = sectionModifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),
                 color = backgroundColor,
                 shape = RectangleShape,
             ) {
@@ -670,4 +717,35 @@ private fun buildTwoRowColumns(
             }
         }
     }
+}
+
+/** The compact engine + bottom search bar card's fixed corner radius (InsetSearchCard). */
+private val OverlayEngineCardCornerRadius = SearchBarStyle.DEFAULT_CORNER_RADIUS_DP.dp
+
+/**
+ * A full pill at [cardFraction] 0, easing to [cardCornerRadius] corners at 1, whatever its height.
+ * [extraRowHeight] is height beyond the first engine row (a second row), left out of the pill
+ * radius so two rows keep the one-row pill's corners.
+ */
+private class PillToCardShape(
+    private val cardFraction: Float,
+    private val cardCornerRadius: Dp,
+    private val extraRowHeight: Dp = 0.dp,
+) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val extraRowPx = with(density) { extraRowHeight.toPx() }
+        val pillRadius = ((size.height - extraRowPx).coerceAtLeast(0f) / 2f).coerceAtMost(size.width / 2f)
+        val cardRadius = with(density) { cardCornerRadius.toPx() }.coerceAtMost(pillRadius)
+        val radius = pillRadius + (cardRadius - pillRadius) * cardFraction
+        return Outline.Rounded(RoundRect(size.toRect(), CornerRadius(radius)))
+    }
+
+    override fun equals(other: Any?): Boolean =
+        other is PillToCardShape &&
+            other.cardFraction == cardFraction &&
+            other.cardCornerRadius == cardCornerRadius &&
+            other.extraRowHeight == extraRowHeight
+
+    override fun hashCode(): Int =
+        31 * (31 * cardFraction.hashCode() + cardCornerRadius.hashCode()) + extraRowHeight.hashCode()
 }
