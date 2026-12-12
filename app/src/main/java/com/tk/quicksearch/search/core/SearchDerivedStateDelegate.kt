@@ -98,6 +98,13 @@ internal class SearchDerivedStateDelegate(
         setCachedAllSearchableApps(apps)
     }
 
+    /** The apps opened most from Quick Search, ignoring the suggestions setting. */
+    fun selectMostOpenedApps(limit: Int): List<AppInfo> =
+        appSuggestionSelector.selectMostUsedApps(
+            apps = appSearchManager.availableApps(),
+            limit = limit,
+        )
+
     fun refreshAppSuggestions(
         lastUpdated: Long? = null,
         isLoading: Boolean? = null,
@@ -122,15 +129,6 @@ internal class SearchDerivedStateDelegate(
         val pinnedOrder by lazy(LazyThreadSafetyMode.NONE) { appSearchManager.readPinnedOrder() }
         val visibleAppList = appSearchManager.availableApps(suggestionHiddenPackages)
 
-        if (suggestionsEnabled && !hasUsagePermission && userPreferences.getRecentAppLaunches().isEmpty()) {
-            val initialRecents =
-                visibleAppList
-                    .sortedBy { it.appName.lowercase(Locale.getDefault()) }
-                    .take(getGridItemCount())
-                    .map { it.launchCountKey() }
-            userPreferences.setRecentAppLaunches(initialRecents)
-        }
-
         // One sorted pass over the catalog serves both pinned lists; they differ only in what
         // each excludes, and filtering keeps the shared pinned order.
         val launchablePinnedApps =
@@ -145,26 +143,18 @@ internal class SearchDerivedStateDelegate(
             launchablePinnedApps.filter(appSearchManager::isEligibleForPinnedSuggestions)
         val pinnedAppsForResults =
             launchablePinnedApps.filterNot { resultHiddenPackages.contains(it.launchCountKey()) }
+        // Recents and Most Used come from Quick Search's own launches, so they don't need Usage Access.
         val suggestedRecents =
             if (suggestionsEnabled) {
-                val recentsSource = visibleAppList
-                if (hasUsagePermission) {
-                    appSuggestionSelector.selectRecentlyOpenedApps(
-                        apps = recentsSource,
-                        limit = getGridItemCount(),
-                    )
-                } else {
-                    extractSuggestedApps(
-                        apps = recentsSource,
-                        limit = getGridItemCount(),
-                        hasUsagePermission = false,
-                    )
-                }
+                appSuggestionSelector.selectRecentlyOpenedApps(
+                    apps = visibleAppList,
+                    limit = getGridItemCount(),
+                )
             } else {
                 emptyList()
             }
         val newOrUpdatedApps =
-            if (suggestionsEnabled && hasUsagePermission) {
+            if (suggestionsEnabled) {
                 appSuggestionSelector.selectNewOrUpdatedApps(
                     apps = visibleAppList,
                     limit = getGridItemCount(),
@@ -173,7 +163,7 @@ internal class SearchDerivedStateDelegate(
                 emptyList()
             }
         val mostUsedApps =
-            if (suggestionsEnabled && hasUsagePermission) {
+            if (suggestionsEnabled) {
                 appSuggestionSelector.selectMostUsedApps(
                     apps = visibleAppList,
                     limit = getGridItemCount(),
@@ -191,6 +181,17 @@ internal class SearchDerivedStateDelegate(
                 limit = getGridItemCount(),
                 suggestionsEnabled = suggestionsEnabled,
             )
+
+        // The keyboard-open recents grid doesn't depend on the app suggestions setting.
+        val keyboardRecents =
+            if (suggestionsEnabled) {
+                recents
+            } else {
+                appSuggestionSelector.selectRecentlyOpenedApps(
+                    apps = visibleAppList,
+                    limit = getGridItemCount(),
+                )
+            }
 
         val query = currentResultsState.query
         val trimmedQuery = query.trim()
@@ -229,6 +230,7 @@ internal class SearchDerivedStateDelegate(
             state.copy(
                 allApps = apps,
                 recentApps = recents,
+                keyboardRecentApps = keyboardRecents,
                 newOrUpdatedApps = newOrUpdatedApps,
                 mostUsedApps = mostUsedApps,
                 // The query may have changed while this ran; keep the newer query's own results.
@@ -448,17 +450,6 @@ internal class SearchDerivedStateDelegate(
             }
         }
     }
-
-    private fun extractSuggestedApps(
-        apps: List<AppInfo>,
-        limit: Int,
-        hasUsagePermission: Boolean,
-    ): List<AppInfo> =
-        appSuggestionSelector.selectSuggestedApps(
-            apps = apps,
-            limit = limit,
-            hasUsagePermission = hasUsagePermission,
-        )
 
     private fun buildSearchableApps(
         apps: List<AppInfo>,

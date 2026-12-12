@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Показывать полные названия приложений</string>
     <string name="full_app_names_toggle_desc">Переносить длинные названия приложений в результатах вместо обрезки</string>
     <string name="full_app_names_checkbox_label">Показывать полные названия</string>
-    <string name="app_suggestions_usage_access_link">доступ к истории использования</string>
-    <string name="app_suggestions_usage_access_tip">Предоставьте доступ к истории использования, чтобы видеть более точные рекомендации</string>
     <string name="clear_query_toggle_desc">Автоматически очищать старый запрос при запуске приложения</string>
     <string name="clear_query_toggle_title">Очищать запрос</string>
     <string name="more_results_title">Другие результаты</string>
@@ -1035,6 +1033,7 @@
     <string name="settings_custom_provider_base_url_hint">Пример: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Базовый URL</string>
     <string name="custom_provider_models_load_failed">Не удалось загрузить модели этого провайдера: %1$s</string>
+    <string name="error_local_network_permission">Чтобы подключиться к этому локальному серверу, разрешите Quick Search доступ «Устройства поблизости» в настройках Android.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Объединяется с каждым запросом, отправленным через этого провайдера.</string>
     <string name="settings_custom_provider_advanced_payload_error">Введите допустимый объект JSON.</string>
     <string name="settings_custom_provider_advanced_payload_title">Расширенная полезная нагрузка запроса</string>
@@ -1079,6 +1078,7 @@
     <string name="settings_open_search_results_use_app_title">Открывать результаты в приложении поисковика</string>
     <string name="settings_open_search_results_use_app_when_installed">Если установлено</string>
     <string name="settings_open_search_results_use_app_never">Никогда</string>
+    <string name="settings_open_search_results_use_app_never_desc">Некоторые поисковые системы, например Gemini, всё равно открываются в своих приложениях.</string>
     <string name="settings_open_search_results_otherwise_title">Иначе открывать в</string>
     <string name="settings_open_search_results_open_in_title">Открывать результаты в</string>
     <string name="settings_search_results_use_app_toggle">Открывать результаты поиска в приложении поисковика</string>
@@ -1278,6 +1278,13 @@
     <string name="widget_countdown_progress_hint">Показывает, какая часть времени прошла с момента выбора даты.</string>
     <string name="widget_world_clock_widget_title">Виджет мировых часов</string>
     <string name="widget_reminders_widget_title">Виджет напоминаний</string>
+    <string name="widget_calendar_widget_title">Виджет календаря</string>
+    <string name="widget_calendar_previous_month">Предыдущий месяц</string>
+    <string name="widget_calendar_next_month">Следующий месяц</string>
+    <string name="widget_calendar_new_event">Новое событие</string>
+    <string name="widget_calendar_open_failed">Не удалось открыть календарь</string>
+    <string name="widget_calendar_no_events_today">Сегодня нет событий</string>
+    <string name="widget_calendar_app_title">Приложение календаря</string>
     <string name="widget_reminders_empty">Нет предстоящих напоминаний</string>
     <string name="widget_reminders_show_today_tomorrow">Показывать предстоящие напоминания на сегодня и завтра</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1369,7 +1376,7 @@
     <string name="permissions_trust_on_device">Ваши данные остаются на устройстве</string>
     <string name="permissions_trust_open_source">Полностью открытый исходный код</string>
     <string name="permissions_trust_view_code">Смотреть код</string>
-    <string name="permissions_usage_desc">Требуется для отображения недавно использованных приложений в подсказках.</string>
+    <string name="permissions_usage_desc">Требуется, чтобы показывать, сколько времени вы сегодня пользовались приложениями.</string>
     <string name="setup_action_next">Далее</string>
     <string name="setup_action_skip_permissions">Продолжить без разрешений</string>
     <string name="setup_action_start">Начать поиск!</string>
@@ -1492,6 +1499,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s ч</string>
     <string name="other_screen_time_today_title">Экранное время сегодня</string>
     <string name="other_screen_time_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="other_screen_time_allow_access">Разрешить доступ к истории использования</string>
     <string name="pin_notification_dialog_title">Закрепить в уведомлении</string>
     <string name="pin_notification_with_other_items">Закрепить вместе с другими элементами</string>
     <string name="pin_notification_separately">Закрепить отдельно</string>

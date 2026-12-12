@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Hiển thị tên ứng dụng đầy đủ</string>
     <string name="full_app_names_toggle_desc">Cho phép tên dài xuống dòng trong kết quả ứng dụng thay vì bị cắt ngắn</string>
     <string name="full_app_names_checkbox_label">Hiển thị tên đầy đủ</string>
-    <string name="app_suggestions_usage_access_link">quyền truy cập sử dụng</string>
-    <string name="app_suggestions_usage_access_tip">Cấp quyền truy cập sử dụng để xem thêm gợi ý phù hợp</string>
     <string name="clear_query_toggle_desc">Tự động xóa truy vấn cũ khi ứng dụng khởi chạy</string>
     <string name="clear_query_toggle_title">Xóa truy vấn</string>
     <string name="more_results_title">Kết quả khác</string>
@@ -993,6 +991,7 @@
     <string name="settings_custom_provider_base_url_hint">Ví dụ: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">URL cơ sở</string>
     <string name="custom_provider_models_load_failed">Không thể tải mô hình từ nhà cung cấp này: %1$s</string>
+    <string name="error_local_network_permission">Cho phép Thiết bị ở gần cho Quick Search trong cài đặt Android để truy cập máy chủ cục bộ này.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Được hợp nhất vào từng yêu cầu được gửi qua nhà cung cấp này.</string>
     <string name="settings_custom_provider_advanced_payload_error">Nhập một đối tượng JSON hợp lệ.</string>
     <string name="settings_custom_provider_advanced_payload_title">Tải trọng yêu cầu nâng cao</string>
@@ -1037,6 +1036,7 @@
     <string name="settings_open_search_results_use_app_title">Mở kết quả trong ứng dụng công cụ tìm kiếm</string>
     <string name="settings_open_search_results_use_app_when_installed">Khi cài đặt</string>
     <string name="settings_open_search_results_use_app_never">Không bao giờ</string>
+    <string name="settings_open_search_results_use_app_never_desc">Một số công cụ tìm kiếm, như Gemini, vẫn mở trong ứng dụng của chúng.</string>
     <string name="settings_open_search_results_otherwise_title">Nếu không, mở bằng</string>
     <string name="settings_open_search_results_open_in_title">Mở kết quả trong</string>
     <string name="settings_search_results_use_app_toggle">Mở Kết quả Tìm kiếm trong Ứng dụng của Công cụ</string>
@@ -1236,6 +1236,13 @@
     <string name="widget_countdown_progress_hint">Hiển thị bao nhiêu thời gian kể từ khi bạn đặt ngày đã trôi qua.</string>
     <string name="widget_world_clock_widget_title">Tiện ích đồng hồ thế giới</string>
     <string name="widget_reminders_widget_title">Tiện ích nhắc nhở</string>
+    <string name="widget_calendar_widget_title">Tiện ích lịch</string>
+    <string name="widget_calendar_previous_month">Tháng trước</string>
+    <string name="widget_calendar_next_month">Tháng sau</string>
+    <string name="widget_calendar_new_event">Sự kiện mới</string>
+    <string name="widget_calendar_open_failed">Không thể mở lịch</string>
+    <string name="widget_calendar_no_events_today">Không có sự kiện nào hôm nay</string>
+    <string name="widget_calendar_app_title">Ứng dụng lịch</string>
     <string name="widget_reminders_empty">Không có lời nhắc sắp tới</string>
     <string name="widget_reminders_show_today_tomorrow">Hiển thị lời nhắc sắp tới cho hôm nay và ngày mai</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1324,7 +1331,7 @@
     <string name="permissions_trust_on_device">Dữ liệu của bạn được lưu trên thiết bị</string>
     <string name="permissions_trust_open_source">Nguồn mở hoàn toàn</string>
     <string name="permissions_trust_view_code">Xem mã nguồn</string>
-    <string name="permissions_usage_desc">Cần thiết để hiển thị các ứng dụng được sử dụng gần đây của bạn trong đề xuất.</string>
+    <string name="permissions_usage_desc">Cần thiết để hiển thị thời gian bạn đã dùng ứng dụng hôm nay.</string>
     <string name="setup_action_next">Tiếp theo</string>
     <string name="setup_action_skip_permissions">Tiếp tục mà không có quyền</string>
     <string name="setup_action_start">Bắt đầu tìm kiếm!</string>
@@ -1438,6 +1445,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s giờ</string>
     <string name="other_screen_time_today_title">Thời gian sử dụng màn hình hôm nay</string>
     <string name="other_screen_time_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="other_screen_time_allow_access">Cấp quyền truy cập sử dụng</string>
     <string name="pin_notification_dialog_title">Ghim vào thông báo</string>
     <string name="pin_notification_with_other_items">Ghim cùng các mục khác</string>
     <string name="pin_notification_separately">Ghim riêng</string>

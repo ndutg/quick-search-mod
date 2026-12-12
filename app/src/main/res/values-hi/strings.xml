@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">ऐप के पूरे नाम दिखाएं</string>
     <string name="full_app_names_toggle_desc">ऐप परिणामों में लंबे ऐप नामों को काटने के बजाय अगली पंक्ति में दिखाएं</string>
     <string name="full_app_names_checkbox_label">पूरे नाम दिखाएँ</string>
-    <string name="app_suggestions_usage_access_link">उपयोग पहुंच अनुमति</string>
-    <string name="app_suggestions_usage_access_tip">अधिक उपयुक्त सुझाव देखने के लिए उपयोग पहुंच अनुमति दें</string>
     <string name="clear_query_toggle_desc">ऐप खुलने पर पुरानी क्वेरी अपने आप साफ करें</string>
     <string name="clear_query_toggle_title">क्वेरी साफ करें</string>
     <string name="more_results_title">और परिणाम</string>
@@ -1007,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">उदाहरण: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">बेस URL</string>
     <string name="custom_provider_models_load_failed">इस प्रदाता से मॉडल लोड नहीं हो सके: %1$s</string>
+    <string name="error_local_network_permission">इस लोकल सर्वर तक पहुंचने के लिए Android सेटिंग में Quick Search को आस-पास मौजूद डिवाइस की अनुमति दें।</string>
     <string name="settings_custom_provider_advanced_payload_desc">इस प्रदाता के माध्यम से भेजे गए प्रत्येक अनुरोध में विलय कर दिया गया।</string>
     <string name="settings_custom_provider_advanced_payload_error">एक मान्य JSON ऑब्जेक्ट दर्ज करें।</string>
     <string name="settings_custom_provider_advanced_payload_title">उन्नत अनुरोध पेलोड</string>
@@ -1051,6 +1050,7 @@
     <string name="settings_open_search_results_use_app_title">परिणाम सर्च इंजन ऐप में खोलें</string>
     <string name="settings_open_search_results_use_app_when_installed">इंस्टॉल होने पर</string>
     <string name="settings_open_search_results_use_app_never">कभी नहीं</string>
+    <string name="settings_open_search_results_use_app_never_desc">Gemini जैसे कुछ सर्च इंजन अब भी अपने ऐप में खुलते हैं।</string>
     <string name="settings_open_search_results_otherwise_title">वरना इसमें खोलें</string>
     <string name="settings_open_search_results_open_in_title">परिणाम इसमें खोलें</string>
     <string name="settings_search_results_use_app_toggle">खोज परिणाम इंजन के ऐप में खोलें</string>
@@ -1250,6 +1250,13 @@
     <string name="widget_countdown_progress_hint">दिखाता है कि तारीख सेट करने के बाद से कितना समय बीत चुका है।</string>
     <string name="widget_world_clock_widget_title">विश्व घड़ी विजेट</string>
     <string name="widget_reminders_widget_title">रिमाइंडर विजेट</string>
+    <string name="widget_calendar_widget_title">कैलेंडर विजेट</string>
+    <string name="widget_calendar_previous_month">पिछला महीना</string>
+    <string name="widget_calendar_next_month">अगला महीना</string>
+    <string name="widget_calendar_new_event">नया इवेंट</string>
+    <string name="widget_calendar_open_failed">कैलेंडर नहीं खोला जा सका</string>
+    <string name="widget_calendar_no_events_today">आज कोई इवेंट नहीं</string>
+    <string name="widget_calendar_app_title">कैलेंडर ऐप</string>
     <string name="widget_reminders_empty">कोई आगामी रिमाइंडर नहीं</string>
     <string name="widget_reminders_show_today_tomorrow">आज और कल के आगामी रिमाइंडर दिखाएं</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1339,7 +1346,7 @@
     <string name="permissions_trust_on_device">आपका डेटा डिवाइस पर ही रहता है</string>
     <string name="permissions_trust_open_source">पूरी तरह ओपन सोर्स</string>
     <string name="permissions_trust_view_code">कोड देखें</string>
-    <string name="permissions_usage_desc">सुझावों में हाल ही में उपयोग किए गए ऐप्स दिखाने के लिए आवश्यक।</string>
+    <string name="permissions_usage_desc">आज आपने अपने ऐप्स कितनी देर इस्तेमाल किए, यह दिखाने के लिए आवश्यक।</string>
     <string name="setup_action_next">आगे</string>
     <string name="setup_action_skip_permissions">अनुमतियों के बिना जारी रखें</string>
     <string name="setup_action_start">खोज शुरू करें!</string>
@@ -1447,6 +1454,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s घंटे</string>
     <string name="other_screen_time_today_title">आज का स्क्रीन टाइम</string>
     <string name="other_screen_time_hours_minutes">%1$d घंटा %2$d मिनट</string>
+    <string name="other_screen_time_allow_access">उपयोग पहुंच की अनुमति दें</string>
     <string name="pin_notification_dialog_title">सूचना में पिन करें</string>
     <string name="pin_notification_with_other_items">अन्य आइटम के साथ पिन करें</string>
     <string name="pin_notification_separately">अलग से पिन करें</string>

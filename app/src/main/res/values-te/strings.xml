@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">యాప్ పూర్తి పేర్లను చూపించు</string>
     <string name="full_app_names_toggle_desc">యాప్ ఫలితాల్లో పొడవైన యాప్ పేర్లను కత్తిరించకుండా తదుపరి పంక్తికి చూపించు</string>
     <string name="full_app_names_checkbox_label">పూర్తి పేర్లు చూపించు</string>
-    <string name="app_suggestions_usage_access_link">వినియోగ ప్రాప్యత అనుమతి</string>
-    <string name="app_suggestions_usage_access_tip">మరింత తగిన సూచనలను చూడటానికి వినియోగ ప్రాప్యత అనుమతిని మంజూరు చేయండి</string>
     <string name="clear_query_toggle_desc">యాప్ ప్రారంభమైనప్పుడు మునుపటి శోధనను స్వయంచాలకంగా క్లియర్ చేయి</string>
     <string name="clear_query_toggle_title">శోధనను క్లియర్ చేయి</string>
     <string name="more_results_title">మరిన్ని ఫలితాలు</string>
@@ -1007,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">ఉదాహరణ: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">బేస్ URL (Base URL)</string>
     <string name="custom_provider_models_load_failed">ఈ ప్రొవైడర్ నుండి మోడల్‌లను లోడ్ చేయడం సాధ్యం కాలేదు: %1$s</string>
+    <string name="error_local_network_permission">ఈ లోకల్ సర్వర్‌ను చేరుకోవడానికి Android సెట్టింగ్‌లలో Quick Search కోసం సమీపంలోని పరికరాలను అనుమతించండి.</string>
     <string name="settings_custom_provider_advanced_payload_desc">ఈ ప్రొవైడర్ ద్వారా పంపబడే ప్రతి అభ్యర్థనలో విలీనం చేయబడుతుంది.</string>
     <string name="settings_custom_provider_advanced_payload_error">దయచేసి చెల్లుబాటు అయ్యే JSON ఆబ్జెక్ట్‌ను నమోదు చేయండి.</string>
     <string name="settings_custom_provider_advanced_payload_title">అధునాతన అభ్యర్థన పేలోడ్</string>
@@ -1051,6 +1050,7 @@
     <string name="settings_open_search_results_use_app_title">ఫలితాలను సెర్చ్ ఇంజిన్ యాప్‌లో తెరవండి</string>
     <string name="settings_open_search_results_use_app_when_installed">ఇన్‌స్టాల్ అయితే</string>
     <string name="settings_open_search_results_use_app_never">ఎప్పుడూ వద్దు</string>
+    <string name="settings_open_search_results_use_app_never_desc">Gemini వంటి కొన్ని సెర్చ్ ఇంజిన్‌లు ఇప్పటికీ వాటి యాప్‌లలోనే తెరుచుకుంటాయి.</string>
     <string name="settings_open_search_results_otherwise_title">లేకపోతే ఇందులో తెరవండి</string>
     <string name="settings_open_search_results_open_in_title">ఫలితాలను ఇందులో తెరవండి</string>
     <string name="settings_search_results_use_app_toggle">శోధన ఫలితాలను ఇంజిన్ యాప్‌లో తెరవండి</string>
@@ -1250,6 +1250,13 @@
     <string name="widget_countdown_progress_hint">మీరు తేదీని సెట్ చేసినప్పటి నుండి ఎంత సమయం గడిచిందో చూపిస్తుంది.</string>
     <string name="widget_world_clock_widget_title">ప్రపంచ గడియారం విడ్జెట్</string>
     <string name="widget_reminders_widget_title">రిమైండర్‌ల విడ్జెట్</string>
+    <string name="widget_calendar_widget_title">క్యాలెండర్ విడ్జెట్</string>
+    <string name="widget_calendar_previous_month">మునుపటి నెల</string>
+    <string name="widget_calendar_next_month">తదుపరి నెల</string>
+    <string name="widget_calendar_new_event">కొత్త ఈవెంట్</string>
+    <string name="widget_calendar_open_failed">క్యాలెండర్‌ను తెరవడం సాధ్యం కాలేదు</string>
+    <string name="widget_calendar_no_events_today">ఈరోజు ఈవెంట్‌లు లేవు</string>
+    <string name="widget_calendar_app_title">క్యాలెండర్ యాప్</string>
     <string name="widget_reminders_empty">రాబోయే రిమైండర్‌లు లేవు</string>
     <string name="widget_reminders_show_today_tomorrow">ఈరోజు మరియు రేపటి రాబోయే రిమైండర్‌లు చూపించు</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1339,7 +1346,7 @@
     <string name="permissions_trust_on_device">మీ డేటా పరికరంలోనే ఉంటుంది</string>
     <string name="permissions_trust_open_source">పూర్తిగా ఓపెన్ సోర్స్</string>
     <string name="permissions_trust_view_code">కోడ్ చూడండి</string>
-    <string name="permissions_usage_desc">మీరు ఇటీవల ఉపయోగించిన యాప్‌లను సూచనలలో చూపించడానికి అవసరం.</string>
+    <string name="permissions_usage_desc">ఈరోజు మీరు మీ యాప్‌లను ఎంతసేపు ఉపయోగించారో చూపించడానికి అవసరం.</string>
     <string name="setup_action_next">తదుపరి</string>
     <string name="setup_action_skip_permissions">అనుమతులు లేకుండా కొనసాగించు</string>
     <string name="setup_action_start">శోధించడం ప్రారంభించండి!</string>
@@ -1447,6 +1454,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s గం.</string>
     <string name="other_screen_time_today_title">ఈ రోజు స్క్రీన్ టైమ్</string>
     <string name="other_screen_time_hours_minutes">%1$d గం %2$d నిమి</string>
+    <string name="other_screen_time_allow_access">వినియోగ ప్రాప్యతను అనుమతించండి</string>
     <string name="pin_notification_dialog_title">నోటిఫికేషన్‌లో పిన్ చేయి</string>
     <string name="pin_notification_with_other_items">ఇతర అంశాలతో పాటు పిన్ చేయి</string>
     <string name="pin_notification_separately">విడిగా పిన్ చేయి</string>

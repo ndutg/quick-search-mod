@@ -17,7 +17,7 @@ android {
         applicationId = "com.tk.quicksearch"
         minSdk = 24
         targetSdk = 37
-        versionCode = 114
+        versionCode = 118
         versionName = "5.4"
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
@@ -162,7 +162,6 @@ dependencies {
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.profileinstaller)
     implementation(libs.material.color.utilities)
-    implementation(libs.androidx.security.crypto)
     implementation(libs.okhttp)
     "standardImplementation"(libs.play.review.ktx)
     "standardImplementation"(libs.play.app.update)

@@ -286,8 +286,6 @@
     <string name="full_app_names_toggle_title">Показати повні назви застосунків</string>
     <string name="full_app_names_toggle_desc">Переносити довгі назви застосунків у результатах, а не обрізати їх</string>
     <string name="full_app_names_checkbox_label">Показати повні назви</string>
-    <string name="app_suggestions_usage_access_link">дозвіл на доступ до використання</string>
-    <string name="app_suggestions_usage_access_tip">Надайте дозвіл на доступ до використання, щоб бачити точніші пропозиції</string>
     <string name="clear_query_toggle_desc">Автоматично очищати попередній запит під час запуску застосунку</string>
     <string name="clear_query_toggle_title">Очистити запит</string>
     <string name="more_results_title">Більше результатів</string>
@@ -1022,6 +1020,7 @@
     <string name="settings_custom_provider_base_url_hint">Приклад: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Базовий URL</string>
     <string name="custom_provider_models_load_failed">Не вдалося завантажити моделі від цього постачальника: %1$s</string>
+    <string name="error_local_network_permission">Щоб підключитися до цього локального сервера, дозвольте Quick Search доступ «Пристрої поблизу» в налаштуваннях Android.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Обʼєднано в кожен запит, надісланий через цього постачальника.</string>
     <string name="settings_custom_provider_advanced_payload_error">Введіть дійсний обʼєкт JSON.</string>
     <string name="settings_custom_provider_advanced_payload_title">Корисне навантаження розширеного запиту</string>
@@ -1066,6 +1065,7 @@
     <string name="settings_open_search_results_use_app_title">Відкрити результати в застосунку пошукової системи</string>
     <string name="settings_open_search_results_use_app_when_installed">При встановленні</string>
     <string name="settings_open_search_results_use_app_never">Ніколи</string>
+    <string name="settings_open_search_results_use_app_never_desc">Деякі пошукові системи, як-от Gemini, усе одно відкриваються у своїх застосунках.</string>
     <string name="settings_open_search_results_otherwise_title">Інакше відкрити в</string>
     <string name="settings_open_search_results_open_in_title">Відкрити результати в</string>
     <string name="settings_search_results_use_app_toggle">Відкривати результати пошуку в застосунку пошукової системи</string>
@@ -1262,6 +1262,13 @@
     <string name="widget_countdown_progress_hint">Показує, скільки часу минуло з моменту встановлення дати.</string>
     <string name="widget_world_clock_widget_title">Віджет світового часу</string>
     <string name="widget_reminders_widget_title">Віджет нагадувань</string>
+    <string name="widget_calendar_widget_title">Віджет календаря</string>
+    <string name="widget_calendar_previous_month">Попередній місяць</string>
+    <string name="widget_calendar_next_month">Наступний місяць</string>
+    <string name="widget_calendar_new_event">Нова подія</string>
+    <string name="widget_calendar_open_failed">Не вдалося відкрити календар</string>
+    <string name="widget_calendar_no_events_today">Сьогодні немає подій</string>
+    <string name="widget_calendar_app_title">Застосунок календаря</string>
     <string name="widget_reminders_empty">Немає майбутніх нагадувань</string>
     <string name="widget_reminders_show_today_tomorrow">Показати майбутні нагадування на сьогодні та завтра</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1352,7 +1359,7 @@
     <string name="permissions_trust_on_device">Ваші дані залишаються на пристрої</string>
     <string name="permissions_trust_open_source">Повністю відкритий код</string>
     <string name="permissions_trust_view_code">Переглянути код</string>
-    <string name="permissions_usage_desc">Потрібен, щоб відобразити в пропозиціях нещодавно використані застосунки.</string>
+    <string name="permissions_usage_desc">Потрібен, щоб показувати, скільки часу ви сьогодні користувалися застосунками.</string>
     <string name="setup_action_next">Далі</string>
     <string name="setup_action_skip_permissions">Продовжити без дозволів</string>
     <string name="setup_action_start">Почніть пошук!</string>
@@ -1473,6 +1480,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s год</string>
     <string name="other_screen_time_today_title">Сьогоднішній екранний час</string>
     <string name="other_screen_time_hours_minutes">%1$d год %2$d хв</string>
+    <string name="other_screen_time_allow_access">Дозволити доступ до використання</string>
     <string name="pin_notification_dialog_title">Закріпити в сповіщенні</string>
     <string name="pin_notification_with_other_items">Закріпити разом з іншими елементами</string>
     <string name="pin_notification_separately">Прикріпити окремо</string>

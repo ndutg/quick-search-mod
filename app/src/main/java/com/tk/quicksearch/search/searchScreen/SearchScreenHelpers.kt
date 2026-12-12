@@ -145,7 +145,7 @@ private fun AppsSectionParams.activeHomeSuggestionTab(): AppSuggestionTabType? {
 
     val visibleTabs =
         buildList {
-            if (hasUsagePermission && AppSuggestionTabType.NEW_UPDATED in enabledSuggestionTabs) {
+            if (AppSuggestionTabType.NEW_UPDATED in enabledSuggestionTabs) {
                 add(AppSuggestionTabType.NEW_UPDATED)
             }
             val hasPinnedGridItems =
@@ -156,7 +156,7 @@ private fun AppsSectionParams.activeHomeSuggestionTab(): AppSuggestionTabType? {
             if (AppSuggestionTabType.RECENTS in enabledSuggestionTabs) {
                 add(AppSuggestionTabType.RECENTS)
             }
-            if (hasUsagePermission && AppSuggestionTabType.MOST_USED in enabledSuggestionTabs) {
+            if (AppSuggestionTabType.MOST_USED in enabledSuggestionTabs) {
                 add(AppSuggestionTabType.MOST_USED)
             }
         }
@@ -368,11 +368,14 @@ data class AppsSectionParams(
      */
     val allAppsDrawerApps: List<AppInfo>,
     val pinnedAndRecentApps: List<AppInfo>,
+    /** Recents for the keyboard-open grid, available even with app suggestions off. */
+    val keyboardRecentApps: List<AppInfo> = emptyList(),
     val pinnedApps: List<AppInfo>,
     val newOrUpdatedApps: List<AppInfo>,
     val mostUsedApps: List<AppInfo>,
     val appShortcuts: List<StaticShortcut>,
     val isSearching: Boolean,
+    /** Only decides whether the All Apps drawer offers the Usage sort. */
     val hasUsagePermission: Boolean,
     val selectedSuggestionTab: AppSuggestionTabType,
     val enabledSuggestionTabs: Set<AppSuggestionTabType>,

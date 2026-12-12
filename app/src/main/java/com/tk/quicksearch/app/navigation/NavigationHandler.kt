@@ -113,7 +113,7 @@ class NavigationHandler(
             showToastCallback(stringResId, formatArg)
         }
         userPreferences.incrementAppLaunchCount(appInfo.packageName, appInfo.userHandleId)
-        userPreferences.addRecentAppLaunch(appInfo.launchCountKey())
+        userPreferences.recordAppLaunch(appInfo.launchCountKey())
         if (clearSearchSurfaceAfterLaunch) {
             onClearQuery()
         }

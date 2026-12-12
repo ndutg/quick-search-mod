@@ -25,6 +25,7 @@ import android.os.UserManager
 import androidx.core.content.ContextCompat
 import com.tk.quicksearch.search.apps.privateSpace.PrivateSpaceProfile
 import com.tk.quicksearch.search.utils.UserHandleUtils
+import com.tk.quicksearch.search.data.preferences.AppLaunchStats
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.other.ScreenTimeRepository
 import com.tk.quicksearch.search.apps.AppSearchPerformanceLogger
@@ -58,7 +59,7 @@ class AppsRepository(
     private val userManager: UserManager? =
         context.getSystemService(Context.USER_SERVICE) as? UserManager
     private val appCache = AppCache(context)
-    private val usageRefreshTracker = AppUsageRefreshTracker(usageStatsManager)
+    private val usageRefreshTracker = AppUsageRefreshTracker()
     private val currentUserHandleId = UserHandleUtils.getIdentifier(Process.myUserHandle())
     @Volatile private var appCatalogInvalidated = false
     private var launcherAppsCallback: LauncherApps.Callback? = null
@@ -259,19 +260,23 @@ class AppsRepository(
      *
      * @param includeNonLaunchableApps Whether to include packages without a launch activity
      * @param includeArchivedApps Whether to include apps archived by the system (Android 15+)
-     * @param launchCounts Map of package name to local launch count
+     * @param launchStats Launches from Quick Search per app key, the source of last-used times and counts
      * @return Apps sorted by usage and name
      */
     suspend fun loadLaunchableApps(
         includeNonLaunchableApps: Boolean = false,
         includeArchivedApps: Boolean = true,
-        launchCounts: Map<String, Int> = emptyMap(),
+        launchStats: Map<String, AppLaunchStats> = emptyMap(),
     ): List<AppInfo> {
         val sortedApps =
             AppCatalogLoadCoalescer.load(
-                AppCatalogLoadCoalescer.LoadKey(includeNonLaunchableApps, includeArchivedApps, launchCounts),
+                AppCatalogLoadCoalescer.LoadKey(
+                    includeNonLaunchableApps,
+                    includeArchivedApps,
+                    launchStats,
+                ),
             ) {
-                buildLaunchableApps(includeNonLaunchableApps, includeArchivedApps, launchCounts)
+                buildLaunchableApps(includeNonLaunchableApps, includeArchivedApps, launchStats)
             }
         appCatalogInvalidated = false
         appCache.clearCatalogInvalidation()
@@ -281,12 +286,12 @@ class AppsRepository(
     private fun buildLaunchableApps(
         includeNonLaunchableApps: Boolean,
         includeArchivedApps: Boolean,
-        launchCounts: Map<String, Int>,
+        launchStats: Map<String, AppLaunchStats>,
     ): List<AppInfo> {
         val startedAtElapsedMs = SystemClock.elapsedRealtime()
         val isEnglishLocale = isCurrentLocaleEnglish()
         val usageMap = queryUsageStatsMap()
-        if (usageMap.isNotEmpty()) usageRefreshTracker.markFullRefresh(startedAtElapsedMs, System.currentTimeMillis())
+        if (usageMap.isNotEmpty()) usageRefreshTracker.markFullRefresh(startedAtElapsedMs)
         val usageLoadedAtElapsedMs = SystemClock.elapsedRealtime()
         val profileApps = queryLaunchableAppsFromAllProfiles()
         val installedPackages = queryInstalledPackages()
@@ -301,16 +306,16 @@ class AppsRepository(
                 profileApps
                     .filter { includeArchivedApps || !isArchived(it.applicationInfo) }
                     .distinctBy { "${it.applicationInfo.packageName}_${UserHandleUtils.getIdentifier(it.user)}" }
-                    .map { createAppInfo(it, usageMap, launchCounts, packageTimesByName, isEnglishLocale) }
+                    .map { createAppInfo(it, usageMap, packageTimesByName, isEnglishLocale) }
             } else {
                 queryLaunchableAppsLegacy()
                     .distinctBy { it.activityInfo.packageName }
-                    .map { createAppInfo(it, usageMap, launchCounts, packageTimesByName, isEnglishLocale) }
+                    .map { createAppInfo(it, usageMap, packageTimesByName, isEnglishLocale) }
             }
         val launchableApps =
             launcherEntryApps +
                 InfoEntryApps.query(packageManager, launcherEntryApps.mapTo(HashSet()) { it.packageName })
-                    .map { createAppInfo(it, usageMap, launchCounts, packageTimesByName, isEnglishLocale) }
+                    .map { createAppInfo(it, usageMap, packageTimesByName, isEnglishLocale) }
         val appInfoCreatedAtElapsedMs = SystemClock.elapsedRealtime()
         val nonLaunchableApps =
             if (includeNonLaunchableApps) {
@@ -319,13 +324,13 @@ class AppsRepository(
                     .asSequence()
                     .mapNotNull { it.applicationInfo }
                     .filter { it.packageName !in launchablePackageNames }
-                    .map { createNonLaunchableAppInfo(it, usageMap, launchCounts, packageTimesByName, isEnglishLocale) }
+                    .map { createNonLaunchableAppInfo(it, usageMap, packageTimesByName, isEnglishLocale) }
                     .toList()
             } else {
                 emptyList()
             }
         val nonLaunchableAppsLoadedAtElapsedMs = SystemClock.elapsedRealtime()
-        val apps = launchableApps + nonLaunchableApps
+        val apps = applyLaunchStats(launchableApps + nonLaunchableApps, launchStats)
 
         // LauncherApps can briefly return a removed package immediately after an uninstall.
         // Keep removal tombstones authoritative for this reconciliation so the stale entry is
@@ -360,70 +365,34 @@ class AppsRepository(
     }
 
     /**
-     * Returns all recently opened apps sorted by last used timestamp.
+     * Re-applies [launchStats], which decide last-used times and launch counts, and every few hours
+     * refreshes foreground time, the only value still read from Usage Access.
      */
-    fun getRecentlyOpenedApps(apps: List<AppInfo>): List<AppInfo> {
-        if (apps.isEmpty()) return emptyList()
-        return apps.sortedByDescending { it.lastUsedTime }
-    }
-
     fun refreshUsageMetadata(
         apps: List<AppInfo>,
-        launchCounts: Map<String, Int>,
+        launchStats: Map<String, AppLaunchStats>,
     ): List<AppInfo> {
         if (apps.isEmpty()) return apps
 
         val nowElapsedMs = SystemClock.elapsedRealtime()
-        val nowWallMs = System.currentTimeMillis()
-        if (!usageRefreshTracker.shouldRunFullRefresh(nowElapsedMs, nowWallMs)) {
-            val lastUsedByPackage = usageRefreshTracker.readLastUsedSinceLastRefresh(nowWallMs)
-            if (lastUsedByPackage != null) {
-                val updatedApps = applyLastUsedTimes(apps, lastUsedByPackage)
-                val removedAppKeys = appCache.removedAppKeys()
-                if (updatedApps === apps && removedAppKeys.isEmpty()) return apps
-                val availableApps = filterRemovedApps(updatedApps, removedAppKeys)
-                appCache.saveApps(availableApps, catalogReconciled = false)
-                return availableApps
+        val usageMap =
+            if (usageRefreshTracker.shouldRunFullRefresh(nowElapsedMs)) queryUsageStatsMap() else emptyMap()
+        val withForegroundTime =
+            if (usageMap.isEmpty()) {
+                apps
+            } else {
+                usageRefreshTracker.markFullRefresh(nowElapsedMs)
+                apps.map { app ->
+                    val foregroundMs = usageMap[app.packageName]?.totalTimeInForeground ?: 0L
+                    if (foregroundMs == app.totalTimeInForeground) app else app.copy(totalTimeInForeground = foregroundMs)
+                }
             }
-        }
-
-        val usageMap = queryUsageStatsMap()
-        if (usageMap.isEmpty()) return apps
-        usageRefreshTracker.markFullRefresh(nowElapsedMs, nowWallMs)
-
-        val refreshedApps =
-            apps.map { app ->
-                val stats = usageMap[app.packageName]
-                app.copy(
-                    lastUsedTime = stats?.lastTimeUsed ?: 0L,
-                    totalTimeInForeground = stats?.totalTimeInForeground ?: 0L,
-                    launchCount =
-                        resolveLaunchCount(
-                            usageStats = stats,
-                            localLaunchCount = launchCounts[app.launchCountKey()] ?: app.launchCount,
-                        ),
-                )
-            }
+        val refreshedApps = applyLaunchStats(withForegroundTime, launchStats)
         val removedAppKeys = appCache.removedAppKeys()
+        if (refreshedApps == apps && removedAppKeys.isEmpty()) return apps
         val availableApps = filterRemovedApps(refreshedApps, removedAppKeys)
-        if (availableApps != apps || removedAppKeys.isNotEmpty()) {
-            appCache.saveApps(availableApps, catalogReconciled = false)
-        }
+        appCache.saveApps(availableApps, catalogReconciled = false)
         return availableApps
-    }
-
-    /**
-     * Returns apps installed within the provided time window, sorted by install time (newest first).
-     */
-    fun extractRecentlyInstalledApps(
-        apps: List<AppInfo>,
-        windowStartMillis: Long,
-        windowEndMillis: Long,
-    ): List<AppInfo> {
-        if (apps.isEmpty()) return emptyList()
-        return apps
-            .filter { it.firstInstallTime in windowStartMillis until windowEndMillis }
-            .sortedByDescending { it.firstInstallTime }
     }
 
     // ==================== Private Helpers ====================
@@ -498,7 +467,6 @@ class AppsRepository(
     private fun createAppInfo(
         info: LauncherActivityInfo,
         usageMap: Map<String, UsageStats>,
-        launchCounts: Map<String, Int>,
         packageTimesByName: Map<String, PackageTimes>,
         isEnglishLocale: Boolean,
     ): AppInfo {
@@ -508,7 +476,6 @@ class AppsRepository(
                 val id = UserHandleUtils.getIdentifier(info.user)
                 if (id == currentUserHandleId) null else id
             }.getOrNull()
-        val launchCountKey = if (userHandleId == null) packageName else "$packageName:$userHandleId"
         val label =
             runCatching { info.label?.toString() }
                 .getOrNull()
@@ -518,9 +485,7 @@ class AppsRepository(
                     ?.takeIf { it.isNotBlank() }
                     ?: formatPackageNameAsLabel(packageName)
         val stats = usageMap[packageName]
-        val lastUsedTime = stats?.lastTimeUsed ?: 0L
         val totalTimeInForeground = stats?.totalTimeInForeground ?: 0L
-        val launchCount = resolveLaunchCount(stats, launchCounts[launchCountKey] ?: 0)
         val packageTimes = packageTimesByName[packageName] ?: readPackageTimes(packageName)
         // LauncherActivityInfo can still resolve the install time for a package that is only
         // installed in another profile, where the current user's lookup fails.
@@ -533,9 +498,9 @@ class AppsRepository(
         return AppInfo(
             appName = label,
             packageName = packageName,
-            lastUsedTime = lastUsedTime,
+            // Last-used times and launch counts come from Quick Search's launches (applyLaunchStats).
+            lastUsedTime = 0L,
             totalTimeInForeground = totalTimeInForeground,
-            launchCount = launchCount,
             firstInstallTime = firstInstallTime,
             isSystemApp = isSystemApp,
             searchAliases =
@@ -558,15 +523,12 @@ class AppsRepository(
     private fun createAppInfo(
         resolveInfo: ResolveInfo,
         usageMap: Map<String, UsageStats>,
-        launchCounts: Map<String, Int>,
         packageTimesByName: Map<String, PackageTimes>,
         isEnglishLocale: Boolean,
     ): AppInfo {
         val packageName = resolveInfo.activityInfo.packageName
-        val launchCount = resolveLaunchCount(usageMap[packageName], launchCounts[packageName] ?: 0)
         val label = extractAppLabel(resolveInfo, packageName)
         val stats = usageMap[packageName]
-        val lastUsedTime = stats?.lastTimeUsed ?: 0L
         val totalTimeInForeground = stats?.totalTimeInForeground ?: 0L
         val packageTimes = packageTimesByName[packageName] ?: readPackageTimes(packageName)
         val firstInstallTime = packageTimes?.firstInstallTime ?: 0L
@@ -576,9 +538,9 @@ class AppsRepository(
         return AppInfo(
             appName = label,
             packageName = packageName,
-            lastUsedTime = lastUsedTime,
+            // Last-used times and launch counts come from Quick Search's launches (applyLaunchStats).
+            lastUsedTime = 0L,
             totalTimeInForeground = totalTimeInForeground,
-            launchCount = launchCount,
             firstInstallTime = firstInstallTime,
             isSystemApp = isSystemApp,
             searchAliases =
@@ -599,7 +561,6 @@ class AppsRepository(
     private fun createNonLaunchableAppInfo(
         applicationInfo: ApplicationInfo,
         usageMap: Map<String, UsageStats>,
-        launchCounts: Map<String, Int>,
         packageTimesByName: Map<String, PackageTimes>,
         isEnglishLocale: Boolean,
     ): AppInfo {
@@ -613,9 +574,7 @@ class AppsRepository(
                     ?.takeIf { it.isNotBlank() }
                     ?: formatPackageNameAsLabel(packageName)
         val stats = usageMap[packageName]
-        val lastUsedTime = stats?.lastTimeUsed ?: 0L
         val totalTimeInForeground = stats?.totalTimeInForeground ?: 0L
-        val launchCount = resolveLaunchCount(stats, launchCounts[packageName] ?: 0)
         val packageTimes = packageTimesByName[packageName] ?: readPackageTimes(packageName)
         val firstInstallTime = packageTimes?.firstInstallTime ?: 0L
         val lastUpdateTime = packageTimes?.lastUpdateTime ?: 0L
@@ -624,9 +583,9 @@ class AppsRepository(
         return AppInfo(
             appName = label,
             packageName = packageName,
-            lastUsedTime = lastUsedTime,
+            // Last-used times and launch counts come from Quick Search's launches (applyLaunchStats).
+            lastUsedTime = 0L,
             totalTimeInForeground = totalTimeInForeground,
-            launchCount = launchCount,
             firstInstallTime = firstInstallTime,
             isSystemApp = isSystemApp,
             searchAliases =
@@ -642,18 +601,6 @@ class AppsRepository(
             componentName = null,
             lastUpdateTime = lastUpdateTime,
         )
-    }
-
-    private fun resolveLaunchCount(
-        usageStats: UsageStats?,
-        localLaunchCount: Int,
-    ): Int {
-        if (usageStats == null) return localLaunchCount
-        val usageLaunchCount =
-            runCatching {
-                (AppLaunchCountGetter?.invoke(usageStats) as? Int) ?: 0
-            }.getOrDefault(0)
-        return if (usageLaunchCount > 0) usageLaunchCount else localLaunchCount
     }
 
     private fun extractAppLabel(
@@ -790,9 +737,5 @@ class AppsRepository(
     companion object {
         private const val MAX_SEARCH_ALIASES = 2
         private const val DUPLICATE_PACKAGE_EVENT_WINDOW_MS = 1_000L
-
-        private val AppLaunchCountGetter by lazy(LazyThreadSafetyMode.PUBLICATION) {
-            runCatching { UsageStats::class.java.getMethod("getAppLaunchCount") }.getOrNull()
-        }
     }
 }

@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Εμφάνιση πλήρων ονομάτων εφαρμογών</string>
     <string name="full_app_names_toggle_desc">Αναδίπλωση μεγάλων ονομάτων εφαρμογών στα αποτελέσματα αντί για περικοπή</string>
     <string name="full_app_names_checkbox_label">Εμφάνιση πλήρων ονομάτων</string>
-    <string name="app_suggestions_usage_access_link">άδεια πρόσβασης στη χρήση</string>
-    <string name="app_suggestions_usage_access_tip">Χορηγήστε την άδεια πρόσβασης στη χρήση για να βλέπετε πιο κατάλληλες προτάσεις</string>
     <string name="clear_query_toggle_desc">Αυτόματος καθαρισμός του παλιού ερωτήματος κατά την εκκίνηση της εφαρμογής</string>
     <string name="clear_query_toggle_title">Καθαρισμός ερωτήματος</string>
     <string name="more_results_title">Περισσότερα αποτελέσματα</string>
@@ -1007,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">Παράδειγμα: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Βασικό URL</string>
     <string name="custom_provider_models_load_failed">Δεν ήταν δυνατή η φόρτωση μοντέλων από αυτόν τον πάροχο: %1$s</string>
+    <string name="error_local_network_permission">Επιτρέψτε τις Συσκευές σε κοντινή απόσταση για το Quick Search στις ρυθμίσεις Android για πρόσβαση σε αυτόν τον τοπικό διακομιστή.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Συγχωνεύεται σε κάθε αίτημα που αποστέλλεται μέσω αυτού του παρόχου.</string>
     <string name="settings_custom_provider_advanced_payload_error">Εισαγάγετε ένα έγκυρο αντικείμενο JSON.</string>
     <string name="settings_custom_provider_advanced_payload_title">Προηγμένο Ωφέλιμο Φορτίο Αιτήματος</string>
@@ -1051,6 +1050,7 @@
     <string name="settings_open_search_results_use_app_title">Άνοιγμα αποτελεσμάτων στην εφαρμογή της μηχανής αναζήτησης</string>
     <string name="settings_open_search_results_use_app_when_installed">Όταν είναι εγκατεστημένη</string>
     <string name="settings_open_search_results_use_app_never">Ποτέ</string>
+    <string name="settings_open_search_results_use_app_never_desc">Ορισμένες μηχανές αναζήτησης, όπως το Gemini, εξακολουθούν να ανοίγουν στις εφαρμογές τους.</string>
     <string name="settings_open_search_results_otherwise_title">Διαφορετικά άνοιγμα σε</string>
     <string name="settings_open_search_results_open_in_title">Άνοιγμα αποτελεσμάτων σε</string>
     <string name="settings_search_results_use_app_toggle">Άνοιγμα αποτελεσμάτων αναζήτησης στην εφαρμογή της μηχανής</string>
@@ -1250,6 +1250,13 @@
     <string name="widget_countdown_progress_hint">Δείχνει πόσος χρόνος έχει περάσει από τότε που ορίσατε την ημερομηνία.</string>
     <string name="widget_world_clock_widget_title">Γραφικό στοιχείο παγκόσμιου ρολογιού</string>
     <string name="widget_reminders_widget_title">Γραφικό στοιχείο υπενθυμίσεων</string>
+    <string name="widget_calendar_widget_title">Γραφικό στοιχείο ημερολογίου</string>
+    <string name="widget_calendar_previous_month">Προηγούμενος μήνας</string>
+    <string name="widget_calendar_next_month">Επόμενος μήνας</string>
+    <string name="widget_calendar_new_event">Νέο συμβάν</string>
+    <string name="widget_calendar_open_failed">Δεν είναι δυνατό το άνοιγμα του ημερολογίου</string>
+    <string name="widget_calendar_no_events_today">Δεν υπάρχουν συμβάντα σήμερα</string>
+    <string name="widget_calendar_app_title">Εφαρμογή ημερολογίου</string>
     <string name="widget_reminders_empty">Δεν υπάρχουν επερχόμενες υπενθυμίσεις</string>
     <string name="widget_reminders_show_today_tomorrow">Εμφάνιση επερχόμενων υπενθυμίσεων για σήμερα και αύριο</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1339,7 +1346,7 @@
     <string name="permissions_trust_on_device">Τα δεδομένα σας μένουν στη συσκευή</string>
     <string name="permissions_trust_open_source">Πλήρως ανοιχτού κώδικα</string>
     <string name="permissions_trust_view_code">Προβολή κώδικα</string>
-    <string name="permissions_usage_desc">Απαραίτητο για την εμφάνιση των πρόσφατα χρησιμοποιημένων εφαρμογών σας στις προτάσεις.</string>
+    <string name="permissions_usage_desc">Απαραίτητο για την εμφάνιση του χρόνου που χρησιμοποίησες τις εφαρμογές σου σήμερα.</string>
     <string name="setup_action_next">Επόμενο</string>
     <string name="setup_action_skip_permissions">Συνέχεια χωρίς άδειες</string>
     <string name="setup_action_start">Έναρξη αναζήτησης!</string>
@@ -1447,6 +1454,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s ώρ.</string>
     <string name="other_screen_time_today_title">Σημερινός χρόνος οθόνης</string>
     <string name="other_screen_time_hours_minutes">%1$d ώ. %2$d λ.</string>
+    <string name="other_screen_time_allow_access">Να επιτρέπεται η πρόσβαση στη χρήση</string>
     <string name="pin_notification_dialog_title">Καρφίτσωμα σε ειδοποίηση</string>
     <string name="pin_notification_with_other_items">Καρφίτσωμα μαζί με άλλα στοιχεία</string>
     <string name="pin_notification_separately">Καρφίτσωμα ξεχωριστά</string>
