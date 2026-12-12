@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.data
 
+import com.tk.quicksearch.search.data.preferences.AppLaunchStats
 import com.tk.quicksearch.search.files.FileSearchPolicy
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.ContactInfo
@@ -354,12 +355,33 @@ class SearchIndexMatchingTest {
     }
 
     @Test
-    fun lastUsedTimesOnlyMoveForward() {
-        val apps = listOf(app("a", lastUsed = 100L), app("b", lastUsed = 500L))
+    fun launchStatsSetRecencyAndCountsPerProfile() {
+        val personal = app("mail", lastUsed = 900L).copy(launchCount = 7, totalTimeInForeground = 50L)
+        val work = personal.copy(userHandleId = 10)
+        val unopened = app("crm", lastUsed = 900L).copy(launchCount = 3)
 
-        assertSame(apps, applyLastUsedTimes(apps, mapOf("b" to 400L, "c" to 900L)))
-        val updated = applyLastUsedTimes(apps, mapOf("a" to 300L))
-        assertEquals(listOf(300L, 500L), updated.map { it.lastUsedTime })
+        val result =
+            applyLaunchStats(
+                listOf(personal, work, unopened),
+                launchStats =
+                    mapOf(
+                        "mail" to AppLaunchStats(lastLaunchedAt = 400L, recentLaunchCount = 2),
+                        "mail:10" to AppLaunchStats(lastLaunchedAt = 300L, recentLaunchCount = 1),
+                    ),
+            )
+
+        assertEquals(listOf(400L, 300L, 0L), result.map { it.lastUsedTime })
+        assertEquals(listOf(2, 1, 0), result.map { it.launchCount })
+        assertEquals(listOf(50L, 0L, 0L), result.map { it.totalTimeInForeground })
+    }
+
+    @Test
+    fun launchStatsKeepUnchangedAppsAsIs() {
+        val app = app("mail", lastUsed = 400L).copy(launchCount = 2)
+
+        val result = applyLaunchStats(listOf(app), mapOf("mail" to AppLaunchStats(400L, 2)))
+
+        assertSame(app, result.single())
     }
 
     private fun ids(contacts: List<ContactInfo>) = contacts.map { it.contactId }

@@ -23,6 +23,7 @@ import com.tk.quicksearch.shared.util.isDefaultHomeApp
 import com.tk.quicksearch.overlay.OverlayModeController
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
+import com.tk.quicksearch.widgets.calendarWidget.CalendarWidgetPickerPreview
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -161,7 +162,7 @@ internal class SearchStartupLifecycleDelegate(
     internal val publishPrefetchedRecentItems: (ComputedRecentItems) -> Unit,
     internal val awaitRecentItemsReady: suspend () -> Unit,
     internal val getGridItemCount: () -> Int,
-    internal val selectSuggestedApps: (List<AppInfo>, Int, Boolean) -> List<AppInfo>,
+    internal val selectSuggestedApps: (List<AppInfo>, Int) -> List<AppInfo>,
     internal val shouldShowSearchBarWelcome: () -> Boolean,
     internal val loadApps: suspend () -> Unit,
     internal val loadSettingsShortcuts: () -> Unit,
@@ -435,6 +436,8 @@ internal class SearchStartupLifecycleDelegate(
             withContext(Dispatchers.Main.immediate) {
                 releaseNotesHandler.checkForReleaseNotes()
             }
+            // Keeps the widget picker's Calendar widget preview on today; a no-op once published today.
+            CalendarWidgetPickerPreview.requestUpdate(applicationProvider())
 
             // Publish Home provider data and search history that were prefetched in parallel during
             // the keyboard window. Search-index prewarming runs separately after Home is published

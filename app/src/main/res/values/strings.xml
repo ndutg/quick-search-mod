@@ -303,8 +303,6 @@
     <string name="full_app_names_toggle_title">Show Full App Names</string>
     <string name="full_app_names_toggle_desc">Wrap long app names in app results instead of cutting them off</string>
     <string name="full_app_names_checkbox_label">Show full names</string>
-    <string name="app_suggestions_usage_access_link">usage access permission</string>
-    <string name="app_suggestions_usage_access_tip">Grant usage access permission to see more appropriate suggestions</string>
     <string name="clear_query_toggle_desc">Automatically clear old query when the app launches</string>
     <string name="clear_query_toggle_title">Clear Query</string>
     <string name="more_results_title">More Results</string>
@@ -1043,6 +1041,7 @@
     <string name="settings_custom_provider_base_url_hint">Example: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Base URL</string>
     <string name="custom_provider_models_load_failed">Couldn\'t load models from this provider: %1$s</string>
+    <string name="error_local_network_permission">Allow Nearby devices for Quick Search in Android settings to reach this local server.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Merged into each request sent through this provider.</string>
     <string name="settings_custom_provider_advanced_payload_error">Enter a valid JSON object.</string>
     <string name="settings_custom_provider_advanced_payload_hint" translatable="false">Example: { \"tools\": [{ \"type\": \"openrouter:web_search\" }] }</string>
@@ -1091,6 +1090,7 @@
     <string name="settings_open_search_results_use_app_title">Open results in search engine app</string>
     <string name="settings_open_search_results_use_app_when_installed">When installed</string>
     <string name="settings_open_search_results_use_app_never">Never</string>
+    <string name="settings_open_search_results_use_app_never_desc">Some search engines, like Gemini, still open in their apps.</string>
     <string name="settings_open_search_results_otherwise_title">Otherwise open in</string>
     <string name="settings_open_search_results_open_in_title">Open results in</string>
     <string name="settings_search_results_use_app_toggle">Open Search Results in the Engine\'s App</string>
@@ -1290,6 +1290,13 @@
     <string name="widget_countdown_progress_hint">Shows how much of the time from when you set the date has passed.</string>
     <string name="widget_world_clock_widget_title">World Clock Widget</string>
     <string name="widget_reminders_widget_title">Reminders Widget</string>
+    <string name="widget_calendar_widget_title">Calendar Widget</string>
+    <string name="widget_calendar_previous_month">Previous month</string>
+    <string name="widget_calendar_next_month">Next month</string>
+    <string name="widget_calendar_new_event">New event</string>
+    <string name="widget_calendar_open_failed">Unable to open calendar</string>
+    <string name="widget_calendar_no_events_today">No events today</string>
+    <string name="widget_calendar_app_title">Calendar app</string>
     <string name="widget_reminders_empty">No upcoming reminders</string>
     <string name="widget_reminders_show_today_tomorrow">Show upcoming reminders for today and tomorrow</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1380,7 +1387,7 @@
     <string name="permissions_trust_on_device">Your data stays on the device</string>
     <string name="permissions_trust_open_source">Fully open source</string>
     <string name="permissions_trust_view_code">View Code</string>
-    <string name="permissions_usage_desc">Needed to show your recently used apps in suggestions.</string>
+    <string name="permissions_usage_desc">Needed to show how long you\'ve used your apps today.</string>
     <string name="setup_action_next">Next</string>
     <string name="setup_action_skip_permissions">Continue without permissions</string>
     <string name="setup_action_start">Start Searching!</string>
@@ -1511,6 +1518,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s hrs</string>
     <string name="other_screen_time_today_title">Today\'s Screen Time</string>
     <string name="other_screen_time_hours_minutes">%1$d hr %2$d min</string>
+    <string name="other_screen_time_allow_access">Allow Usage Access</string>
     <string name="pin_notification_dialog_title">Pin to Notification</string>
     <string name="pin_notification_with_other_items">Pin along with other items</string>
     <string name="pin_notification_separately">Pin separately</string>

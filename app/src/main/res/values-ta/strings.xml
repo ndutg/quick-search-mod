@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">முழு ஆப்ஸ் பெயர்களையும் காட்டு</string>
     <string name="full_app_names_toggle_desc">பயன்பாட்டின் முடிவுகளில் நீளமான பயன்பாட்டுப் பெயர்களை துண்டிப்பதற்குப் பதிலாக மடிக்கவும்</string>
     <string name="full_app_names_checkbox_label">முழுப் பெயர்களைக் காட்டு</string>
-    <string name="app_suggestions_usage_access_link">பயன்பாட்டு அணுகல் அனுமதி</string>
-    <string name="app_suggestions_usage_access_tip">மேலும் பொருத்தமான பரிந்துரைகளைப் பார்க்க, பயன்பாட்டு அணுகல் அனுமதியை வழங்கவும்</string>
     <string name="clear_query_toggle_desc">பயன்பாட்டைத் திறக்கும்போது முந்தைய தேடல் உரையைத் தானாக அழி</string>
     <string name="clear_query_toggle_title">தேடல் உரையை அழி</string>
     <string name="more_results_title">மேலும் முடிவுகள்</string>
@@ -1007,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">எடுத்துக்காட்டு: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">அடிப்படை URL</string>
     <string name="custom_provider_models_load_failed">இந்த வழங்குநரிடமிருந்து மாதிரிகளை ஏற்ற முடியவில்லை: %1$s</string>
+    <string name="error_local_network_permission">இந்த உள்ளூர் சேவையகத்தை அணுக, Android அமைப்புகளில் Quick Search-க்கு அருகிலுள்ள சாதனங்களை அனுமதிக்கவும்.</string>
     <string name="settings_custom_provider_advanced_payload_desc">இந்த வழங்குநர் மூலம் அனுப்பப்படும் ஒவ்வொரு கோரிக்கையிலும் இணைக்கப்பட்டது.</string>
     <string name="settings_custom_provider_advanced_payload_error">சரியான JSON பொருளை உள்ளிடவும்.</string>
     <string name="settings_custom_provider_advanced_payload_title">மேம்பட்ட கோரிக்கை பேலோட்</string>
@@ -1051,6 +1050,7 @@
     <string name="settings_open_search_results_use_app_title">தேடுபொறி பயன்பாட்டில் முடிவுகளைத் திறக்கவும்</string>
     <string name="settings_open_search_results_use_app_when_installed">நிறுவிய போது</string>
     <string name="settings_open_search_results_use_app_never">ஒருபோதும் இல்லை</string>
+    <string name="settings_open_search_results_use_app_never_desc">Gemini போன்ற சில தேடுபொறிகள் இன்னும் அவற்றின் ஆப்ஸிலேயே திறக்கும்.</string>
     <string name="settings_open_search_results_otherwise_title">இல்லையெனில் இதில் திறக்கவும்</string>
     <string name="settings_open_search_results_open_in_title">முடிவுகளை இதில் திறக்கவும்</string>
     <string name="settings_search_results_use_app_toggle">இன்ஜின் ஆப்ஸில் தேடல் முடிவுகளைத் திறக்கவும்</string>
@@ -1250,6 +1250,13 @@
     <string name="widget_countdown_progress_hint">நீங்கள் தேதியை அமைத்ததில் இருந்து எவ்வளவு நேரம் கடந்துவிட்டது என்பதைக் காட்டுகிறது.</string>
     <string name="widget_world_clock_widget_title">உலக கடிகார விட்ஜெட்</string>
     <string name="widget_reminders_widget_title">நினைவூட்டல்கள் விட்ஜெட்</string>
+    <string name="widget_calendar_widget_title">நாள்காட்டி விட்ஜெட்</string>
+    <string name="widget_calendar_previous_month">முந்தைய மாதம்</string>
+    <string name="widget_calendar_next_month">அடுத்த மாதம்</string>
+    <string name="widget_calendar_new_event">புதிய நிகழ்வு</string>
+    <string name="widget_calendar_open_failed">நாள்காட்டியைத் திறக்க முடியவில்லை</string>
+    <string name="widget_calendar_no_events_today">இன்று நிகழ்வுகள் இல்லை</string>
+    <string name="widget_calendar_app_title">நாள்காட்டி ஆப்ஸ்</string>
     <string name="widget_reminders_empty">வரவிருக்கும் நினைவூட்டல்கள் இல்லை</string>
     <string name="widget_reminders_show_today_tomorrow">இன்றும் நாளையும் வரவிருக்கும் நினைவூட்டல்களைக் காட்டு</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1339,7 +1346,7 @@
     <string name="permissions_trust_on_device">உங்கள் தரவு சாதனத்தில் இருக்கும்</string>
     <string name="permissions_trust_open_source">முழுமையாக திறந்த மூலமாகும்</string>
     <string name="permissions_trust_view_code">குறியீட்டைப் பார்க்கவும்</string>
-    <string name="permissions_usage_desc">நீங்கள் சமீபத்தில் பயன்படுத்திய பயன்பாடுகளைப் பரிந்துரைகளில் காட்ட இது தேவை.</string>
+    <string name="permissions_usage_desc">இன்று உங்கள் பயன்பாடுகளை எவ்வளவு நேரம் பயன்படுத்தினீர்கள் என்பதைக் காட்ட இது தேவை.</string>
     <string name="setup_action_next">அடுத்து</string>
     <string name="setup_action_skip_permissions">அனுமதி இல்லாமல் தொடரவும்</string>
     <string name="setup_action_start">தேடத் தொடங்கு!</string>
@@ -1456,6 +1463,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s மணி</string>
     <string name="other_screen_time_today_title">இன்றைய திரை நேரம்</string>
     <string name="other_screen_time_hours_minutes">%1$d மணி %2$d நிமிடம்</string>
+    <string name="other_screen_time_allow_access">பயன்பாட்டு அணுகலை அனுமதி</string>
     <string name="pin_notification_dialog_title">அறிவிப்பில் பின்</string>
     <string name="pin_notification_with_other_items">மற்ற பொருட்களுடன் பின் செய்யவும்</string>
     <string name="pin_notification_separately">தனித்தனியாக பின் செய்யவும்</string>

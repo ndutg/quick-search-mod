@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">عرض أسماء التطبيقات كاملة</string>
     <string name="full_app_names_toggle_desc">التفاف أسماء التطبيقات الطويلة في نتائج التطبيقات بدلاً من قصّها</string>
     <string name="full_app_names_checkbox_label">إظهار الأسماء الكاملة</string>
-    <string name="app_suggestions_usage_access_link">إذن الوصول إلى بيانات الاستخدام</string>
-    <string name="app_suggestions_usage_access_tip">امنح إذن الوصول إلى بيانات الاستخدام للحصول على اقتراحات أكثر ملاءمة</string>
     <string name="clear_query_toggle_desc">مسح عبارة البحث السابقة تلقائياً عند تشغيل التطبيق</string>
     <string name="clear_query_toggle_title">مسح عبارة البحث</string>
     <string name="more_results_title">المزيد من النتائج</string>
@@ -1063,6 +1061,7 @@
     <string name="settings_custom_provider_base_url_hint">مثال: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">الرابط الأساسي (Base URL)</string>
     <string name="custom_provider_models_load_failed">تعذّر تحميل النماذج من هذا المزوّد: %1$s</string>
+    <string name="error_local_network_permission">اسمح بإذن الأجهزة المجاورة لتطبيق Quick Search من إعدادات Android للوصول إلى هذا الخادم المحلي.</string>
     <string name="settings_custom_provider_advanced_payload_desc">يتم دمجها في كل طلب يتم إرساله عبر هذا الموفر.</string>
     <string name="settings_custom_provider_advanced_payload_error">أدخل كائن JSON صالحًا.</string>
     <string name="settings_custom_provider_advanced_payload_title">حمولة الطلب المتقدمة</string>
@@ -1107,6 +1106,7 @@
     <string name="settings_open_search_results_use_app_title">فتح النتائج في تطبيق محرك البحث</string>
     <string name="settings_open_search_results_use_app_when_installed">عند التثبيت</string>
     <string name="settings_open_search_results_use_app_never">أبدًا</string>
+    <string name="settings_open_search_results_use_app_never_desc">لا تزال بعض محركات البحث، مثل Gemini، تفتح في تطبيقاتها.</string>
     <string name="settings_open_search_results_otherwise_title">وإلا فافتح في</string>
     <string name="settings_open_search_results_open_in_title">فتح النتائج في</string>
     <string name="settings_search_results_use_app_toggle">فتح نتائج البحث في تطبيق المحرك</string>
@@ -1306,6 +1306,13 @@
     <string name="widget_countdown_progress_hint">يعرض مقدار ما مضى من الوقت منذ تعيين التاريخ.</string>
     <string name="widget_world_clock_widget_title">أداة الساعة العالمية</string>
     <string name="widget_reminders_widget_title">أداة التذكيرات</string>
+    <string name="widget_calendar_widget_title">أداة التقويم</string>
+    <string name="widget_calendar_previous_month">الشهر السابق</string>
+    <string name="widget_calendar_next_month">الشهر التالي</string>
+    <string name="widget_calendar_new_event">حدث جديد</string>
+    <string name="widget_calendar_open_failed">تعذّر فتح التقويم</string>
+    <string name="widget_calendar_no_events_today">لا توجد أحداث اليوم</string>
+    <string name="widget_calendar_app_title">تطبيق التقويم</string>
     <string name="widget_reminders_empty">لا توجد تذكيرات قادمة</string>
     <string name="widget_reminders_show_today_tomorrow">عرض التذكيرات القادمة لليوم وغدًا</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1399,7 +1406,7 @@
     <string name="permissions_trust_on_device">تبقى بياناتك على الجهاز</string>
     <string name="permissions_trust_open_source">مفتوح المصدر بالكامل</string>
     <string name="permissions_trust_view_code">عرض الكود</string>
-    <string name="permissions_usage_desc">مطلوب لعرض تطبيقاتك المستخدمة مؤخراً في قسم الاقتراحات.</string>
+    <string name="permissions_usage_desc">مطلوب لعرض المدة التي استخدمت فيها تطبيقاتك اليوم.</string>
     <string name="setup_action_next">التالي</string>
     <string name="setup_action_skip_permissions">المتابعة بدون أذونات</string>
     <string name="setup_action_start">ابدأ البحث الآن!</string>
@@ -1528,6 +1535,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s س</string>
     <string name="other_screen_time_today_title">وقت استخدام الشاشة اليوم</string>
     <string name="other_screen_time_hours_minutes">%1$d س %2$d د</string>
+    <string name="other_screen_time_allow_access">السماح بالوصول إلى بيانات الاستخدام</string>
     <string name="pin_notification_dialog_title">تثبيت في الإشعارات</string>
     <string name="pin_notification_with_other_items">تثبيت مع العناصر الأخرى</string>
     <string name="pin_notification_separately">تثبيت بشكل منفصل</string>

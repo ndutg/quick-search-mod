@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Tampilkan nama aplikasi lengkap</string>
     <string name="full_app_names_toggle_desc">Tampilkan nama aplikasi panjang dalam beberapa baris di hasil aplikasi alih-alih memotongnya</string>
     <string name="full_app_names_checkbox_label">Tampilkan nama lengkap</string>
-    <string name="app_suggestions_usage_access_link">izin akses penggunaan</string>
-    <string name="app_suggestions_usage_access_tip">Berikan izin akses penggunaan untuk melihat saran yang lebih sesuai</string>
     <string name="clear_query_toggle_desc">Hapus kueri lama secara otomatis saat aplikasi dibuka</string>
     <string name="clear_query_toggle_title">Hapus Kueri</string>
     <string name="more_results_title">Hasil Lainnya</string>
@@ -1004,6 +1002,7 @@
     <string name="settings_custom_provider_base_url_hint">Contoh: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">URL Dasar</string>
     <string name="custom_provider_models_load_failed">Tidak dapat memuat model dari penyedia ini: %1$s</string>
+    <string name="error_local_network_permission">Izinkan Perangkat di sekitar untuk Quick Search di setelan Android untuk mengakses server lokal ini.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Digabungkan ke dalam setiap permintaan yang dikirim melalui penyedia ini.</string>
     <string name="settings_custom_provider_advanced_payload_error">Masukkan objek JSON yang valid.</string>
     <string name="settings_custom_provider_advanced_payload_title">Payload Permintaan Lanjutan</string>
@@ -1048,6 +1047,7 @@
     <string name="settings_open_search_results_use_app_title">Buka hasil di aplikasi mesin pencari</string>
     <string name="settings_open_search_results_use_app_when_installed">Jika terpasang</string>
     <string name="settings_open_search_results_use_app_never">Tidak pernah</string>
+    <string name="settings_open_search_results_use_app_never_desc">Beberapa mesin telusur, seperti Gemini, tetap terbuka di aplikasinya.</string>
     <string name="settings_open_search_results_otherwise_title">Jika tidak, buka di</string>
     <string name="settings_open_search_results_open_in_title">Buka hasil di</string>
     <string name="settings_search_results_use_app_toggle">Buka hasil pencarian di aplikasi mesin</string>
@@ -1247,6 +1247,13 @@
     <string name="widget_countdown_progress_hint">Menampilkan seberapa banyak waktu yang telah berlalu sejak Anda menetapkan tanggal.</string>
     <string name="widget_world_clock_widget_title">Widget Jam Dunia</string>
     <string name="widget_reminders_widget_title">Widget Pengingat</string>
+    <string name="widget_calendar_widget_title">Widget Kalender</string>
+    <string name="widget_calendar_previous_month">Bulan sebelumnya</string>
+    <string name="widget_calendar_next_month">Bulan berikutnya</string>
+    <string name="widget_calendar_new_event">Acara baru</string>
+    <string name="widget_calendar_open_failed">Tidak dapat membuka kalender</string>
+    <string name="widget_calendar_no_events_today">Tidak ada acara hari ini</string>
+    <string name="widget_calendar_app_title">Aplikasi kalender</string>
     <string name="widget_reminders_empty">Tidak ada pengingat mendatang</string>
     <string name="widget_reminders_show_today_tomorrow">Tampilkan pengingat mendatang untuk hari ini dan besok</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1335,7 +1342,7 @@
     <string name="permissions_trust_on_device">Data Anda tetap di perangkat</string>
     <string name="permissions_trust_open_source">Sepenuhnya sumber terbuka</string>
     <string name="permissions_trust_view_code">Lihat Kode</string>
-    <string name="permissions_usage_desc">Diperlukan untuk menampilkan aplikasi yang baru saja digunakan dalam saran.</string>
+    <string name="permissions_usage_desc">Diperlukan untuk menampilkan berapa lama Anda menggunakan aplikasi hari ini.</string>
     <string name="setup_action_next">Berikutnya</string>
     <string name="setup_action_skip_permissions">Lanjutkan tanpa izin</string>
     <string name="setup_action_start">Mulai Mencari!</string>
@@ -1443,6 +1450,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s jam</string>
     <string name="other_screen_time_today_title">Waktu Layar Hari Ini</string>
     <string name="other_screen_time_hours_minutes">%1$d jam %2$d mnt</string>
+    <string name="other_screen_time_allow_access">Izinkan Akses Penggunaan</string>
     <string name="pin_notification_dialog_title">Sematkan ke Notifikasi</string>
     <string name="pin_notification_with_other_items">Sematkan bersama item lain</string>
     <string name="pin_notification_separately">Sematkan secara terpisah</string>

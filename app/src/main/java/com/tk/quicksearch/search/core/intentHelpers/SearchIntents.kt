@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent
 import com.tk.quicksearch.R
 import com.tk.quicksearch.inAppBrowser.InAppBrowserRequests
@@ -18,6 +19,7 @@ import com.tk.quicksearch.searchEngines.buildCustomSearchUrl
 import com.tk.quicksearch.searchEngines.buildSearchUrl
 import com.tk.quicksearch.searchEngines.getDisplayNameResId
 import com.tk.quicksearch.searchEngines.resolveDefaultBrowserPackage
+import com.tk.quicksearch.shared.localNetwork.LocalNetworkAccess
 import java.util.Locale
 
 /** Search and URL opening intents. */
@@ -45,7 +47,7 @@ internal object SearchIntents {
 
         if (isWebUrl(searchUrl)) {
             if (allowApp && tryOpenInNativeApp(context, searchUrl)) return
-            openInSelectedBrowser(context, searchUrl, onShowToast)
+            openInSelectedBrowser(context, searchUrl, onShowToast, searchEngine.usesCustomTabs)
             return
         }
 
@@ -83,7 +85,7 @@ internal object SearchIntents {
         val tapOpensApp =
             allowsApp(context, searchEngine) && (nativeLaunch != null || hasNativeAppForUrl(context, searchUrl))
         if (tapOpensApp) {
-            openInSelectedBrowser(context, searchUrl, onShowToast)
+            openInSelectedBrowser(context, searchUrl, onShowToast, searchEngine.usesCustomTabs)
             return
         }
         if (nativeLaunch != null) {
@@ -91,7 +93,7 @@ internal object SearchIntents {
             return
         }
         if (tryOpenInNativeApp(context, searchUrl)) return
-        openInSelectedBrowser(context, searchUrl, onShowToast)
+        openInSelectedBrowser(context, searchUrl, onShowToast, searchEngine.usesCustomTabs)
     }
 
     /** Long press on a custom search engine; see [openSearchUrlAlternate]. */
@@ -277,15 +279,17 @@ internal object SearchIntents {
 
     /**
      * Opens [url] in the browser picked under "Browser". The default browser is targeted directly, so a
-     * link an app claims (YouTube, Reddit) still opens in the browser.
+     * link an app claims (YouTube, Reddit) still opens in the browser. [skipBrowserDrawer] makes the
+     * In-App choice open Chrome Custom Tabs directly instead of the on-screen browser drawer.
      */
     private fun openInSelectedBrowser(
         context: Application,
         url: String,
         onShowToast: ((Int, String?) -> Unit)?,
+        skipBrowserDrawer: Boolean = false,
     ) {
         if (prefersInAppBrowser(context)) {
-            openUrlInCustomTabsOrFallback(context, url, onShowToast)
+            openUrlInCustomTabsOrFallback(context, url, onShowToast, skipBrowserDrawer)
             return
         }
         // "android" is the system chooser: no default browser is set.
@@ -395,16 +399,30 @@ internal object SearchIntents {
         return tryStartIntent(context, intent)
     }
 
+    /** Opens [url] in a Custom Tab, for pages the in-app browser drawer can't load itself. */
+    fun openInCustomTab(
+        context: Application,
+        url: String,
+    ) = openUrlInCustomTabsOrFallback(context, url, onShowToast = null, skipBrowserDrawer = true)
+
     private fun openUrlInCustomTabsOrFallback(
         context: Application,
         url: String,
         onShowToast: ((Int, String?) -> Unit)?,
+        skipBrowserDrawer: Boolean = false,
     ) {
-        // Open in the browser drawer on the visible screen; Custom Tabs only when none is on screen.
-        if (InAppBrowserRequests.open(url)) return
+        // Open in the browser drawer on the visible screen; Custom Tabs only when none is on screen or
+        // the page is on the local network and the user denied access to it; the browser has its own.
+        val skipDrawer = skipBrowserDrawer || LocalNetworkAccess.isDeniedFor(context, url)
+        if (!skipDrawer && InAppBrowserRequests.open(url)) return
 
+        // Skipping the drawer, pin the tab to a Custom Tabs browser so an app that verified the link
+        // (Reddit) can't take it over.
+        val customTabsPackage =
+            if (skipDrawer) runCatching { CustomTabsClient.getPackageName(context, null) }.getOrNull() else null
         try {
             val customTabsIntent = CustomTabsIntent.Builder().build().apply {
+                customTabsPackage?.let { intent.setPackage(it) }
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             customTabsIntent.launchUrl(context, Uri.parse(url))

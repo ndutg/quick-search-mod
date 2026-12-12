@@ -10,10 +10,6 @@ import android.os.SystemClock
 import android.os.UserHandle
 import android.util.DisplayMetrics
 import android.util.LruCache
-import android.view.View
-import android.view.ViewGroup
-import android.widget.FrameLayout
-import android.widget.RemoteViews
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,13 +24,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -55,8 +51,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.drawable.toBitmap
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.utils.UserHandleUtils
@@ -75,13 +71,11 @@ import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import java.util.concurrent.Executors
 import kotlin.coroutines.coroutineContext
 
 private val WidgetPickerStageHeight = 176.dp
@@ -97,18 +91,12 @@ private const val MAX_CACHED_PREVIEW_BYTES = 24 * 1024 * 1024
 private const val MAX_CACHED_APP_ICON_BYTES = 4 * 1024 * 1024
 private const val CATALOG_TTL_MS = 120_000L
 private val WidgetPickerIconSize = 56.dp
+private const val WIDGET_PICKER_CELL_WIDTH_DP = 80f
 private val WIDGET_PANEL_GRID_ROW_HEIGHT_DP = 80f
 private val WIDGET_PANEL_GRID_GAP_DP = 8f
 
 @OptIn(ExperimentalCoroutinesApi::class)
 private val widgetPickerMetadataDispatcher = Dispatchers.IO.limitedParallelism(4)
-
-private val widgetPreviewInflationDispatcher =
-    Executors.newFixedThreadPool(
-        Runtime.getRuntime().availableProcessors().coerceIn(2, 4),
-    ) { runnable ->
-        Thread(runnable, "WidgetPreviewInflate").apply { isDaemon = true }
-    }.asCoroutineDispatcher()
 
 internal data class WidgetPickerApp(
     val packageName: String,
@@ -320,7 +308,11 @@ internal fun WidgetPickerSheet(
         value = applyStackFit(loaded, stackFit, density)
     }
     val search = remember(apps, query.text) { filterWidgetPickerApps(apps.orEmpty(), query.text) }
-    val filteredApps = search.apps
+    // Quick Search's own widgets lead the list, set apart from other apps by a divider.
+    val (ownApps, otherApps) =
+        remember(search) {
+            search.apps.partition { it.packageName == context.packageName && it.profile == Process.myUserHandle() }
+        }
     var expandedApps by rememberSaveable { mutableStateOf(setOf<String>()) }
     val previewCache = remember { WidgetPickerPreviewCache() }
     DisposableEffect(previewCache) { onDispose { previewCache.clear() } }
@@ -351,10 +343,7 @@ internal fun WidgetPickerSheet(
             // An app's widgets are their own lazy items, so expanding an app with hundreds of
             // widgets only composes (and loads previews for) the rows on screen.
             LazyColumn(modifier = Modifier.fillMaxWidth()) {
-                if (showQuickNote) {
-                    item(key = "quick_note", contentType = "quick_note") { QuickNotePickerRow(onClick = onAddQuickNote) }
-                }
-                filteredApps.forEachIndexed { appIndex, app ->
+                fun appItems(app: WidgetPickerApp, isFirst: Boolean) {
                     // Apps found by a widget name open on their matches; a tap still collapses them.
                     val isExpanded = (app.key in expandedApps) != (app.key in search.widgetMatchKeys)
                     item(key = "app:${app.key}", contentType = "app") {
@@ -368,7 +357,7 @@ internal fun WidgetPickerSheet(
                             modifier =
                                 Modifier
                                     .animateItem()
-                                    .padding(top = if (appIndex > 0 || showQuickNote) DesignTokens.SpacingMedium else 0.dp),
+                                    .padding(top = if (isFirst) 0.dp else DesignTokens.SpacingMedium),
                         )
                     }
                     if (isExpanded) {
@@ -393,7 +382,31 @@ internal fun WidgetPickerSheet(
                         }
                     }
                 }
-                if (filteredApps.isEmpty() && !showQuickNote) {
+                ownApps.forEachIndexed { index, app -> appItems(app, isFirst = index == 0) }
+                if (showQuickNote) {
+                    item(key = "quick_note", contentType = "quick_note") {
+                        QuickNotePickerRow(
+                            onClick = onAddQuickNote,
+                            modifier =
+                                Modifier
+                                    .animateItem()
+                                    .padding(top = if (ownApps.isEmpty()) 0.dp else DesignTokens.SpacingMedium),
+                        )
+                    }
+                }
+                val hasOwnItems = ownApps.isNotEmpty() || showQuickNote
+                if (hasOwnItems && otherApps.isNotEmpty()) {
+                    item(key = "own_divider", contentType = "divider") {
+                        // The next tile adds its own top gap, so the space above and below matches.
+                        Box(
+                            Modifier.animateItem().fillMaxWidth()
+                                .padding(top = DesignTokens.SpacingXLarge, bottom = DesignTokens.SpacingSmall),
+                            contentAlignment = Alignment.Center,
+                        ) { HorizontalDivider(Modifier.fillMaxWidth(0.65f), color = AppColors.SettingsDivider) }
+                    }
+                }
+                otherApps.forEachIndexed { index, app -> appItems(app, isFirst = index == 0 && !hasOwnItems) }
+                if (search.apps.isEmpty() && !showQuickNote) {
                     item {
                         AppPickerDrawerMessage(
                             text =
@@ -577,9 +590,18 @@ private fun WidgetPickerRow(
                 minWidthDp = minWidth.value,
                 minHeightDp = minHeight.value,
                 // Mirrors panel sizing used in WidgetsPanelScreen.
-                cellWidthDp = 80f,
+                cellWidthDp = WIDGET_PICKER_CELL_WIDTH_DP,
                 rowHeightDp = WIDGET_PANEL_GRID_ROW_HEIGHT_DP,
                 gapDp = WIDGET_PANEL_GRID_GAP_DP,
+            )
+        }
+    val widgetSizePx =
+        remember(provider, initialGridSize, density) {
+            fun spanPx(span: Int, cellDp: Float) =
+                with(density) { (span * cellDp + (span - 1) * WIDGET_PANEL_GRID_GAP_DP).dp.roundToPx() }
+            IntSize(
+                width = maxOf(spanPx(initialGridSize.first, WIDGET_PICKER_CELL_WIDTH_DP), provider.minWidth),
+                height = maxOf(spanPx(initialGridSize.second, WIDGET_PANEL_GRID_ROW_HEIGHT_DP), provider.minHeight),
             )
         }
 
@@ -607,6 +629,7 @@ private fun WidgetPickerRow(
                     WidgetRemoteViewsPreview(
                         packageName = provider.provider.packageName,
                         layoutRes = previewLayoutRes,
+                        widgetSizePx = widgetSizePx,
                         fallbackIcon = widgetIcon,
                         modifier = Modifier.fillMaxSize().padding(DesignTokens.SpacingLarge),
                     )
@@ -665,66 +688,7 @@ private fun WidgetPickerRow(
 }
 
 @Composable
-private fun WidgetRemoteViewsPreview(
-    packageName: String,
-    layoutRes: Int,
-    fallbackIcon: ImageBitmap?,
-    modifier: Modifier = Modifier,
-) {
-    val context = LocalContext.current
-    val inflatedState by produceState<Pair<Boolean, View?>>(
-        initialValue = false to null,
-        context,
-        packageName,
-        layoutRes,
-    ) {
-        fun inflate(): View? =
-            runCatching { RemoteViews(packageName, layoutRes).apply(context, FrameLayout(context)) }.getOrNull()
-        // Retry on the main thread when background inflation fails.
-        value = true to (withContext(widgetPreviewInflationDispatcher) { inflate() } ?: inflate())
-    }
-    if (!inflatedState.first) {
-        Box(modifier = modifier)
-        return
-    }
-    val inflated = inflatedState.second
-    if (inflated != null) {
-        key(inflated) {
-            AndroidView(
-                modifier = modifier,
-                factory = { ctx ->
-                    FrameLayout(ctx).apply {
-                        layoutParams =
-                            ViewGroup.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                            )
-                        (inflated.parent as? ViewGroup)?.removeView(inflated)
-                        addView(
-                            inflated,
-                            FrameLayout.LayoutParams(
-                                FrameLayout.LayoutParams.MATCH_PARENT,
-                                FrameLayout.LayoutParams.MATCH_PARENT,
-                            ),
-                        )
-                    }
-                },
-                onRelease = { container -> container.removeAllViews() },
-            )
-        }
-    } else if (fallbackIcon != null) {
-        BitmapImage(
-            bitmap = fallbackIcon,
-            contentDescription = null,
-            modifier = modifier,
-        )
-    } else {
-        Box(modifier = modifier)
-    }
-}
-
-@Composable
-private fun BitmapImage(
+internal fun BitmapImage(
     bitmap: ImageBitmap?,
     contentDescription: String?,
     modifier: Modifier = Modifier,

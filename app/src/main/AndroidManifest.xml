@@ -20,6 +20,10 @@
     <!-- At a Glance Wi-Fi sign-in row: reads the default network's captive portal capability -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Android 17+: pages on the local network in the in-app browser, and AI providers on a local
+         server. Requested only when one of those is used. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
     <!-- Haptic Feedback -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
@@ -676,6 +680,14 @@
             android:theme="@style/Theme.QuickSearch" />
 
         <activity
+            android:name=".widgets.calendarWidget.CalendarWidgetActionActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
             android:name=".widgets.atAGlanceWidget.AtAGlanceWidgetActionActivity"
             android:exported="false"
             android:excludeFromRecents="true"
@@ -878,6 +890,23 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/reminders_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.calendarWidget.CalendarWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_calendar_widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.CONFIGURATION_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/calendar_widget_info" />
         </receiver>
 
         <receiver

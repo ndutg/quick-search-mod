@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Mostra nomi completi delle app</string>
     <string name="full_app_names_toggle_desc">Manda a capo i nomi lunghi delle app nei risultati invece di troncarli</string>
     <string name="full_app_names_checkbox_label">Mostra nomi completi</string>
-    <string name="app_suggestions_usage_access_link">autorizzazione di accesso ai dati di utilizzo</string>
-    <string name="app_suggestions_usage_access_tip">Concedi l\u2019autorizzazione di accesso ai dati di utilizzo per vedere suggerimenti più pertinenti</string>
     <string name="clear_query_toggle_desc">Cancella automaticamente la query precedente all\u2019avvio dell\u2019app</string>
     <string name="clear_query_toggle_title">Cancella query</string>
     <string name="more_results_title">Altri risultati</string>
@@ -1007,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">Esempio: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">URL di base</string>
     <string name="custom_provider_models_load_failed">Impossibile caricare i modelli da questo provider: %1$s</string>
+    <string name="error_local_network_permission">Consenti Dispositivi nelle vicinanze per Quick Search nelle impostazioni Android per raggiungere questo server locale.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Unito in ogni richiesta inviata tramite questo provider.</string>
     <string name="settings_custom_provider_advanced_payload_error">Inserisci un oggetto JSON valido.</string>
     <string name="settings_custom_provider_advanced_payload_title">Payload di richiesta avanzato</string>
@@ -1051,6 +1050,7 @@
     <string name="settings_open_search_results_use_app_title">Apri i risultati nell’app del motore di ricerca</string>
     <string name="settings_open_search_results_use_app_when_installed">Se installata</string>
     <string name="settings_open_search_results_use_app_never">Mai</string>
+    <string name="settings_open_search_results_use_app_never_desc">Alcuni motori di ricerca, come Gemini, si aprono comunque nella loro app.</string>
     <string name="settings_open_search_results_otherwise_title">Altrimenti apri in</string>
     <string name="settings_open_search_results_open_in_title">Apri i risultati in</string>
     <string name="settings_search_results_use_app_toggle">Apri i risultati di ricerca nell’app del motore</string>
@@ -1250,6 +1250,13 @@
     <string name="widget_countdown_progress_hint">Mostra quanto tempo è trascorso da quando hai impostato la data.</string>
     <string name="widget_world_clock_widget_title">Widget orologio mondiale</string>
     <string name="widget_reminders_widget_title">Widget promemoria</string>
+    <string name="widget_calendar_widget_title">Widget calendario</string>
+    <string name="widget_calendar_previous_month">Mese precedente</string>
+    <string name="widget_calendar_next_month">Mese successivo</string>
+    <string name="widget_calendar_new_event">Nuovo evento</string>
+    <string name="widget_calendar_open_failed">Impossibile aprire il calendario</string>
+    <string name="widget_calendar_no_events_today">Nessun evento oggi</string>
+    <string name="widget_calendar_app_title">App calendario</string>
     <string name="widget_reminders_empty">Nessun promemoria in arrivo</string>
     <string name="widget_reminders_show_today_tomorrow">Mostra promemoria in arrivo per oggi e domani</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1339,7 +1346,7 @@
     <string name="permissions_trust_on_device">I tuoi dati restano sul dispositivo</string>
     <string name="permissions_trust_open_source">Completamente open source</string>
     <string name="permissions_trust_view_code">Vedi codice</string>
-    <string name="permissions_usage_desc">Richiesta per mostrare le app usate di recente nei suggerimenti.</string>
+    <string name="permissions_usage_desc">Richiesta per mostrare per quanto tempo hai usato le tue app oggi.</string>
     <string name="setup_action_next">Avanti</string>
     <string name="setup_action_skip_permissions">Continua senza autorizzazioni</string>
     <string name="setup_action_start">Inizia a cercare!</string>
@@ -1447,6 +1454,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s h</string>
     <string name="other_screen_time_today_title">Tempo di utilizzo di oggi</string>
     <string name="other_screen_time_hours_minutes">%1$d h %2$d min</string>
+    <string name="other_screen_time_allow_access">Consenti accesso dati utilizzo</string>
     <string name="pin_notification_dialog_title">Fissa nella notifica</string>
     <string name="pin_notification_with_other_items">Fissa insieme agli altri elementi</string>
     <string name="pin_notification_separately">Fissa separatamente</string>

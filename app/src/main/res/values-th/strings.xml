@@ -274,8 +274,6 @@
     <string name="full_app_names_toggle_title">แสดงชื่อแอปแบบเต็ม</string>
     <string name="full_app_names_toggle_desc">ตัดบรรทัดชื่อแอปที่ยาวในผลลัพธ์แอปแทนการตัดทอน</string>
     <string name="full_app_names_checkbox_label">แสดงชื่อเต็ม</string>
-    <string name="app_suggestions_usage_access_link">สิทธิ์การเข้าถึงข้อมูลการใช้งาน</string>
-    <string name="app_suggestions_usage_access_tip">ให้สิทธิ์การเข้าถึงข้อมูลการใช้งานเพื่อดูคำแนะนำที่เหมาะสมยิ่งขึ้น</string>
     <string name="clear_query_toggle_desc">ล้างคำค้นหาเดิมโดยอัตโนมัติเมื่อเปิดแอป</string>
     <string name="clear_query_toggle_title">ล้างคำค้นหา</string>
     <string name="more_results_title">ผลลัพธ์เพิ่มเติม</string>
@@ -938,6 +936,7 @@
     <string name="settings_custom_provider_base_url_hint">ตัวอย่าง: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Base URL</string>
     <string name="custom_provider_models_load_failed">ไม่สามารถโหลดโมเดลจากผู้ให้บริการนี้ได้: %1$s</string>
+    <string name="error_local_network_permission">อนุญาตอุปกรณ์ที่อยู่ใกล้เคียงให้ Quick Search ในการตั้งค่า Android เพื่อเข้าถึงเซิร์ฟเวอร์ภายในนี้</string>
     <string name="settings_custom_provider_advanced_payload_desc">ผสานเข้ากับทุกคำขอที่ส่งผ่านผู้ให้บริการนี้</string>
     <string name="settings_custom_provider_advanced_payload_error">ป้อนออบเจ็กต์ JSON ที่ถูกต้อง</string>
     <string name="settings_custom_provider_advanced_payload_title">เพย์โหลดคำขอขั้นสูง</string>
@@ -982,6 +981,7 @@
     <string name="settings_open_search_results_use_app_title">เปิดผลลัพธ์ในแอปของเครื่องมือค้นหา</string>
     <string name="settings_open_search_results_use_app_when_installed">เมื่อติดตั้งแล้ว</string>
     <string name="settings_open_search_results_use_app_never">ไม่เลย</string>
+    <string name="settings_open_search_results_use_app_never_desc">เครื่องมือค้นหาบางตัว เช่น Gemini ยังคงเปิดในแอปของตัวเอง</string>
     <string name="settings_open_search_results_otherwise_title">มิฉะนั้นให้เปิดใน</string>
     <string name="settings_open_search_results_open_in_title">เปิดผลลัพธ์ใน</string>
     <string name="settings_search_results_use_app_toggle">เปิดผลการค้นหาในแอปของเครื่องมือค้นหา</string>
@@ -1169,6 +1169,13 @@
     <string name="widget_countdown_progress_hint">แสดงสัดส่วนของเวลาที่ผ่านไปนับตั้งแต่คุณตั้งวันที่</string>
     <string name="widget_world_clock_widget_title">วิดเจ็ตนาฬิกาโลก</string>
     <string name="widget_reminders_widget_title">วิดเจ็ตการช่วยเตือน</string>
+    <string name="widget_calendar_widget_title">วิดเจ็ตปฏิทิน</string>
+    <string name="widget_calendar_previous_month">เดือนก่อนหน้า</string>
+    <string name="widget_calendar_next_month">เดือนถัดไป</string>
+    <string name="widget_calendar_new_event">กิจกรรมใหม่</string>
+    <string name="widget_calendar_open_failed">ไม่สามารถเปิดปฏิทินได้</string>
+    <string name="widget_calendar_no_events_today">ไม่มีกิจกรรมวันนี้</string>
+    <string name="widget_calendar_app_title">แอปปฏิทิน</string>
     <string name="widget_reminders_empty">ไม่มีการช่วยเตือนที่กำลังจะถึง</string>
     <string name="widget_reminders_show_today_tomorrow">แสดงการช่วยเตือนที่กำลังจะถึงของวันนี้และพรุ่งนี้</string>
     <plurals name="widget_reminders_show_next_days">
@@ -1253,7 +1260,7 @@
     <string name="permissions_trust_on_device">ข้อมูลของคุณอยู่บนอุปกรณ์เท่านั้น</string>
     <string name="permissions_trust_open_source">โอเพนซอร์สทั้งหมด</string>
     <string name="permissions_trust_view_code">ดูโค้ด</string>
-    <string name="permissions_usage_desc">จำเป็นสำหรับการแสดงแอปที่ใช้ล่าสุดในรายการแนะนำ</string>
+    <string name="permissions_usage_desc">จำเป็นสำหรับการแสดงระยะเวลาที่คุณใช้แอปในวันนี้</string>
     <string name="setup_action_next">ถัดไป</string>
     <string name="setup_action_skip_permissions">ดำเนินการต่อโดยไม่ให้สิทธิ์</string>
     <string name="setup_action_start">เริ่มค้นหาเลย!</string>
@@ -1353,6 +1360,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s ชม.</string>
     <string name="other_screen_time_today_title">เวลาหน้าจอวันนี้</string>
     <string name="other_screen_time_hours_minutes">%1$d ชม. %2$d นาที</string>
+    <string name="other_screen_time_allow_access">อนุญาตการเข้าถึงข้อมูลการใช้งาน</string>
     <string name="pin_notification_dialog_title">ปักหมุดในการแจ้งเตือน</string>
     <string name="pin_notification_with_other_items">ปักหมุดรวมกับรายการอื่น</string>
     <string name="pin_notification_separately">ปักหมุดแยกกัน</string>
