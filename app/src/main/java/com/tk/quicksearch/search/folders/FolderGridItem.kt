@@ -50,8 +50,6 @@ import com.tk.quicksearch.search.apps.AppGridPressedScale
 import com.tk.quicksearch.search.apps.AppLabelText
 import com.tk.quicksearch.search.apps.DraggedPinnedAppAlpha
 import com.tk.quicksearch.search.apps.DraggedPinnedAppScale
-import com.tk.quicksearch.search.apps.OverlayAppIconSize
-import com.tk.quicksearch.search.apps.OverlayAppIconSurfaceSize
 import com.tk.quicksearch.search.apps.RegularAppIconSize
 import com.tk.quicksearch.search.apps.TopResultIndicatorBottomPadding
 import com.tk.quicksearch.search.apps.TopResultIndicatorTopPadding
@@ -79,7 +77,7 @@ import com.tk.quicksearch.shared.ui.theme.AppMotion
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
-private const val FolderPreviewSlotCount = 4
+internal const val FolderPreviewSlotCount = 4
 // Four icons in a 2×2 grid whose corners just fit inside the round backdrop.
 private const val FolderPreviewIconScale = 0.34f
 private const val FolderPreviewGapScale = 0.03f
@@ -127,18 +125,8 @@ internal fun FolderGridItem(
 ) {
     val view = LocalView.current
     val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
-    val iconSurfaceSize =
-            if (isOverlayPresentation) {
-                OverlayAppIconSurfaceSize * sizeScale
-            } else {
-                DesignTokens.AppIconSize * sizeScale
-            }
-    val iconSize =
-            if (isOverlayPresentation) {
-                OverlayAppIconSize * sizeScale
-            } else {
-                RegularAppIconSize * sizeScale
-            }
+    val iconSurfaceSize = DesignTokens.AppIconSize * sizeScale
+    val iconSize = RegularAppIconSize * sizeScale
     var showOptions by remember { mutableStateOf(false) }
     var isLocalDragging by remember { mutableStateOf(false) }
     var isHeld by remember { mutableStateOf(false) }
