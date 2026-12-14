@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.overlay.ModOverlayWallpaper
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadSlot
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.search.searchScreen.components.OpenKeyboardAction
@@ -108,8 +109,8 @@ internal fun SearchScreenBottomChrome(
     val engineArea: @Composable () -> Unit = {
         if (expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded) {
             CompositionLocalProvider(
-                    LocalOverlayResultCardColor provides overlayCardColor,
-                    LocalOverlayDividerColor provides overlayDividerTint,
+                    LocalOverlayResultCardColor provides (if (ModOverlayWallpaper.bitmap != null) null else overlayCardColor),
+                    LocalOverlayDividerColor provides (if (ModOverlayWallpaper.bitmap != null) null else overlayDividerTint),
                     LocalOverlayActionColor provides overlayActionTint,
             ) {
                 if (isAiFollowUpInputVisible) {
