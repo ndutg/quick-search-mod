@@ -379,8 +379,6 @@
     <string name="settings_app_uninstall_selected_format">ถอนการติดตั้ง (%1$d)</string>
     <string name="all_apps_select_to_uninstall">เลือกแอปที่จะถอนการติดตั้ง</string>
     <string name="settings_manage_apps_desc">จัดการแอปของคุณ</string>
-    <string name="usage_permission_subtitle">หากต้องการเห็นแอปที่ใช้ล่าสุดในรายการแนะนำ ให้สิทธิ์การเข้าถึงข้อมูลการใช้งาน</string>
-    <string name="usage_permission_title">ให้สิทธิ์การเข้าถึงข้อมูลการใช้งาน</string>
     <string name="error_shortcut_activity_not_exported">กิจกรรมที่พบไม่ได้ถูกเปิดให้แอปอื่นใช้</string>
     <string name="error_shortcut_creation_failed">สร้างทางลัดไม่สำเร็จ</string>
     <string name="error_shortcut_disabled">ทางลัดถูกปิดใช้อยู่</string>
@@ -1356,6 +1354,8 @@
     <string name="tasker_broadcast_failed">ไม่สามารถส่ง Broadcast ไปยัง Tasker ได้</string>
     <string name="app_menu_usage_today">ใช้งาน %1$s วันนี้ · %2$s</string>
     <string name="app_menu_version">เวอร์ชัน %1$s</string>
+    <string name="hidden_features_enabled">เปิดใช้ฟีเจอร์ที่ซ่อนอยู่แล้ว</string>
+    <string name="hidden_features_disabled">ปิดใช้ฟีเจอร์ที่ซ่อนอยู่แล้ว</string>
     <string name="app_menu_details_hint">ปัดไปทางซ้ายเพื่อดูข้อมูลเพิ่มเติมเกี่ยวกับแอป</string>
     <plurals name="app_menu_opened_count"><item quantity="other">เปิด %d ครั้ง</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="other">%d ชม.</item></plurals>

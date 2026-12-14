@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">Desinstalar (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Selecionar apps para desinstalar</string>
     <string name="settings_manage_apps_desc">Gerencie seus apps</string>
-    <string name="usage_permission_subtitle">Se quiser ver seus apps usados recentemente nas sugestões, conceda a permissão de acesso ao uso.</string>
-    <string name="usage_permission_title">Conceder acesso ao uso</string>
 
     <!-- ============================================================================
          App Shortcuts
@@ -1450,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Não foi possível enviar o broadcast do Tasker</string>
     <string name="app_menu_usage_today">%1$s hoje · Aberto %2$s</string>
     <string name="app_menu_version">Versão %1$s</string>
+    <string name="hidden_features_enabled">Recursos ocultos ativados</string>
+    <string name="hidden_features_disabled">Recursos ocultos desativados</string>
     <string name="app_menu_details_hint">Deslize para a esquerda para ver mais informações sobre o app</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d vez</item><item quantity="other">%d vezes</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d h</item><item quantity="other">%d h</item></plurals>

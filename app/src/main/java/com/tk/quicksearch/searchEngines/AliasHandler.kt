@@ -144,7 +144,7 @@ class AliasHandler(
         taskerInstalled = isTaskerInstalled()
         val targets =
             searchTargetsProvider().ifEmpty {
-                SearchEngine.values().map { SearchTarget.Engine(it) }
+                SearchEngine.visibleEntries().map { SearchTarget.Engine(it) }
             }
         val codes = HashMap<String, String>(targets.size + TOOL_ALIAS_IDS.size + 16)
         targets.forEach { codes[it.getId()] = storedSearchTargetAlias(it) }
@@ -328,11 +328,6 @@ class AliasHandler(
         code: String,
     ) = setAliasInternal(targetId, code, null)
 
-    fun isAliasEnabled(target: SearchTarget): Boolean {
-        val id = target.getId()
-        return aliasEnabled[id] ?: getAlias(target).isNotEmpty()
-    }
-
     fun getFeatureAliasDefinition(featureId: String): FeatureAliasDefinition? =
         FEATURE_ALIAS_DEFINITIONS_BY_ID[featureId]
 
@@ -393,7 +388,7 @@ class AliasHandler(
     ) {
         val targets =
             targetsSnapshot.ifEmpty {
-                SearchEngine.values().map { SearchTarget.Engine(it) }
+                SearchEngine.visibleEntries().map { SearchTarget.Engine(it) }
             }
         for (target in targets) {
             if (target is SearchTarget.Engine &&

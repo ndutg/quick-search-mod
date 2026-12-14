@@ -398,8 +398,6 @@
     <string name="settings_app_uninstall_selected_format">Gỡ cài đặt (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Chọn ứng dụng để gỡ cài đặt</string>
     <string name="settings_manage_apps_desc">Quản lý ứng dụng của bạn</string>
-    <string name="usage_permission_subtitle">Nếu bạn muốn xem các ứng dụng được sử dụng gần đây của mình trong đề xuất, hãy cấp quyền truy cập sử dụng.</string>
-    <string name="usage_permission_title">Cấp quyền truy cập sử dụng</string>
 
     <!-- ============================================================================
          App Shortcuts
@@ -1435,6 +1433,8 @@
     <string name="tasker_broadcast_failed">Không thể gửi Broadcast Intent cho Tasker</string>
     <string name="app_menu_usage_today">Đã dùng %1$s hôm nay · %2$s</string>
     <string name="app_menu_version">Phiên bản %1$s</string>
+    <string name="hidden_features_enabled">Đã bật các tính năng ẩn</string>
+    <string name="hidden_features_disabled">Đã tắt các tính năng ẩn</string>
     <string name="app_menu_details_hint">Vuốt sang trái để xem thêm thông tin về ứng dụng</string>
     <plurals name="app_menu_opened_count">
         <item quantity="other">%d lần mở</item>

@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">Απεγκατάσταση (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Επιλέξτε εφαρμογές για απεγκατάσταση</string>
     <string name="settings_manage_apps_desc">Διαχειριστείτε τις εφαρμογές σας</string>
-    <string name="usage_permission_subtitle">Αν θέλετε να βλέπετε τις πρόσφατα χρησιμοποιημένες εφαρμογές σας στις προτάσεις, χορηγήστε πρόσβαση στη χρήση.</string>
-    <string name="usage_permission_title">Χορήγηση πρόσβασης στη χρήση</string>
 
     <!-- ============================================================================
          App Shortcuts
@@ -1450,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Αδυναμία αποστολής της εκπομπής Tasker</string>
     <string name="app_menu_usage_today">%1$s σήμερα · Άνοιξε %2$s</string>
     <string name="app_menu_version">Έκδοση %1$s</string>
+    <string name="hidden_features_enabled">Οι κρυφές λειτουργίες ενεργοποιήθηκαν</string>
+    <string name="hidden_features_disabled">Οι κρυφές λειτουργίες απενεργοποιήθηκαν</string>
     <string name="app_menu_details_hint">Σύρετε αριστερά για περισσότερες πληροφορίες για την εφαρμογή</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d φορά</item><item quantity="other">%d φορές</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d ωρ.</item><item quantity="other">%d ώρ.</item></plurals>

@@ -11,9 +11,8 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.settings.appearanceSettings.homeTextColorTitleRes
-import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -61,6 +60,7 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.AppLanguageManager
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.shared.util.hapticConfirm
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.hapticToggle
@@ -69,7 +69,6 @@ import kotlin.math.roundToInt
 private const val QUICK_SEARCH_PACKAGE_NAME = "com.tk.quicksearch"
 private const val ROW_MIN_HEIGHT = 52
 private const val ICON_SIZE = 24
-private const val EXPAND_BUTTON_HORIZONTAL_PADDING = 12
 
 @Composable
 fun AppSettingsResultsSection(
@@ -199,7 +198,7 @@ fun AppSettingsResultsSection(
                         onClick = onExpandClick,
                         modifier =
                             Modifier.align(Alignment.CenterHorizontally)
-                                .padding(top = if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingXSmall else 0.dp),
+                                .padding(top = if (!LocalCompactLayoutEnabled.current) DesignTokens.SpacingXSmall else 0.dp),
                     )
                 }
             }
@@ -252,7 +251,7 @@ internal fun AppSettingResultRow(
             stringResource(R.string.settings_app_language_desc, selectedLanguageLabel)
         } else if (
             setting.toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR &&
-                !LocalSearchCardLayoutEnabled.current
+                LocalCompactLayoutEnabled.current
         ) {
             null
         } else if (isNotificationDotsSetting && checked) {
@@ -280,7 +279,7 @@ internal fun AppSettingResultRow(
         Modifier.fillMaxWidth()
             .heightIn(min = ROW_MIN_HEIGHT.dp)
             .topPredictedRowContainer(isTopPredicted = isPredicted)
-            .padding(vertical = resultRowVerticalPadding(if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingLarge else DesignTokens.SpacingMedium))
+            .padding(vertical = resultRowVerticalPadding(if (!LocalCompactLayoutEnabled.current) DesignTokens.SpacingLarge else DesignTokens.SpacingMedium))
             .then(rowActionModifier)
 
     Row(
@@ -309,7 +308,7 @@ internal fun AppSettingResultRow(
                 text =
                     rememberQueryHighlightedText(
                         if (setting.toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR) {
-                            stringResource(homeTextColorTitleRes(!LocalSearchCardLayoutEnabled.current))
+                            stringResource(homeTextColorTitleRes(LocalCompactLayoutEnabled.current))
                         } else {
                             setting.title
                         },
@@ -357,7 +356,9 @@ internal fun AppSettingResultRow(
                 AppIconCornerInlineSlider()
             } else if (checked && setting.id == BooleanSettings.COMPACT_PINNED_CONTACTS.setting.searchId) {
                 CompactPinnedContactLabelsInlineCheckbox()
-            } else if (checked && setting.toggleKey == AppSettingsToggleKey.COMPACT_LAYOUT) {
+            } else if (checked && setting.toggleKey == AppSettingsToggleKey.APP_LABELS) {
+                FullAppNamesInlineCheckbox()
+            } else if (FeatureFlag.HOME_SECTION_TITLES_OPTION.isEnabled && checked && setting.toggleKey == AppSettingsToggleKey.COMPACT_LAYOUT) {
                 HomeSectionTitlesInlineCheckbox()
             } else if (checked && setting.toggleKey == AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX) {
                 AliasSuffixSpaceInlineCheckbox()

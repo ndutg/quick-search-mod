@@ -1,4 +1,4 @@
-package com.tk.quicksearch.searchEngines.inline
+package com.tk.quicksearch.searchEngines.engineStrip
 
 import com.tk.quicksearch.overlay.overlayCard
 import androidx.compose.foundation.BorderStroke
@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DividerDefaults
@@ -290,7 +289,7 @@ internal fun InsetSearchCard(
         // In the overlay, overlayCard paints the cards' shared tone.
         color = if (isOverlayCard) Color.Transparent else insetCardBackground(true, style.containerColor),
         shape = shape,
-        // The overlay's search bar has no outline.
+        // In the overlay, overlayCard draws the outline too.
         border = if (isOverlayCard) null else style.border,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {

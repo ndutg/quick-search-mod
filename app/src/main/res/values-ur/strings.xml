@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">اَن انسٹال کریں (%1$d)</string>
     <string name="all_apps_select_to_uninstall">اَن انسٹال کرنے کے لیے ایپس کو منتخب کریں</string>
     <string name="settings_manage_apps_desc">اپنی ایپس کا نظم کریں</string>
-    <string name="usage_permission_subtitle">اگر آپ اپنی حال ہی میں استعمال شدہ ایپس کو تجاویز میں دیکھنا چاہتے ہیں تو استعمال تک رسائی دیں۔</string>
-    <string name="usage_permission_title">استعمال تک رسائی فراہم کریں</string>
 
     <!-- ============================================================================
          App Shortcuts
@@ -1450,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Tasker براڈکاسٹ نہیں بھیجا جا سکا</string>
     <string name="app_menu_usage_today">آج %1$s کے لیے استعمال کیا گیا · %2$s</string>
     <string name="app_menu_version">ورژن %1$s</string>
+    <string name="hidden_features_enabled">پوشیدہ فیچرز فعال ہو گئے</string>
+    <string name="hidden_features_disabled">پوشیدہ فیچرز غیر فعال ہو گئے</string>
     <string name="app_menu_details_hint">ایپ کے بارے میں مزید معلومات دیکھنے کے لیے بائیں طرف سوائپ کریں</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d بار کھولی گئی</item>

@@ -1,7 +1,7 @@
-package com.tk.quicksearch.searchEngines.inline
+package com.tk.quicksearch.searchEngines.engineStrip
 
+import com.tk.quicksearch.search.searchScreen.BottomChromeBand
 import androidx.compose.ui.semantics.Role
-import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.animation.AnimatedVisibility
@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,7 +29,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items as rowItems
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -41,9 +39,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.app.navigation.excludeFromPageSwipe
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,14 +53,11 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.tk.quicksearch.R
 import com.tk.quicksearch.overlay.LocalOverlayCards
 import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.search.apps.AppIconShape
@@ -73,14 +66,11 @@ import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.searchEngines.shared.searchTargetLongPress
 import com.tk.quicksearch.searchEngines.shared.searchTargetLongPressLabel
 import com.tk.quicksearch.searchEngines.getId
-import com.tk.quicksearch.searchEngines.compact.SearchEngineCard
+import com.tk.quicksearch.searchEngines.engineCards.SearchEngineCard
 import com.tk.quicksearch.searchEngines.extendToScreenEdges
 import com.tk.quicksearch.searchEngines.shared.SearchTargetConstants
 import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
-import com.tk.quicksearch.search.searchScreen.insetCardBackdrop
-import com.tk.quicksearch.search.searchScreen.insetCardBackground
 import com.tk.quicksearch.search.apps.rememberAppIcon
-import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.util.isLandscape
 import com.tk.quicksearch.shared.util.isTablet
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -107,11 +97,8 @@ internal object SearchEngineSectionConstants {
     val PREDICTION_HIGHLIGHT_WIDTH_EXTRA = 8.dp
     val PREDICTION_HIGHLIGHT_CONTENT_PADDING =
         (PREDICTION_HIGHLIGHT_WIDTH_EXTRA / 2) + DesignTokens.BorderWidth
-    val COMPACT_TOP_DIVIDER_THICKNESS = DesignTokens.BorderWidth
-    val SEARCH_ICON_SIZE = SearchTargetConstants.SEARCH_ICON_SIZE
     val HORIZONTAL_PADDING = SearchTargetConstants.HORIZONTAL_PADDING
     val VERTICAL_PADDING = SearchTargetConstants.VERTICAL_PADDING
-    val SEARCH_ICON_SPACING = SearchTargetConstants.SEARCH_ICON_SPACING
     val TOOL_ICON_TEXT_SPACING = DesignTokens.SpacingSmall
     val TOOL_BUTTON_HORIZONTAL_PADDING = DesignTokens.SpacingLarge
     val TOOL_BUTTON_VERTICAL_PADDING = DesignTokens.SpacingMedium
@@ -159,9 +146,6 @@ fun SearchEngineIconsSection(
     detectedShortcutTarget: SearchTarget? = null,
     onClearDetectedShortcut: () -> Unit = {},
     showWallpaperBackground: Boolean = false,
-    showOverlayExpandChevron: Boolean = false,
-    onOverlayExpandClick: (() -> Unit)? = null,
-    isOverlayExpanded: Boolean = false,
     compactRowCount: Int = 1,
     predictedTarget: PredictedSubmitTarget? = null,
     appIconShape: AppIconShape = AppIconShape.DEFAULT,
@@ -181,9 +165,6 @@ fun SearchEngineIconsSection(
 
     val scrollState = externalScrollState ?: rememberLazyListState()
 
-    // Match compact section background with the persistent search bar for visual consistency.
-    val backgroundColor =
-        insetCardBackground(true, AppColors.getSearchEngineSectionBackground(showWallpaperBackground))
     if (detectedShortcutTarget != null) {
         // Check if query starts with the shortcut and remove it
         // The shortcut corresponds to the detected engine
@@ -211,7 +192,6 @@ fun SearchEngineIconsSection(
             }
         }
     } else {
-        val compactTopDividerColor = compactTopDividerColor(showWallpaperBackground)
         // When the engines scroll sideways, the whole strip (padding included) belongs to that
         // scroll: a drag starting anywhere on it never becomes a Home page swipe.
         val engineRowScrolls = enabledEngines.size > EVENLY_SPACED_ENGINE_MAX_COUNT
@@ -241,9 +221,6 @@ fun SearchEngineIconsSection(
                     scrollState = scrollState,
                     onSearchEngineClick = onSearchEngineClick,
                     onSearchEngineLongPress = onSearchEngineLongPress,
-                    showOverlayExpandChevron = showOverlayExpandChevron,
-                    onOverlayExpandClick = onOverlayExpandClick,
-                    isOverlayExpanded = isOverlayExpanded,
                     compactRowCount = compactRowCount,
                     predictedTarget = predictedTarget,
                     appIconShape = appIconShape,
@@ -325,19 +302,9 @@ fun SearchEngineIconsSection(
                 }
             }
         } else {
-            Surface(
-                modifier = sectionModifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),
-                color = backgroundColor,
-                shape = RectangleShape,
-            ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    HorizontalDivider(
-                        color = compactTopDividerColor,
-                        thickness = SearchEngineSectionConstants.COMPACT_TOP_DIVIDER_THICKNESS,
-                    )
-                    sectionContent()
-                    LocalSearchEngineAreaFooter.current?.invoke(this)
-                }
+            BottomChromeBand(showWallpaperBackground = showWallpaperBackground, modifier = sectionModifier) {
+                sectionContent()
+                LocalSearchEngineAreaFooter.current?.invoke(this)
             }
         }
     }
@@ -352,9 +319,6 @@ private fun SearchEngineContent(
     scrollState: androidx.compose.foundation.lazy.LazyListState,
     onSearchEngineClick: (String, SearchTarget) -> Unit,
     onSearchEngineLongPress: () -> Unit,
-    showOverlayExpandChevron: Boolean,
-    onOverlayExpandClick: (() -> Unit)?,
-    isOverlayExpanded: Boolean,
     compactRowCount: Int,
     predictedTarget: PredictedSubmitTarget?,
     appIconShape: AppIconShape,
@@ -393,17 +357,6 @@ private fun SearchEngineContent(
         horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (showOverlayExpandChevron) {
-            OverlayExpandChevron(
-                onOverlayExpandClick = onOverlayExpandClick,
-                isOverlayExpanded = isOverlayExpanded,
-            )
-            // The 48dp icon button already pads the chevron; only the bare icon needs a gap.
-            if (onOverlayExpandClick == null) {
-                Spacer(modifier = Modifier.width(SearchEngineSectionConstants.SEARCH_ICON_SPACING))
-            }
-        }
-
         ScrollableEngineIcons(
             query = query,
             enabledEngines = enabledEngines,
@@ -494,38 +447,6 @@ private fun CompactToolActionContent(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun OverlayExpandChevron(
-    onOverlayExpandClick: (() -> Unit)?,
-    isOverlayExpanded: Boolean,
-) {
-    val imageVector =
-        if (isOverlayExpanded) {
-            MaterialSymbols.ExpandLess
-        } else {
-            MaterialSymbols.ExpandMore
-        }
-    val contentDescription =
-        if (isOverlayExpanded) {
-            stringResource(R.string.desc_collapse)
-        } else {
-            stringResource(R.string.desc_expand)
-        }
-    val icon: @Composable () -> Unit = {
-        Icon(
-            imageVector = imageVector,
-            contentDescription = contentDescription,
-            modifier = Modifier.size(SearchEngineSectionConstants.SEARCH_ICON_SIZE),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-    if (onOverlayExpandClick != null) {
-        AppIconButton(onClick = onOverlayExpandClick, tooltip = contentDescription, content = icon)
-    } else {
-        icon()
     }
 }
 

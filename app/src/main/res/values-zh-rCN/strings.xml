@@ -398,8 +398,6 @@
     <string name="settings_app_uninstall_selected_format">卸载 (%1$d)</string>
     <string name="all_apps_select_to_uninstall">选择要卸载的应用</string>
     <string name="settings_manage_apps_desc">管理您的应用</string>
-    <string name="usage_permission_subtitle">如果您希望在建议中看到最近使用的应用，请授予使用情况访问权限。</string>
-    <string name="usage_permission_title">授予使用情况访问权限</string>
 
     <!-- ============================================================================
          App Shortcuts
@@ -1435,6 +1433,8 @@
     <string name="tasker_broadcast_failed">无法发送 Tasker 广播</string>
     <string name="app_menu_usage_today">今天已使用 %1$s · 已打开 %2$s</string>
     <string name="app_menu_version">版本 %1$s</string>
+    <string name="hidden_features_enabled">已启用隐藏功能</string>
+    <string name="hidden_features_disabled">已停用隐藏功能</string>
     <string name="app_menu_details_hint">向左滑动查看应用的更多信息</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d 次</item><item quantity="other">%d 次</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d 小时</item><item quantity="other">%d 小时</item></plurals>

@@ -1,34 +1,13 @@
 package com.tk.quicksearch.search.core
 
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
-import com.tk.quicksearch.search.contacts.models.ContactActionProvider
-import com.tk.quicksearch.search.apps.notificationDots.NotificationDotsPermission
-import com.tk.quicksearch.search.contacts.models.ContactButtonAction
-import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
-import com.tk.quicksearch.search.data.appShortcutRepository.isUserCreatedShortcut
-import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
-import com.tk.quicksearch.search.data.AppsRepository
 import com.tk.quicksearch.search.data.userAppPreferences.StartupPreferencesFacade
-import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.models.AppInfo
-import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.apps.AppSearchPerformanceLogger
-import com.tk.quicksearch.search.apps.prefetchAppIcons
-import com.tk.quicksearch.searchEngines.getAppPackageCandidates
-import com.tk.quicksearch.shared.permissions.PermissionHelper
-import com.tk.quicksearch.shared.util.WallpaperUtils
-import com.tk.quicksearch.shared.util.isDefaultHomeApp
-import com.tk.quicksearch.overlay.OverlayModeController
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.tk.quicksearch.app.PinnedShortcutRequests
 import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.widgetsPanel.WidgetsPanelStore
 import android.os.SystemClock
@@ -57,12 +36,14 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
             val activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled()
             val activeLlmAvailableModels = aiSearchHandler.getAvailableModels()
             val hasApiKey = userPreferences.hasAnyLlmApiKey()
+            val overlayTransparency = userPreferences.getOverlayTransparency()
             val customTools = normalizeCustomToolModels(userPreferences.getCustomTools())
             // Rebuilds the searchable app-settings catalog (string lookups) off the main thread.
             loadAppSettings()
 
             withContext(Dispatchers.Main) {
                 applyStartupPreferences(startupPrefs)
+                updateConfigState { it.copy(overlayTransparency = overlayTransparency) }
                 updateFeatureState { state ->
                     state.copy(
                         searchTargetsOrder = searchEngineManager.searchTargetsOrder,
@@ -233,31 +214,6 @@ internal suspend fun SearchStartupLifecycleDelegate.publishStartupAppSuggestions
         }
     }
 
-internal fun SearchStartupLifecycleDelegate.getMessagingAppInfo(packageNames: Set<String>): MessagingAppInfo {
-        val installed = ContactActionProvider.entries.filterTo(linkedSetOf()) { provider ->
-            if (packageNames.isEmpty()) messagingHandler.isPackageInstalled(provider.packageName)
-            else provider.packageName in packageNames
-        }
-        messagingHandler.updateMessagingAvailability(installed, updateState = false)
-        return MessagingAppInfo(
-            installed,
-            messagingHandler.primaryContactButton,
-            messagingHandler.secondaryContactButton,
-        )
-    }
-
-internal fun SearchStartupLifecycleDelegate.applyAppShortcutIconOverrides(
-        shortcuts: List<StaticShortcut>,
-        overrides: Map<String, String>,
-    ): List<StaticShortcut> {
-        if (overrides.isEmpty()) return shortcuts
-        return shortcuts.map { shortcut ->
-            val key = shortcutKey(shortcut)
-            val overrideIcon = overrides[key] ?: return@map shortcut
-            if (isUserCreatedShortcut(shortcut)) shortcut else shortcut.copy(iconBase64 = overrideIcon)
-        }
-    }
-
 internal fun SearchStartupLifecycleDelegate.normalizeCustomToolModels(tools: List<CustomTool>): List<CustomTool> {
         val normalizedTools =
             tools.map { tool ->
@@ -278,12 +234,6 @@ internal fun SearchStartupLifecycleDelegate.normalizeCustomToolModels(tools: Lis
         }
         return normalizedTools
     }
-
-internal data class MessagingAppInfo(
-        val installedContactProviders: Set<ContactActionProvider>,
-        val primaryContactButton: ContactButtonAction,
-        val secondaryContactButton: ContactButtonAction,
-    )
 
 internal const val BROWSER_REFRESH_INTERVAL_MS = 5 * 60 * 1_000L
 internal const val DEFERRED_AI_SEARCH_MODELS_DELAY_MS = 15_000L

@@ -6,10 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -28,14 +25,12 @@ import com.tk.quicksearch.search.notes.NotesResultsSection
 import com.tk.quicksearch.search.reminders.RemindersResultsSection
 import com.tk.quicksearch.search.bookmarks.BookmarksResultsSection
 import com.tk.quicksearch.search.bookmarks.LocalBookmarksSectionParams
-import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.shared.ui.theme.homeTextColor
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceCardShell
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceTitle
 import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.compactBottomDivider
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import androidx.compose.foundation.layout.Box
 import kotlinx.coroutines.delay
 
@@ -204,7 +199,7 @@ private fun renderAppsSection(
         // crowd the result cards; the Home suggestions keep their spacing.
         Box(
             modifier =
-                if (LocalSearchCardLayoutEnabled.current) {
+                if (!LocalCompactLayoutEnabled.current) {
                     if (appsParams.isSearching) Modifier.padding(vertical = DesignTokens.SpacingXSmall) else Modifier
                 } else {
                     Modifier.fillMaxWidth().compactBottomDivider(appsParams.showWallpaperBackground)

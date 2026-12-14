@@ -11,7 +11,7 @@ import com.tk.quicksearch.search.searchScreen.insetCardBackdrop
 import com.tk.quicksearch.search.searchScreen.insetCardBackground
 import com.tk.quicksearch.onboarding.LocalWelcomeMorph
 import com.tk.quicksearch.onboarding.welcomeMorphTarget
-import com.tk.quicksearch.searchEngines.inline.insetCardGlow
+import com.tk.quicksearch.searchEngines.engineStrip.insetCardGlow
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
@@ -101,9 +101,6 @@ import com.tk.quicksearch.app.navigation.LocalRootPageSettled
 import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.util.hapticStrong
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import java.util.Locale
 private const val AliasIconMorphDurationMs = AppMotion.DurationStandard
 
 /** Accent stops after the palette, so the welcome sweep comes to rest on the accent. */

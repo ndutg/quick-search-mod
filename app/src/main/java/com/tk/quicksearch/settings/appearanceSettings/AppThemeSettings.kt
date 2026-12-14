@@ -7,19 +7,14 @@ import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,25 +23,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.overlay.overlayBlurUnsupportedNote
@@ -70,6 +59,7 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.ui.theme.isAmoledSurfaceTheme
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.shared.util.hapticToggle
 import kotlin.math.roundToInt
 
@@ -122,7 +112,9 @@ fun AppThemeCard(
     val showAmoledThemeToggle = isDarkMode && !deviceThemeEnabled
     // The AMOLED overlay is always solid black, so there is nothing to adjust there.
     val showOverlayTransparency =
-            overlayModeEnabled && !isAmoledSurfaceTheme(amoledThemeEnabled, selectedTheme, isDarkMode, deviceThemeEnabled)
+            FeatureFlag.OVERLAY_TRANSPARENCY.isEnabled &&
+                    overlayModeEnabled &&
+                    !isAmoledSurfaceTheme(amoledThemeEnabled, selectedTheme, isDarkMode, deviceThemeEnabled)
     val amoledPreviewActive = amoledThemeEnabled && isDarkMode
     var showCustomPaletteDialog by rememberSaveable { mutableStateOf(false) }
 
