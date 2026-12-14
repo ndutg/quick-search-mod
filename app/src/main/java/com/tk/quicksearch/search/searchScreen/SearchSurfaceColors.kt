@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.overlay.ModOverlayWallpaper
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -42,8 +43,8 @@ internal fun rememberOverlayResultTints(state: SearchUiState): OverlayResultTint
 @Composable
 internal fun ProvideOverlayResultTints(tints: OverlayResultTints, content: @Composable () -> Unit) {
     CompositionLocalProvider(
-        LocalOverlayResultCardColor provides tints.cardColor,
-        LocalOverlayDividerColor provides tints.dividerTint,
+        LocalOverlayResultCardColor provides (if (ModOverlayWallpaper.bitmap != null) null else tints.cardColor),
+        LocalOverlayDividerColor provides (if (ModOverlayWallpaper.bitmap != null) null else tints.dividerTint),
         LocalOverlayActionColor provides tints.actionTint,
         content = content,
     )

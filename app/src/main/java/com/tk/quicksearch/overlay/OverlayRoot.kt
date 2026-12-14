@@ -1,5 +1,9 @@
 package com.tk.quicksearch.overlay
 
+import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.search.core.BackgroundSource
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.runtime.produceState
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import com.tk.quicksearch.search.searchScreen.rememberSharedPageWallpaper

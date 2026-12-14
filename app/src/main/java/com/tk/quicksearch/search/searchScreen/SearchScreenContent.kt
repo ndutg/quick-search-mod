@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.overlay.ModOverlayWallpaper
 import com.tk.quicksearch.search.searchScreen.numberPad.LocalSearchNumberPad
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.tk.quicksearch.overlay.overlayCard
@@ -614,7 +615,7 @@ internal fun SearchScreenContent(
         // The split overlay's results stay inside their own card instead of reaching under the bars.
         LocalInsetCardBackdrop provides searchBarGeometry.insetCardBackdrop.takeUnless { layout.usesOverlaySplitLayout },
         LocalSearchChromeBlurEnabled provides state.searchChromeBlurEnabled,
-        LocalOverlayResultCardColor provides surfaceColors.overlayTints.cardColor,
+        LocalOverlayResultCardColor provides (if (ModOverlayWallpaper.bitmap != null) null else surfaceColors.overlayTints.cardColor),
         com.tk.quicksearch.tools.calculator.LocalCalculatorResultQueryHandler provides onQueryChanged,
     ) {
     val contentArea: @Composable (Modifier) -> Unit = { areaModifier ->
