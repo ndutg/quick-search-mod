@@ -1,12 +1,9 @@
 package com.tk.quicksearch.search.apps
 
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.FlowRow
@@ -16,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -37,7 +33,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.common.AddToHomeHandler
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.notificationDots.NotificationBadges
@@ -360,7 +356,7 @@ internal fun AppGrid(
                 }
 
         val showFullAppNames = isSearching && LocalShowFullAppNames.current
-        val isFlatResult = isSearching && !LocalSearchCardLayoutEnabled.current
+        val isFlatResult = isSearching && LocalCompactLayoutEnabled.current
         val createAppState =
                 remember(getAppNickname, getAppTrigger, pinnedPackageNames, showFullAppNames, isFlatResult) {
                     { app: AppInfo ->

@@ -8,8 +8,7 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVertical
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
-import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -54,7 +53,6 @@ import com.tk.quicksearch.shared.util.hapticConfirm
 
 private const val ROW_MIN_HEIGHT = 52
 private const val ICON_SIZE = 24
-private const val EXPAND_BUTTON_HORIZONTAL_PADDING = 12
 
 @Composable
 fun DeviceSettingsResultsSection(
@@ -200,7 +198,7 @@ fun DeviceSettingsResultsSection(
                                                                 Modifier.align(
                                                                                 Alignment.CenterHorizontally,
                                                                         )
-                                                                        .padding(top = if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingXSmall else 0.dp),
+                                                                        .padding(top = if (!LocalCompactLayoutEnabled.current) DesignTokens.SpacingXSmall else 0.dp),
                                                 )
                                         }
                                 }

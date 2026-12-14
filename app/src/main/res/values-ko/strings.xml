@@ -397,8 +397,6 @@
     <string name="settings_app_uninstall_selected_format">제거(%1$d개)</string>
     <string name="all_apps_select_to_uninstall">제거할 앱 선택</string>
     <string name="settings_manage_apps_desc">내 앱 관리</string>
-    <string name="usage_permission_subtitle">추천 목록에 최근 사용한 앱을 표시하려면 사용 기록 접근을 허용하세요.</string>
-    <string name="usage_permission_title">사용 기록 접근 허용</string>
 
     <!-- ============================================================================
          App Shortcuts
@@ -1434,6 +1432,8 @@
     <string name="tasker_broadcast_failed">Tasker 브로드캐스트를 보낼 수 없습니다.</string>
     <string name="app_menu_usage_today">오늘 %1$s 사용 · %2$s</string>
     <string name="app_menu_version">버전 %1$s</string>
+    <string name="hidden_features_enabled">숨겨진 기능을 켰습니다</string>
+    <string name="hidden_features_disabled">숨겨진 기능을 껐습니다</string>
     <string name="app_menu_details_hint">왼쪽으로 스와이프하면 앱 정보를 더 볼 수 있습니다.</string>
     <plurals name="app_menu_opened_count">
         <item quantity="other">%d회 실행</item>

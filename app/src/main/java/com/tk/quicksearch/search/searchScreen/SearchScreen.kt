@@ -3,7 +3,6 @@ package com.tk.quicksearch.search.searchScreen
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.search.searchScreen.numberPad.ProvideSearchNumberPad
 import com.tk.quicksearch.onboarding.welcomeContentReveal
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +12,8 @@ import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.widgetsPanel.HomeWidgetEditGuard
 import com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard
 import com.tk.quicksearch.widgetsPanel.homeWidgetEditTapGuard
@@ -40,7 +40,6 @@ import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
-import com.tk.quicksearch.search.searchScreen.searchRoute.SearchRoute
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenStateManagement
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenDialogLogic
 import com.tk.quicksearch.shared.util.ImageAppearanceUtils
@@ -148,9 +147,6 @@ fun SearchScreen(
     onOpenStorageAccessSettings: () -> Unit,
     onPhoneNumberSelected: (String, Boolean) -> Unit,
     onDismissPhoneNumberSelection: () -> Unit,
-    onAppNicknameClick: (AppInfo) -> Unit,
-    onContactNicknameClick: (ContactInfo) -> Unit,
-    onFileNicknameClick: (DeviceFile) -> Unit,
     getAppNickname: (String) -> String?,
     getContactNickname: (Long) -> String?,
     getFileNickname: (String) -> String?,
@@ -215,8 +211,6 @@ fun SearchScreen(
     getSecondaryContactCardAction: (Long) -> ContactCardAction?,
     onSavePrimaryContactCardAction: (Long, ContactCardAction) -> Unit,
     onSaveSecondaryContactCardAction: (Long, ContactCardAction) -> Unit,
-    onOverlayExpandRequest: (() -> Unit)? = null,
-    isOverlayExpanded: Boolean = false,
     onOverlayScrollableContentChanged: ((Boolean) -> Unit)? = null,
     onOpenPermissionsSettings: () -> Unit = {},
     onHomePinnedSectionOrderChange: (List<com.tk.quicksearch.search.core.SearchSection>) -> Unit = {},
@@ -364,9 +358,10 @@ fun SearchScreen(
         LocalImageBackgroundIsDark provides imageBackgroundIsDark,
         LocalHomeTextColorOverride provides state.homeTextColorOverride,
         LocalHomeWidgetEditGuard provides homeWidgetEditGuard,
-        LocalSearchCardLayoutEnabled provides state.cardLayoutEnabled,
+        LocalCompactLayoutEnabled provides !state.cardLayoutEnabled,
         com.tk.quicksearch.search.searchScreen.shared.LocalHomeSectionTitlesVisible provides
             (state.cardLayoutEnabled ||
+                !FeatureFlag.HOME_SECTION_TITLES_OPTION.isEnabled ||
                 state.isBooleanSettingEnabled(com.tk.quicksearch.search.appSettings.BooleanSettings.HOME_SECTION_TITLES.setting)),
         com.tk.quicksearch.search.apps.LocalShowFullAppNames provides
             state.isBooleanSettingEnabled(com.tk.quicksearch.search.appSettings.BooleanSettings.FULL_APP_NAMES.setting),
@@ -469,8 +464,6 @@ fun SearchScreen(
             onKeyboardSwitchToggle = {
                 stateResult.setManuallySwitchedToNumberKeyboard(!stateResult.manuallySwitchedToNumberKeyboard)
             },
-            onOverlayExpandRequest = { onOverlayExpandRequest?.invoke() },
-            isOverlayExpanded = isOverlayExpanded,
             expandedSection = stateResult.expandedSection,
             manuallySwitchedToNumberKeyboard = stateResult.manuallySwitchedToNumberKeyboard,
             scrollState = stateResult.scrollState,

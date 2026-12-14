@@ -398,8 +398,6 @@
     <string name="settings_app_uninstall_selected_format">Copot pemasangan (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Pilih aplikasi yang akan di-uninstal</string>
     <string name="settings_manage_apps_desc">Kelola aplikasi Anda</string>
-    <string name="usage_permission_subtitle">Jika Anda ingin melihat aplikasi yang baru saja digunakan dalam saran, berikan akses penggunaan.</string>
-    <string name="usage_permission_title">Berikan akses penggunaan</string>
 
     <!-- ============================================================================
          App Shortcuts
@@ -1446,6 +1444,8 @@
     <string name="tasker_broadcast_failed">Tidak dapat mengirim broadcast Tasker</string>
     <string name="app_menu_usage_today">Digunakan selama %1$s hari ini · %2$s</string>
     <string name="app_menu_version">Versi %1$s</string>
+    <string name="hidden_features_enabled">Fitur tersembunyi diaktifkan</string>
+    <string name="hidden_features_disabled">Fitur tersembunyi dinonaktifkan</string>
     <string name="app_menu_details_hint">Geser ke kiri untuk melihat info selengkapnya tentang aplikasi</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d kali dibuka</item><item quantity="other">%d kali dibuka</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d jam</item><item quantity="other">%d jam</item></plurals>

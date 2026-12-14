@@ -68,14 +68,14 @@ feature, screen, or component starts from the Material 3 guideline for that patt
   only at the end of the last row.
 - **Every mode:** shared surfaces must work over the theme gradient, system wallpaper, custom
   image, and AMOLED black, in light and dark, with Material You colors on and off, and in overlay,
-  one-handed (bottom search bar), Compact Layout, and tablet layouts.
+  bottom search bar, One-Handed Mode, Compact Layout, and tablet layouts.
 
 ### Checklist for new UI
 
 - [ ] Named the Material 3 component or pattern it follows, or recorded why it deviates.
 - [ ] Built from shared components and tokens, with no raw colors, radii, springs, or text styles.
 - [ ] Checked in light and dark, over wallpaper or a custom image, with AMOLED and Material You,
-      and in overlay, bottom search bar, Compact Layout, and tablet where it appears.
+      and in overlay, bottom search bar, One-Handed Mode, Compact Layout, and tablet where it appears.
 - [ ] Meets the 48dp touch target, contrast, content description, and RTL baselines.
 - [ ] Updated this file if a token, theme mode, or shared component was added or renamed.
 
@@ -88,7 +88,7 @@ feature, screen, or component starts from the Material 3 guideline for that patt
   theme's accents, gradients, and themed icon colors. Most are hand-tuned; newer ones are generated
   from a hue and chroma by `generateBundle`. AMOLED black applies to any theme in dark mode: on the
   search and Home surfaces only when the background is the theme gradient, and always on settings
-  pages.
+  pages. It is off while Material You colors are on.
   Under AMOLED, dialogs, drawers, and popups (`AppColors.DialogBackground`) are black too, whatever
   the background (theme, wallpaper, or custom image; `LocalAmoledPopupsActive`), and the shared
   wrappers (`AppDialogSurface`, `AppAlertDialog`, `AppBottomPopup`, `AppBottomSheet`) add a soft
@@ -97,8 +97,9 @@ feature, screen, or component starts from the Material 3 guideline for that patt
   drawers leave it off their bottom edge.
 - **Mode** (`AppThemeMode`): light, dark, or system.
 - **Background** (`BackgroundSource`): `THEME` gradient, `SYSTEM_WALLPAPER`, or `CUSTOM_IMAGE`.
-- **Accent** (`AccentColorMode`): `NONE`, `FROM_WALLPAPER`, or `CUSTOM`. Device dynamic colors
-  (Material You, Android 12+) override these when enabled.
+- **Accent** (`AccentColorMode`): `NONE`, `FROM_WALLPAPER`, or `CUSTOM`. The last two apply only over
+  a wallpaper or custom image; on the theme gradient the accent is always the theme's own. Device
+  dynamic colors (Material You, Android 12+) override these when enabled.
 - **Font:** font scale multiplier and system-font toggle.
 
 It exposes composition locals in `AppColorPalette.kt` (`LocalAppIsDarkTheme`, `LocalAppTheme`,
@@ -138,7 +139,7 @@ Main `AppColors` groups:
   `DisabledContentAlpha` 0.38 (Material's disabled value). Snap to the nearest step rather than
   adding a one-off alpha.
 - **Search bar and chrome:** `getSearchBarBackground(...)`, `getSearchBarTextAndIconColor(...)`,
-  `SearchChromeOutlineBorder`, `KeyboardPill*`, `InlineEngineHighlight*`, `InlineEngineDivider`.
+  `InlineEngineHighlight*`, `InlineEngineDivider`.
 - **Wallpaper surfaces:** `ResultCardWallpaperBackground`, `WallpaperText*`, `WallpaperDivider`,
   `WallpaperDarkCardBorder`, `wallpaperAwareMutedSearchForeground(...)`, `FolderWallpaperBackdrop`
   (folder tile scrim over an image background), `FolderTileBorder`.
@@ -152,7 +153,9 @@ Main `AppColors` groups:
   so `SegmentedTile`s inside a drawer pick it up by default; use `segmentedTileContainerColor()` when
   composing your own tile color. Never use `getSettingsCardContainerColor()` inside a drawer.
 - **Contact actions:** `ActionPhone`, `ActionSms`, `ActionSignal`, `ActionCustom`, `ActionView`.
-- **Widgets:** `Widget*` (RemoteViews, so not theme-aware).
+- **Widgets:** `Widget*` (RemoteViews, so not theme-aware). Widgets that follow light and dark mode
+  give Glance a day and night color, and `WidgetMaterialYou` (`widgets/utils/`) supplies the
+  Material You background as a color resource, so the launcher switches them without a redraw.
 - **Blocking waits:** `BlockingScrim` (black at `ContentHighAlpha`, both themes) and
   `OnBlockingScrim` (white) for the full-screen Refresh Data overlay.
 
@@ -178,9 +181,12 @@ matching region under the card, and `SearchResultCardDefaults.containerColor` lo
 or result surface that draws its own container adds the modifier before its background. There
 is no frost over the system wallpaper, because Android draws it and the app has no copy.
 
-The search bar and bottom chrome (`insetCardBackdrop` / `insetCardBackground`) are solid by
-default, flattened onto `surfaceContainer` (black for AMOLED). The "Blurred Background" toggle in
-Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result cards are unaffected.
+The search bar and bottom chrome (`insetCardBackdrop` / `insetCardBackground`) are frosted by
+default too: they use the result cards' scrim over a blurred wallpaper, and on Android 12+ the results
+scrolling beneath them show through blurred. Turning off "Blurred Background" under Appearance >
+Search Bar (`LocalSearchChromeBlurEnabled`) makes them solid, flattened onto `surfaceContainer` (black
+for AMOLED). Result cards have their own blur setting. While the number pad is up, the chrome fades
+to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one surface.
 
 ### Other deliberate deviations
 
@@ -193,8 +199,9 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
   the selected tab is always scrolled to the center; one empty slot pads each end so the first
   and last tabs can reach it.
 - **Search-style fields.** The search bar (`SearchBar.kt`), `SettingsManagementSearchBar`, and the
-  icon search in `AppIconOverrideDrawer` build on Material text fields directly so they can own
-  their container, shape, and focus behavior.
+  icon search in `AppIconOverrideDrawer` build on Material text fields directly, and the All Apps
+  search (`AllAppsSearchRow.kt`) on `BasicTextField`, so they can own their container, shape, and
+  focus behavior.
 - **Full-window dialogs.** `HomeAddWidgetSheet`, `SpeedBumpOverlay`, and the onboarding
   `PermissionsScreen` use a raw Compose `Dialog` as a full-window host for custom layouts, not as
   a Material dialog, so they don't use `AppDialogSurface`.
@@ -205,54 +212,19 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
 - **Filter chips are pills.** `AppFilterChip` uses `AppShapes.full` instead of Material's 8dp chip
   corners, to match the app's pill buttons.
 - **Inline editors.** The note editor (`NoteEditor.kt`), the Home quick note
-  (`WidgetPanelQuickNote.kt`), the folder title rename (`FolderContentsPopup.kt`), and the AI
-  personal context card (`AiProviderSettings.kt`) use `BasicTextField`. The text is edited in place
-  on its own surface, so a form field's container and label would be wrong.
+  (`WidgetPanelQuickNote.kt`), the folder title rename (`FolderContentsPopup.kt`), the AI personal
+  context card (`AiProviderSettings.kt`), and the notification reply box
+  (`AppNotificationActionsFooter.kt`) use `BasicTextField`. The text is edited in place on its own
+  surface, so a form field's container and label would be wrong.
 - **Ripple-free taps.** The theme palette drawer and the theme tiles in Appearance apply the choice
   live and show the selection, so they skip the ripple. The long-press easter eggs (version
   footer, contact number copy) have no tap action to give feedback for. In the overlay, tapping the
-  scrim dismisses it (the exit animation is the feedback), and each card swallows taps on its empty
-  space so they don't reach the scrim.
-- **Split overlay cards.** The overlay (`OverlaySplitLayout`, `OverlayCardSurfaces.kt`) floats the
-  search bar and the results as separate cards over the app behind it, instead of one bordered
-  card. The engine strip and quick-action pills dock above the keyboard at full width, as on the
-  regular search screen; a bottom search bar floats as its own card at the results card's width,
-  like the top bar and with the same gap to the results card, except with compact engines, where it
-  stays in the compact engine card, and while a tool action (Ask follow up, …) shows, which sits below
-  the bar in that same card without the engine row (on the regular search screen too). The overlay's
-  quick-action pills (Number Keyboard, Call, …) sit in that card the same way. While the number pad is
-  up, a bottom search bar always takes that card, which goes full bleed, opaque, and without its
-  outline to dock onto the pad, as on the regular search screen. The results card wraps its content up to the space left
-  and is left out while Home has nothing to show. Wallpaper and custom image backgrounds are for
-  Home only, so Appearance's Background card is disabled in overlay mode, and the overlay's search
-  bar never has an outline. Options with nothing to change in the overlay are hidden while overlay
-  mode is on: the search bar's border, transparency, and blur, and the result cards' transparency and
-  blur. Instead of the theme gradient, the
-  overlay uses two Material 3 surface levels (`OverlaySurfaceTones.kt`, `LocalOverlaySurfaceTones`):
-  the card tone fills the cards, search bar, and engine strip, and the row tone, one step lighter in
-  dark mode and near white in light mode, fills the result rows. Both are neutrals tinted by the
-  theme accent (none for Mono, scaled by theme intensity); Material You uses `surfaceContainer` with
-  `surfaceContainerHighest`/`Lowest`, and AMOLED black with the AMOLED card colour. A gradient behind
-  rows left too little separation between card and row. Each card paints the card tone itself
-  (`Modifier.overlayCard`), so its fill follows the results card's size animation frame by frame.
-  Every overlay surface (results card and rows, search bar, compact engine card, bottom strips, Open
-  Keyboard row, pinned glance bubble) is see-through by the same amount, Appearance > Theme > Overlay
-  Transparency (5% by default, shown only in overlay mode); AMOLED stays opaque black and hides the
-  slider. Where Android can't blur behind the overlay (`rememberMaxOverlayTransparency()`), it is capped
-  at 50%, in the overlay and on the sliders, without changing the saved value. `OverlaySurfaceTones` owns the fills: `cardFill` for cards, `rowFill` for surfaces on a card,
-  and `fill(tone)` for anything else straight on the backdrop. `rowFill` is the lightest tint that turns
-  the card tone into the row tone, because a see-through row tone would stack with the card into a
-  nearly solid fill. `card` and `row` are opaque, for contrast checks only: don't paint them.
-  The overlay's Open Keyboard row has no full-width strip of its own: with compact engines its
-  buttons float over the dimmed backdrop at the cards' width in the card tone; inside the full-width
-  bottom card they take the row tone.
-  With the bar at the top and compact engines, the bottom chrome rounds its top corners with the
-  bottom search bar's fixed radius (`SearchBarStyle.DEFAULT_CORNER_RADIUS_DP`).
-  There is no outline or glow. The overlay blurs (Android 12+) and dims
-  the app behind it, which separates the cards. In dark mode each card gets a light-catching top
-  edge; in light mode a soft, wide black shadow (`OverlayCardSurfaces.kt`). The
-  search bar drops its accent glow and tinted shadow there. The pinned glance bubble uses the same
-  finish but no blur or dim.
+  scrim dismisses it (the exit animation is the feedback) and a vertical swipe on it runs the swipe
+  up or down action (`overlayScrimGestures`). Each card swallows taps on its empty space so they
+  don't reach the scrim.
+- **Split overlay cards.** The overlay floats its search bar and results as separate cards over the
+  app behind it, with its own surface tones instead of the theme gradient. See
+  [Overlay surfaces](#overlay-surfaces).
 - **Background picker bento.** Appearance > Background (`BackgroundSourceTile.kt`) lays out the
   sources as a bento grid instead of equal tiles: the wallpaper preview is the large tile, Custom
   sits above a short Theme bar, and Custom takes the large slot when there is no wallpaper source.
@@ -291,6 +263,72 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
 - **Small badges.** Edit/remove badges on wallpaper thumbnails (20dp) and the notification history
   chevron are smaller than 48dp. They are clickable with a button role, and Compose extends their
   hit area to the 48dp minimum touch target where space allows.
+
+### Overlay surfaces
+
+The overlay (`OverlaySplitLayout`, `OverlayCardSurfaces.kt`) always uses the theme: wallpaper and
+custom image backgrounds are for Home only, so Appearance's Background card is disabled in overlay
+mode.
+
+**Layout**
+
+- The search bar and the results card float at the same width with the same gap between them. The
+  results card wraps its content up to the space left, and is left out while Home has nothing to show.
+- With compact engines and the bar at the top, the engine strip floats as a pill at the cards' width.
+  Its corners ease to the bottom search bar card's fixed radius
+  (`SearchBarStyle.DEFAULT_CORNER_RADIUS_DP`) when quick-action pills or a tool action show below the
+  engines, and a second engine row keeps the one-row pill's corners.
+- With inline engines and the bar at the top, the bottom chrome is one square-cornered, full-width
+  band on the keyboard.
+- A bottom search bar floats as its own card. It shares that card (`InsetSearchCard`) with the compact
+  engine row, a tool action (Ask follow up, …), or the quick-action pills (Number Keyboard, Call, …)
+  when any of them show. The regular search screen shares the card for the engine row and tool
+  action too.
+- While the number pad is up, a bottom search bar always takes that card, which goes full bleed,
+  opaque, and without its outline to dock onto the pad.
+- With compact engines, the Open Keyboard buttons float over the dimmed backdrop at the cards' width in
+  the card tone; otherwise they sit in the bottom band in the row tone.
+
+**Color**
+
+- `OverlaySurfaceTones` (`LocalOverlaySurfaceTones`) holds two Material 3 surface levels, because a
+  gradient behind rows left too little separation between card and row. The card tone fills the cards,
+  search bar, and engine strip. The row tone, one step lighter in dark mode and near white in light
+  mode, fills the result rows.
+- Both are neutrals tinted by the theme accent (none for Mono, scaled by theme intensity). Material You
+  uses `surfaceContainer` with `surfaceContainerHighest`/`surfaceContainerLowest`, and AMOLED uses black
+  with the AMOLED card color.
+- Every surface is see-through by the same amount, Appearance > Theme > Overlay Transparency (5% by
+  default, shown only in overlay mode). AMOLED stays opaque and hides the slider. Where Android can't
+  blur behind the overlay (`rememberMaxOverlayTransparency()`), it is capped at 50%, in the overlay and
+  on the sliders, without changing the saved value.
+- Paint `cardFill` on cards, `rowFill` on surfaces on a card, and `fill(tone)` on anything else straight
+  on the backdrop. `rowFill` is the lightest tint that turns the card tone into the row tone, because a
+  see-through row tone would stack with the card into a nearly solid fill. `card` and `row` are opaque:
+  use them for contrast checks and for surfaces that must be solid, such as the number pad.
+
+**Finish**
+
+- `Modifier.overlayCard` paints a card's fill, outline, and shadow, so they follow the results card's
+  size animation frame by frame. The pinned glance bubble uses `overlayCardFinish`.
+- Each card has an outline in light and dark mode: 1dp of the accent at `TintStrongAlpha` by default.
+  The user sets its color and width (0 to 4dp, 0 for none). `LocalOverlayCardBorders` carries the search
+  bar's border (`chrome`: the search bar, engine pill, and shared bottom card) and the result cards'
+  border (`results`: the results card and pinned glance bubble).
+- Light mode adds a soft, wide black shadow. The search bar drops its accent glow and tinted shadow.
+- The app behind is blurred (Android 12+) and dimmed, more heavily where blur is off. The pinned glance
+  bubble has neither.
+- Appearance hides the search bar's and result cards' transparency and blur options in overlay mode.
+  The result cards' border options show only there.
+
+## Layout modes
+
+Overlay, bottom search bar, One-Handed Mode, engine style, and Compact Layout are separate settings
+that combine freely. `SearchLayoutSpec` (`searchScreen/SearchLayoutSpec.kt`) resolves them into named
+decisions such as `barAtBottom` and `resultsAnchoredToBottom`. Read those in UI code instead of
+combining the settings, and add a new property (with a `SearchLayoutSpecTest` case) for a new decision.
+Before changing the bar, the area above the keyboard, or result placement, read
+`searchScreen/layout-modes.md`.
 
 ## Tokens (`DesignTokens.kt`)
 
@@ -333,11 +371,12 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
 - **Scale:** `none`, `extraSmall`, `small`, `medium`, `large`, `largeIncreased`, `extraLarge`,
   `full`, and `material` (the `Shapes` passed to `MaterialTheme`, so stock components use the same
   scale).
-- **Roles:** `card`, `resultCard`, `widgetPanelCard`, `segmentGroup`, `iconTile`, `iconFrame`,
+- **Roles:** `card`, `drawerSheet` (rounded top corners only), `resultCard`, `widgetPanelCard`, `segmentGroup`, `iconTile`, `iconFrame`,
   `favicon`, `faviconScaled` (corner is 20% of the icon, for favicons drawn at several sizes),
   `engineHighlight`, `inlineInput`, `field`. Use `full` rather than `CircleShape`.
 - **User card style:** Appearance → Home and Result Cards sets the outer corner radius, background
-  transparency and wallpaper blur of result and home cards (`ResultCardStyle`, provided as `LocalResultCardStyle`).
+  transparency and wallpaper blur of result and home cards (`ResultCardStyle`, provided as
+  `LocalResultCardStyle`), or the corner radius and outline in overlay mode.
   `SearchResultCardDefaults.shape`, `SearchResultCardDefaults.containerColor`, and `ResultSegment`
   apply it; read those (or `resultCardOuterCorner()`) instead of `resultCard` or
   `SegmentedListOuterCorner` for anything drawn as a result card.
@@ -366,7 +405,7 @@ changes), `defaultSpatial()` (moves, rotations), `containerTransform()` (a card 
 Material 3 duration scale: `DurationMicro` 50, `DurationQuick` 100 (short2), `DurationExit` 150
 (short3, exits and fades out), `DurationShort` 200, `DurationStandard` 250 (medium1),
 `DurationMedium` 300, `DurationLarge` 400 (medium4, large enter transitions), `DurationGlowFade`
-500, `DurationExtraLong` 700 (long2), `DurationLong` 4000. Point file-local duration constants at
+500, `DurationExtraLong` 700 (long2). Point file-local duration constants at
 these rather than raw numbers; snap to the nearest step. Looping animation periods (the AI loading
 morph and shimmer) are not transition durations and stay local.
 
@@ -411,14 +450,19 @@ settings and add a property in sorted order.
 | `ExpandableSegmentedGroup` | Expandable list | A `SegmentedGroup` that collapses to its title row (optional leading `TonalIconBadge` `icon` and a two-line `description` listing a few of its settings, ending in "etc.", both shown only while collapsed; `titleMedium` heading; chevron in a 32dp tonal circle that turns on the spatial spring). The header is always its own tile, so every expanded card has the list gap under its title; `firstTileContent` becomes the next tile. With `enabled = false` the header shows at `DisabledContentAlpha` and a tap calls `onDisabledClick` (show why with `AppMessages`) instead of expanding |
 | `ExpandableCardStack` | Connected list (Expressive) | A run of `ExpandableSegmentedGroup` cards, each added with `card(expanded)`. Collapsed neighbours join as one list (`SegmentedListGap`, small inner corners); an expanded card detaches with outer corners and `SpacingLarge` around it, on the default spatial spring. Use it for any page of two or more adjacent collapsible cards |
 | `PermissionsPageContent` (`shared/permissions/`) | Segmented list | The shared checklist and icon-free permission tiles for onboarding and Settings. Each page shows its applicable rows. |
-| `SettingsToggleRow`, `SettingsNavigationToggleRow`, `SettingsSegmentNavigationRow`, `SettingsIconBadge`, `BooleanSettingTile`, `SettingsNestedCheckbox`, `SettingsRemoveButton` (`settings/shared/`) | List items | Settings toggle, navigation, and sub-option rows. `BooleanSettingTile` binds a registered boolean preference to the same command that searchable Settings uses. Several `SettingsNestedCheckbox` rows stack into one connected group with `shape = AppShapes.segment(index, count, outer = CornerLarge)` and a `SegmentedListGap` between them (App Suggestions tabs) |
+| `SettingsToggleRow`, `SettingsNavigationToggleRow`, `SettingsSegmentNavigationRow`, `SettingsIconBadge`, `BooleanSettingTile`, `SettingsNestedCheckbox`, `SettingsToggleWithCheckbox`, `SettingsRemoveButton` (`settings/shared/`) | List items | Settings toggle, navigation, and sub-option rows. `BooleanSettingTile` binds a registered boolean preference to the same command that searchable Settings uses. `SettingsToggleWithCheckbox` is a toggle row with one nested checkbox that shows only while the toggle is on; use it instead of combining the two by hand. Several `SettingsNestedCheckbox` rows stack into one connected group with `shape = AppShapes.segment(index, count, outer = CornerLarge)` and a `SegmentedListGap` between them (App Suggestions tabs) |
+| `ToolToggleRows`, `ToolToggleRow` (`settings/shared/`) | Segmented list | A group of tools or features, each with a switch, an optional detail page, and an optional alias, built from `ToolToggleCardModel`s |
+| `ModelFeatureSettingsCard` (`settings/shared/`) | Segmented list | AI model choice with its thinking and web search switches, shared by every feature that picks a model |
+| `BetaTagChip` (`settings/shared/`) | — | Small `tertiaryContainer` pill after a setting's title, "Beta" or a custom tag. `SettingsNavigationToggleRow` shows it with `isBeta` or `tagLabel` |
+| `SettingsManagementSearchBar` (`settings/shared/`) | Search | The search field on settings pages that manage a long list |
+| `SettingsScreenBackground`, `ProvideSettingsColors`, `Modifier.settingsContentWidth()`, `Modifier.settingsScrollClip(...)` (`settings/shared/`) | — | Page scaffolding for settings: the themed background with its card colors (or the colors alone), the narrower content column on tablets, and a scroll viewport whose edges round only as cards scroll under them |
 | `AppTopAppBar` | Top app bar (small) | Full-screen page headers (Settings and its detail pages, widget config screens): back button, `titleLarge` heading, and `actions`. `navigationIcon` and `navigationContentDescription` swap the back arrow (a close icon for config screens that cancel); `windowInsets` is zero by default, and screens that draw under the status bar pass `TopAppBarDefaults.windowInsets`. The container is transparent over the page background, and there is no on-scroll fill because the page clips its scrolling content below the bar |
 | `AppIconButton`, `AppIconButtonStyle` | Icon button (standard, filled, tonal) with plain tooltip | Every icon-only action. `style` picks `Standard` (default), `Filled`, or `Tonal`; `colors` overrides the style's colors. `tooltip` is shown on long-press or hover. Buttons round-to-square on press (`IconButtonDefaults.shapes`). `modifier` goes on the button; parent-data modifiers (`align`, `weight`) go in `anchorModifier`, because the tooltip anchor wraps the button |
 | `AppPlainTooltip` | Plain tooltip | Custom icon-only actions that need to own their click or long press. Pass `preserveLongPress = true` when the gesture already runs an action. The tooltip appears on hover and the action keeps its accessible name. |
 | `AppAlertDialog` | Dialog | Alerts and confirmations on `surfaceContainerHigh`. Pass `confirmLabel`/`onConfirm` and an optional `dismissLabel`; set `destructive = true` for an error-tinted confirm |
 | `AppDialogSurface` | Dialog (custom content) | Custom centered content (File Preview, Pinned Notification Items). The feature owns sizing and actions. Opens with its own fade and scale from 0.9 instead of the platform window animation (`rememberPopupWindowEnterProgress`) |
 | `AppBottomSheet` | Modal bottom sheet | Bottom sheets with 28dp top corners. `scrimColor = Color.Transparent` keeps the screen behind undimmed for live previews |
-| `AppPickerDrawer`, `AppPickerDrawerRow`, `AppPickerDrawerSearch` | Bottom sheet with list | Pick one item from a list, with an optional search field, header, and footer. Prefer it over a dialog with a radio list. For picking several, pass `checked` to each `AppPickerDrawerRow` (a checkbox row) and confirm with a filled button in the footer, as the multi-model AI search picker does. The search bar section picker uses it with a scrollable grid |
+| `AppPickerDrawer`, `AppPickerDrawerRow`, `AppPickerDrawerSearch` | Bottom sheet with list | Pick one item from a list, with an optional search field, header, and footer. With a search field, the drawer stays still while the keyboard opens over it (the list shortens only once the keyboard has settled, unless a footer has to ride up with it), and the focused field shows a stronger tint and the cursor without an outline. Prefer it over a dialog with a radio list. For picking several, pass `checked` to each `AppPickerDrawerRow` (a checkbox row) and confirm with a filled button in the footer, as the multi-model AI search picker does. The search bar section picker uses it with a scrollable grid |
 | `AppDrawerHeader` | Sheet header | `titleLarge` drawer header with optional leading content, optional trailing icon-button actions (`AppPickerDrawer`'s `titleActions`, such as the All Apps sort toggle), and a 48dp close button |
 | `AppBottomPopup` | Bottom sheet (floating) | Bottom-anchored floating popup with the drawer header, 28dp corners, and a 640dp max width. Opens by sliding up from the bottom (`rememberPopupWindowEnterProgress`) instead of the platform window animation, so it doesn't jump while the host's keyboard closes. With the host's keyboard open, the slide waits (at most 350ms) until that keyboard is mostly closed, so it doesn't cover the popup. `animateSizeChanges` animates height changes with the bottom anchored. `belowCardContent` pins actions below the scrolling content so they never scroll away; `showContentScrollbar` shows a scrollbar near the popup's edge while the content overflows (a primary-tinted 3dp thumb on a 1dp hairline rail) |
 | `ItemMenuPopup` | Menu (expressive) | Long-press action menus: tonal quick-action tiles, segmented option rows, and pill buttons on `surfaceContainerHighest`. Contact action popups reuse its tiles. Reflow options so gaps fall only at the end of the last row |
@@ -429,7 +473,6 @@ settings and add a property in sorted order.
 | `AppDatePickerDialog` | Date picker dialog | Picking a date. Wraps Material's `DatePickerDialog` and `DatePicker` with `AppTextButton` confirm and cancel actions |
 | `AppInputChip` | Input chip | A removable entry the user added (excluded file extensions): pill shape, trailing close icon, and a `SettingsDivider` outline |
 | `AliasPill` (`settings/shared/`) | Input chip | A tonal alias chip. The label opens the editor and the trailing close button clears the alias. Both actions keep independent 48dp touch targets. |
-| `CurrentValuePill` (`settings/shared/`) | Assist chip (tonal) | A small `secondaryContainer` pill under a setting's title that shows its current value ("Current: Recency"). With `onClick` it opens that setting's picker (Choose Tabs under App Suggestions) and keeps a 48dp touch target. Place it with `SegmentedTileRow(supportingContent = …)` or `SettingsToggleRow(subtitleContent = …)`. |
 | `AppOutlinedTextField`, `dialogTextFieldColors()`, `CardTextField`, `cardTextFieldColors()` | Text fields | Every form input: outlined fields in dialogs, sheets, and settings forms (`String`, `TextFieldValue`, and `TextFieldState` overloads take an optional label, placeholder, supporting text, icons, keyboard options, and a `shape`, `AppShapes.extraSmall` by default for strings; filter input with an `InputTransformation` such as `maxLengthTrim` and style it with an `OutputTransformation`, both on the `TextFieldState` overload, rather than a `VisualTransformation`); transparent fields with a visible focus indicator stacked as rows on a settings surface. Don't call Material `TextField` or `OutlinedTextField` directly; search-style fields are the exception below |
 | `AppLoadingIndicator` | Loading indicator (expressive) | Every indeterminate wait: Material's morphing `LoadingIndicator` in `Accent`, 48dp by default, `InlineProgressSize` inline. Don't use `CircularProgressIndicator` |
 | `AppFloatingActionButton`, `AppExtendedFloatingActionButton`, `AppFabTone` (`AppFloatingActionButton.kt`) | FAB, extended FAB | 56dp page-bottom actions with a 24dp icon, fully round and squaring on press. `AppFabTone.Primary` (`Accent`) for the main action, `Tonal` (`FloatingTonalContainer`) for a secondary one, `Error` for destructive. The extended FAB takes a label and an `enabled` flag (fades to `DisabledContentAlpha`); the caller sets its width. Don't call Material FABs directly |
@@ -437,8 +480,12 @@ settings and add a property in sorted order.
 | `AppFilterChip`, `AppFilterChipStyle` (`AppFilterChip.kt`) | Filter chip | Filter and multi-select chips. Selected fills with `Accent`; `Outlined` (default) has a `SettingsDivider` outline, `Tonal` uses `AccentTintTonal` for chips on a tonal surface. `showSelectedCheck` adds the multi-select check. `icon` makes a 40dp `AppShapes.medium` option box whose icon swaps to the check while selected, with icon and label centered, for equal-width chips (`Modifier.weight(1f)`) that fill a row, such as Search Bar Buttons. Over a wallpaper, pass the wallpaper-aware label and border colors |
 | `PickerFieldButton` | Text field (read-only) | Outlined field that opens a date, time, or repeat picker |
 | `AppSlider`, `SliderWithValue` | Slider | `AppSlider` is the app's slider, built on Material's `SliderState` overload. The caller owns the value and saves it from `onValueChange`, and colors default to `AppColors.sliderColors()` so the inactive track stays visible in Monochrome. Don't call Material `Slider` directly. `SliderWithValue` puts a value beside or above a slider, with an optional leading label for endpoint scales; the caller owns range, ticks, and saving |
+| `SliderSetting`, `TransparencySliderSetting` (`SearchBarStyleCard.kt`) | Slider | A titled slider with its value at the end, as used in Appearance. The transparency version snaps to its steps, shows a percentage, and saves when the drag ends |
+| `WidgetColorPickerDialog` (`widgets/widgetConfigScreen/`) | Dialog | The app's custom color picker, for widgets, accents, borders, and folders: a color area, a hue track, and a hex field |
 | `TipBanner` | Card | Dismissible tips with optional links and an action |
 | `PredictiveBackPreviewHandler`, `PredictiveBackSlideHandler`, `PreserveHostKeyboardStateEffect` | Predictive back | Predictive back animations for nested pages, and keeping the host's keyboard state while a popup is open |
+| `ReportOpenPopupEffect`, `LocalOpenPopupTracker` (`OpenPopupTracker.kt`) | — | Tells the surface behind that a popup is open, so its chrome steps aside and its keyboard layout holds still. The shared popup wrappers report themselves; call it only for a popup built without them |
+| `Modifier.verticalScrollbar` (`VerticalScrollbar.kt`) | — | Scrollbar for a `ScrollState` container, drawn only while the content overflows |
 | `AppVoiceCallIcon` | — | App logo plus phone icon for call actions |
 | `MarkdownText` (`shared/util/MarkdownRenderer.kt`) | — | Short Markdown, such as AI answers, rendered as body text |
 
@@ -446,12 +493,15 @@ settings and add a property in sorted order.
 
 | Component | Use for |
 |---|---|
-| `SearchResultCard`, `SearchResultCardDefaults` (`searchScreen/shared/`) | Every Home and result card. In Compact Layout (`LocalSearchCardLayoutEnabled` false) it drops its container and border and draws a full-width divider under each card; a bottom-anchored list instead has one above its top item and none under its bottom item. A stack with a gap other than `SpacingMedium` provides `LocalCardlessStackSpacing` |
+| `SearchResultCard`, `SearchResultCardDefaults` (`searchScreen/shared/`) | Every Home and result card. In Compact Layout (`LocalCompactLayoutEnabled` true) it drops its container and border and draws a full-width divider under each card; a bottom-anchored list instead has one above its top item and none under its bottom item. A stack with a gap other than `SpacingMedium` provides `LocalCardlessStackSpacing` |
 | `ResultSegment`, `ResultRowDivider`, `ExpandButtonSegment` (`SegmentedResultRows.kt`) | Segmented result rows: each row is its own tile when cards are on, with dividers on one card otherwise. In Compact Layout, pinned and result rows (Top Matches and Search History included) keep `CompactResultRowInset` between content and dividers, so they share one height. Sections opt in with `segmented = true` on `ExpandableResultsCard` |
 | `ExpandButton`, `CollapseButton` | A section's More and Collapse actions: chevron and `labelLarge` in `primary` |
 | `SectionActionPill` | The Collapse button's frosted pill, reused by other section actions that should match it; `compact` gives a 36dp size with a 16dp icon (All Apps) |
 | `InformationCard`, `InformationCardFooter` | Tool and AI answer cards. The footer is the Material card action area: source at the start, outlined 20dp `IconButton`s with tooltips at the end |
 | `QuickActionButton` and pills (`searchScreen/components/Pills.kt`) | Search quick actions: 32dp tonal extra-small buttons that share one line and shrink labels instead of wrapping. Their fill is a raised step above what they sit on, not `secondaryContainer`, which can match the engine strip: a white lift in dark mode, a light shade in light mode, and in the overlay a step above its row tone (white in light mode) |
+| `BottomChromeBand` | The full-bleed surface docked above the keyboard, with a hairline on top: the compact engine strip, the AI follow-up input, and the quick-action pills when they are on their own |
+| `InsetSearchCard` (`searchEngines/engineStrip/`) | The rounded card a bottom search bar shares with the compact engine row, tool action, AI follow-up input, or quick-action pills below it. Its border width and corner radius are fixed outside the overlay. While the keyboard or number pad is open (only the number pad in the overlay) it goes full bleed and squares its bottom corners |
+| `Modifier.overlayCard` (`overlay/OverlayCardSurfaces.kt`) | Any floating overlay card (see [Overlay surfaces](#overlay-surfaces)). Does nothing outside the overlay |
 | `OpenKeyboardAction` | Home's bottom keyboard strip, as a `ConnectedButtonRow` |
 | `SearchNumberPad` (`searchScreen/numberPad/`) | The in-app number pad that stands in for the system keyboard after the Number Keyboard pill or in calculator mode. Material 3 has no keypad component, so it is built from filled tonal `Surface` keys that are pills at rest and morph to rounded squares while pressed (`pressMorphShape`): digits on `surfaceContainerHighest`, symbols on `secondaryContainer`, ABC on `tertiaryContainer`, delete on `primaryContainer`. It sits on an opaque surface matching the compact engine card, which goes full bleed and fades to opaque above it as it does over the keyboard, and keeps left-to-right digit order in RTL, as dialers do |
 | `HomeSectionHeaderRow`, `GlanceStatusRow`, `GlanceActionChip` (`searchScreenLayout/`, `searchScreenLayout/glance/`) | Home section titles, At a Glance rows, and their pill actions. `HomeCollapsibleSection` is a home section that collapses to its `HomeSectionHeaderRow` (Pinned, and At a Glance with its item count in brackets while collapsed); collapsed in the card layout, the header sits in a card of its own, and expanding is one container transform (`HomeExpandingCardSection`): the card grows into the content while the title rises out of its top, on `AppMotion.containerTransform`. With Compact Layout's Show Section Titles in Home off (`LocalHomeSectionTitlesVisible` false), every Home section title is dropped and its content is always expanded. `GlanceStatusRow`'s `footer` sits below the row and outside its tap target, lined up with the text, for controls that need their own semantics (a text field). `titleTrailing` puts a small control right after the title text, centered on its first line, such as the app notification row's expand chevron, so the top corner keeps only the dismiss ✕. Its buttons use `glanceCompactSlot`, which lays them out at their visual size so their 48dp touch targets overflow instead of making the title line or row taller |
