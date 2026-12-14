@@ -101,29 +101,9 @@ internal fun AppGridItem(
         }
     }
     var showOptions by remember { mutableStateOf(false) }
-    val appIconSize =
-            remember(appState.isOverlayPresentation, appIconSizeStep) {
-                val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
-                when (
-                    if (appState.isOverlayPresentation) {
-                        AppIconDisplayMode.OVERLAY
-                    } else {
-                        AppIconDisplayMode.REGULAR
-                    }
-                ) {
-                    AppIconDisplayMode.OVERLAY -> OverlayAppIconSize * sizeScale
-                    AppIconDisplayMode.REGULAR -> RegularAppIconSize * sizeScale
-                }
-            }
-    val appIconSurfaceSize =
-            remember(appState.isOverlayPresentation, appIconSizeStep) {
-                val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
-                if (appState.isOverlayPresentation) {
-                    OverlayAppIconSurfaceSize * sizeScale
-                } else {
-                    DesignTokens.AppIconSize * sizeScale
-                }
-            }
+    val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
+    val appIconSize = RegularAppIconSize * sizeScale
+    val appIconSurfaceSize = DesignTokens.AppIconSize * sizeScale
     val indicatorAlpha by rememberPredictedSubmitIndicatorAlpha(isPredicted)
     val showTopResultIndicator = indicatorAlpha > 0f
     val isDraggable = onPinnedDragStart != null && onPinnedDrag != null && onPinnedDragEnd != null
@@ -150,7 +130,7 @@ internal fun AppGridItem(
                 animateFloatAsState(
                         targetValue =
                                 when {
-                                    showDraggedPresentation && fadeMergeSource -> 0.35f
+                                    showDraggedPresentation && fadeMergeSource -> FullFolderMergeSourceAlpha
                                     showDraggedPresentation -> DraggedPinnedAppAlpha
                                     else -> 1f
                                 },
@@ -212,8 +192,13 @@ internal fun AppGridItem(
                         shape = AppShapes.large,
                     )
                     .padding(
-                        top = TopResultIndicatorTopPadding,
-                        bottom = TopResultIndicatorBottomPadding,
+                        top = if (appState.isFlatResult) FlatResultTileTopPadding else TopResultIndicatorTopPadding,
+                        bottom =
+                                when {
+                                    !appState.isFlatResult -> TopResultIndicatorBottomPadding
+                                    appState.showAppLabel -> FlatResultTileBottomPadding
+                                    else -> FlatResultTileTopPadding
+                                },
                         start = if (showTopResultIndicator) TopResultIndicatorHorizontalPadding else 0.dp,
                         end = if (showTopResultIndicator) TopResultIndicatorHorizontalPadding else 0.dp,
                     ),

@@ -22,10 +22,12 @@ internal const val SuggestionsEnterDurationMillis = AppMotion.DurationMedium
 internal val AppGridRowSpacing = DesignTokens.SpacingXSmall
 internal val AppGridWidthRoundingSlack = 1.dp
 internal val RegularAppIconSize = DesignTokens.IconSizeXLarge - DesignTokens.SpacingXSmall
-internal val OverlayAppIconSurfaceSize = 52.dp
-internal val OverlayAppIconSize = 36.dp
 internal val TopResultIndicatorTopPadding = 0.dp
 internal val TopResultIndicatorBottomPadding = DesignTokens.SpacingSmall
+// Flat search results: the icon's own empty space is a little taller than the label's descent, so the
+// bottom gets slightly more and the tile looks centered between its dividers.
+internal val FlatResultTileTopPadding = DesignTokens.SpacingXSmall / 2
+internal val FlatResultTileBottomPadding = DesignTokens.SpacingXSmall
 internal val TopResultIndicatorHorizontalPadding = DesignTokens.SpacingSmall
 internal const val TopResultIndicatorBackgroundAlpha = 0.12f
 internal const val LightWallpaperAppIconShadowAmbientAlpha = 0.28f
@@ -37,6 +39,8 @@ internal const val AppGridPressedScale = 0.94f
 internal const val DraggedPinnedAppScale = 1.08f
 internal const val DraggedPinnedAppAlpha = 0.92f
 internal const val MergeSourcePinnedAppScale = 0.92f
+// Dragged item over a folder whose preview is already full, so the folder shows through.
+internal const val FullFolderMergeSourceAlpha = 0.35f
 // How long a dragged item must rest on another item's center before a drop creates a folder.
 internal const val FolderMergeDwellMillis = 200L
 // While merging is possible, reorders wait for the dragged item to rest this long on another
@@ -52,11 +56,6 @@ internal const val FolderMergeStayZoneFraction = 0.8f
 internal val AllAppsDialogIconSurfaceSize = DesignTokens.AppIconSize
 internal val AllAppsDialogRowSpacing = DesignTokens.SpacingXSmall
 internal const val AllAppsDialogIconPrefetchParallelism = 4
-
-internal enum class AppIconDisplayMode {
-    OVERLAY,
-    REGULAR,
-}
 
 internal sealed interface AppGridEntry {
     val key: String
@@ -189,4 +188,6 @@ internal data class AppState(
         val showAppLabel: Boolean,
         val isOverlayPresentation: Boolean,
         val showFullAppName: Boolean = false,
+        /** A search result in Compact Layout, which sits between two dividers. */
+        val isFlatResult: Boolean = false,
 )

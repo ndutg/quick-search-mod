@@ -750,6 +750,7 @@
     <string name="settings_more_options_search_card_desc">Gợi ý tìm kiếm, mở bàn phím, v.v.</string>
     <string name="settings_calendar_options_card_desc">Mở các sự kiện với, các sự kiện trong quá khứ, v.v.</string>
     <string name="settings_compact_layout_desc">Bố cục không cần thẻ trong Trang chủ và Tìm kiếm để hiển thị nhiều nội dung hơn trên màn hình</string>
+    <string name="settings_show_section_titles">Hiện tiêu đề các phần trong Trang chủ</string>
     <string name="settings_cache_cleared_toast">Đã xóa bộ nhớ đệm. Đang xây dựng lại chỉ mục ứng dụng…</string>
     <string name="settings_circular_app_icons_desc">Thay đổi bán kính góc của biểu tượng ứng dụng</string>
     <string name="settings_circular_app_icons_title">Biểu tượng ứng dụng hình tròn</string>
@@ -848,6 +849,8 @@
     <string name="settings_overlay_mode_desc">Thanh tìm kiếm mở ra dưới dạng lớp phủ trên các ứng dụng khác</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Không khả dụng khi Quick Search là trình khởi chạy mặc định của bạn</string>
     <string name="settings_overlay_mode_title">Chế độ lớp phủ</string>
+    <string name="settings_overlay_transparency_title">Độ trong suốt lớp phủ</string>
+    <string name="settings_overlay_transparency_no_blur">Thiết bị của bạn không cho phép hiệu ứng làm mờ nền cho lớp phủ</string>
     <string name="settings_overlay_source_add_custom">Thêm hình ảnh tùy chỉnh</string>
     <string name="settings_overlay_source_custom_save_failed">Không thể sử dụng hình ảnh đó.</string>
     <string name="settings_overlay_source_edit_custom">Chỉnh sửa hình ảnh tùy chỉnh</string>

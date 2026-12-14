@@ -762,6 +762,7 @@
     <string name="settings_more_options_search_card_desc">تلاش کی تجاویز، کی بورڈ کھولنا وغیرہ</string>
     <string name="settings_calendar_options_card_desc">ایونٹس کس میں کھولیں، پچھلے ایونٹس وغیرہ</string>
     <string name="settings_compact_layout_desc">اسکرین پر زیادہ مواد دکھانے کے لیے ہوم اور تلاش میں بغیر کارڈ والا لے آؤٹ</string>
+    <string name="settings_show_section_titles">ہوم میں سیکشن کے عنوانات دکھائیں</string>
     <string name="settings_cache_cleared_toast">کیش صاف ہو گیا۔ ایپ انڈیکس کو دوبارہ بنایا جا رہا ہے…</string>
     <string name="settings_circular_app_icons_desc">ایپ آئیکنز کے کونے کا رداس تبدیل کریں</string>
     <string name="settings_circular_app_icons_title">سرکلر ایپ آئیکنز</string>
@@ -860,6 +861,8 @@
     <string name="settings_overlay_mode_desc">تلاش کی پٹی دوسری ایپس کے اوپر کھلتی ہے</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">جب Quick Search آپ کا طے شدہ لانچر ہو تو یہ دستیاب نہیں</string>
     <string name="settings_overlay_mode_title">اوورلے موڈ</string>
+    <string name="settings_overlay_transparency_title">اوورلے شفافیت</string>
+    <string name="settings_overlay_transparency_no_blur">آپ کا آلہ اوورلے کے لیے پس منظر دھندلا کرنے کے اثر کی اجازت نہیں دیتا</string>
     <string name="settings_overlay_source_add_custom">حسب ضرورت تصویر شامل کریں</string>
     <string name="settings_overlay_source_custom_save_failed">اس تصویر کو استعمال کرنے سے قاصر ہے۔</string>
     <string name="settings_overlay_source_edit_custom">حسب ضرورت تصویر میں ترمیم کریں</string>

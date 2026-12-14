@@ -48,6 +48,10 @@ internal fun appSettingInlineControls(
     AppSettingInlineControls(
         fontScaleMultiplier = uiState.fontScaleMultiplier,
         onFontScaleMultiplierChange = viewModel::setFontScaleMultiplier,
+        overlayTransparency = uiState.overlayTransparency,
+        onOverlayTransparencyChange = { transparency ->
+            viewModel.applySettingsCommand(SettingsCommand.OverlayTransparency(transparency))
+        },
         appIconSizeStep = uiState.appIconSizeStep,
         onAppIconSizeStepChange = viewModel::setAppIconSizeStep,
         homeTextColorOverride = uiState.homeTextColorOverride,
@@ -105,6 +109,12 @@ internal fun appSettingInlineControls(
         showAllAppsButton = uiState.isAppSettingToggleEnabled(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON),
         onShowAllAppsButtonChange = { enabled ->
             viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON, enabled))
+        },
+        homeSectionTitles = uiState.isBooleanSettingEnabled(BooleanSettings.HOME_SECTION_TITLES.setting),
+        onHomeSectionTitlesChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.HOME_SECTION_TITLES.setting, enabled),
+            )
         },
         compactPinnedContactLabels =
             uiState.isBooleanSettingEnabled(BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting),

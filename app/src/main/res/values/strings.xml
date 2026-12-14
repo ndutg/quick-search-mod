@@ -791,6 +791,7 @@
     <string name="settings_more_options_search_card_desc">Search hints, open keyboard, etc.</string>
     <string name="settings_calendar_options_card_desc">Open events with, past events, etc.</string>
     <string name="settings_compact_layout_desc">Card-less layout in Home and Search to fit more content in the screen</string>
+    <string name="settings_show_section_titles">Show Section Titles in Home</string>
     <string name="settings_cache_cleared_toast">Cache cleared. Rebuilding app index\u2026</string>
     <string name="settings_circular_app_icons_desc">Change corner radius of app icons</string>
     <string name="settings_circular_app_icons_title">Circular App Icons</string>
@@ -890,6 +891,8 @@
     <string name="settings_overlay_mode_desc">Search bar opens as an overlay over other apps</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Unavailable while Quick Search is your default launcher</string>
     <string name="settings_overlay_mode_title">Overlay Mode</string>
+    <string name="settings_overlay_transparency_title">Overlay Transparency</string>
+    <string name="settings_overlay_transparency_no_blur">Your device does not allow background blur effect for the overlay</string>
     <string name="settings_overlay_source_add_custom">Add custom image</string>
     <string name="settings_overlay_source_custom_save_failed">Unable to use that image.</string>
     <string name="settings_overlay_source_edit_custom">Edit custom image</string>
@@ -1443,6 +1446,7 @@
     <string name="search_engine_reddit" translatable="false">Reddit</string>
     <string name="search_engine_spotify" translatable="false">Spotify</string>
     <string name="search_engine_startpage" translatable="false">Startpage</string>
+    <string name="search_engine_truecaller" translatable="false">Truecaller</string>
     <string name="search_engine_waze" translatable="false">Waze</string>
     <string name="search_engine_wikipedia">Wikipedia</string>
     <string name="search_engine_x" translatable="false">X</string>

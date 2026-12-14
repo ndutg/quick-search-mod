@@ -762,6 +762,7 @@
     <string name="settings_more_options_search_card_desc">Dicas de pesquisa, abrir teclado etc.</string>
     <string name="settings_calendar_options_card_desc">Abrir eventos com, eventos passados etc.</string>
     <string name="settings_compact_layout_desc">Layout sem cartões no Início e na Pesquisa para caber mais conteúdo na tela</string>
+    <string name="settings_show_section_titles">Mostrar títulos das seções no Início</string>
     <string name="settings_cache_cleared_toast">Cache limpo. Reconstruindo o índice de apps\u2026</string>
     <string name="settings_circular_app_icons_desc">Alterar o arredondamento dos cantos dos ícones de apps</string>
     <string name="settings_circular_app_icons_title">Ícones de apps circulares</string>
@@ -860,6 +861,8 @@
     <string name="settings_overlay_mode_desc">A barra de pesquisa se abre como uma sobreposição sobre outros apps</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Indisponível enquanto o Quick Search for seu launcher padrão</string>
     <string name="settings_overlay_mode_title">Modo sobreposição</string>
+    <string name="settings_overlay_transparency_title">Transparência da sobreposição</string>
+    <string name="settings_overlay_transparency_no_blur">Seu dispositivo não permite o efeito de desfoque de fundo na sobreposição</string>
     <string name="settings_overlay_source_add_custom">Adicionar imagem personalizada</string>
     <string name="settings_overlay_source_custom_save_failed">Não foi possível usar essa imagem.</string>
     <string name="settings_overlay_source_edit_custom">Editar imagem personalizada</string>

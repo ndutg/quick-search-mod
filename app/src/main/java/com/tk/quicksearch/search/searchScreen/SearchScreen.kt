@@ -217,7 +217,6 @@ fun SearchScreen(
     onSaveSecondaryContactCardAction: (Long, ContactCardAction) -> Unit,
     onOverlayExpandRequest: (() -> Unit)? = null,
     isOverlayExpanded: Boolean = false,
-    onOverlayNumberPadChanged: ((com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState?) -> Unit)? = null,
     onOverlayScrollableContentChanged: ((Boolean) -> Unit)? = null,
     onOpenPermissionsSettings: () -> Unit = {},
     onHomePinnedSectionOrderChange: (List<com.tk.quicksearch.search.core.SearchSection>) -> Unit = {},
@@ -366,6 +365,9 @@ fun SearchScreen(
         LocalHomeTextColorOverride provides state.homeTextColorOverride,
         LocalHomeWidgetEditGuard provides homeWidgetEditGuard,
         LocalSearchCardLayoutEnabled provides state.cardLayoutEnabled,
+        com.tk.quicksearch.search.searchScreen.shared.LocalHomeSectionTitlesVisible provides
+            (state.cardLayoutEnabled ||
+                state.isBooleanSettingEnabled(com.tk.quicksearch.search.appSettings.BooleanSettings.HOME_SECTION_TITLES.setting)),
         com.tk.quicksearch.search.apps.LocalShowFullAppNames provides
             state.isBooleanSettingEnabled(com.tk.quicksearch.search.appSettings.BooleanSettings.FULL_APP_NAMES.setting),
         com.tk.quicksearch.search.searchScreen.shared.LocalResultCardStyle provides state.resultCardStyle,
@@ -467,7 +469,6 @@ fun SearchScreen(
             onKeyboardSwitchToggle = {
                 stateResult.setManuallySwitchedToNumberKeyboard(!stateResult.manuallySwitchedToNumberKeyboard)
             },
-            onOverlayNumberPadChanged = onOverlayNumberPadChanged,
             onOverlayExpandRequest = { onOverlayExpandRequest?.invoke() },
             isOverlayExpanded = isOverlayExpanded,
             expandedSection = stateResult.expandedSection,

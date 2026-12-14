@@ -25,6 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
+import com.tk.quicksearch.overlay.overlayBlurUnsupportedNote
+import com.tk.quicksearch.overlay.overlayTransparencySteps
+import com.tk.quicksearch.overlay.rememberMaxOverlayTransparency
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
@@ -39,6 +42,7 @@ import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.settings.appearanceSettings.AccentColorChoices
 import com.tk.quicksearch.settings.appearanceSettings.AppIconCornerSlider
 import com.tk.quicksearch.settings.appearanceSettings.FONT_SIZE_STEPS
+import com.tk.quicksearch.settings.appearanceSettings.SteppedTransparency
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineCompactRowChoices
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineStyleChoices
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
@@ -60,6 +64,8 @@ internal const val ALL_APPS_SETTING_ID = "app_settings_all_apps"
 data class AppSettingInlineControls(
     val fontScaleMultiplier: Float = UiPreferences.DEFAULT_FONT_SCALE_MULTIPLIER,
     val onFontScaleMultiplierChange: (Float) -> Unit = {},
+    val overlayTransparency: Float = UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY,
+    val onOverlayTransparencyChange: (Float) -> Unit = {},
     val appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     val onAppIconSizeStepChange: (Int) -> Unit = {},
     val homeTextColorOverride: HomeTextColor? = null,
@@ -96,6 +102,8 @@ data class AppSettingInlineControls(
     val onShowAllAppsButtonChange: (Boolean) -> Unit = {},
     val compactPinnedContactLabels: Boolean = true,
     val onCompactPinnedContactLabelsChange: (Boolean) -> Unit = {},
+    val homeSectionTitles: Boolean = true,
+    val onHomeSectionTitlesChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
     val onAliasTriggerAfterSpaceChange: (Boolean) -> Unit = {},
 )
@@ -108,6 +116,7 @@ internal val AppSettingResult.hasInlineControl: Boolean
             toggleKey == AppSettingsToggleKey.APP_ICON_SIZE ||
             toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR ||
             toggleKey == AppSettingsToggleKey.ACCENT_COLOR ||
+            toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ||
             toggleKey == AppSettingsToggleKey.SEARCH_ENGINE_COMPACT_MODE ||
             id == THEME_MODE_SETTING_ID ||
             id == TOP_MATCHES_COUNT_SETTING_ID ||
@@ -122,6 +131,32 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
     when {
         setting.toggleKey == AppSettingsToggleKey.FONT_SIZE ->
             FontSizeInlineSlider(controls.fontScaleMultiplier, controls.onFontScaleMultiplierChange)
+        setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY -> {
+            val maxTransparency = rememberMaxOverlayTransparency()
+            val steps = overlayTransparencySteps(maxTransparency)
+            overlayBlurUnsupportedNote(maxTransparency)?.let { note ->
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            SteppedTransparency(
+                transparency = controls.overlayTransparency,
+                steps = steps,
+                onTransparencyChange = controls.onOverlayTransparencyChange,
+                maxTransparency = maxTransparency,
+            ) { value, valueText, onValueChange, onValueChangeFinished ->
+                InlineSliderRow(
+                    value = value,
+                    onValueChange = onValueChange,
+                    valueRange = 0f..maxTransparency,
+                    steps = steps,
+                    label = valueText,
+                    onValueChangeFinished = onValueChangeFinished,
+                )
+            }
+        }
         setting.toggleKey == AppSettingsToggleKey.APP_ICON_SIZE ->
             IconSizeInlineSlider(controls.appIconSizeStep, controls.onAppIconSizeStepChange)
         setting.toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR -> HomeTextColorInlineChips(controls)
@@ -323,6 +358,18 @@ internal fun CompactPinnedContactLabelsInlineCheckbox() {
         label = stringResource(R.string.settings_compact_pinned_contact_labels_checkbox_label),
         checked = controls.compactPinnedContactLabels,
         onCheckedChange = controls.onCompactPinnedContactLabelsChange,
+        modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
+/** Show Section Titles in Home, nested under the Compact Layout row while it's on. */
+@Composable
+internal fun HomeSectionTitlesInlineCheckbox() {
+    val controls = LocalAppSettingInlineControls.current
+    SettingsNestedCheckbox(
+        label = stringResource(R.string.settings_show_section_titles),
+        checked = controls.homeSectionTitles,
+        onCheckedChange = controls.onHomeSectionTitlesChange,
         modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
     )
 }

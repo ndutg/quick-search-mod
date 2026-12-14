@@ -1,7 +1,6 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
-import com.tk.quicksearch.search.apps.AppSortOption
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.CallingApp
@@ -21,40 +20,10 @@ data class CompactLayoutPriorUi(
 
 /** Preferences for UI-related settings such as layout, messaging app, banners, etc. */
 class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
-    internal fun getAllAppsSortOption(): AppSortOption {
-        migrateLegacyAllAppsUsageSort()
-        val savedOption = prefs.getString(KEY_ALL_APPS_SORT_OPTION, null)
-        return AppSortOption.fromSavedName(savedOption) ?: AppSortOption.NAME
-    }
-
-    internal fun setAllAppsSortOption(option: AppSortOption) =
-        prefs.edit().putString(KEY_ALL_APPS_SORT_OPTION, option.name).apply()
-
-    internal fun isAllAppsSortAscending(): Boolean {
-        migrateLegacyAllAppsUsageSort()
-        return getBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, true)
-    }
-
-    internal fun setAllAppsSortAscending(ascending: Boolean) = setBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, ascending)
-
     /** Whether the All Apps drawer lists the Private Space section. */
     internal fun isAllAppsPrivateSpaceShown(): Boolean = getBooleanPref(KEY_ALL_APPS_SHOW_PRIVATE_SPACE, true)
 
     internal fun setAllAppsPrivateSpaceShown(shown: Boolean) = setBooleanPref(KEY_ALL_APPS_SHOW_PRIVATE_SPACE, shown)
-
-    /** Most Used and Least Used were saved ascending; they become Usage in the order they showed. */
-    private fun migrateLegacyAllAppsUsageSort() {
-        val ascending =
-            when (prefs.getString(KEY_ALL_APPS_SORT_OPTION, null)) {
-                "MOST_USED" -> !getBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, true)
-                "LEAST_USED" -> getBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, true)
-                else -> return
-            }
-        prefs.edit()
-            .putString(KEY_ALL_APPS_SORT_OPTION, AppSortOption.USAGE.name)
-            .putBoolean(KEY_ALL_APPS_SORT_ASCENDING, ascending)
-            .apply()
-    }
 
     fun isCurrencyConverterEnabled(): Boolean =
             getBooleanPref(UiPreferences.KEY_CURRENCY_CONVERTER_ENABLED, true)
@@ -405,6 +374,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_APP_THEME = "app_theme"
         const val KEY_APP_THEME_MODE = "app_theme_mode"
         const val KEY_OVERLAY_THEME_INTENSITY = "overlay_theme_intensity"
+        const val KEY_OVERLAY_TRANSPARENCY = "overlay_transparency"
         const val KEY_FONT_SCALE_MULTIPLIER = "font_scale_multiplier"
         const val KEY_USE_SYSTEM_FONT = "use_system_font"
         const val KEY_HOME_TEXT_COLOR_OVERRIDE = "home_text_color_override"
@@ -463,8 +433,6 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_APPEARANCE_CARD_EXPANDED_PREFIX = "appearance_card_expanded_"
         const val KEY_PHONE_APP_GRID_COLUMNS = "phone_app_grid_columns"
         const val KEY_APP_ICON_SIZE_STEP = "app_icon_size_step"
-        private const val KEY_ALL_APPS_SORT_OPTION = "all_apps_sort_option"
-        private const val KEY_ALL_APPS_SORT_ASCENDING = "all_apps_sort_ascending"
         private const val KEY_ALL_APPS_SHOW_PRIVATE_SPACE = "all_apps_show_private_space"
         const val DEFAULT_PHONE_APP_GRID_COLUMNS = 4
         const val MIN_APP_ICON_SIZE_STEP = 0
@@ -554,6 +522,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val DEFAULT_WALLPAPER_BLUR_RADIUS_LIGHT = 0f
         const val DEFAULT_APP_THEME = "MONOCHROME"
         const val DEFAULT_OVERLAY_THEME_INTENSITY = 0.5f
+        const val DEFAULT_OVERLAY_TRANSPARENCY = 0.05f
         const val DEFAULT_FONT_SCALE_MULTIPLIER = 1f
         const val OVERLAY_THEME_INTENSITY_STEP = 0.1f
         const val OVERLAY_THEME_INTENSITY_DELTA_STEPS = 2

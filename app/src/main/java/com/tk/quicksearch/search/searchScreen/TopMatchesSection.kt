@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.AppSettingResultRow
@@ -74,6 +75,7 @@ import com.tk.quicksearch.search.searchScreen.components.topPredictedRowContaine
 import com.tk.quicksearch.search.searchScreen.components.resultRowVerticalPadding
 import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlightedText
 import com.tk.quicksearch.search.searchScreen.shared.LocalCardlessStackSpacing
+import com.tk.quicksearch.search.searchScreen.shared.CompactResultRowInset
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
@@ -118,7 +120,17 @@ internal fun TopMatchesSection(
             if (showHeader) {
                 val headerModifier =
                     if (cardLayoutEnabled) Modifier else Modifier.compactBottomDivider(showWallpaperBackground)
-                TopMatchesHeader(modifier = headerModifier)
+                // The title's own divider sits closer to it (half of this stack's spacing) than the one
+                // above (half of the results stack's, or a full gap to the leading divider). Shift the
+                // flat header's padding by the difference so the title is centered between the two.
+                val centeringShift =
+                    if (cardLayoutEnabled) {
+                        0.dp
+                    } else {
+                        val gapAbove = if (showLeadingDivider) DesignTokens.SpacingXSmall else DesignTokens.SpacingMedium / 2
+                        (gapAbove - DesignTokens.SpacingXSmall / 2) / 2
+                    }
+                TopMatchesHeader(modifier = headerModifier, centeringShift = centeringShift)
             }
 
             displayedMatches.forEachIndexed { index, item ->
@@ -145,20 +157,21 @@ internal fun TopMatchesSection(
                             } else {
                                 0.dp
                             }
-                        Box(modifier = Modifier.fillMaxWidth().padding(top = gridTopPadding)) {
+                        // Flat cards end in their own divider, the app grid doesn't. Close it off before
+                        // the next match or, when not bottom-aligned, before the regular results, with
+                        // the same gap below the icons as above them.
+                        val gridDivider =
+                            if (!cardLayoutEnabled && (item != displayedMatches.last() || !reverseOrder)) {
+                                Modifier.compactBottomDivider(showWallpaperBackground)
+                                    .padding(bottom = (DesignTokens.SpacingMedium - DesignTokens.SpacingXSmall) / 2)
+                            } else {
+                                Modifier
+                            }
+                        Box(modifier = Modifier.fillMaxWidth().then(gridDivider).padding(top = gridTopPadding)) {
                             TopMatchAppGrid(
                                 apps = item.apps,
                                 params = params.appsParams,
                                 isPredicted = isTopPredicted,
-                            )
-                        }
-                        // Flat cards end in their own divider, the app grid doesn't. Close it off before
-                        // the next match or, when not bottom-aligned, before the regular results, at the
-                        // same distance as the results stack spacing.
-                        if (!cardLayoutEnabled && (item != displayedMatches.last() || !reverseOrder)) {
-                            TopMatchesBoundaryDivider(
-                                showWallpaperBackground,
-                                Modifier.padding(top = DesignTokens.SpacingMedium - DesignTokens.SpacingXSmall),
                             )
                         }
                     } else if (item is TopMatchItem.Other) {
@@ -215,7 +228,7 @@ internal fun TopMatchesSection(
                                     Modifier.padding(
                                         horizontal = DesignTokens.SpacingLarge,
                                         vertical =
-                                            if (cardLayoutEnabled) DesignTokens.SpacingXSmall else DesignTokens.SpacingSmall,
+                                            if (cardLayoutEnabled) DesignTokens.SpacingXSmall else CompactResultRowInset,
                                     ),
                             ) {
                                 TopMatchRow(
@@ -258,22 +271,22 @@ private fun topMatchSegmentPositions(matches: List<TopMatchItem>): List<Pair<Int
 
 /** Full-width divider between Top Matches and the regular results (card layout off). */
 @Composable
-private fun TopMatchesBoundaryDivider(showWallpaperBackground: Boolean, modifier: Modifier = Modifier) {
+private fun TopMatchesBoundaryDivider(showWallpaperBackground: Boolean) {
     HorizontalDivider(
-        modifier = Modifier.compactEdgeToEdge().then(modifier),
+        modifier = Modifier.compactEdgeToEdge(),
         color = SearchResultCardDefaults.dividerColor(showWallpaperBackground),
     )
 }
 
 @Composable
-private fun TopMatchesHeader(modifier: Modifier) {
+private fun TopMatchesHeader(modifier: Modifier, centeringShift: Dp) {
     Row(
         modifier =
             modifier.padding(
                 start = DesignTokens.SpacingMedium,
-                top = DesignTokens.SpacingXSmall,
+                top = DesignTokens.SpacingXSmall - centeringShift,
                 end = DesignTokens.SpacingLarge,
-                bottom = DesignTokens.SpacingXSmall,
+                bottom = DesignTokens.SpacingXSmall + centeringShift,
             ),
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
         verticalAlignment = Alignment.CenterVertically,

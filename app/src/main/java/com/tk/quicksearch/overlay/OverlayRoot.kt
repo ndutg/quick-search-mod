@@ -15,14 +15,12 @@ import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.search.searchScreen.LocalPinnedGlanceOnly
 import com.tk.quicksearch.search.searchScreen.LocalOverlayCardWidth
 import com.tk.quicksearch.search.searchScreen.forOverlayBackground
+import com.tk.quicksearch.search.searchScreen.keyboardBottomPadding
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,7 +31,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
@@ -81,11 +78,10 @@ import com.tk.quicksearch.shared.ui.components.AppUndoSnackbarHost
 import com.tk.quicksearch.shared.ui.components.LocalUndoSnackbarAnchor
 import com.tk.quicksearch.shared.ui.components.UndoSnackbarAnchor
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchRoute
-import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPad
-import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.settings.toolsSettings.CustomToolNavigationMemory
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.searchEngines.inline.InsetSearchBarGeometry
 import com.tk.quicksearch.searchEngines.inline.LocalInsetFullBleedHorizontalExtension
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.isLandscape
@@ -106,7 +102,6 @@ private const val OVERLAY_ENTER_START_DELAY_MS = 32
 private const val OVERLAY_ENTER_START_SCALE = 0.9f
 // The split overlay spans the screen, so it scales less; its cards still settle into place.
 private const val OVERLAY_SPLIT_ENTER_START_SCALE = 0.96f
-private val OVERLAY_OPERATOR_ROW_ESTIMATED_HEIGHT = 248.dp // The number pad: four 52dp key rows plus gaps.
 private val OVERLAY_TOP_OFFSET = 16.dp
 private val OVERLAY_BUBBLE_TOP_GAP = 2.dp
 private val OVERLAY_ENTER_START_OFFSET = 32.dp
@@ -160,9 +155,6 @@ fun OverlayRoot(
         val context = LocalContext.current
         val overlaySnackbarHostState = remember { SnackbarHostState() }
         val overlaySnackbarAnchor = remember { UndoSnackbarAnchor() }
-        var overlayNumberPad by remember { mutableStateOf<SearchNumberPadState?>(null) }
-        var lastOverlayNumberPad by remember { mutableStateOf<SearchNumberPadState?>(null) }
-        var overlayOperatorRowHeightPx by remember { mutableStateOf(0) }
         var wallpaperChangeVersion by remember { mutableIntStateOf(0) }
 
         DisposableEffect(context) {
@@ -265,17 +257,6 @@ fun OverlayRoot(
                                 } else {
                                         imeBottomPadding
                                 }
-                        val shouldShowOverlayOperatorRow = overlayNumberPad != null
-                        val targetOperatorRowReservedHeight =
-                                if (shouldShowOverlayOperatorRow) {
-                                        if (overlayOperatorRowHeightPx > 0) {
-                                                with(density) { overlayOperatorRowHeightPx.toDp() }
-                                        } else {
-                                                OVERLAY_OPERATOR_ROW_ESTIMATED_HEIGHT
-                                        }
-                                } else {
-                                        0.dp
-                                }
                         val topSafePadding = systemBarsPadding.calculateTopPadding()
                         val leftSafePadding = systemBarsPadding.calculateLeftPadding(layoutDirection)
                         val rightSafePadding =
@@ -289,8 +270,7 @@ fun OverlayRoot(
                         val availableHeight =
                                 (maxHeight -
                                                 overlayTopPadding -
-                                                bottomSafePadding -
-                                                targetOperatorRowReservedHeight)
+                                                bottomSafePadding)
                                         .coerceAtLeast(
                                         0.dp
                                 )
@@ -385,7 +365,7 @@ fun OverlayRoot(
                         // gradient behind result rows leaves too little contrast between card and row.
                         val overlaySurfaceTones = rememberOverlaySurfaceTones(uiState, LocalAppIsDarkTheme.current)
                         val overlayBackground: @Composable (Modifier) -> Unit = { backgroundModifier ->
-                                Box(modifier = backgroundModifier.background(overlaySurfaceTones.card))
+                                Box(modifier = backgroundModifier.background(overlaySurfaceTones.cardFill))
                         }
                         val overlaySearchRoute: @Composable (Modifier) -> Unit = { routeModifier ->
                               CompositionLocalProvider(LocalOverlaySwipeHandlers provides overlaySwipeHandlers) {
@@ -394,10 +374,6 @@ fun OverlayRoot(
                                         viewModel = viewModel,
                                         isOverlayPresentation = true,
                                         overlaySnackbarHostState = overlaySnackbarHostState,
-                                        onOverlayNumberPadChanged = { pad ->
-                        overlayNumberPad = pad
-                        if (pad != null) lastOverlayNumberPad = pad
-                                        },
                                         onWelcomeAnimationCompleted = {
                             viewModel.onSearchBarWelcomeAnimationCompleted()
                                         },
@@ -584,14 +560,15 @@ fun OverlayRoot(
                                         }
                                 }
                         } else {
-                                val splitBottomPadding = bottomSafePadding + targetOperatorRowReservedHeight
                                 Box(
                                         modifier =
                                                 Modifier.fillMaxSize().padding(
                                                         start = leftSafePadding,
                                                         end = rightSafePadding,
                                                         top = overlayTopPadding,
-                                                        bottom = splitBottomPadding,
+                                                ).keyboardBottomPadding(
+                                                        reservedKeyboard =
+                                                                if (shouldReserveKeyboardSpace) reservedKeyboardHeight else 0.dp,
                                                 ).graphicsLayer {
                                                         alpha = overlayEntryProgress
                                                         val scale = OVERLAY_SPLIT_ENTER_START_SCALE + (1f - OVERLAY_SPLIT_ENTER_START_SCALE) * overlayEntryProgress
@@ -610,32 +587,14 @@ fun OverlayRoot(
                                                                 results = uiState.resultCardStyle.overlayBorder(),
                                                         ),
                                                 LocalOverlayCardWidth provides overlayWidth,
+                                                // From the bar card's slot out to the number pad's edges.
+                                                LocalInsetFullBleedHorizontalExtension provides
+                                                        (availableWidth - overlayWidth) / 2 +
+                                                        InsetSearchBarGeometry.ContainerHorizontalExtension,
                                                 LocalOverlaySurfaceTones provides overlaySurfaceTones,
                                         ) {
                                                 overlaySearchRoute(Modifier.fillMaxSize())
                                         }
-                                }
-                        }
-
-                        AnimatedVisibility(
-                                visible = shouldShowOverlayOperatorRow,
-                                modifier = Modifier.align(Alignment.BottomCenter),
-                                enter = fadeIn(animationSpec = tween(durationMillis = OVERLAY_CONTENT_RESIZE_ANIMATION_MS, easing = AppMotion.EmphasizedDecelerateEasing)),
-                                exit = fadeOut(animationSpec = tween(durationMillis = OVERLAY_CONTENT_RESIZE_ANIMATION_MS, easing = AppMotion.EmphasizedAccelerateEasing)),
-                        ) {
-                                lastOverlayNumberPad?.let { pad ->
-                                        SearchNumberPad(
-                                                state = pad,
-                                                modifier =
-                                                        Modifier.navigationBarsPadding()
-                                                                .fillMaxWidth()
-                                                                .onSizeChanged { size ->
-                                                                        overlayOperatorRowHeightPx = size.height
-                                                                },
-                                                isOverlayPresentation = true,
-                                                extendBehindNavigationBar = true,
-                                                containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainer,
-                                        )
                                 }
                         }
 
