@@ -39,10 +39,8 @@
     <string name="search_hint_static">कुछ भी खोजें</string>
     <string name="search_hint_world_clock">स्थानीय समय पाने के लिए कोई भी जगह दर्ज करें</string>
     <string-array name="search_hints_cycle">
-        <item >कॉन्टैक्ट्स खोजें</item>
-        <item >फाइलें खोजें</item>
+        <item >ऐप्स, कॉन्टैक्ट्स और फाइलें</item>
         <item >कैलेंडर इवेंट्स</item>
-        <item >ऐप्स खोजें</item>
         <item >@string/section_app_shortcuts</item>
         <item >सेटिंग्स खोजें</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >न्यूयॉर्क का मौसम</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help थीम कैसे बदलें?</item>
+        <item >आसमान नीला क्यों होता है?</item>
+        <item >नोट्स और रिमाइंडर</item>
     </string-array>
     <string name="search_provider_description">Quick Search के साथ ऐप्स, कॉन्टैक्ट्स, फाइलें, सेटिंग्स और बहुत कुछ खोजें।</string>
 
@@ -342,6 +345,9 @@
     <string name="top_matches_toggle_desc">सभी प्रकारों के सबसे उपयुक्त परिणामों को एक ही सूची में दिखाएं।</string>
     <string name="top_result_indicator_toggle_desc">कीबोर्ड से खोले जा सकने वाले शीर्ष परिणाम को हाइलाइट करें।</string>
     <string name="top_result_indicator_toggle_title">टॉप परिणाम संकेतक</string>
+    <string name="auto_open_top_result_toggle_title">शीर्ष परिणाम अपने आप खोलें</string>
+    <string name="auto_open_top_result_toggle_desc">टाइप करना खत्म होने पर Quick Search शीर्ष परिणाम अपने आप खोलता है</string>
+    <string name="auto_open_top_result_voice_only">सिर्फ़ वॉइस सर्च इस्तेमाल करते समय</string>
     <string name="open_top_result_using_keyboard_toggle_title">एंटर से शीर्ष परिणाम खुले</string>
     <string name="open_top_result_using_keyboard_toggle_desc">कीबोर्ड की Enter/Done कुंजी शीर्ष परिणाम खोलेगी</string>
     <string name="include_non_launchable_apps_toggle_title">लॉन्च न होने वाले ऐप्स</string>

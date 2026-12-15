@@ -39,10 +39,8 @@
     <string name="search_hint_static">Alles durchsuchen</string>
     <string name="search_hint_world_clock">Gib einen Ort ein, um die dortige Uhrzeit zu sehen</string>
     <string-array name="search_hints_cycle">
-        <item >Kontakte durchsuchen</item>
-        <item >Dateien durchsuchen</item>
+        <item >Apps, Kontakte &amp; Dateien</item>
         <item >Kalendertermine</item>
-        <item >Apps durchsuchen</item>
         <item >@string/section_app_shortcuts</item>
         <item >Einstellungen durchsuchen</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >Wetter in New York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Wie ändere ich das Design?</item>
+        <item >Warum ist der Himmel blau?</item>
+        <item >Notizen &amp; Erinnerungen</item>
     </string-array>
     <string name="search_provider_description">Durchsuche Apps, Kontakte, Dateien, Einstellungen und mehr mit Quick Search.</string>
 
@@ -342,6 +345,9 @@
     <string name="top_matches_toggle_desc">Die besten passenden Ergebnisse aller Typen in einer einzigen Liste anzeigen.</string>
     <string name="top_result_indicator_toggle_desc">Das beste Ergebnis hervorheben, das per Tastatur geöffnet werden kann.</string>
     <string name="top_result_indicator_toggle_title">Anzeige des Top-Ergebnisses</string>
+    <string name="auto_open_top_result_toggle_title">Top-Ergebnis automatisch öffnen</string>
+    <string name="auto_open_top_result_toggle_desc">Quick Search öffnet automatisch das Top-Ergebnis, wenn du fertig getippt hast</string>
+    <string name="auto_open_top_result_voice_only">Nur bei Verwendung der Sprachsuche</string>
     <string name="open_top_result_using_keyboard_toggle_title">Eingabetaste öffnet Top-Ergebnis</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Die Eingabe-/Fertig-Taste öffnet das Top-Ergebnis</string>
     <string name="include_non_launchable_apps_toggle_title">Nicht startbare Apps</string>

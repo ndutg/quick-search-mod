@@ -29,6 +29,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.derivedStateOf
@@ -371,7 +372,7 @@ internal fun SearchScreenContent(
         query = state.query,
         raw = rememberQuickActionInputs(state.query, isToolAliasMode, keyboardSwitchText, shouldShowPhoneCallAction),
         // Back from the number pad the pills return with the keyboard, in one move, instead of popping in after it.
-        showImmediately = showInlineNumberPad && numberPad?.isAwaitingKeyboard == true,
+        showImmediately = showInlineNumberPad && numberPad.isAwaitingKeyboard,
     )
     val predictedState = rememberPredictedSearchTargetState(
         state = state,
@@ -471,6 +472,29 @@ internal fun SearchScreenContent(
 
     AutoOpenMatchingTrigger(state, renderingState, triggerLookup, openMatchingTrigger)
 
+    val autoOpenQuery = com.tk.quicksearch.search.core.LocalAutoOpenQueryTracker.current
+    // The search field holds on to its first callback, so that one must read the query through this.
+    val latestQuery by rememberUpdatedState(state.query)
+    AutoOpenTopResult(state, autoOpenQuery) {
+        // A tool, alias, or expanded view in front means no regular result is on top.
+        val hasRegularTopResult = !hideResultsForTopMatchSubmit && layout.nothingExpanded &&
+            activeToolCardConfig == null && !showWorldClockSearchCard && suffixAliasMatchIgnoringTrailingSpace == null &&
+            (!isOtherSearchResultVisible || shouldSubmitTopMatch)
+        if (hasRegularTopResult && openTopLocalResult(
+                state = state,
+                renderingState = renderingState,
+                topMatch = if (shouldSubmitTopMatch) topMatchesForSubmit.getOrNull(selectedTopMatchIndex ?: 0) ?: topMatchesForSubmit.first() else null,
+                firstSubmittableGridApp = firstSubmittableGridApp,
+                onAppClick = onAppClick,
+                params = topMatchSubmitParams,
+                appShortcutsParams = appShortcutsParams,
+                settingsParams = settingsParams,
+                calendarParams = calendarParams,
+                notesParams = notesParams,
+            )
+        ) keyboardController?.hide()
+    }
+
     val bottomArea = layout.bottomArea(
         enginesState = state.searchEnginesState,
         hasBarAction = activeToolCardConfig != null || isAiFollowUpInputVisible ||
@@ -485,7 +509,7 @@ internal fun SearchScreenContent(
         barSharesCard = bottomArea.barSharesCard,
         // The overlay's card undocks as the keyboard rises over the pad, in one move, not once it has settled.
         isNumberPadVisible = showInlineNumberPad &&
-            !(layout.isOverlay && isImeTargetVisible && numberPad?.isAwaitingKeyboard == true),
+            !(layout.isOverlay && isImeTargetVisible && numberPad.isAwaitingKeyboard),
     )
     val useInsetEngineStrip = searchBarGeometry.useInsetEngineStrip
     val searchFieldModifier = searchBarGeometry.searchFieldModifier
@@ -496,7 +520,7 @@ internal fun SearchScreenContent(
                 query = state.query,
                 selectRetainedQuery = state.selectRetainedQuery,
                 onSelectRetainedQueryHandled = onSelectRetainedQueryHandled,
-                onQueryChange = onQueryChanged,
+                onQueryChange = { autoOpenQuery.onTyped(latestQuery, it); onQueryChanged(it) },
                 onClearQuery = { clearRevealKey += 1; onClearQuery() },
                 onSettingsClick = onSettingsClick,
                 showSettingsIcon = state.settingsIconEnabled,
