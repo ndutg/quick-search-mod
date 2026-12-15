@@ -39,10 +39,8 @@
     <string name="search_hint_static">Her şeyi ara</string>
     <string name="search_hint_world_clock">Yerel saati öğrenmek için bir yer girin</string>
     <string-array name="search_hints_cycle">
-    <item>Kişilerde ara</item>
-    <item>Dosyalarda ara</item>
+        <item >Uygulamalar, kişiler ve dosyalar</item>
     <item>Takvim etkinlikleri</item>
-    <item>Uygulamalarda ara</item>
     <item>@string/section_app_shortcuts</item>
     <item>Ayarlarda ara</item>
     <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
     <item>New York hava durumu</item>
     <item>Set alarm at 8am</item>
     <item>Start timer for 20min</item>
-    <item>Pickup food at 6pm</item>
+    <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Temayı nasıl değiştiririm?</item>
+        <item >Gökyüzü neden mavi?</item>
+        <item >Notlar ve hatırlatıcılar</item>
 </string-array>
 <string name="search_provider_description">Quick Search ile uygulamaları, kişileri, dosyaları, ayarları ve daha fazlasını arayın.</string>
 
@@ -342,6 +345,9 @@
     <string name="top_matches_toggle_desc">Tüm türlerde en iyi eşleşen sonuçları tek bir listede göster.</string>
     <string name="top_result_indicator_toggle_desc">Klavye ile açılabilecek en üstteki sonucu vurgula.</string>
     <string name="top_result_indicator_toggle_title">En iyi sonuç göstergesi</string>
+    <string name="auto_open_top_result_toggle_title">En iyi sonucu otomatik aç</string>
+    <string name="auto_open_top_result_toggle_desc">Yazmayı bitirdiğinizde Quick Search en iyi sonucu otomatik olarak açar</string>
+    <string name="auto_open_top_result_voice_only">Yalnızca sesli arama kullanılırken</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter en iyi sonucu açar</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Klavyedeki Enter/Bitti tuşu en iyi sonucu açar</string>
     <string name="include_non_launchable_apps_toggle_title">Başlatılamayan Uygulamalar</string>

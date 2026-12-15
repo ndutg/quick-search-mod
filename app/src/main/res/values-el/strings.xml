@@ -39,10 +39,8 @@
     <string name="search_hint_static">Αναζήτηση για οτιδήποτε</string>
     <string name="search_hint_world_clock">Εισαγάγετε μια τοποθεσία για να δείτε την τοπική ώρα</string>
     <string-array name="search_hints_cycle">
-        <item >Αναζήτηση επαφών</item>
-        <item >Αναζήτηση αρχείων</item>
+        <item >Εφαρμογές, επαφές και αρχεία</item>
         <item >Συμβάντα ημερολογίου</item>
-        <item >Αναζήτηση εφαρμογών</item>
         <item >@string/section_app_shortcuts</item>
         <item >Αναζήτηση ρυθμίσεων</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >Καιρός στη Νέα Υόρκη</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Πώς αλλάζω το θέμα;</item>
+        <item >Γιατί ο ουρανός είναι μπλε;</item>
+        <item >Σημειώσεις και υπενθυμίσεις</item>
     </string-array>
     <string name="search_provider_description">Αναζητήστε εφαρμογές, επαφές, αρχεία, ρυθμίσεις και πολλά άλλα με το Quick Search.</string>
 
@@ -342,6 +345,9 @@
     <string name="top_matches_toggle_desc">Εμφάνιση των καλύτερων αντιστοιχισμένων αποτελεσμάτων όλων των τύπων σε μία λίστα.</string>
     <string name="top_result_indicator_toggle_desc">Επισήμανση του κορυφαίου αποτελέσματος που μπορεί να ανοίξει με το πληκτρολόγιο.</string>
     <string name="top_result_indicator_toggle_title">Δείκτης κορυφαίου αποτελέσματος</string>
+    <string name="auto_open_top_result_toggle_title">Αυτόματο άνοιγμα κορυφαίου αποτελέσματος</string>
+    <string name="auto_open_top_result_toggle_desc">Το Quick Search ανοίγει αυτόματα το κορυφαίο αποτέλεσμα όταν ολοκληρώσετε την πληκτρολόγηση</string>
+    <string name="auto_open_top_result_voice_only">Μόνο κατά τη χρήση φωνητικής αναζήτησης</string>
     <string name="open_top_result_using_keyboard_toggle_title">Το Enter ανοίγει το κορυφαίο αποτέλεσμα</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Το πλήκτρο Enter/Τέλος ανοίγει το κορυφαίο αποτέλεσμα</string>
     <string name="include_non_launchable_apps_toggle_title">Μη εκκινήσιμες εφαρμογές</string>

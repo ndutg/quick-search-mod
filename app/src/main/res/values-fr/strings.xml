@@ -39,10 +39,8 @@
     <string name="search_hint_static">Tout rechercher</string>
     <string name="search_hint_world_clock">Saisissez un lieu pour obtenir l\'heure locale</string>
     <string-array name="search_hints_cycle">
-    <item >Rechercher des contacts</item>
-    <item >Rechercher des fichiers</item>
+        <item >Applications, contacts et fichiers</item>
     <item >Événements de l\'agenda</item>
-    <item >Rechercher des applications</item>
     <item >@string/section_app_shortcuts</item>
     <item >Rechercher dans les paramètres</item>
     <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
     <item >Météo à New York</item>
     <item >Set alarm at 8am</item>
     <item >Start timer for 20min</item>
-    <item >Pickup food at 6pm</item>
+    <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Comment changer de thème ?</item>
+        <item >Pourquoi le ciel est-il bleu ?</item>
+        <item >Notes et rappels</item>
 </string-array>
 <string name="search_provider_description">Recherchez des applications, des contacts, des fichiers, des paramètres et plus encore avec Quick Search.</string>
 
@@ -342,6 +345,9 @@
     <string name="top_matches_toggle_desc">Afficher les résultats les plus pertinents de tous les types dans une seule liste.</string>
     <string name="top_result_indicator_toggle_desc">Mettre en surbrillance le premier résultat qui peut être ouvert avec le clavier.</string>
     <string name="top_result_indicator_toggle_title">Indicateur du premier résultat</string>
+    <string name="auto_open_top_result_toggle_title">Ouvrir automatiquement le premier résultat</string>
+    <string name="auto_open_top_result_toggle_desc">Quick Search ouvre automatiquement le premier résultat une fois la saisie terminée</string>
+    <string name="auto_open_top_result_voice_only">Uniquement avec la recherche vocale</string>
     <string name="open_top_result_using_keyboard_toggle_title">Entrée ouvre le premier résultat</string>
     <string name="open_top_result_using_keyboard_toggle_desc">La touche Entrée/Terminé ouvrira le premier résultat</string>
     <string name="include_non_launchable_apps_toggle_title">Applications non lançables</string>

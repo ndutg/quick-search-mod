@@ -39,10 +39,8 @@
     <string name="search_hint_static">Cari Apa Saja</string>
     <string name="search_hint_world_clock">Masukkan tempat mana saja untuk melihat waktu setempat</string>
     <string-array name="search_hints_cycle">
-        <item >Cari Kontak</item>
-        <item >Cari File</item>
+        <item >Aplikasi, Kontak &amp; File</item>
         <item >Acara Kalender</item>
-        <item >Cari Aplikasi</item>
         <item >@string/section_app_shortcuts</item>
         <item >Cari Pengaturan</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >Weather in New York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Bagaimana cara mengganti tema?</item>
+        <item >Mengapa langit berwarna biru?</item>
+        <item >Catatan &amp; Pengingat</item>
     </string-array>
     <string name="search_provider_description">Cari aplikasi, kontak, file, pengaturan, dan lainnya dengan Quick Search.</string>
 
@@ -342,6 +345,9 @@
     <string name="top_matches_toggle_desc">Tampilkan hasil kecocokan teratas dari semua jenis dalam satu daftar</string>
     <string name="top_result_indicator_toggle_desc">Sorot hasil teratas yang dapat dibuka dengan keyboard.</string>
     <string name="top_result_indicator_toggle_title">Indikator Hasil Teratas</string>
+    <string name="auto_open_top_result_toggle_title">Buka Hasil Teratas Otomatis</string>
+    <string name="auto_open_top_result_toggle_desc">Quick Search otomatis membuka hasil teratas setelah Anda selesai mengetik</string>
+    <string name="auto_open_top_result_voice_only">Hanya saat menggunakan penelusuran suara</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter Membuka Hasil Teratas</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Tombol Enter/Selesai pada keyboard akan membuka hasil teratas</string>
     <string name="include_non_launchable_apps_toggle_title">Aplikasi Tanpa Peluncur</string>

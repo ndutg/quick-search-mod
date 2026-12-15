@@ -39,10 +39,8 @@
     <string name="search_hint_static">何でも検索</string>
     <string name="search_hint_world_clock">都市名を入力して現地時間を表示</string>
     <string-array name="search_hints_cycle">
-        <item >連絡先を検索</item>
-        <item >ファイルを検索</item>
+        <item >アプリ、連絡先、ファイル</item>
         <item >カレンダーの予定</item>
-        <item >アプリを検索</item>
         <item >@string/section_app_shortcuts</item>
         <item >設定を検索</item>
         <item >5 USD to INR</item>
@@ -54,7 +52,12 @@
         <item >Weather in New York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help テーマを変更するには？</item>
+        <item >空はなぜ青い？</item>
+        <item >メモとリマインダー</item>
     </string-array>
     <string name="search_provider_description">Quick Searchでアプリ、連絡先、ファイル、設定などを検索します。</string>
 
@@ -341,6 +344,9 @@
     <string name="top_matches_toggle_desc">すべてのタイプで最も一致した結果を1つのリストに表示</string>
     <string name="top_result_indicator_toggle_desc">キーボードで開くことができる最上位の結果を強調表示</string>
     <string name="top_result_indicator_toggle_title">最上位の結果インジケーター</string>
+    <string name="auto_open_top_result_toggle_title">最上位の結果を自動で開く</string>
+    <string name="auto_open_top_result_toggle_desc">入力が終わると、Quick Searchが最上位の結果を自動で開きます</string>
+    <string name="auto_open_top_result_voice_only">音声検索の使用時のみ</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enterで最上位の結果を開く</string>
     <string name="open_top_result_using_keyboard_toggle_desc">キーボードのEnter/完了キーで最上位の結果を開きます</string>
     <string name="include_non_launchable_apps_toggle_title">起動アクティビティのないアプリ</string>

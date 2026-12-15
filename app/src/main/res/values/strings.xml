@@ -53,10 +53,8 @@
     <string name="search_hint_static">Search Anything</string>
     <string name="search_hint_world_clock">Enter any place to get their local time</string>
     <string-array name="search_hints_cycle">
-        <item >Search Contacts</item>
-        <item >Search Files</item>
+        <item >Apps, Contacts &amp; Files</item>
         <item >Calendar Events</item>
-        <item >Search Apps</item>
         <item >@string/section_app_shortcuts</item>
         <item >Search Settings</item>
         <item >5 USD to INR</item>
@@ -68,7 +66,12 @@
         <item >Weather in New York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help How do I change the theme?</item>
+        <item >Why is the sky blue?</item>
+        <item >Notes &amp; Reminders</item>
     </string-array>
     <string name="search_provider_description">Search apps, contacts, files, settings, and more with Quick Search.</string>
 
@@ -357,6 +360,9 @@
     <string name="top_matches_toggle_desc">Show top matched results across all types in a single list</string>
     <string name="top_result_indicator_toggle_desc">Highlight the top result that can be opened with the keyboard.</string>
     <string name="top_result_indicator_toggle_title">Top Result Indicator</string>
+    <string name="auto_open_top_result_toggle_title">Automatically Open Top Result</string>
+    <string name="auto_open_top_result_toggle_desc">Quick Search automatically opens the top result after you finish typing</string>
+    <string name="auto_open_top_result_voice_only">Only when using voice search</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter Opens Top Result</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Keyboard enter/done key will open top result</string>
     <string name="include_non_launchable_apps_toggle_title">Non-Launchable Apps</string>
