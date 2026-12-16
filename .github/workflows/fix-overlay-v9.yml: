@@ -1,0 +1,132 @@
+name: Fix Overlay v9
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout restore-wallpaper-feature
+        uses: actions/checkout@v5
+        with:
+          ref: restore-wallpaper-feature
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+      - name: Write patch script
+        run: |
+          cat > /tmp/patch9.py << 'PYEOF'
+          import re, sys
+
+          def add_imports(s, imports):
+              for imp in imports:
+                  if not re.search("^" + re.escape(imp) + "$", s, re.M):
+                      s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
+              return s
+
+          ok = True
+
+          # ---- 1. Cards: wallpaper + Home scrim and tint inside overlayCard ----
+          cards = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
+          s = open(cards).read()
+          MARK = "mod: wallpaper inside overlay cards (Patch 9)"
+          if MARK in s:
+              print("OK: cards already patched")
+          elif "object ModOverlayWallpaper" not in s:
+              print("ERROR: overlay helpers missing from OverlayCardSurfaces.kt")
+              ok = False
+          else:
+              ret = re.compile(r"^( *)return this\n( *)\.drawWithCache \{", re.M)
+              fill = re.compile(r"^( *)(drawPath$$outline, fill\.copy\(alpha = lerp\(fill\.alpha, 1f, solidFraction\?\.value \?: 0f$$\)\))\n", re.M)
+              nr, nf = len(ret.findall(s)), len(fill.findall(s))
+              if nr != 1 or nf != 1:
+                  print("ERROR: card anchors found " + str(nr) + "/" + str(nf) + " times")
+                  ok = False
+              else:
+                  def r1(m):
+                      i, j = m.group(1), m.group(2)
+                      return (
+                          i + "// " + MARK + "\n"
+                          + i + "val modBitmap = ModOverlayWallpaper.bitmap\n"
+                          + i + "val modTintAlpha = ModOverlayWallpaper.tintAlpha\n"
+                          + i + "val modTintColor = AppColors.WallpaperOverlayTint\n"
+                          + i + "val modView = LocalView.current\n"
+                          + i + "val modPos = remember { mutableStateOf(Offset.Zero) }\n"
+                          + i + "return this\n"
+                          + j + ".onGloballyPositioned { modPos.value = it.positionInWindow() }\n"
+                          + j + ".drawWithCache {"
+                      )
+                  def r2(m):
+                      i, line = m.group(1), m.group(2)
+                      return (
+                          i + "if (modBitmap != null) {\n"
+                          + i + "    clipPath(outline) {\n"
+                          + i + "        modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)\n"
+                          + i + "    }\n"
+                          + i + "    drawPath(outline, Color.Black.copy(alpha = 0.3f))\n"
+                          + i + "    drawPath(outline, modTintColor.copy(alpha = modTintAlpha))\n"
+                          + i + "} else {\n"
+                          + i + "    " + line + "\n"
+                          + i + "}\n"
+                      )
+                  s = ret.sub(r1, s)
+                  s = fill.sub(r2, s)
+                  s = add_imports(s, [
+                      "import androidx.compose.ui.graphics.Color",
+                      "import androidx.compose.ui.graphics.drawscope.clipPath",
+                      "import androidx.compose.ui.platform.LocalView",
+                      "import androidx.compose.ui.layout.onGloballyPositioned",
+                      "import androidx.compose.ui.layout.positionInWindow",
+                      "import androidx.compose.ui.geometry.Offset",
+                      "import androidx.compose.runtime.remember",
+                      "import androidx.compose.runtime.mutableStateOf",
+                      "import com.tk.quicksearch.shared.ui.theme.AppColors",
+                  ])
+                  print("OK: cards patched")
+
+          # ---- 2. Overlay state: keep Home's settings when a wallpaper is set ----
+          split = "app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt"
+          t = open(split).read()
+          SMARK = "mod: Home look over wallpaper (Patch 9)"
+          sig = "internal fun SearchUiState.forOverlayBackground(): SearchUiState =\n"
+          if SMARK in t:
+              print("OK: overlay state already patched")
+          elif t.count(sig) != 1:
+              print("ERROR: forOverlayBackground signature found " + str(t.count(sig)) + " times")
+              ok = False
+          else:
+              t = t.replace(sig, sig + "    if (backgroundSource != BackgroundSource.THEME) this /* " + SMARK + " */ else\n")
+              print("OK: overlay state patched")
+
+          if not ok:
+              sys.exit(1)
+          open(cards, "w").write(s)
+          open(split, "w").write(t)
+          PYEOF
+
+      - name: Run patch
+        run: python3 /tmp/patch9.py
+
+      - name: Show result
+        run: |
+          grep -n -A 22 "Patch 9" app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt | head -40
+          grep -n -A 10 "fun SearchUiState.forOverlayBackground" app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "mod: rebuild overlay wallpaper patches for new card code (Patch 9)"
+            git push origin restore-wallpaper-feature
+          fi
