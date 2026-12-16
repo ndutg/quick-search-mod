@@ -94,13 +94,28 @@ fun Modifier.overlayCard(
     val color = border.resolvedColor()
     // Docked onto the opaque number pad, the card turns opaque too so the two match.
     val solidFraction = LocalInsetCardSolidFraction.current
+    // mod: wallpaper inside overlay cards (Patch 9)
+    val modBitmap = ModOverlayWallpaper.bitmap
+    val modTintAlpha = ModOverlayWallpaper.tintAlpha
+    val modTintColor = AppColors.WallpaperOverlayTint
+    val modView = LocalView.current
+    val modPos = remember { mutableStateOf(Offset.Zero) }
     return this
+        .onGloballyPositioned { modPos.value = it.positionInWindow() }
         .drawWithCache {
             val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
             // The outline goes over the content, so a card's own fill never covers or doubles it.
             onDrawWithContent {
                 if (!isDark) drawCardShadow(outline)
-                drawPath(outline, fill.copy(alpha = lerp(fill.alpha, 1f, solidFraction?.value ?: 0f)))
+                if (modBitmap != null) {
+                    clipPath(outline) {
+                        modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)
+                    }
+                    drawPath(outline, Color.Black.copy(alpha = 0.3f))
+                    drawPath(outline, modTintColor.copy(alpha = modTintAlpha))
+                } else {
+                    drawPath(outline, fill.copy(alpha = lerp(fill.alpha, 1f, solidFraction?.value ?: 0f)))
+                }
                 drawContent()
                 if (showHighlight) clipPath(outline) { drawCardHighlight(outline, color, border.width) }
             }

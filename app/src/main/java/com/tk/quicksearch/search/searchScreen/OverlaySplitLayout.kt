@@ -200,6 +200,7 @@ internal fun OverlaySplitLayout(
  * replaces the search bar's and result cards' own transparency.
  */
 internal fun SearchUiState.forOverlayBackground(): SearchUiState =
+    if (backgroundSource != BackgroundSource.THEME) this /* mod: Home look over wallpaper (Patch 9) */ else
     // The Home text colour is picked for the wallpaper; over the overlay's cards it could be unreadable.
     copy(
         backgroundSource = BackgroundSource.THEME,
