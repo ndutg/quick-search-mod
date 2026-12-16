@@ -17,8 +17,8 @@ android {
         applicationId = "com.tk.quicksearch"
         minSdk = 24
         targetSdk = 37
-        versionCode = 119
-        versionName = "5.4"
+        versionCode = 120
+        versionName = "5.5"
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
 
@@ -168,6 +168,7 @@ dependencies {
     implementation(libs.libphonenumber)
     implementation(libs.reorderable)
     implementation(libs.androidx.browser)
+    implementation(libs.androidx.webkit)
     implementation(libs.androidx.room.runtime)
     implementation(libs.kotlin.parcelize.runtime)
     ksp(libs.androidx.room.compiler)

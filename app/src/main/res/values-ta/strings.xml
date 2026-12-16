@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">விசைப்பலகையைத் திறக்கவும், விசைப்பலகையை மூடவும், முதலியன</string>
     <string name="action_pin_app">பின்</string>
     <string name="action_pin_to_notifications">அறிவிப்புகளில் பின்</string>
+    <string name="action_pin_to_home">முகப்பில் பின் செய்</string>
     <string name="action_unpin_from_notifications">அறிவிப்புகளிலிருந்து அகற்றவும்</string>
     <string name="pinned_notifications_channel_description">பின் செய்யப்பட்ட தேடல் முடிவுகளுக்கான விரைவான அணுகல்</string>
     <string name="pinned_notifications_title">பின் செய்யப்பட்ட குறுக்குவழிகள்</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">விசைப்பலகை மூலம் திறக்கக்கூடிய மேல் முடிவை முன்னிலைப்படுத்தவும்.</string>
     <string name="top_result_indicator_toggle_title">சிறந்த முடிவு காட்டி</string>
     <string name="auto_open_top_result_toggle_title">சிறந்த முடிவைத் தானாகத் திற</string>
-    <string name="auto_open_top_result_toggle_desc">தட்டச்சு செய்து முடித்ததும் Quick Search சிறந்த முடிவைத் தானாகத் திறக்கும்</string>
+    <string name="auto_open_top_result_toggle_desc">தட்டச்சு செய்து முடித்ததும் சிறந்த முடிவைத் திறக்கும்</string>
     <string name="auto_open_top_result_voice_only">குரல் தேடலைப் பயன்படுத்தும்போது மட்டும்</string>
+    <string name="auto_open_top_result_apps_only">ஆப் முடிவுகள் மட்டும்</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter மூலம் முதல் முடிவைத் திற</string>
     <string name="open_top_result_using_keyboard_toggle_desc">விசைப்பலகை என்டர்/முடிந்த விசை மேல் முடிவைத் திறக்கும்</string>
     <string name="include_non_launchable_apps_toggle_title">துவக்க முடியாத பயன்பாடுகள்</string>
@@ -1078,6 +1080,14 @@
     <string name="release_notes_previous_versions">முந்தைய பதிப்புகள்</string>
     <string name="release_notes_previous_versions_unavailable">முந்தைய பதிப்புகளை ஏற்ற முடியவில்லை</string>
     <string name="release_notes_action_got_it">புரிந்தது</string>
+    <string name="anniversary_see_whats_new">புதியவற்றைப் பார்</string>
+    <string name="anniversary_see_whats_new_in_version">v%1$s-இல் புதியவற்றைப் பார்</string>
+    <string name="anniversary_celebration_title">Quick Search-க்கு 1 வயது ஆனது!</string>
+    <string name="anniversary_celebration_message">உங்கள் அனைவரின் ஆதரவுக்கும் கருத்துகளுக்கும் நன்றி 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">முதல் ஆண்டில் %d புதுப்பிப்பை வெளியிட்டோம்</item>
+        <item quantity="other">முதல் ஆண்டில் %d புதுப்பிப்புகளை வெளியிட்டோம்</item>
+    </plurals>
     <string name="settings_release_notes_title">வெளியீட்டு குறிப்புகள்</string>
     <string name="settings_release_notes_desc">இந்த பதிப்பிற்கான வெளியீட்டு குறிப்புகளைப் பார்க்கவும்</string>
     <string name="update_card_title">Quick Search க்கு புதிய புதுப்பிப்பு கிடைக்கிறது!</string>
@@ -1509,7 +1519,6 @@
     <string name="home_missed_call">தவறவிட்ட அழைப்பு</string>
     <string name="home_otp_from">%1$s இலிருந்து</string>
     <string name="home_copied">நகலெடுக்கப்பட்டது</string>
-    <string name="home_reminder_marked_done">நினைவூட்டல் முடிந்ததாகக் குறிக்கப்பட்டது</string>
     <string name="home_event_marked_done">நிகழ்வு முடிந்ததாகக் குறிக்கப்பட்டது</string>
     <string name="home_reminder_set">%1$s க்கு நினைவூட்டல் அமைக்கப்பட்டது</string>
     <string name="home_reminder_set_today">இன்று</string>

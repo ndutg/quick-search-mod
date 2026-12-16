@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Mở bàn phím, đóng bàn phím, v.v.</string>
     <string name="action_pin_app">Ghim</string>
     <string name="action_pin_to_notifications">Ghim vào thông báo</string>
+    <string name="action_pin_to_home">Ghim vào Màn hình chính</string>
     <string name="action_unpin_from_notifications">Bỏ ghim khỏi thông báo</string>
     <string name="pinned_notifications_channel_description">Truy cập nhanh vào kết quả tìm kiếm được ghim</string>
     <string name="pinned_notifications_title">Lối tắt được ghim</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">Đánh dấu kết quả trên cùng có thể mở được bằng bàn phím.</string>
     <string name="top_result_indicator_toggle_title">Chỉ báo kết quả hàng đầu</string>
     <string name="auto_open_top_result_toggle_title">Tự động mở kết quả hàng đầu</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search tự động mở kết quả hàng đầu sau khi bạn nhập xong</string>
+    <string name="auto_open_top_result_toggle_desc">Mở kết quả hàng đầu sau khi bạn nhập xong</string>
     <string name="auto_open_top_result_voice_only">Chỉ khi dùng tìm kiếm bằng giọng nói</string>
+    <string name="auto_open_top_result_apps_only">Chỉ kết quả ứng dụng</string>
     <string name="open_top_result_using_keyboard_toggle_title">Nhấn Enter để mở kết quả đầu tiên</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Phím enter/done trên bàn phím sẽ mở kết quả trên cùng</string>
     <string name="include_non_launchable_apps_toggle_title">Ứng dụng không thể khởi chạy</string>
@@ -1064,6 +1066,13 @@
     <string name="release_notes_previous_versions">Các phiên bản trước</string>
     <string name="release_notes_previous_versions_unavailable">Không thể tải các phiên bản trước</string>
     <string name="release_notes_action_got_it">Hiểu rồi</string>
+    <string name="anniversary_see_whats_new">Xem có gì mới</string>
+    <string name="anniversary_see_whats_new_in_version">Xem có gì mới trong v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search tròn 1 tuổi!</string>
+    <string name="anniversary_celebration_message">Cảm ơn mọi người đã ủng hộ và góp ý 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="other">Năm đầu tiên, chúng tôi đã ra mắt %d bản cập nhật</item>
+    </plurals>
     <string name="settings_release_notes_title">Ghi chú phát hành</string>
     <string name="settings_release_notes_desc">Xem ghi chú phát hành cho phiên bản này</string>
     <string name="update_card_title">Đã có bản cập nhật mới cho Quick Search!</string>
@@ -1491,7 +1500,6 @@
     <string name="home_missed_call">Cuộc gọi nhỡ</string>
     <string name="home_otp_from">Từ %1$s</string>
     <string name="home_copied">Đã sao chép</string>
-    <string name="home_reminder_marked_done">Đã đánh dấu lời nhắc là xong</string>
     <string name="home_event_marked_done">Sự kiện được đánh dấu là xong</string>
     <string name="home_reminder_set">Đã đặt lời nhắc cho %1$s</string>
     <string name="home_reminder_set_today">hôm nay</string>

@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">কীবোর্ড খুলুন, কীবোর্ড বন্ধ করুন, ইত্যাদি</string>
     <string name="action_pin_app">পিন</string>
     <string name="action_pin_to_notifications">বিজ্ঞপ্তিতে পিন করুন</string>
+    <string name="action_pin_to_home">হোমে পিন করুন</string>
     <string name="action_unpin_from_notifications">বিজ্ঞপ্তি থেকে আনপিন করুন</string>
     <string name="pinned_notifications_channel_description">পিন করা অনুসন্ধান ফলাফলে দ্রুত অ্যাক্সেস</string>
     <string name="pinned_notifications_title">পিন করা শর্টকাট</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">কীবোর্ড দিয়ে খোলা যেতে পারে এমন শীর্ষ ফলাফল হাইলাইট করুন।</string>
     <string name="top_result_indicator_toggle_title">শীর্ষ ফলাফল সূচক</string>
     <string name="auto_open_top_result_toggle_title">স্বয়ংক্রিয়ভাবে শীর্ষ ফলাফল খুলুন</string>
-    <string name="auto_open_top_result_toggle_desc">টাইপ করা শেষ হলে Quick Search স্বয়ংক্রিয়ভাবে শীর্ষ ফলাফল খোলে</string>
+    <string name="auto_open_top_result_toggle_desc">টাইপ করা শেষ হলে শীর্ষ ফলাফল খোলে</string>
     <string name="auto_open_top_result_voice_only">শুধু ভয়েস অনুসন্ধান ব্যবহার করার সময়</string>
+    <string name="auto_open_top_result_apps_only">শুধু অ্যাপের ফলাফল</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter-এ শীর্ষ ফলাফল খুলবে</string>
     <string name="open_top_result_using_keyboard_toggle_desc">কীবোর্ডের Enter/Done কী চাপলে শীর্ষ ফলাফল খুলবে</string>
     <string name="include_non_launchable_apps_toggle_title">অ-লঞ্চযোগ্য অ্যাপ</string>
@@ -1078,6 +1080,14 @@
     <string name="release_notes_previous_versions">পূর্ববর্তী সংস্করণ</string>
     <string name="release_notes_previous_versions_unavailable">আগের সংস্করণগুলো লোড করা যায়নি</string>
     <string name="release_notes_action_got_it">বুঝেছি</string>
+    <string name="anniversary_see_whats_new">নতুন কী আছে দেখুন</string>
+    <string name="anniversary_see_whats_new_in_version">v%1$s-এ নতুন কী আছে দেখুন</string>
+    <string name="anniversary_celebration_title">Quick Search-এর বয়স ১ বছর হলো!</string>
+    <string name="anniversary_celebration_message">আপনাদের সবার সমর্থন ও মতামতের জন্য ধন্যবাদ 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">প্রথম বছরে আমরা %dটি আপডেট দিয়েছি</item>
+        <item quantity="other">প্রথম বছরে আমরা %dটি আপডেট দিয়েছি</item>
+    </plurals>
     <string name="settings_release_notes_title">রিলিজ নোট</string>
     <string name="settings_release_notes_desc">এই সংস্করণের জন্য রিলিজ নোট দেখুন</string>
     <string name="update_card_title">Quick Search এর জন্য নতুন আপডেট উপলব্ধ!</string>
@@ -1509,7 +1519,6 @@
     <string name="home_missed_call">মিসড কল</string>
     <string name="home_otp_from">%1$s থেকে</string>
     <string name="home_copied">কপি করা হয়েছে</string>
-    <string name="home_reminder_marked_done">রিমাইন্ডার সম্পন্ন হিসাবে চিহ্নিত করা হয়েছে।</string>
     <string name="home_event_marked_done">ইভেন্ট হয়ে গেছে হিসাবে চিহ্নিত।</string>
     <string name="home_reminder_set">%1$s এর জন্য রিমাইন্ডার সেট করা হয়েছে</string>
     <string name="home_reminder_set_today">আজ</string>

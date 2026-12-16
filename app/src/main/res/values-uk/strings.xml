@@ -160,6 +160,7 @@
     <string name="settings_keyboard_gestures_card_desc">Відкрити клавіатуру, закрити клавіатуру тощо.</string>
     <string name="action_pin_app">Закріпити</string>
     <string name="action_pin_to_notifications">Закріпити в сповіщеннях</string>
+    <string name="action_pin_to_home">Закріпити на головному</string>
     <string name="action_unpin_from_notifications">Відкріпити від сповіщень</string>
     <string name="pinned_notifications_channel_description">Швидкий доступ до закріплених результатів пошуку</string>
     <string name="pinned_notifications_title">Закріплені ярлики</string>
@@ -343,8 +344,9 @@
     <string name="top_result_indicator_toggle_desc">Виділіть верхній результат, який можна відкрити за допомогою клавіатури.</string>
     <string name="top_result_indicator_toggle_title">Індикатор верхнього результату</string>
     <string name="auto_open_top_result_toggle_title">Автоматично відкривати верхній результат</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search автоматично відкриває верхній результат, коли ви закінчуєте вводити текст</string>
+    <string name="auto_open_top_result_toggle_desc">Відкриває верхній результат, коли ви закінчуєте вводити текст</string>
     <string name="auto_open_top_result_voice_only">Лише під час голосового пошуку</string>
+    <string name="auto_open_top_result_apps_only">Лише програми</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter відкриває верхній результат</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Клавіша Enter/Готово на клавіатурі відкриє верхній результат</string>
     <string name="include_non_launchable_apps_toggle_title">Застосунки, які не запускаються</string>
@@ -1092,6 +1094,16 @@
     <string name="release_notes_previous_versions">Попередні версії</string>
     <string name="release_notes_previous_versions_unavailable">Не вдалося завантажити попередні версії</string>
     <string name="release_notes_action_got_it">Зрозумів</string>
+    <string name="anniversary_see_whats_new">Що нового</string>
+    <string name="anniversary_see_whats_new_in_version">Що нового у v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search виповнився рік!</string>
+    <string name="anniversary_celebration_message">Дякуємо всім за підтримку та відгуки 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">За перший рік ми випустили %d оновлення</item>
+        <item quantity="few">За перший рік ми випустили %d оновлення</item>
+        <item quantity="many">За перший рік ми випустили %d оновлень</item>
+        <item quantity="other">За перший рік ми випустили %d оновлення</item>
+    </plurals>
     <string name="settings_release_notes_title">Примітки до випуску</string>
     <string name="settings_release_notes_desc">Перегляньте примітки до випуску для цієї версії</string>
     <string name="update_card_title">Нове оновлення доступне для Quick Search!</string>
@@ -1526,7 +1538,6 @@
     <string name="home_missed_call">Пропущений дзвінок</string>
     <string name="home_otp_from">Від %1$s</string>
     <string name="home_copied">Скопійовано</string>
-    <string name="home_reminder_marked_done">Нагадування позначено як виконане</string>
     <string name="home_event_marked_done">Подію позначено як виконану</string>
     <string name="home_reminder_set">Нагадування встановлено для %1$s</string>
     <string name="home_reminder_set_today">сьогодні</string>

@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">فتح لوحة المفاتيح، إغلاق لوحة المفاتيح، إلخ.</string>
     <string name="action_pin_app">تثبيت</string>
     <string name="action_pin_to_notifications">تثبيت في الإشعارات</string>
+    <string name="action_pin_to_home">تثبيت في الشاشة الرئيسية</string>
     <string name="action_unpin_from_notifications">إلغاء التثبيت من الإشعارات</string>
     <string name="pinned_notifications_channel_description">وصول سريع إلى نتائج البحث المثبتة</string>
     <string name="pinned_notifications_title">الاختصارات المثبتة</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">تمييز أفضل نتيجة يمكن فتحها باستخدام لوحة المفاتيح.</string>
     <string name="top_result_indicator_toggle_title">مؤشر أفضل نتيجة</string>
     <string name="auto_open_top_result_toggle_title">فتح أفضل نتيجة تلقائيًا</string>
-    <string name="auto_open_top_result_toggle_desc">يفتح Quick Search أفضل نتيجة تلقائيًا بعد انتهائك من الكتابة</string>
+    <string name="auto_open_top_result_toggle_desc">يفتح أفضل نتيجة بعد انتهائك من الكتابة</string>
     <string name="auto_open_top_result_voice_only">فقط عند استخدام البحث الصوتي</string>
+    <string name="auto_open_top_result_apps_only">نتائج التطبيقات فقط</string>
     <string name="open_top_result_using_keyboard_toggle_title">مفتاح الإدخال يفتح أفضل نتيجة</string>
     <string name="open_top_result_using_keyboard_toggle_desc">سيؤدي مفتاح الإدخال/تم في لوحة المفاتيح إلى فتح أفضل نتيجة</string>
     <string name="include_non_launchable_apps_toggle_title">تطبيقات غير قابلة للتشغيل</string>
@@ -1134,6 +1136,18 @@
     <string name="release_notes_previous_versions">الإصدارات السابقة</string>
     <string name="release_notes_previous_versions_unavailable">تعذّر تحميل الإصدارات السابقة</string>
     <string name="release_notes_action_got_it">حسناً</string>
+    <string name="anniversary_see_whats_new">اطّلع على الجديد</string>
+    <string name="anniversary_see_whats_new_in_version">اطّلع على الجديد في الإصدار %1$s</string>
+    <string name="anniversary_celebration_title">أصبح عمر Quick Search عامًا واحدًا!</string>
+    <string name="anniversary_celebration_message">شكرًا لكم جميعًا على دعمكم وملاحظاتكم 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="zero">أصدرنا %d تحديث في عامنا الأول</item>
+        <item quantity="one">أصدرنا تحديثًا واحدًا في عامنا الأول</item>
+        <item quantity="two">أصدرنا تحديثين في عامنا الأول</item>
+        <item quantity="few">أصدرنا %d تحديثات في عامنا الأول</item>
+        <item quantity="many">أصدرنا %d تحديثًا في عامنا الأول</item>
+        <item quantity="other">أصدرنا %d تحديث في عامنا الأول</item>
+    </plurals>
     <string name="settings_release_notes_title">ملاحظات الإصدار</string>
     <string name="settings_release_notes_desc">عرض ملاحظات إصدار هذا الإصدار</string>
     <string name="update_card_title">يتوفر تحديث جديد لـ Quick Search!</string>
@@ -1581,7 +1595,6 @@
     <string name="home_missed_call">مكالمة فائتة</string>
     <string name="home_otp_from">من %1$s</string>
     <string name="home_copied">تم النسخ</string>
-    <string name="home_reminder_marked_done">تم وضع علامة منجز على التذكير</string>
     <string name="home_event_marked_done">تم وضع علامة منجز على الحدث</string>
     <string name="home_reminder_set">تم ضبط التذكير لـ %1$s</string>
     <string name="home_reminder_set_today">اليوم</string>
