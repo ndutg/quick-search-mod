@@ -154,6 +154,7 @@
     <string name="settings_keyboard_gestures_card_desc">เปิดแป้นพิมพ์ ปิดแป้นพิมพ์ ฯลฯ</string>
     <string name="action_pin_app">ปักหมุด</string>
     <string name="action_pin_to_notifications">ปักหมุดในการแจ้งเตือน</string>
+    <string name="action_pin_to_home">ปักหมุดไว้ที่หน้าแรก</string>
     <string name="action_unpin_from_notifications">เลิกปักหมุดจากการแจ้งเตือน</string>
     <string name="pinned_notifications_channel_description">เข้าถึงผลการค้นหาที่ปักหมุดไว้ได้อย่างรวดเร็ว</string>
     <string name="pinned_notifications_title">ทางลัดที่ปักหมุด</string>
@@ -331,8 +332,9 @@
     <string name="top_result_indicator_toggle_desc">ไฮไลต์ผลลัพธ์แรกที่เปิดได้ด้วยแป้นพิมพ์</string>
     <string name="top_result_indicator_toggle_title">ตัวบ่งชี้ผลลัพธ์แรก</string>
     <string name="auto_open_top_result_toggle_title">เปิดผลลัพธ์แรกโดยอัตโนมัติ</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search จะเปิดผลลัพธ์แรกโดยอัตโนมัติเมื่อคุณพิมพ์เสร็จ</string>
+    <string name="auto_open_top_result_toggle_desc">เปิดผลลัพธ์แรกเมื่อคุณพิมพ์เสร็จ</string>
     <string name="auto_open_top_result_voice_only">เฉพาะเมื่อใช้การค้นหาด้วยเสียง</string>
+    <string name="auto_open_top_result_apps_only">เฉพาะผลลัพธ์แอป</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter เปิดผลลัพธ์แรก</string>
     <string name="open_top_result_using_keyboard_toggle_desc">ปุ่ม Enter/เสร็จสิ้นบนแป้นพิมพ์จะเปิดผลลัพธ์แรก</string>
     <string name="include_non_launchable_apps_toggle_title">แอปที่เปิดไม่ได้</string>
@@ -1005,6 +1007,13 @@
     <string name="release_notes_previous_versions">เวอร์ชันก่อนหน้า</string>
     <string name="release_notes_previous_versions_unavailable">ไม่สามารถโหลดเวอร์ชันก่อนหน้าได้</string>
     <string name="release_notes_action_got_it">เข้าใจแล้ว</string>
+    <string name="anniversary_see_whats_new">ดูสิ่งใหม่</string>
+    <string name="anniversary_see_whats_new_in_version">ดูสิ่งใหม่ใน v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search อายุครบ 1 ปีแล้ว!</string>
+    <string name="anniversary_celebration_message">ขอบคุณทุกคนสำหรับการสนับสนุนและความคิดเห็น 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="other">ปีแรกเราปล่อยอัปเดตไป %d ครั้ง</item>
+    </plurals>
     <string name="settings_release_notes_title">บันทึกประจำรุ่น</string>
     <string name="settings_release_notes_desc">ดูบันทึกประจำรุ่นของเวอร์ชันนี้</string>
     <string name="update_card_title">มีอัปเดตใหม่สำหรับ Quick Search!</string>
@@ -1406,7 +1415,6 @@
     <string name="home_missed_call">สายที่ไม่ได้รับ</string>
     <string name="home_otp_from">จาก %1$s</string>
     <string name="home_copied">คัดลอกแล้ว</string>
-    <string name="home_reminder_marked_done">ทำเครื่องหมายการช่วยเตือนว่าเสร็จแล้ว</string>
     <string name="home_event_marked_done">ทำเครื่องหมายกิจกรรมว่าเสร็จแล้ว</string>
     <string name="home_reminder_set">ตั้งการช่วยเตือนสำหรับ %1$s แล้ว</string>
     <string name="home_reminder_set_today">วันนี้</string>

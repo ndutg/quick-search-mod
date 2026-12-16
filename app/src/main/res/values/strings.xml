@@ -174,6 +174,7 @@
     <string name="settings_keyboard_gestures_card_desc">Open keyboard, close keyboard, etc.</string>
     <string name="action_pin_app">Pin</string>
     <string name="action_pin_to_notifications">Pin to Notifications</string>
+    <string name="action_pin_to_home">Pin to Home</string>
     <string name="action_unpin_from_notifications">Unpin from Notifications</string>
     <string name="pinned_notifications_channel_description">Quick access to pinned search results</string>
     <string name="pinned_notifications_title">Pinned shortcuts</string>
@@ -361,8 +362,9 @@
     <string name="top_result_indicator_toggle_desc">Highlight the top result that can be opened with the keyboard.</string>
     <string name="top_result_indicator_toggle_title">Top Result Indicator</string>
     <string name="auto_open_top_result_toggle_title">Automatically Open Top Result</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search automatically opens the top result after you finish typing</string>
+    <string name="auto_open_top_result_toggle_desc">Opens the top result after you finish typing</string>
     <string name="auto_open_top_result_voice_only">Only when using voice search</string>
+    <string name="auto_open_top_result_apps_only">App results only</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter Opens Top Result</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Keyboard enter/done key will open top result</string>
     <string name="include_non_launchable_apps_toggle_title">Non-Launchable Apps</string>
@@ -1118,6 +1120,14 @@
     <string name="release_notes_previous_versions">Previous versions</string>
     <string name="release_notes_previous_versions_unavailable">Couldn\'t load previous versions</string>
     <string name="release_notes_action_got_it">Got it</string>
+    <string name="anniversary_see_whats_new">See what\'s new</string>
+    <string name="anniversary_see_whats_new_in_version">See what\'s new in v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search is 1 year old!</string>
+    <string name="anniversary_celebration_message">Thank you all for your support and feedback 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">We shipped %d update in our first year</item>
+        <item quantity="other">We shipped %d updates in our first year</item>
+    </plurals>
     <string name="settings_release_notes_title">Release Notes</string>
     <string name="settings_release_notes_desc">View the release notes for this version</string>
     <string name="update_card_title">New update is available for Quick Search!</string>
@@ -1566,7 +1576,6 @@
     <string name="home_missed_call">Missed Call</string>
     <string name="home_otp_from">From %1$s</string>
     <string name="home_copied">Copied</string>
-    <string name="home_reminder_marked_done">Reminder marked as done</string>
     <string name="home_event_marked_done">Event marked as done</string>
     <string name="home_reminder_set">Reminder set for %1$s</string>
     <string name="noted_reminder_set" translatable="false">Noted reminder created for %1$s</string>

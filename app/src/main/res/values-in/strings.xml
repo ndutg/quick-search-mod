@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Buka keyboard, tutup keyboard, dll.</string>
     <string name="action_pin_app">Sematkan</string>
     <string name="action_pin_to_notifications">Sematkan ke Notifikasi</string>
+    <string name="action_pin_to_home">Sematkan ke Beranda</string>
     <string name="action_unpin_from_notifications">Lepas Sematan dari Notifikasi</string>
     <string name="pinned_notifications_channel_description">Akses cepat ke hasil pencarian yang disematkan</string>
     <string name="pinned_notifications_title">Pintasan yang disematkan</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">Sorot hasil teratas yang dapat dibuka dengan keyboard.</string>
     <string name="top_result_indicator_toggle_title">Indikator Hasil Teratas</string>
     <string name="auto_open_top_result_toggle_title">Buka Hasil Teratas Otomatis</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search otomatis membuka hasil teratas setelah Anda selesai mengetik</string>
+    <string name="auto_open_top_result_toggle_desc">Membuka hasil teratas setelah Anda selesai mengetik</string>
     <string name="auto_open_top_result_voice_only">Hanya saat menggunakan penelusuran suara</string>
+    <string name="auto_open_top_result_apps_only">Hanya hasil aplikasi</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter Membuka Hasil Teratas</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Tombol Enter/Selesai pada keyboard akan membuka hasil teratas</string>
     <string name="include_non_launchable_apps_toggle_title">Aplikasi Tanpa Peluncur</string>
@@ -1075,6 +1077,13 @@
     <string name="release_notes_previous_versions">Versi sebelumnya</string>
     <string name="release_notes_previous_versions_unavailable">Tidak dapat memuat versi sebelumnya</string>
     <string name="release_notes_action_got_it">Mengerti</string>
+    <string name="anniversary_see_whats_new">Lihat yang baru</string>
+    <string name="anniversary_see_whats_new_in_version">Lihat yang baru di v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search berusia 1 tahun!</string>
+    <string name="anniversary_celebration_message">Terima kasih atas dukungan dan masukan kalian semua 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="other">Kami merilis %d pembaruan di tahun pertama</item>
+    </plurals>
     <string name="settings_release_notes_title">Catatan Rilis</string>
     <string name="settings_release_notes_desc">Lihat catatan rilis untuk versi ini</string>
     <string name="update_card_title">Pembaruan baru tersedia untuk Quick Search!</string>
@@ -1496,7 +1505,6 @@
     <string name="home_missed_call">Panggilan tak terjawab</string>
     <string name="home_otp_from">Dari %1$s</string>
     <string name="home_copied">Disalin</string>
-    <string name="home_reminder_marked_done">Pengingat ditandai selesai</string>
     <string name="home_event_marked_done">Acara ditandai selesai</string>
     <string name="home_reminder_set">Pengingat disetel untuk %1$s</string>
     <string name="home_reminder_set_today">hari ini</string>

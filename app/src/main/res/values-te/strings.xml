@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">కీబోర్డ్ తెరవడం, కీబోర్డ్ మూసివేయడం మొదలైనవి</string>
     <string name="action_pin_app">పిన్ చేయి</string>
     <string name="action_pin_to_notifications">నోటిఫికేషన్‌లకు పిన్ చేయి</string>
+    <string name="action_pin_to_home">హోమ్‌కు పిన్ చేయండి</string>
     <string name="action_unpin_from_notifications">నోటిఫికేషన్‌ల నుండి అన్‌పిన్ చేయి</string>
     <string name="pinned_notifications_channel_description">పిన్ చేసిన శోధన ఫలితాలకు త్వరిత ప్రాప్యత</string>
     <string name="pinned_notifications_title">పిన్ చేసిన షార్ట్‌కట్‌లు</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">కీబోర్డ్‌తో తెరవగల అగ్ర ఫలితాన్ని హైలైట్ చేయి.</string>
     <string name="top_result_indicator_toggle_title">అగ్ర ఫలిత సూచిక</string>
     <string name="auto_open_top_result_toggle_title">అగ్ర ఫలితాన్ని ఆటోమేటిక్‌గా తెరువు</string>
-    <string name="auto_open_top_result_toggle_desc">మీరు టైప్ చేయడం పూర్తయిన తర్వాత Quick Search అగ్ర ఫలితాన్ని ఆటోమేటిక్‌గా తెరుస్తుంది</string>
+    <string name="auto_open_top_result_toggle_desc">మీరు టైప్ చేయడం పూర్తయిన తర్వాత అగ్ర ఫలితాన్ని తెరుస్తుంది</string>
     <string name="auto_open_top_result_voice_only">వాయిస్ సెర్చ్ ఉపయోగించినప్పుడు మాత్రమే</string>
+    <string name="auto_open_top_result_apps_only">యాప్ ఫలితాలు మాత్రమే</string>
     <string name="open_top_result_using_keyboard_toggle_title">ఎంటర్‌తో అగ్ర ఫలితం తెరుచుకుంటుంది</string>
     <string name="open_top_result_using_keyboard_toggle_desc">కీబోర్డ్ Enter/Done కీ అగ్ర ఫలితాన్ని తెరుస్తుంది</string>
     <string name="include_non_launchable_apps_toggle_title">ప్రారంభించలేని యాప్‌లు</string>
@@ -1078,6 +1080,14 @@
     <string name="release_notes_previous_versions">మునుపటి వెర్షన్‌లు</string>
     <string name="release_notes_previous_versions_unavailable">మునుపటి వెర్షన్‌లను లోడ్ చేయలేకపోయాము</string>
     <string name="release_notes_action_got_it">అర్థమైంది</string>
+    <string name="anniversary_see_whats_new">కొత్తవి చూడండి</string>
+    <string name="anniversary_see_whats_new_in_version">v%1$sలో కొత్తవి చూడండి</string>
+    <string name="anniversary_celebration_title">Quick Searchకు 1 సంవత్సరం నిండింది!</string>
+    <string name="anniversary_celebration_message">మీ అందరి మద్దతు, అభిప్రాయాలకు ధన్యవాదాలు 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">మొదటి సంవత్సరంలో %d అప్‌డేట్ విడుదల చేశాం</item>
+        <item quantity="other">మొదటి సంవత్సరంలో %d అప్‌డేట్‌లు విడుదల చేశాం</item>
+    </plurals>
     <string name="settings_release_notes_title">రిలీజ్ నోట్స్</string>
     <string name="settings_release_notes_desc">ఈ వెర్షన్ రిలీజ్ నోట్స్ చూడండి</string>
     <string name="update_card_title">క్విక్ సెర్చ్ కోసం కొత్త అప్‌డేట్ అందుబాటులో ఉంది!</string>
@@ -1500,7 +1510,6 @@
     <string name="home_missed_call">మిస్డ్ కాల్</string>
     <string name="home_otp_from">%1$s నుండి</string>
     <string name="home_copied">కాపీ చేయబడింది</string>
-    <string name="home_reminder_marked_done">రిమైండర్ పూర్తయినట్లు గుర్తించబడింది</string>
     <string name="home_event_marked_done">ఈవెంట్ పూర్తయినట్లు గుర్తించబడింది</string>
     <string name="home_reminder_set">రిమైండర్ %1$s కి సెట్ చేయబడింది</string>
     <string name="home_reminder_set_today">ఈ రోజు</string>

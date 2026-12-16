@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Ouvrir le clavier, fermer le clavier, etc.</string>
     <string name="action_pin_app">Épingler</string>
     <string name="action_pin_to_notifications">Épingler aux notifications</string>
+    <string name="action_pin_to_home">Épingler à l\'accueil</string>
     <string name="action_unpin_from_notifications">Désépingler des notifications</string>
     <string name="pinned_notifications_channel_description">Accès rapide aux résultats de recherche épinglés</string>
     <string name="pinned_notifications_title">Raccourcis épinglés</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">Mettre en surbrillance le premier résultat qui peut être ouvert avec le clavier.</string>
     <string name="top_result_indicator_toggle_title">Indicateur du premier résultat</string>
     <string name="auto_open_top_result_toggle_title">Ouvrir automatiquement le premier résultat</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search ouvre automatiquement le premier résultat une fois la saisie terminée</string>
+    <string name="auto_open_top_result_toggle_desc">Ouvre le premier résultat une fois la saisie terminée</string>
     <string name="auto_open_top_result_voice_only">Uniquement avec la recherche vocale</string>
+    <string name="auto_open_top_result_apps_only">Résultats d’applications uniquement</string>
     <string name="open_top_result_using_keyboard_toggle_title">Entrée ouvre le premier résultat</string>
     <string name="open_top_result_using_keyboard_toggle_desc">La touche Entrée/Terminé ouvrira le premier résultat</string>
     <string name="include_non_launchable_apps_toggle_title">Applications non lançables</string>
@@ -1078,6 +1080,15 @@
     <string name="release_notes_previous_versions">Versions précédentes</string>
     <string name="release_notes_previous_versions_unavailable">Impossible de charger les versions précédentes</string>
     <string name="release_notes_action_got_it">J\'ai compris</string>
+    <string name="anniversary_see_whats_new">Voir les nouveautés</string>
+    <string name="anniversary_see_whats_new_in_version">Voir les nouveautés de la v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search fête ses 1 an !</string>
+    <string name="anniversary_celebration_message">Merci à tous pour votre soutien et vos retours 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">%d mise à jour publiée la première année</item>
+        <item quantity="many">%d mises à jour publiées la première année</item>
+        <item quantity="other">%d mises à jour publiées la première année</item>
+    </plurals>
     <string name="settings_release_notes_title">Notes de version</string>
     <string name="settings_release_notes_desc">Voir les notes de cette version</string>
     <string name="update_card_title">Une nouvelle mise à jour est disponible pour Quick Search !</string>
@@ -1500,7 +1511,6 @@
     <string name="home_missed_call">Appel manqué</string>
     <string name="home_otp_from">De %1$s</string>
     <string name="home_copied">Copié</string>
-    <string name="home_reminder_marked_done">Rappel marqué comme terminé</string>
     <string name="home_event_marked_done">Événement marqué comme terminé</string>
     <string name="home_reminder_set">Rappel programmé pour %1$s</string>
     <string name="home_reminder_set_today">aujourd’hui</string>

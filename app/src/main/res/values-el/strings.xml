@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Άνοιγμα πληκτρολογίου, κλείσιμο πληκτρολογίου κ.λπ.</string>
     <string name="action_pin_app">Καρφίτσωμα</string>
     <string name="action_pin_to_notifications">Καρφίτσωμα στις ειδοποιήσεις</string>
+    <string name="action_pin_to_home">Καρφίτσωμα στην Αρχική</string>
     <string name="action_unpin_from_notifications">Ξεκαρφίτσωμα από τις ειδοποιήσεις</string>
     <string name="pinned_notifications_channel_description">Γρήγορη πρόσβαση σε καρφιτσωμένα αποτελέσματα αναζήτησης</string>
     <string name="pinned_notifications_title">Καρφιτσωμένες συντομεύσεις</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">Επισήμανση του κορυφαίου αποτελέσματος που μπορεί να ανοίξει με το πληκτρολόγιο.</string>
     <string name="top_result_indicator_toggle_title">Δείκτης κορυφαίου αποτελέσματος</string>
     <string name="auto_open_top_result_toggle_title">Αυτόματο άνοιγμα κορυφαίου αποτελέσματος</string>
-    <string name="auto_open_top_result_toggle_desc">Το Quick Search ανοίγει αυτόματα το κορυφαίο αποτέλεσμα όταν ολοκληρώσετε την πληκτρολόγηση</string>
+    <string name="auto_open_top_result_toggle_desc">Ανοίγει το κορυφαίο αποτέλεσμα όταν ολοκληρώσετε την πληκτρολόγηση</string>
     <string name="auto_open_top_result_voice_only">Μόνο κατά τη χρήση φωνητικής αναζήτησης</string>
+    <string name="auto_open_top_result_apps_only">Μόνο αποτελέσματα εφαρμογών</string>
     <string name="open_top_result_using_keyboard_toggle_title">Το Enter ανοίγει το κορυφαίο αποτέλεσμα</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Το πλήκτρο Enter/Τέλος ανοίγει το κορυφαίο αποτέλεσμα</string>
     <string name="include_non_launchable_apps_toggle_title">Μη εκκινήσιμες εφαρμογές</string>
@@ -1078,6 +1080,14 @@
     <string name="release_notes_previous_versions">Προηγούμενες εκδόσεις</string>
     <string name="release_notes_previous_versions_unavailable">Δεν ήταν δυνατή η φόρτωση προηγούμενων εκδόσεων</string>
     <string name="release_notes_action_got_it">Κατανόησα</string>
+    <string name="anniversary_see_whats_new">Δείτε τι νέο υπάρχει</string>
+    <string name="anniversary_see_whats_new_in_version">Δείτε τι νέο υπάρχει στην v%1$s</string>
+    <string name="anniversary_celebration_title">Το Quick Search έγινε 1 έτους!</string>
+    <string name="anniversary_celebration_message">Σας ευχαριστούμε όλους για την υποστήριξη και τα σχόλιά σας 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">Κυκλοφορήσαμε %d ενημέρωση τον πρώτο μας χρόνο</item>
+        <item quantity="other">Κυκλοφορήσαμε %d ενημερώσεις τον πρώτο μας χρόνο</item>
+    </plurals>
     <string name="settings_release_notes_title">Σημειώσεις έκδοσης</string>
     <string name="settings_release_notes_desc">Δείτε τις σημειώσεις έκδοσης για αυτήν την έκδοση</string>
     <string name="update_card_title">Μια νέα ενημέρωση είναι διαθέσιμη για το Quick Search!</string>
@@ -1500,7 +1510,6 @@
     <string name="home_missed_call">Αναπάντητη κλήση</string>
     <string name="home_otp_from">Από %1$s</string>
     <string name="home_copied">Αντιγράφηκε</string>
-    <string name="home_reminder_marked_done">Η υπενθύμιση σημειώθηκε ως ολοκληρωμένη</string>
     <string name="home_event_marked_done">Το συμβάν σημειώθηκε ως ολοκληρωμένο</string>
     <string name="home_reminder_set">Η υπενθύμιση ορίστηκε για %1$s</string>
     <string name="home_reminder_set_today">σήμερα</string>

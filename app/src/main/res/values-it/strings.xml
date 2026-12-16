@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Apri tastiera, chiudi tastiera, ecc.</string>
     <string name="action_pin_app">Fissa</string>
     <string name="action_pin_to_notifications">Fissa nelle notifiche</string>
+    <string name="action_pin_to_home">Fissa nella Home</string>
     <string name="action_unpin_from_notifications">Rimuovi dalle notifiche</string>
     <string name="pinned_notifications_channel_description">Accesso rapido ai risultati di ricerca fissati</string>
     <string name="pinned_notifications_title">Scorciatoie fissate</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">Evidenzia il primo risultato che può essere aperto direttamente con la tastiera.</string>
     <string name="top_result_indicator_toggle_title">Indicatore miglior risultato</string>
     <string name="auto_open_top_result_toggle_title">Apri automaticamente il miglior risultato</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search apre automaticamente il miglior risultato quando finisci di digitare</string>
+    <string name="auto_open_top_result_toggle_desc">Apre il miglior risultato quando finisci di digitare</string>
     <string name="auto_open_top_result_voice_only">Solo quando usi la ricerca vocale</string>
+    <string name="auto_open_top_result_apps_only">Solo risultati delle app</string>
     <string name="open_top_result_using_keyboard_toggle_title">Invio apre il miglior risultato</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Il tasto Invio/Fine della tastiera aprirà il miglior risultato</string>
     <string name="include_non_launchable_apps_toggle_title">App non avviabili</string>
@@ -1078,6 +1080,15 @@
     <string name="release_notes_previous_versions">Versioni precedenti</string>
     <string name="release_notes_previous_versions_unavailable">Impossibile caricare le versioni precedenti</string>
     <string name="release_notes_action_got_it">Capito</string>
+    <string name="anniversary_see_whats_new">Scopri le novità</string>
+    <string name="anniversary_see_whats_new_in_version">Scopri le novità della v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search compie 1 anno!</string>
+    <string name="anniversary_celebration_message">Grazie a tutti per il supporto e i feedback 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">Abbiamo rilasciato %d aggiornamento nel primo anno</item>
+        <item quantity="many">Abbiamo rilasciato %d aggiornamenti nel primo anno</item>
+        <item quantity="other">Abbiamo rilasciato %d aggiornamenti nel primo anno</item>
+    </plurals>
     <string name="settings_release_notes_title">Note di rilascio</string>
     <string name="settings_release_notes_desc">Visualizza le note di rilascio di questa versione</string>
     <string name="update_card_title">È disponibile un nuovo aggiornamento per Quick Search!</string>
@@ -1500,7 +1511,6 @@
     <string name="home_missed_call">Chiamata persa</string>
     <string name="home_otp_from">Da %1$s</string>
     <string name="home_copied">Copiato</string>
-    <string name="home_reminder_marked_done">Promemoria segnato come fatto</string>
     <string name="home_event_marked_done">Evento segnato come fatto</string>
     <string name="home_reminder_set">Promemoria impostato per %1$s</string>
     <string name="home_reminder_set_today">oggi</string>

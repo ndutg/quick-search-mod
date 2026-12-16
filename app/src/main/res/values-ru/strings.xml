@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Открытие клавиатуры, закрытие клавиатуры и т. д.</string>
     <string name="action_pin_app">Закрепить</string>
     <string name="action_pin_to_notifications">Закрепить в уведомлениях</string>
+    <string name="action_pin_to_home">Закрепить на главном</string>
     <string name="action_unpin_from_notifications">Открепить от уведомлений</string>
     <string name="pinned_notifications_channel_description">Быстрый доступ к закреплённым результатам поиска</string>
     <string name="pinned_notifications_title">Закреплённые ярлыки</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">Выделять главный результат, который можно открыть сразу с клавиатуры.</string>
     <string name="top_result_indicator_toggle_title">Индикатор лучшего результата</string>
     <string name="auto_open_top_result_toggle_title">Автоматически открывать лучший результат</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search автоматически открывает лучший результат, когда вы заканчиваете печатать</string>
+    <string name="auto_open_top_result_toggle_desc">Открывает лучший результат, когда вы заканчиваете печатать</string>
     <string name="auto_open_top_result_voice_only">Только при голосовом поиске</string>
+    <string name="auto_open_top_result_apps_only">Только приложения</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter открывает лучший результат</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Клавиша Enter/Готово откроет лучший результат</string>
     <string name="include_non_launchable_apps_toggle_title">Не запускаемые приложения</string>
@@ -1106,6 +1108,16 @@
     <string name="release_notes_previous_versions">Предыдущие версии</string>
     <string name="release_notes_previous_versions_unavailable">Не удалось загрузить предыдущие версии</string>
     <string name="release_notes_action_got_it">Понятно</string>
+    <string name="anniversary_see_whats_new">Что нового</string>
+    <string name="anniversary_see_whats_new_in_version">Что нового в v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search исполнился год!</string>
+    <string name="anniversary_celebration_message">Спасибо всем за поддержку и отзывы 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">За первый год мы выпустили %d обновление</item>
+        <item quantity="few">За первый год мы выпустили %d обновления</item>
+        <item quantity="many">За первый год мы выпустили %d обновлений</item>
+        <item quantity="other">За первый год мы выпустили %d обновления</item>
+    </plurals>
     <string name="settings_release_notes_title">Примечания к выпуску</string>
     <string name="settings_release_notes_desc">Посмотреть примечания к этому выпуску</string>
     <string name="update_card_title">Доступно новое обновление для Quick Search!</string>
@@ -1545,7 +1557,6 @@
     <string name="home_missed_call">Пропущенный вызов</string>
     <string name="home_otp_from">От %1$s</string>
     <string name="home_copied">Скопировано</string>
-    <string name="home_reminder_marked_done">Напоминание отмечено как выполненное</string>
     <string name="home_event_marked_done">Событие отмечено как выполненное</string>
     <string name="home_reminder_set">Напоминание установлено на %1$s</string>
     <string name="home_reminder_set_today">сегодня</string>

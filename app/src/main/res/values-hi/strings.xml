@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">कीबोर्ड खोलना, कीबोर्ड बंद करना आदि</string>
     <string name="action_pin_app">पिन करें</string>
     <string name="action_pin_to_notifications">सूचनाओं में पिन करें</string>
+    <string name="action_pin_to_home">होम पर पिन करें</string>
     <string name="action_unpin_from_notifications">सूचनाओं से अनपिन करें</string>
     <string name="pinned_notifications_channel_description">पिन किए गए खोज परिणामों तक त्वरित पहुंच</string>
     <string name="pinned_notifications_title">पिन किए गए शॉर्टकट</string>
@@ -346,8 +347,9 @@
     <string name="top_result_indicator_toggle_desc">कीबोर्ड से खोले जा सकने वाले शीर्ष परिणाम को हाइलाइट करें।</string>
     <string name="top_result_indicator_toggle_title">टॉप परिणाम संकेतक</string>
     <string name="auto_open_top_result_toggle_title">शीर्ष परिणाम अपने आप खोलें</string>
-    <string name="auto_open_top_result_toggle_desc">टाइप करना खत्म होने पर Quick Search शीर्ष परिणाम अपने आप खोलता है</string>
+    <string name="auto_open_top_result_toggle_desc">टाइप करना खत्म होने पर शीर्ष परिणाम खोलता है</string>
     <string name="auto_open_top_result_voice_only">सिर्फ़ वॉइस सर्च इस्तेमाल करते समय</string>
+    <string name="auto_open_top_result_apps_only">केवल ऐप परिणाम</string>
     <string name="open_top_result_using_keyboard_toggle_title">एंटर से शीर्ष परिणाम खुले</string>
     <string name="open_top_result_using_keyboard_toggle_desc">कीबोर्ड की Enter/Done कुंजी शीर्ष परिणाम खोलेगी</string>
     <string name="include_non_launchable_apps_toggle_title">लॉन्च न होने वाले ऐप्स</string>
@@ -1078,6 +1080,14 @@
     <string name="release_notes_previous_versions">पिछले संस्करण</string>
     <string name="release_notes_previous_versions_unavailable">पिछले संस्करण लोड नहीं हो सके</string>
     <string name="release_notes_action_got_it">समझ गया</string>
+    <string name="anniversary_see_whats_new">देखें क्या नया है</string>
+    <string name="anniversary_see_whats_new_in_version">देखें v%1$s में क्या नया है</string>
+    <string name="anniversary_celebration_title">Quick Search 1 साल का हो गया!</string>
+    <string name="anniversary_celebration_message">आप सभी के समर्थन और सुझावों के लिए धन्यवाद 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">पहले साल में हमने %d अपडेट जारी किया</item>
+        <item quantity="other">पहले साल में हमने %d अपडेट जारी किए</item>
+    </plurals>
     <string name="settings_release_notes_title">रिलीज़ नोट्स</string>
     <string name="settings_release_notes_desc">इस संस्करण के रिलीज़ नोट्स देखें</string>
     <string name="update_card_title">क्विक सर्च के लिए नया अपडेट उपलब्ध है!</string>
@@ -1500,7 +1510,6 @@
     <string name="home_missed_call">मिस्ड कॉल</string>
     <string name="home_otp_from">%1$s से</string>
     <string name="home_copied">कॉपी किया गया</string>
-    <string name="home_reminder_marked_done">रिमाइंडर पूरा हुआ के रूप में चिह्नित</string>
     <string name="home_event_marked_done">इवेंट पूरा हुआ के रूप में चिह्नित</string>
     <string name="home_reminder_set">रिमाइंडर %1$s के लिए सेट किया गया</string>
     <string name="home_reminder_set_today">आज</string>
