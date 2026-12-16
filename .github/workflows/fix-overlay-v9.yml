@@ -33,53 +33,66 @@ jobs:
                       s = s.replace("\nimport ", "\n" + imp + "\nimport ", 1)
               return s
 
+          def indent(line):
+              return line[: len(line) - len(line.lstrip())]
+
           ok = True
 
           # ---- 1. Cards: wallpaper + Home scrim and tint inside overlayCard ----
           cards = "app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt"
           s = open(cards).read()
           MARK = "mod: wallpaper inside overlay cards (Patch 9)"
+          FILL = "drawPath(outline, fill.copy(alpha = lerp(fill.alpha, 1f, solidFraction?.value ?: 0f)))"
+
           if MARK in s:
               print("OK: cards already patched")
           elif "object ModOverlayWallpaper" not in s:
               print("ERROR: overlay helpers missing from OverlayCardSurfaces.kt")
               ok = False
           else:
-              ret = re.compile(r"^( *)return this\n( *)\.drawWithCache \{", re.M)
-              fill = re.compile(r"^( *)(drawPath$$outline, fill\.copy\(alpha = lerp\(fill\.alpha, 1f, solidFraction\?\.value \?: 0f$$\)\))\n", re.M)
-              nr, nf = len(ret.findall(s)), len(fill.findall(s))
-              if nr != 1 or nf != 1:
-                  print("ERROR: card anchors found " + str(nr) + "/" + str(nf) + " times")
+              lines = s.split("\n")
+              ret_idx = [i for i, l in enumerate(lines)
+                         if l.strip() == "return this" and i + 1 < len(lines)
+                         and lines[i + 1].strip().startswith(".drawWithCache {")]
+              fill_idx = [i for i, l in enumerate(lines) if l.strip() == FILL]
+              print("Anchors found: return=" + str(len(ret_idx)) + " fill=" + str(len(fill_idx)))
+              if len(ret_idx) != 1 or len(fill_idx) != 1:
+                  print("ERROR: anchors not found exactly once. drawPath lines in file:")
+                  for i, l in enumerate(lines):
+                      if "drawPath" in l:
+                          print("  " + str(i + 1) + ": " + l.strip())
                   ok = False
               else:
-                  def r1(m):
-                      i, j = m.group(1), m.group(2)
-                      return (
-                          i + "// " + MARK + "\n"
-                          + i + "val modBitmap = ModOverlayWallpaper.bitmap\n"
-                          + i + "val modTintAlpha = ModOverlayWallpaper.tintAlpha\n"
-                          + i + "val modTintColor = AppColors.WallpaperOverlayTint\n"
-                          + i + "val modView = LocalView.current\n"
-                          + i + "val modPos = remember { mutableStateOf(Offset.Zero) }\n"
-                          + i + "return this\n"
-                          + j + ".onGloballyPositioned { modPos.value = it.positionInWindow() }\n"
-                          + j + ".drawWithCache {"
-                      )
-                  def r2(m):
-                      i, line = m.group(1), m.group(2)
-                      return (
-                          i + "if (modBitmap != null) {\n"
-                          + i + "    clipPath(outline) {\n"
-                          + i + "        modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)\n"
-                          + i + "    }\n"
-                          + i + "    drawPath(outline, Color.Black.copy(alpha = 0.3f))\n"
-                          + i + "    drawPath(outline, modTintColor.copy(alpha = modTintAlpha))\n"
-                          + i + "} else {\n"
-                          + i + "    " + line + "\n"
-                          + i + "}\n"
-                      )
-                  s = ret.sub(r1, s)
-                  s = fill.sub(r2, s)
+                  r, f = ret_idx[0], fill_idx[0]
+                  fi = indent(lines[f])
+                  new_fill = [
+                      fi + "if (modBitmap != null) {",
+                      fi + "    clipPath(outline) {",
+                      fi + "        modDrawWallpaper(modBitmap, modPos.value, modView.rootView.width, modView.rootView.height)",
+                      fi + "    }",
+                      fi + "    drawPath(outline, Color.Black.copy(alpha = 0.3f))",
+                      fi + "    drawPath(outline, modTintColor.copy(alpha = modTintAlpha))",
+                      fi + "} else {",
+                      fi + "    " + FILL,
+                      fi + "}",
+                  ]
+                  lines[f:f + 1] = new_fill
+
+                  ri = indent(lines[r])
+                  ji = indent(lines[r + 1])
+                  new_ret = [
+                      ri + "// " + MARK,
+                      ri + "val modBitmap = ModOverlayWallpaper.bitmap",
+                      ri + "val modTintAlpha = ModOverlayWallpaper.tintAlpha",
+                      ri + "val modTintColor = AppColors.WallpaperOverlayTint",
+                      ri + "val modView = LocalView.current",
+                      ri + "val modPos = remember { mutableStateOf(Offset.Zero) }",
+                      ri + "return this",
+                      ji + ".onGloballyPositioned { modPos.value = it.positionInWindow() }",
+                  ]
+                  lines[r:r + 1] = new_ret
+
+                  s = "\n".join(lines)
                   s = add_imports(s, [
                       "import androidx.compose.ui.graphics.Color",
                       "import androidx.compose.ui.graphics.drawscope.clipPath",
@@ -113,13 +126,20 @@ jobs:
           open(split, "w").write(t)
           PYEOF
 
+      - name: Check script wasn't mangled
+        run: |
+          if grep -q '\$\$' /tmp/patch9.py; then
+            echo "ERROR: script contains \$\$ - it was corrupted when pasted"
+            exit 1
+          fi
+
       - name: Run patch
         run: python3 /tmp/patch9.py
 
       - name: Show result
         run: |
           grep -n -A 22 "Patch 9" app/src/main/java/com/tk/quicksearch/overlay/OverlayCardSurfaces.kt | head -40
-          grep -n -A 10 "fun SearchUiState.forOverlayBackground" app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt
+          grep -n -A 4 "fun SearchUiState.forOverlayBackground" app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt
 
       - name: Commit and push
         run: |
