@@ -30,7 +30,7 @@ jobs:
 
       - name: Check this workflow wasn't corrupted when pasted
         run: |
-          if git show origin/main:.github/workflows/sync-feature-branch.yml | grep -q '[$][$]'; then
+          if git show origin/main:.github/workflows/sync-feature-branch.yml | grep -qP '\x24\x24'; then
             echo "ERROR: sync-feature-branch.yml contains a double dollar sign - it was corrupted when pasted. Re-paste it."
             exit 1
           fi
@@ -544,6 +544,72 @@ jobs:
           PYEOF
           python3 /tmp/patch7.py
 
+      - name: Patch 10 - Accept 'alarm 8am' style phrases
+        run: |
+          cat > /tmp/patch10.py << 'PYEOF'
+          path = "app/src/main/java/com/tk/quicksearch/tools/setAlarm/SetAlarmHandler.kt"
+          s = open(path).read()
+          MARK = "mod: accept alarm phrases (Patch 10)"
+          old = "        return DateCalculatorUtils.parseTimeString(trimmed)\n"
+
+          if MARK in s:
+              print("Patch 10 survived the merge")
+          elif s.count(old) == 1:
+              new = (
+                  "        // " + MARK + "\n"
+                  "        val lower = trimmed.lowercase()\n"
+                  "        val prefixes = listOf(\"wake me up at \", \"wake me at \", \"set alarm for \", \"set alarm at \", \"set alarm \", \"alarm for \", \"alarm at \", \"alarm \")\n"
+                  "        val prefix = prefixes.firstOrNull { lower.startsWith(it) }\n"
+                  "        val timeText = if (prefix != null) trimmed.substring(prefix.length).trim() else trimmed\n"
+                  "        if (timeText.isEmpty()) return null\n"
+                  "        return DateCalculatorUtils.parseTimeString(timeText)\n"
+              )
+              open(path, "w").write(s.replace(old, new))
+              print("Re-applied Patch 10")
+          else:
+              print("WARNING: Patch 10 anchor not found - send me SetAlarmHandler.kt")
+          PYEOF
+          python3 /tmp/patch10.py
+
+      - name: Patch 11 - Hide duplicate blank reminder pill
+        run: |
+          cat > /tmp/patch11.py << 'PYEOF'
+          path = "app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchQuickActionPills.kt"
+          s = open(path).read()
+          MARK = "mod: hide duplicate reminder pill (Patch 11)"
+
+          if MARK in s:
+              print("Patch 11 survived the merge")
+          else:
+              lines = s.split("\n")
+              key = "now.toLocalDate().atTime(detectedAlarmTime)"
+              hits = [i for i, l in enumerate(lines) if key in l]
+              start = None
+              end = None
+              if len(hits) == 1:
+                  for i in range(hits[0], max(hits[0] - 10, 0), -1):
+                      if lines[i].strip() == "CreateReminderPill(":
+                          start = i
+                          break
+              if start is not None:
+                  ind = lines[start][: len(lines[start]) - len(lines[start].lstrip())]
+                  for i in range(start + 1, min(start + 40, len(lines))):
+                      if lines[i] == ind + ")":
+                          end = i
+                          break
+              if start is None or end is None:
+                  print("WARNING: Patch 11 block not found - send me SearchQuickActionPills.kt")
+              else:
+                  block = []
+                  for l in lines[start:end + 1]:
+                      block.append("    " + l if l.strip() else l)
+                  new = [ind + "// " + MARK, ind + "if (detectedReminderSchedule == null) {"] + block + [ind + "}"]
+                  lines[start:end + 1] = new
+                  open(path, "w").write("\n".join(lines))
+                  print("Re-applied Patch 11")
+          PYEOF
+          python3 /tmp/patch11.py
+
       - name: Commit re-applied patches
         run: |
           git add -A
@@ -582,6 +648,8 @@ jobs:
           check "Patch 7  Home card colours"       'grep -rqF "ModOverlayWallpaper.bitmap != null) null else" app/src/main/java'
           check "Patch 9  wallpaper in cards"      'grep -qF "mod: wallpaper inside overlay cards (Patch 9)" $J/overlay/OverlayCardSurfaces.kt'
           check "Patch 9  Home look in overlay"    'grep -qF "mod: Home look over wallpaper (Patch 9)" $J/search/searchScreen/OverlaySplitLayout.kt'
+          check "Patch 10 alarm phrases"           'grep -qF "mod: accept alarm phrases (Patch 10)" $J/tools/setAlarm/SetAlarmHandler.kt'
+          check "Patch 11 single reminder pill"    'grep -qF "mod: hide duplicate reminder pill (Patch 11)" $J/search/searchScreen/SearchQuickActionPills.kt'
           check "Old Patch 4b removed"             '! grep -qF "mod: draw the chosen wallpaper behind the overlay" $J/overlay/OverlayRoot.kt'
           if [ "$FAIL" != "0" ]; then
             echo ""
