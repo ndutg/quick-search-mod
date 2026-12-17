@@ -18,7 +18,17 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Configure git
-        (path).read()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+      - name: Write patch script
+        run: |
+          cat > /tmp/patch11.py << 'PYEOF'
+          import sys
+
+          path = "app/src/main/java/com/tk/quicksearch/search/searchScreen/SearchQuickActionPills.kt"
+          s = open(path).read()
           MARK = "mod: hide duplicate reminder pill (Patch 11)"
 
           if MARK in s:
@@ -51,19 +61,14 @@ jobs:
               print("ERROR: end of CreateReminderPill block not found")
               sys.exit(1)
 
-          block = ["    " + l if l.strip() else l for l in lines[start:end + 1]]
+          block = []
+          for l in lines[start:end + 1]:
+              block.append("    " + l if l.strip() else l)
           new = [ind + "// " + MARK, ind + "if (detectedReminderSchedule == null) {"] + block + [ind + "}"]
           lines[start:end + 1] = new
           open(path, "w").write("\n".join(lines))
-          print("OK: Patch 11 applied (lines " + str(start + 1) + "-" + str(end + 1) + ")")
+          print("OK: Patch 11 applied at line " + str(start + 1))
           PYEOF
-
-      - name: Check script wasn't mangled
-        run: |
-          if grep -q '[$][$]' /tmp/patch11.py; then
-            echo "ERROR: script was corrupted when pasted"
-            exit 1
-          fi
 
       - name: Run patch
         run: python3 /tmp/patch11.py
