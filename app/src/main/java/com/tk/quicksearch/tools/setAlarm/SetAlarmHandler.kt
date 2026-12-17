@@ -19,7 +19,13 @@ object SetAlarmHandler {
     fun detectAlarmTime(query: String): LocalTime? {
         val trimmed = query.trim()
         if (trimmed.isEmpty()) return null
-        return DateCalculatorUtils.parseTimeString(trimmed)
+        // mod: accept alarm phrases (Patch 10)
+        val lower = trimmed.lowercase()
+        val prefixes = listOf("wake me up at ", "wake me at ", "set alarm for ", "set alarm at ", "set alarm ", "alarm for ", "alarm at ", "alarm ")
+        val prefix = prefixes.firstOrNull { lower.startsWith(it) }
+        val timeText = if (prefix != null) trimmed.substring(prefix.length).trim() else trimmed
+        if (timeText.isEmpty()) return null
+        return DateCalculatorUtils.parseTimeString(timeText)
     }
 
     /**
