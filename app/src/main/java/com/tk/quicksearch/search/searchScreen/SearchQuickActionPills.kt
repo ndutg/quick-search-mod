@@ -224,25 +224,28 @@ onClick = {
                     }
                     // A titled schedule gets its own reminder pill below; a bare time gets an untitled one.
                     if (detectedAlarmTime != null && detectedReminderSchedule == null) {
-                        CreateReminderPill(
-                                showIcon = showIcons,
-useShortLabel = true,
-                                onClick = {
-                                    val now = java.time.LocalDateTime.now()
-                                    val today = now.toLocalDate().atTime(detectedAlarmTime)
-                                    val next = if (today.isAfter(now)) today else today.plusDays(1)
-                                    ReminderEditorRequests.openNew(
-                                            initialDateTimeMillis =
-                                                    next.atZone(java.time.ZoneId.systemDefault())
-                                                            .toInstant()
-                                                            .toEpochMilli(),
-                                            initialAllDay = false,
-                                            // A bare time has no reminder title; start in the title field.
-                                            autoFocusTitle = true,
-                                            onCreated = onQuickActionCompleted,
-                                    )
-                                },
-                        )
+                        // mod: hide duplicate reminder pill (Patch 11)
+                        if (detectedReminderSchedule == null) {
+                            CreateReminderPill(
+                                    showIcon = showIcons,
+    useShortLabel = true,
+                                    onClick = {
+                                        val now = java.time.LocalDateTime.now()
+                                        val today = now.toLocalDate().atTime(detectedAlarmTime)
+                                        val next = if (today.isAfter(now)) today else today.plusDays(1)
+                                        ReminderEditorRequests.openNew(
+                                                initialDateTimeMillis =
+                                                        next.atZone(java.time.ZoneId.systemDefault())
+                                                                .toInstant()
+                                                                .toEpochMilli(),
+                                                initialAllDay = false,
+                                                // A bare time has no reminder title; start in the title field.
+                                                autoFocusTitle = true,
+                                                onCreated = onQuickActionCompleted,
+                                        )
+                                    },
+                            )
+                        }
                     }
                     if (detectedTimerSeconds != null) {
                         StartTimerPill(
