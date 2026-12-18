@@ -243,6 +243,7 @@ internal fun SearchScreenContent(
     }
     val isCalculatorMode = state.calculatorState.isCalculatorMode
     val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
+    val promptDoubleTapAccessibility = rememberDoubleTapAccessibilityPrompt()
 
     LaunchedEffect(state.hasUsagePermission, state.pinnedNonAppItemOrder) {
         if (
@@ -493,7 +494,14 @@ internal fun SearchScreenContent(
                 calendarParams = calendarParams,
                 notesParams = notesParams,
             )
-        ) keyboardController?.hide()
+        ) {
+            keyboardController?.hide()
+        } else if (hasRegularTopResult && !isOtherSearchResultVisible) {
+            autoOpenSearchTarget(state, enabledTargets)?.let { target ->
+                if (!openMatchingTrigger(state.query)) onSearchTargetClick(state.query.trim(), target)
+                keyboardController?.hide()
+            }
+        }
     }
 
     val bottomArea = layout.bottomArea(
@@ -694,7 +702,7 @@ internal fun SearchScreenContent(
                 onLauncherOverscrollUp = onLauncherSwipeUp,
                 onLauncherOverscrollDown = onLauncherSwipeDown,
                 onHomeDoubleTap = {
-                    if (!areHomeGesturesBlocked() && state.query.isBlank()) {
+                    if (!areHomeGesturesBlocked() && state.query.isBlank() && !promptDoubleTapAccessibility()) {
                         homeDoubleTapAction.performHomeGesture(
                             homeDoubleTapCustomActionJson,
                             homeDoubleTapAliasTarget,

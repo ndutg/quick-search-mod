@@ -371,6 +371,7 @@
     <string name="auto_open_top_result_toggle_desc">Opens the top result after you finish typing</string>
     <string name="auto_open_top_result_voice_only">Only when using voice search</string>
     <string name="auto_open_top_result_apps_only">App results only</string>
+    <string name="auto_open_top_result_search_engine">Search in default search engine</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter Opens Top Result</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Keyboard enter/done key will open top result</string>
     <string name="include_non_launchable_apps_toggle_title">Non-Launchable Apps</string>
@@ -1358,6 +1359,7 @@
     <string name="widget_slider_transparency_background">Background</string>
     <string name="widget_slider_transparency_border">Border</string>
     <string name="widget_text_icon_color">Text &amp; Icon Color</string>
+    <string name="widget_outer_layer_color">Outer Layer Color</string>
     <string name="widget_text_icon_color_black">Black</string>
     <string name="widget_text_icon_color_white">White</string>
     <string name="widget_text_color">Text Color</string>
@@ -1487,6 +1489,8 @@
     <string name="auto_close_overlay_toggle_title">Auto-Close App</string>
     <string name="open_keyboard_button_toggle_title">Open Keyboard Button</string>
     <string name="open_keyboard_button_toggle_desc">Show open keyboard &amp; mic button when keyboard is not open.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Recent Apps Before Typing</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Show recent apps when the keyboard opens</string>
     <string name="excluded_item_type_app_results">App (Results)</string>
     <string name="excluded_item_type_app_shortcut">App Shortcut</string>
     <string name="excluded_item_type_app_suggestions">App (Suggestions)</string>
@@ -1559,8 +1563,8 @@
     <string name="speed_bump_overlay_prompt">Opening %1$s soon…</string>
     <string name="speed_bump_overlay_title">Take a deep breath</string>
     <string name="speed_bump_title" translatable="false">SpeedBump</string>
-    <string name="speed_bump_pause_action">Pause SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Pause SpeedBump for %1$s</string>
+    <string name="speed_bump_pause_action">Pause SpeedBump for %1$dmin</string>
+    <string name="speed_bump_pause_limit_reached">You can only pause SpeedBump %1$d times per day</string>
     <string name="speed_bump_outside_quick_search_title">Extend SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Apply SpeedBump when apps are opened outside Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Extend App Lock</string>

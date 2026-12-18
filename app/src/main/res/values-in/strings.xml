@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">Membuka hasil teratas setelah Anda selesai mengetik</string>
     <string name="auto_open_top_result_voice_only">Hanya saat menggunakan penelusuran suara</string>
     <string name="auto_open_top_result_apps_only">Hanya hasil aplikasi</string>
+    <string name="auto_open_top_result_search_engine">Telusuri di mesin telusur default</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter Membuka Hasil Teratas</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Tombol Enter/Selesai pada keyboard akan membuka hasil teratas</string>
     <string name="include_non_launchable_apps_toggle_title">Aplikasi Tanpa Peluncur</string>
@@ -1313,6 +1314,7 @@
     <string name="widget_slider_transparency_background">Latar Belakang</string>
     <string name="widget_slider_transparency_border">Bingkai</string>
     <string name="widget_text_icon_color">Warna Teks &amp; Ikon</string>
+    <string name="widget_outer_layer_color">Warna Lapisan Luar</string>
     <string name="widget_text_icon_color_black">Hitam</string>
     <string name="widget_text_icon_color_white">Putih</string>
     <string name="widget_text_color">Warna Teks</string>
@@ -1418,6 +1420,8 @@
     <string name="auto_close_overlay_toggle_title">Tutup Otomatis Aplikasi</string>
     <string name="open_keyboard_button_toggle_title">Tombol Buka Keyboard</string>
     <string name="open_keyboard_button_toggle_desc">Tampilkan tombol buka keyboard &amp; mikrofon saat keyboard tidak terbuka.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Aplikasi Terbaru Sebelum Mengetik</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Tampilkan aplikasi terbaru saat keyboard terbuka</string>
     <string name="excluded_item_type_app_results">Aplikasi (Hasil)</string>
     <string name="excluded_item_type_app_shortcut">Pintasan Aplikasi</string>
     <string name="excluded_item_type_app_suggestions">Aplikasi (Saran)</string>
@@ -1488,8 +1492,8 @@
     <string name="speed_bump_explainer_just_enabled">Anda baru saja mengaktifkannya untuk %1$s</string>
     <string name="speed_bump_overlay_prompt">Membuka %1$s sebentar lagi…</string>
     <string name="speed_bump_overlay_title">Tarik napas dalam-dalam</string>
-    <string name="speed_bump_pause_action">Jeda SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Jeda SpeedBump untuk %1$s</string>
+    <string name="speed_bump_pause_action">Jeda SpeedBump %1$d mnt</string>
+    <string name="speed_bump_pause_limit_reached">Anda hanya dapat menjeda SpeedBump %1$d kali per hari</string>
     <string name="speed_bump_outside_quick_search_title">Perluas SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Terapkan SpeedBump saat aplikasi dibuka di luar Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Perluas Kunci Aplikasi</string>

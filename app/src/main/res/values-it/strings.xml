@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">Apre il miglior risultato quando finisci di digitare</string>
     <string name="auto_open_top_result_voice_only">Solo quando usi la ricerca vocale</string>
     <string name="auto_open_top_result_apps_only">Solo risultati delle app</string>
+    <string name="auto_open_top_result_search_engine">Cerca nel motore di ricerca predefinito</string>
     <string name="open_top_result_using_keyboard_toggle_title">Invio apre il miglior risultato</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Il tasto Invio/Fine della tastiera aprirà il miglior risultato</string>
     <string name="include_non_launchable_apps_toggle_title">App non avviabili</string>
@@ -1319,6 +1320,7 @@
     <string name="widget_slider_transparency_background">Sfondo</string>
     <string name="widget_slider_transparency_border">Bordo</string>
     <string name="widget_text_icon_color">Colore testo e icone</string>
+    <string name="widget_outer_layer_color">Colore del livello esterno</string>
     <string name="widget_text_icon_color_black">Nero</string>
     <string name="widget_text_icon_color_white">Bianco</string>
     <string name="widget_text_color">Colore testo</string>
@@ -1424,6 +1426,8 @@
     <string name="auto_close_overlay_toggle_title">Chiusura automatica dell\u2019app</string>
     <string name="open_keyboard_button_toggle_title">Pulsante Apri tastiera</string>
     <string name="open_keyboard_button_toggle_desc">Mostra il pulsante per aprire tastiera e microfono quando la tastiera non è aperta.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">App recenti prima di digitare</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Mostra le app recenti quando si apre la tastiera</string>
     <string name="excluded_item_type_app_results">App (Risultati)</string>
     <string name="excluded_item_type_app_shortcut">Scorciatoia app</string>
     <string name="excluded_item_type_app_suggestions">App (Suggerimenti)</string>
@@ -1494,8 +1498,8 @@
     <string name="speed_bump_explainer_just_enabled">L\u2019hai appena attivata per %1$s</string>
     <string name="speed_bump_overlay_prompt">%1$s si aprirà a breve…</string>
     <string name="speed_bump_overlay_title">Fai un respiro profondo</string>
-    <string name="speed_bump_pause_action">Sospendi SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Sospendi SpeedBump per %1$s</string>
+    <string name="speed_bump_pause_action">Sospendi SpeedBump per %1$d min</string>
+    <string name="speed_bump_pause_limit_reached">Puoi sospendere SpeedBump solo %1$d volte al giorno</string>
     <string name="speed_bump_outside_quick_search_title">Estendi SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Applica SpeedBump quando le app vengono aperte fuori da Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Estendi blocco app</string>

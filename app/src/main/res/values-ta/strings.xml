@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">தட்டச்சு செய்து முடித்ததும் சிறந்த முடிவைத் திறக்கும்</string>
     <string name="auto_open_top_result_voice_only">குரல் தேடலைப் பயன்படுத்தும்போது மட்டும்</string>
     <string name="auto_open_top_result_apps_only">ஆப் முடிவுகள் மட்டும்</string>
+    <string name="auto_open_top_result_search_engine">இயல்புநிலை தேடுபொறியில் தேடு</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter மூலம் முதல் முடிவைத் திற</string>
     <string name="open_top_result_using_keyboard_toggle_desc">விசைப்பலகை என்டர்/முடிந்த விசை மேல் முடிவைத் திறக்கும்</string>
     <string name="include_non_launchable_apps_toggle_title">துவக்க முடியாத பயன்பாடுகள்</string>
@@ -1318,6 +1319,7 @@
     <string name="widget_slider_transparency_background">பின்னணி</string>
     <string name="widget_slider_transparency_border">எல்லை</string>
     <string name="widget_text_icon_color">உரை &amp; ஐகான் நிறம்</string>
+    <string name="widget_outer_layer_color">வெளிப்புற அடுக்கு நிறம்</string>
     <string name="widget_text_icon_color_black">கருப்பு</string>
     <string name="widget_text_icon_color_white">வெள்ளை</string>
     <string name="widget_text_color">உரை நிறம்</string>
@@ -1423,6 +1425,8 @@
     <string name="auto_close_overlay_toggle_title">ஆப்ஸை தானாக மூடு</string>
     <string name="open_keyboard_button_toggle_title">விசைப்பலகை பொத்தானைத் திறக்கவும்</string>
     <string name="open_keyboard_button_toggle_desc">விசைப்பலகை திறக்கப்படாதபோது விசைப்பலகை திறப்பு &amp; மைக் பொத்தானைக் காட்டு.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">தட்டச்சு செய்வதற்கு முன் சமீபத்திய பயன்பாடுகள்</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">விசைப்பலகை திறக்கும்போது சமீபத்திய பயன்பாடுகளைக் காட்டு</string>
     <string name="excluded_item_type_app_results">பயன்பாடு (முடிவுகள்)</string>
     <string name="excluded_item_type_app_shortcut">பயன்பாட்டுக் குறுக்குவழி</string>
     <string name="excluded_item_type_app_suggestions">பயன்பாடு (பரிந்துரைகள்)</string>
@@ -1502,8 +1506,8 @@
     <string name="speed_bump_explainer_just_enabled">%1$s-க்கு இப்போதுதான் அதை இயக்கியுள்ளீர்கள்</string>
     <string name="speed_bump_overlay_prompt">%1$s விரைவில் திறக்கப்படும்…</string>
     <string name="speed_bump_overlay_title">ஆழ்ந்த மூச்சு விடுங்கள்</string>
-    <string name="speed_bump_pause_action">SpeedBump-ஐ இடைநிறுத்து</string>
-    <string name="speed_bump_pause_menu_title">%1$s-க்கு SpeedBump-ஐ இடைநிறுத்து</string>
+    <string name="speed_bump_pause_action">SpeedBump-ஐ %1$d நிமி. இடைநிறுத்து</string>
+    <string name="speed_bump_pause_limit_reached">ஒரு நாளில் %1$d முறை மட்டுமே SpeedBump-ஐ இடைநிறுத்த முடியும்</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBump-ஐ விரிவுபடுத்து</string>
     <string name="speed_bump_outside_quick_search_desc">Quick Search-க்கு வெளியே பயன்பாடுகளைத் திறக்கும்போதும் SpeedBump-ஐப் பயன்படுத்து</string>
     <string name="app_lock_outside_quick_search_title">பயன்பாட்டுப் பூட்டை விரிவுபடுத்து</string>

@@ -353,6 +353,7 @@
     <string name="auto_open_top_result_toggle_desc">Відкриває верхній результат, коли ви закінчуєте вводити текст</string>
     <string name="auto_open_top_result_voice_only">Лише під час голосового пошуку</string>
     <string name="auto_open_top_result_apps_only">Лише програми</string>
+    <string name="auto_open_top_result_search_engine">Шукати в пошуковій системі за замовчуванням</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter відкриває верхній результат</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Клавіша Enter/Готово на клавіатурі відкриє верхній результат</string>
     <string name="include_non_launchable_apps_toggle_title">Застосунки, які не запускаються</string>
@@ -1334,6 +1335,7 @@
     <string name="widget_slider_transparency_background">Фон</string>
     <string name="widget_slider_transparency_border">Рамка</string>
     <string name="widget_text_icon_color">Колір тексту та значка</string>
+    <string name="widget_outer_layer_color">Колір зовнішнього шару</string>
     <string name="widget_text_icon_color_black">Чорний</string>
     <string name="widget_text_icon_color_white">Білий</string>
     <string name="widget_text_color">Колір тексту</string>
@@ -1436,6 +1438,8 @@
     <string name="auto_close_overlay_toggle_title">Автоматично закривати застосунок</string>
     <string name="open_keyboard_button_toggle_title">Кнопка відкриття клавіатури</string>
     <string name="open_keyboard_button_toggle_desc">Показувати кнопку відкриття клавіатури та мікрофона, коли клавіатура закрита.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Останні застосунки перед введенням</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Показувати останні застосунки під час відкриття клавіатури</string>
     <string name="excluded_item_type_app_results">Застосунок (результати)</string>
     <string name="excluded_item_type_app_shortcut">Ярлик застосунку</string>
     <string name="excluded_item_type_app_suggestions">Застосунок (пропозиції)</string>
@@ -1521,8 +1525,8 @@
     <string name="speed_bump_explainer_just_enabled">Ви щойно ввімкнули його для %1$s</string>
     <string name="speed_bump_overlay_prompt">Відкриття %1$s незабаром…</string>
     <string name="speed_bump_overlay_title">Зробіть глибокий вдих</string>
-    <string name="speed_bump_pause_action">Призупинити SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Призупинити SpeedBump для %1$s</string>
+    <string name="speed_bump_pause_action">Призупинити SpeedBump на %1$d хв</string>
+    <string name="speed_bump_pause_limit_reached">SpeedBump можна призупинити лише %1$d рази на день</string>
     <string name="speed_bump_outside_quick_search_title">Розширити SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Застосовувати SpeedBump, коли застосунки відкриваються поза межами Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Блокування поза Quick Search</string>

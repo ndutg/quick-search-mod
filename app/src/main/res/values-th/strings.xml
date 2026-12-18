@@ -341,6 +341,7 @@
     <string name="auto_open_top_result_toggle_desc">เปิดผลลัพธ์แรกเมื่อคุณพิมพ์เสร็จ</string>
     <string name="auto_open_top_result_voice_only">เฉพาะเมื่อใช้การค้นหาด้วยเสียง</string>
     <string name="auto_open_top_result_apps_only">เฉพาะผลลัพธ์แอป</string>
+    <string name="auto_open_top_result_search_engine">ค้นหาด้วยเครื่องมือค้นหาเริ่มต้น</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter เปิดผลลัพธ์แรก</string>
     <string name="open_top_result_using_keyboard_toggle_desc">ปุ่ม Enter/เสร็จสิ้นบนแป้นพิมพ์จะเปิดผลลัพธ์แรก</string>
     <string name="include_non_launchable_apps_toggle_title">แอปที่เปิดไม่ได้</string>
@@ -1235,6 +1236,7 @@
     <string name="widget_slider_transparency_background">พื้นหลัง</string>
     <string name="widget_slider_transparency_border">เส้นขอบ</string>
     <string name="widget_text_icon_color">สีข้อความและไอคอน</string>
+    <string name="widget_outer_layer_color">สีชั้นนอก</string>
     <string name="widget_text_icon_color_black">ดำ</string>
     <string name="widget_text_icon_color_white">ขาว</string>
     <string name="widget_text_color">สีข้อความ</string>
@@ -1328,6 +1330,8 @@
     <string name="auto_close_overlay_toggle_title">ปิดแอปอัตโนมัติ</string>
     <string name="open_keyboard_button_toggle_title">ปุ่มเปิดแป้นพิมพ์</string>
     <string name="open_keyboard_button_toggle_desc">แสดงปุ่มเปิดแป้นพิมพ์และไมโครโฟนเมื่อแป้นพิมพ์ไม่ได้เปิดอยู่</string>
+    <string name="keyboard_recent_apps_only_toggle_title">แอปล่าสุดก่อนพิมพ์</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">แสดงแอปล่าสุดเมื่อแป้นพิมพ์เปิดขึ้น</string>
     <string name="excluded_item_type_app_results">แอป (ผลลัพธ์)</string>
     <string name="excluded_item_type_app_shortcut">ทางลัดแอป</string>
     <string name="excluded_item_type_app_suggestions">แอป (รายการแนะนำ)</string>
@@ -1398,8 +1402,8 @@
     <string name="speed_bump_explainer_just_enabled">คุณเพิ่งเปิดใช้ฟีเจอร์นี้สำหรับ %1$s</string>
     <string name="speed_bump_overlay_prompt">กำลังจะเปิด %1$s…</string>
     <string name="speed_bump_overlay_title">หายใจเข้าลึกๆ</string>
-    <string name="speed_bump_pause_action">หยุด SpeedBump ชั่วคราว</string>
-    <string name="speed_bump_pause_menu_title">หยุด SpeedBump ชั่วคราวเป็นเวลา %1$s</string>
+    <string name="speed_bump_pause_action">หยุด SpeedBump ชั่วคราว %1$d นาที</string>
+    <string name="speed_bump_pause_limit_reached">คุณหยุด SpeedBump ชั่วคราวได้เพียง %1$d ครั้งต่อวัน</string>
     <string name="speed_bump_outside_quick_search_title">ขยาย SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">ใช้ SpeedBump เมื่อเปิดแอปจากภายนอก Quick Search</string>
     <string name="app_lock_outside_quick_search_title">ขยายการล็อกแอป</string>

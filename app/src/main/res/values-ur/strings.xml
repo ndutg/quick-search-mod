@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">ٹائپنگ ختم ہونے پر پہلا نتیجہ کھولتا ہے</string>
     <string name="auto_open_top_result_voice_only">صرف آواز سے تلاش کرتے وقت</string>
     <string name="auto_open_top_result_apps_only">صرف ایپ نتائج</string>
+    <string name="auto_open_top_result_search_engine">ڈیفالٹ سرچ انجن میں تلاش کریں</string>
     <string name="open_top_result_using_keyboard_toggle_title">اینٹر سے پہلا نتیجہ کھلے</string>
     <string name="open_top_result_using_keyboard_toggle_desc">کی بورڈ کی اینٹر/ڈن کلید سب سے اوپر والا نتیجہ کھولے گی</string>
     <string name="include_non_launchable_apps_toggle_title">نان لانچ ایبل ایپس</string>
@@ -1318,6 +1319,7 @@
     <string name="widget_slider_transparency_background">پس منظر</string>
     <string name="widget_slider_transparency_border">بارڈر</string>
     <string name="widget_text_icon_color">متن اور آئیکن کا رنگ</string>
+    <string name="widget_outer_layer_color">بیرونی پرت کا رنگ</string>
     <string name="widget_text_icon_color_black">سیاہ</string>
     <string name="widget_text_icon_color_white">سفید</string>
     <string name="widget_text_color">متن کا رنگ</string>
@@ -1423,6 +1425,8 @@
     <string name="auto_close_overlay_toggle_title">ایپ خودکار بند کریں</string>
     <string name="open_keyboard_button_toggle_title">کی بورڈ کھولنے کا بٹن</string>
     <string name="open_keyboard_button_toggle_desc">جب کی بورڈ کھلا نہ ہو تو اوپن کی بورڈ اور مائک بٹن دکھائیں۔</string>
+    <string name="keyboard_recent_apps_only_toggle_title">ٹائپ کرنے سے پہلے حالیہ ایپس</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">کی بورڈ کھلنے پر حالیہ ایپس دکھائیں</string>
     <string name="excluded_item_type_app_results">ایپ (نتائج)</string>
     <string name="excluded_item_type_app_shortcut">ایپ شارٹ کٹ</string>
     <string name="excluded_item_type_app_suggestions">ایپ (تجاویز)</string>
@@ -1502,8 +1506,8 @@
     <string name="speed_bump_explainer_just_enabled">آپ نے اسے %1$s کے لیے آن کیا ہے</string>
     <string name="speed_bump_overlay_prompt">%1$s جلد ہی کھل رہا ہے…</string>
     <string name="speed_bump_overlay_title">ایک گہرا سانس لیں</string>
-    <string name="speed_bump_pause_action">SpeedBump کو روکیں</string>
-    <string name="speed_bump_pause_menu_title">%1$s کے لیے SpeedBump کو روکیں</string>
+    <string name="speed_bump_pause_action">SpeedBump کو %1$d منٹ کے لیے روکیں</string>
+    <string name="speed_bump_pause_limit_reached">آپ SpeedBump کو دن میں صرف %1$d بار روک سکتے ہیں</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBump کا دائرہ بڑھائیں</string>
     <string name="speed_bump_outside_quick_search_desc">Quick Search کے باہر ایپس کھولنے پر بھی SpeedBump لگائیں</string>
     <string name="app_lock_outside_quick_search_title">ایپ لاک کا دائرہ بڑھائیں</string>
