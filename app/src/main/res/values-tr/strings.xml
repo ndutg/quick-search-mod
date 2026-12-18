@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">Yazmayı bitirdiğinizde en iyi sonucu açar</string>
     <string name="auto_open_top_result_voice_only">Yalnızca sesli arama kullanılırken</string>
     <string name="auto_open_top_result_apps_only">Yalnızca uygulama sonuçları</string>
+    <string name="auto_open_top_result_search_engine">Varsayılan arama motorunda ara</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter en iyi sonucu açar</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Klavyedeki Enter/Bitti tuşu en iyi sonucu açar</string>
     <string name="include_non_launchable_apps_toggle_title">Başlatılamayan Uygulamalar</string>
@@ -1318,6 +1319,7 @@
     <string name="widget_slider_transparency_background">Arka plan</string>
     <string name="widget_slider_transparency_border">Kenarlık</string>
     <string name="widget_text_icon_color">Metin &amp; simge rengi</string>
+    <string name="widget_outer_layer_color">Dış Katman Rengi</string>
     <string name="widget_text_icon_color_black">Siyah</string>
     <string name="widget_text_icon_color_white">Beyaz</string>
     <string name="widget_text_color">Metin rengi</string>
@@ -1423,6 +1425,8 @@
     <string name="auto_close_overlay_toggle_title">Uygulamayı otomatik kapat</string>
     <string name="open_keyboard_button_toggle_title">Klavyeyi Aç Düğmesi</string>
     <string name="open_keyboard_button_toggle_desc">Klavye açık değilken klavyeyi aç ve mikrofon düğmesini göster.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Yazmadan önce son kullanılan uygulamalar</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Klavye açıldığında son kullanılan uygulamaları göster</string>
     <string name="excluded_item_type_app_results">Uygulama (Sonuçlar)</string>
     <string name="excluded_item_type_app_shortcut">Uygulama kısayolu</string>
     <string name="excluded_item_type_app_suggestions">Uygulama (Öneriler)</string>
@@ -1493,8 +1497,8 @@
     <string name="speed_bump_explainer_just_enabled">Az önce %1$s için açtın</string>
     <string name="speed_bump_overlay_prompt">%1$s birazdan açılacak…</string>
     <string name="speed_bump_overlay_title">Derin bir nefes al</string>
-    <string name="speed_bump_pause_action">SpeedBump’ı duraklat</string>
-    <string name="speed_bump_pause_menu_title">%1$s için SpeedBump’ı duraklat</string>
+    <string name="speed_bump_pause_action">SpeedBump’ı %1$d dk duraklat</string>
+    <string name="speed_bump_pause_limit_reached">SpeedBump’ı günde yalnızca %1$d kez duraklatabilirsin</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBump\'ı Genişlet</string>
     <string name="speed_bump_outside_quick_search_desc">Uygulamalar Quick Search dışında açıldığında SpeedBump\'ı uygula</string>
     <string name="app_lock_outside_quick_search_title">Uygulama Kilidini Genişlet</string>

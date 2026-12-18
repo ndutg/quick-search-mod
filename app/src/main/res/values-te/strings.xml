@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">మీరు టైప్ చేయడం పూర్తయిన తర్వాత అగ్ర ఫలితాన్ని తెరుస్తుంది</string>
     <string name="auto_open_top_result_voice_only">వాయిస్ సెర్చ్ ఉపయోగించినప్పుడు మాత్రమే</string>
     <string name="auto_open_top_result_apps_only">యాప్ ఫలితాలు మాత్రమే</string>
+    <string name="auto_open_top_result_search_engine">డిఫాల్ట్ సెర్చ్ ఇంజిన్‌లో వెతుకు</string>
     <string name="open_top_result_using_keyboard_toggle_title">ఎంటర్‌తో అగ్ర ఫలితం తెరుచుకుంటుంది</string>
     <string name="open_top_result_using_keyboard_toggle_desc">కీబోర్డ్ Enter/Done కీ అగ్ర ఫలితాన్ని తెరుస్తుంది</string>
     <string name="include_non_launchable_apps_toggle_title">ప్రారంభించలేని యాప్‌లు</string>
@@ -1318,6 +1319,7 @@
     <string name="widget_slider_transparency_background">నేపథ్యం</string>
     <string name="widget_slider_transparency_border">అంచు</string>
     <string name="widget_text_icon_color">టెక్స్ట్ &amp; ఐకాన్ రంగు</string>
+    <string name="widget_outer_layer_color">బయటి పొర రంగు</string>
     <string name="widget_text_icon_color_black">నలుపు</string>
     <string name="widget_text_icon_color_white">తెలుపు</string>
     <string name="widget_text_color">టెక్స్ట్ రంగు</string>
@@ -1423,6 +1425,8 @@
     <string name="auto_close_overlay_toggle_title">యాప్‌ను స్వయంచాలకంగా మూసివేయి</string>
     <string name="open_keyboard_button_toggle_title">కీబోర్డ్ తెరువు బటన్</string>
     <string name="open_keyboard_button_toggle_desc">కీబోర్డ్ తెరిచి లేనప్పుడు కీబోర్డ్ తెరువు &amp; మైక్ బటన్‌ను చూపించు.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">టైప్ చేయడానికి ముందు ఇటీవలి యాప్‌లు</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">కీబోర్డ్ తెరుచుకున్నప్పుడు ఇటీవలి యాప్‌లను చూపించు</string>
     <string name="excluded_item_type_app_results">యాప్ (ఫలితాలు)</string>
     <string name="excluded_item_type_app_shortcut">యాప్ షార్ట్‌కట్</string>
     <string name="excluded_item_type_app_suggestions">యాప్ (సూచనలు)</string>
@@ -1493,8 +1497,8 @@
     <string name="speed_bump_explainer_just_enabled">మీరు దీన్ని ఇప్పుడే %1$s కోసం ఆన్ చేశారు</string>
     <string name="speed_bump_overlay_prompt">%1$s త్వరలో తెరుచుకుంటుంది…</string>
     <string name="speed_bump_overlay_title">ఒక దీర్ఘ శ్వాస తీసుకోండి</string>
-    <string name="speed_bump_pause_action">SpeedBump‌ను తాత్కాలికంగా ఆపండి</string>
-    <string name="speed_bump_pause_menu_title">%1$s కోసం SpeedBump‌ను తాత్కాలికంగా ఆపండి</string>
+    <string name="speed_bump_pause_action">SpeedBump‌ను %1$d నిమి. తాత్కాలికంగా ఆపండి</string>
+    <string name="speed_bump_pause_limit_reached">మీరు రోజుకు %1$d సార్లు మాత్రమే SpeedBump‌ను తాత్కాలికంగా ఆపగలరు</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBumpను విస్తరించండి</string>
     <string name="speed_bump_outside_quick_search_desc">Quick Search బయట యాప్‌లను తెరిచినప్పుడు SpeedBumpను వర్తింపజేయండి</string>
     <string name="app_lock_outside_quick_search_title">యాప్ లాక్‌ను విస్తరించండి</string>

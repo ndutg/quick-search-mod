@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">Открывает лучший результат, когда вы заканчиваете печатать</string>
     <string name="auto_open_top_result_voice_only">Только при голосовом поиске</string>
     <string name="auto_open_top_result_apps_only">Только приложения</string>
+    <string name="auto_open_top_result_search_engine">Искать в поисковой системе по умолчанию</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter открывает лучший результат</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Клавиша Enter/Готово откроет лучший результат</string>
     <string name="include_non_launchable_apps_toggle_title">Не запускаемые приложения</string>
@@ -1350,6 +1351,7 @@
     <string name="widget_slider_transparency_background">Фон</string>
     <string name="widget_slider_transparency_border">Рамка</string>
     <string name="widget_text_icon_color">Цвет текста и значков</string>
+    <string name="widget_outer_layer_color">Цвет внешнего слоя</string>
     <string name="widget_text_icon_color_black">Черный</string>
     <string name="widget_text_icon_color_white">Белый</string>
     <string name="widget_text_color">Цвет текста</string>
@@ -1455,6 +1457,8 @@
     <string name="auto_close_overlay_toggle_title">Автозакрытие приложения</string>
     <string name="open_keyboard_button_toggle_title">Кнопка открытия клавиатуры</string>
     <string name="open_keyboard_button_toggle_desc">Показывать кнопку открытия клавиатуры и микрофона, когда клавиатура закрыта.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Недавние приложения до ввода</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Показывать недавние приложения при открытии клавиатуры</string>
     <string name="excluded_item_type_app_results">Приложение (в результатах)</string>
     <string name="excluded_item_type_app_shortcut">Ярлык приложения</string>
     <string name="excluded_item_type_app_suggestions">Приложение (в подсказках)</string>
@@ -1540,8 +1544,8 @@
     <string name="speed_bump_explainer_just_enabled">Вы только что включили её для %1$s</string>
     <string name="speed_bump_overlay_prompt">%1$s скоро откроется…</string>
     <string name="speed_bump_overlay_title">Сделайте глубокий вдох</string>
-    <string name="speed_bump_pause_action">Приостановить SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Приостановить SpeedBump для %1$s</string>
+    <string name="speed_bump_pause_action">Приостановить SpeedBump на %1$d мин</string>
+    <string name="speed_bump_pause_limit_reached">SpeedBump можно приостановить только %1$d раза в день</string>
     <string name="speed_bump_outside_quick_search_title">Расширить SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Применять SpeedBump при открытии приложений вне Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Расширить блокировку приложений</string>

@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">Ανοίγει το κορυφαίο αποτέλεσμα όταν ολοκληρώσετε την πληκτρολόγηση</string>
     <string name="auto_open_top_result_voice_only">Μόνο κατά τη χρήση φωνητικής αναζήτησης</string>
     <string name="auto_open_top_result_apps_only">Μόνο αποτελέσματα εφαρμογών</string>
+    <string name="auto_open_top_result_search_engine">Αναζήτηση στην προεπιλεγμένη μηχανή αναζήτησης</string>
     <string name="open_top_result_using_keyboard_toggle_title">Το Enter ανοίγει το κορυφαίο αποτέλεσμα</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Το πλήκτρο Enter/Τέλος ανοίγει το κορυφαίο αποτέλεσμα</string>
     <string name="include_non_launchable_apps_toggle_title">Μη εκκινήσιμες εφαρμογές</string>
@@ -1318,6 +1319,7 @@
     <string name="widget_slider_transparency_background">Φόντο</string>
     <string name="widget_slider_transparency_border">Περίγραμμα</string>
     <string name="widget_text_icon_color">Χρώμα κειμένου &amp; εικονιδίου</string>
+    <string name="widget_outer_layer_color">Χρώμα εξωτερικού επιπέδου</string>
     <string name="widget_text_icon_color_black">Μαύρο</string>
     <string name="widget_text_icon_color_white">Λευκό</string>
     <string name="widget_text_color">Χρώμα κειμένου</string>
@@ -1423,6 +1425,8 @@
     <string name="auto_close_overlay_toggle_title">Αυτόματο κλείσιμο εφαρμογής</string>
     <string name="open_keyboard_button_toggle_title">Κουμπί ανοίγματος πληκτρολογίου</string>
     <string name="open_keyboard_button_toggle_desc">Εμφάνιση κουμπιού ανοίγματος πληκτρολογίου και μικροφώνου όταν το πληκτρολόγιο δεν είναι ανοιχτό.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Πρόσφατες εφαρμογές πριν την πληκτρολόγηση</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Εμφάνιση πρόσφατων εφαρμογών όταν ανοίγει το πληκτρολόγιο</string>
     <string name="excluded_item_type_app_results">Εφαρμογή (Αποτελέσματα)</string>
     <string name="excluded_item_type_app_shortcut">Συντόμευση εφαρμογής</string>
     <string name="excluded_item_type_app_suggestions">Εφαρμογή (Προτάσεις)</string>
@@ -1493,8 +1497,8 @@
     <string name="speed_bump_explainer_just_enabled">Μόλις το ενεργοποίησες για %1$s</string>
     <string name="speed_bump_overlay_prompt">Το %1$s θα ανοίξει σύντομα…</string>
     <string name="speed_bump_overlay_title">Πάρε μια βαθιά ανάσα</string>
-    <string name="speed_bump_pause_action">Παύση SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Παύση του SpeedBump για την εφαρμογή %1$s</string>
+    <string name="speed_bump_pause_action">Παύση SpeedBump για %1$d λ.</string>
+    <string name="speed_bump_pause_limit_reached">Μπορείς να κάνεις παύση του SpeedBump μόνο %1$d φορές την ημέρα</string>
     <string name="speed_bump_outside_quick_search_title">Επέκταση SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Εφαρμογή του SpeedBump όταν οι εφαρμογές ανοίγουν εκτός Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Επέκταση κλειδώματος εφαρμογών</string>

@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">يفتح أفضل نتيجة بعد انتهائك من الكتابة</string>
     <string name="auto_open_top_result_voice_only">فقط عند استخدام البحث الصوتي</string>
     <string name="auto_open_top_result_apps_only">نتائج التطبيقات فقط</string>
+    <string name="auto_open_top_result_search_engine">البحث في محرك البحث الافتراضي</string>
     <string name="open_top_result_using_keyboard_toggle_title">مفتاح الإدخال يفتح أفضل نتيجة</string>
     <string name="open_top_result_using_keyboard_toggle_desc">سيؤدي مفتاح الإدخال/تم في لوحة المفاتيح إلى فتح أفضل نتيجة</string>
     <string name="include_non_launchable_apps_toggle_title">تطبيقات غير قابلة للتشغيل</string>
@@ -1382,6 +1383,7 @@
     <string name="widget_slider_transparency_background">الخلفية</string>
     <string name="widget_slider_transparency_border">الإطار</string>
     <string name="widget_text_icon_color">لون النص والأيقونات</string>
+    <string name="widget_outer_layer_color">لون الطبقة الخارجية</string>
     <string name="widget_text_icon_color_black">أسود</string>
     <string name="widget_text_icon_color_white">أبيض</string>
     <string name="widget_text_color">لون النص</string>
@@ -1487,6 +1489,8 @@
     <string name="auto_close_overlay_toggle_title">إغلاق تلقائي للتطبيق</string>
     <string name="open_keyboard_button_toggle_title">زر فتح لوحة المفاتيح</string>
     <string name="open_keyboard_button_toggle_desc">إظهار زر فتح لوحة المفاتيح والميكروفون عندما تكون لوحة المفاتيح مغلقة.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">التطبيقات الحديثة قبل الكتابة</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">إظهار التطبيقات الحديثة عند فتح لوحة المفاتيح</string>
     <string name="excluded_item_type_app_results">التطبيقات (النتائج)</string>
     <string name="excluded_item_type_app_shortcut">اختصارات التطبيقات</string>
     <string name="excluded_item_type_app_suggestions">التطبيقات (الاقتراحات)</string>
@@ -1578,8 +1582,8 @@
     <string name="speed_bump_explainer_just_enabled">لقد فعّلتها للتو لـ %1$s</string>
     <string name="speed_bump_overlay_prompt">سيُفتح %1$s قريبًا…</string>
     <string name="speed_bump_overlay_title">خذ نفسًا عميقًا</string>
-    <string name="speed_bump_pause_action">إيقاف SpeedBump مؤقتًا</string>
-    <string name="speed_bump_pause_menu_title">إيقاف SpeedBump مؤقتًا لتطبيق %1$s</string>
+    <string name="speed_bump_pause_action">إيقاف SpeedBump مؤقتًا لمدة %1$d د</string>
+    <string name="speed_bump_pause_limit_reached">يمكنك إيقاف SpeedBump مؤقتًا %1$d مرات فقط في اليوم</string>
     <string name="speed_bump_outside_quick_search_title">توسيع SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">تطبيق SpeedBump عند فتح التطبيقات خارج Quick Search</string>
     <string name="app_lock_outside_quick_search_title">توسيع قفل التطبيقات</string>

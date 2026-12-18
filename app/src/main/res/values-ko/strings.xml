@@ -355,6 +355,7 @@
     <string name="auto_open_top_result_toggle_desc">입력을 마치면 첫 번째 결과를 엽니다</string>
     <string name="auto_open_top_result_voice_only">음성 검색을 사용할 때만</string>
     <string name="auto_open_top_result_apps_only">앱 결과만</string>
+    <string name="auto_open_top_result_search_engine">기본 검색 엔진에서 검색</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter 키로 첫 번째 결과 열기</string>
     <string name="open_top_result_using_keyboard_toggle_desc">키보드의 Enter 또는 완료 키로 첫 번째 결과 열기</string>
     <string name="include_non_launchable_apps_toggle_title">실행할 수 없는 앱</string>
@@ -1301,6 +1302,7 @@
     <string name="widget_slider_transparency_background">배경</string>
     <string name="widget_slider_transparency_border">테두리</string>
     <string name="widget_text_icon_color">글자 및 아이콘 색상</string>
+    <string name="widget_outer_layer_color">바깥 레이어 색상</string>
     <string name="widget_text_icon_color_black">검은색</string>
     <string name="widget_text_icon_color_white">흰색</string>
     <string name="widget_text_color">글자 색상</string>
@@ -1406,6 +1408,8 @@
     <string name="auto_close_overlay_toggle_title">앱 자동 닫기</string>
     <string name="open_keyboard_button_toggle_title">키보드 열기 버튼</string>
     <string name="open_keyboard_button_toggle_desc">키보드가 열려 있지 않을 때 키보드 열기 및 마이크 버튼을 표시합니다.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">입력 전 최근 앱</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">키보드가 열리면 최근 앱 표시</string>
     <string name="excluded_item_type_app_results">앱(검색 결과)</string>
     <string name="excluded_item_type_app_shortcut">앱 바로가기</string>
     <string name="excluded_item_type_app_suggestions">앱(추천)</string>
@@ -1482,8 +1486,8 @@
     <string name="speed_bump_explainer_just_enabled">방금 %1$s에 이 기능을 켰습니다.</string>
     <string name="speed_bump_overlay_prompt">곧 %1$s 열기…</string>
     <string name="speed_bump_overlay_title">잠시 심호흡하세요</string>
-    <string name="speed_bump_pause_action">SpeedBump 일시중지</string>
-    <string name="speed_bump_pause_menu_title">%1$s의 SpeedBump 일시중지</string>
+    <string name="speed_bump_pause_action">SpeedBump %1$d분간 일시중지</string>
+    <string name="speed_bump_pause_limit_reached">SpeedBump는 하루에 %1$d번만 일시중지할 수 있습니다</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBump 적용 범위 확장</string>
     <string name="speed_bump_outside_quick_search_desc">Quick Search 외부에서 앱을 열 때도 SpeedBump 적용</string>
     <string name="app_lock_outside_quick_search_title">앱 잠금 적용 범위 확장</string>

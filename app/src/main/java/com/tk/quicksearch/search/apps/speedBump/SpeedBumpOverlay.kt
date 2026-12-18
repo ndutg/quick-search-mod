@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.apps.speedBump
 
 import android.os.SystemClock
+import android.widget.Toast
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -24,7 +25,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -34,7 +34,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -45,6 +44,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -57,6 +57,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -91,15 +92,11 @@ import com.tk.quicksearch.shared.ui.components.rememberHostKeyboardOpen
 import com.tk.quicksearch.shared.ui.components.ReportOpenPopupEffect
 import com.tk.quicksearch.shared.ui.components.AppButton
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
-import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
-import com.tk.quicksearch.shared.ui.components.AppDropdownMenuDivider
-import com.tk.quicksearch.shared.ui.components.AppDropdownMenuItem
 import com.tk.quicksearch.shared.ui.components.AppTextButton
 
 private const val BreathCycleMillis = 3_400
 private val IconSize = 96.dp
 private val RingSize = 156.dp
-private val PauseDurationsMinutes = listOf(5, 15, 30)
 
 /**
  * Opacity of the words around the usage numbers. Held well below the emphasised values so the
@@ -140,7 +137,6 @@ fun SpeedBumpOverlay(
     var deadline by remember(appInfo.packageName) {
         mutableStateOf<Long?>(SystemClock.elapsedRealtime() + SpeedBump.DELAY_MILLIS)
     }
-    var remainingAtMenuOpen by remember(appInfo.packageName) { mutableLongStateOf(0L) }
     val progress = remember(appInfo.packageName) { mutableFloatStateOf(0f) }
     val breathAmount = remember(appInfo.packageName) { mutableFloatStateOf(0.5f) }
     val todayUsage by produceState<TodayAppUsage?>(
@@ -187,7 +183,7 @@ fun SpeedBumpOverlay(
             delay((runningDeadline - SystemClock.elapsedRealtime()).coerceAtLeast(0))
             frames.cancel()
         }
-        // Opening the menu invalidates the timer immediately, before recomposition cancels it.
+        // Pausing invalidates the timer immediately, before recomposition cancels it.
         if (deadline == runningDeadline) currentOnOpen()
     }
 
@@ -366,20 +362,11 @@ fun SpeedBumpOverlay(
 
             // Pausing bypasses the friction, so it lives in the top-end corner as a deliberate
             // reach instead of in the thumb zone next to "Don't Open".
-            SpeedBumpPauseMenu(
-                appName = appInfo.appName,
-                expanded = runningDeadline == null,
-                onExpand = {
-                    deadline?.let {
-                        remainingAtMenuOpen = (it - SystemClock.elapsedRealtime()).coerceAtLeast(0)
-                        deadline = null
-                    }
-                },
-                onDismiss = {
-                    deadline = SystemClock.elapsedRealtime() + remainingAtMenuOpen
-                },
-                onSelectDuration = { minutes ->
-                    SpeedBump.pause(context, appInfo.packageName, minutes)
+            SpeedBumpPauseButton(
+                packageName = appInfo.packageName,
+                onPause = {
+                    deadline = null
+                    SpeedBump.pause(context, appInfo.packageName)
                     onOpen()
                 },
                 modifier =
@@ -392,50 +379,37 @@ fun SpeedBumpOverlay(
     }
 }
 
+/**
+ * Pauses SpeedBump for the app. Once the day's pauses are used up it looks disabled but still takes
+ * taps, so it can say why. That message is a system toast because this full-screen dialog would
+ * cover the host screen's snackbar.
+ */
 @Composable
-private fun SpeedBumpPauseMenu(
-    appName: String,
-    expanded: Boolean,
-    onExpand: () -> Unit,
-    onDismiss: () -> Unit,
-    onSelectDuration: (Int) -> Unit,
+private fun SpeedBumpPauseButton(
+    packageName: String,
+    onPause: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(contentAlignment = Alignment.Center, modifier = modifier) {
-        AppTextButton(
-            onClick = onExpand,
-            tone = AppButtonTone.Neutral,
-            size = AppButtonSize.Small,
-            modifier = Modifier.heightIn(min = DesignTokens.Spacing48),
-        ) {
-            Text(stringResource(R.string.speed_bump_pause_action))
-        }
-        AppDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = onDismiss,
-            focusable = true,
-            modifier = Modifier.widthIn(max = 280.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.speed_bump_pause_menu_title, appName),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier =
-                    Modifier
-                        .semantics { heading() }
-                        .padding(
-                            horizontal = DesignTokens.SpacingXLarge,
-                            vertical = DesignTokens.SpacingMedium,
-                        ),
-            )
-            PauseDurationsMinutes.forEachIndexed { index, minutes ->
-                if (index > 0) AppDropdownMenuDivider()
-                AppDropdownMenuItem(
-                    text = pluralStringResource(R.plurals.calendar_relative_minutes, minutes, minutes),
-                    onClick = { onSelectDuration(minutes) },
-                )
+    val context = LocalContext.current
+    val canPause = remember(packageName) { SpeedBump.canPause(context, packageName) }
+    AppTextButton(
+        onClick = {
+            if (canPause) {
+                onPause()
+            } else {
+                val message = context.getString(R.string.speed_bump_pause_limit_reached, SpeedBump.MAX_PAUSES_PER_DAY)
+                Toast.makeText(context.applicationContext, message, Toast.LENGTH_SHORT).show()
             }
-        }
+        },
+        tone = AppButtonTone.Neutral,
+        size = AppButtonSize.Small,
+        modifier =
+            modifier
+                .heightIn(min = DesignTokens.Spacing48)
+                .alpha(if (canPause) 1f else AppColors.DisabledContentAlpha)
+                .semantics { if (!canPause) disabled() },
+    ) {
+        Text(stringResource(R.string.speed_bump_pause_action, SpeedBump.PAUSE_MINUTES))
     }
 }
 

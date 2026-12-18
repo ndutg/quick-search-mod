@@ -70,6 +70,17 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("keyboard", "mic", "voice", "button", "pill"),
         ),
     ),
+    /** Only applies, and only shows, while Quick Search is the default launcher and Open Keyboard is off. */
+    KEYBOARD_RECENT_APPS_ONLY(
+        BooleanSetting(
+            preferenceKey = "keyboard_recent_apps_only",
+            defaultValue = true,
+            searchId = "app_toggle_keyboard_recent_apps_only",
+            titleRes = R.string.keyboard_recent_apps_only_toggle_title,
+            descriptionRes = R.string.keyboard_recent_apps_only_toggle_desc,
+            keywords = listOf("recents", "suggestions", "app grid", "home", "typing"),
+        ),
+    ),
     AUTO_OPEN_TOP_RESULT(
         BooleanSetting(
             preferenceKey = "auto_open_top_result",
@@ -100,6 +111,18 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             titleRes = R.string.auto_open_top_result_apps_only,
             // Names the setting it belongs to when it shows on its own in search.
             descriptionRes = R.string.auto_open_top_result_toggle_title,
+        ),
+    ),
+    /** Only applies, and only shows, while [AUTO_OPEN_TOP_RESULT] is on. */
+    AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE(
+        BooleanSetting(
+            preferenceKey = "auto_open_top_result_search_engine",
+            defaultValue = false,
+            searchId = "app_toggle_auto_open_top_result_search_engine",
+            titleRes = R.string.auto_open_top_result_search_engine,
+            // Names the setting it belongs to when it shows on its own in search.
+            descriptionRes = R.string.auto_open_top_result_toggle_title,
+            keywords = listOf("no results", "web"),
         ),
     ),
     COMPACT_PINNED_CONTACTS(

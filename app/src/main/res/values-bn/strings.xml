@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">টাইপ করা শেষ হলে শীর্ষ ফলাফল খোলে</string>
     <string name="auto_open_top_result_voice_only">শুধু ভয়েস অনুসন্ধান ব্যবহার করার সময়</string>
     <string name="auto_open_top_result_apps_only">শুধু অ্যাপের ফলাফল</string>
+    <string name="auto_open_top_result_search_engine">ডিফল্ট সার্চ ইঞ্জিনে অনুসন্ধান করুন</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter-এ শীর্ষ ফলাফল খুলবে</string>
     <string name="open_top_result_using_keyboard_toggle_desc">কীবোর্ডের Enter/Done কী চাপলে শীর্ষ ফলাফল খুলবে</string>
     <string name="include_non_launchable_apps_toggle_title">অ-লঞ্চযোগ্য অ্যাপ</string>
@@ -1318,6 +1319,7 @@
     <string name="widget_slider_transparency_background">পটভূমি</string>
     <string name="widget_slider_transparency_border">বর্ডার</string>
     <string name="widget_text_icon_color">টেক্সট এবং আইকনের রঙ</string>
+    <string name="widget_outer_layer_color">বাইরের স্তরের রং</string>
     <string name="widget_text_icon_color_black">কালো</string>
     <string name="widget_text_icon_color_white">সাদা</string>
     <string name="widget_text_color">টেক্সটের রঙ</string>
@@ -1423,6 +1425,8 @@
     <string name="auto_close_overlay_toggle_title">অটো-ক্লোজ অ্যাপ</string>
     <string name="open_keyboard_button_toggle_title">কীবোর্ড খোলার বোতাম</string>
     <string name="open_keyboard_button_toggle_desc">কীবোর্ড খোলা না থাকলে ওপেন কীবোর্ড ও মাইক বোতাম দেখান।</string>
+    <string name="keyboard_recent_apps_only_toggle_title">টাইপ করার আগে সাম্প্রতিক অ্যাপ</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">কীবোর্ড খুললে সাম্প্রতিক অ্যাপ দেখান</string>
     <string name="excluded_item_type_app_results">অ্যাপ (ফলাফল)</string>
     <string name="excluded_item_type_app_shortcut">অ্যাপ শর্টকাট</string>
     <string name="excluded_item_type_app_suggestions">অ্যাপ (পরামর্শ)</string>
@@ -1502,8 +1506,8 @@
     <string name="speed_bump_explainer_just_enabled">আপনি এইমাত্র %1$s-এর জন্য এটি চালু করেছেন।</string>
     <string name="speed_bump_overlay_prompt">%1$s শীঘ্রই খোলা হচ্ছে…</string>
     <string name="speed_bump_overlay_title">গভীর শ্বাস নিন</string>
-    <string name="speed_bump_pause_action">SpeedBump সাময়িক বন্ধ করুন</string>
-    <string name="speed_bump_pause_menu_title">%1$s-এর জন্য SpeedBump সাময়িক বন্ধ করুন</string>
+    <string name="speed_bump_pause_action">%1$d মিনিটের জন্য SpeedBump সাময়িক বন্ধ করুন</string>
+    <string name="speed_bump_pause_limit_reached">আপনি দিনে কেবল %1$d বার SpeedBump সাময়িক বন্ধ করতে পারবেন</string>
     <string name="speed_bump_outside_quick_search_title">অন্য জায়গা থেকেও SpeedBump দেখান</string>
     <string name="speed_bump_outside_quick_search_desc">যখন অ্যাপগুলি Quick Search এর বাইরে খোলা হয় তখন SpeedBump প্রয়োগ করুন।</string>
     <string name="app_lock_outside_quick_search_title">অন্য জায়গা থেকেও অ্যাপ লক করুন</string>
