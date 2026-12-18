@@ -1,16 +1,16 @@
 package com.tk.quicksearch.settings.remindersSettings
 
-import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
+import android.content.res.Resources
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimePicker
@@ -37,16 +37,17 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.drop
 import com.tk.quicksearch.R
+import com.tk.quicksearch.shared.ui.components.AppButton
 import com.tk.quicksearch.shared.ui.components.AppAlertDialog
 import com.tk.quicksearch.shared.ui.components.AppDatePickerDialog
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import java.text.SimpleDateFormat
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Calendar
 import java.util.Date
-import java.util.Locale
+import java.text.SimpleDateFormat
 import com.tk.quicksearch.shared.ui.components.PickerFieldButton
 import com.tk.quicksearch.shared.ui.components.AppTextButton
 
@@ -109,8 +110,13 @@ internal fun ReminderFormDialog(
         initialMinute = initialMinute,
         is24Hour = DateFormat.is24HourFormat(context),
     )
-    // hasTime drives allDay: if user added a time, allDay = false
+    // hasTime drives allDay: no time (cleared with the chip's x) means an all-day reminder
     var hasTime by remember { mutableStateOf(!initialAllDay) }
+
+    val scheduledMillis = selectedDateMillis?.let { utcDateMillis ->
+        utcMidnightToLocalMidnight(utcDateMillis) +
+            if (hasTime) timePickerState.hour * 3_600_000L + timePickerState.minute * 60_000L else 0L
+    }
 
     val canSave = (!showTitleInput || reminderTitle.isNotBlank()) && selectedDateMillis != null &&
         (!requireExplicitDateOrTime || dateOrTimeChosen)
@@ -217,59 +223,47 @@ internal fun ReminderFormDialog(
                             shape = AppShapes.extraSmall,
                         )
 
-                        PickerFieldButton(
-                            icon = MaterialSymbols.CalendarMonth,
-                            value =
-                                if (selectedDateMillis != null) {
-                                    formatPickedDate(selectedDateMillis)
-                                } else {
-                                    stringResource(R.string.calendar_create_event_select_date)
-                                },
-                            onClick = { showDatePicker = true },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-
-                        if (hasTime) {
-                            Row(
+                        Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
+                            PickerFieldButton(
+                                icon = MaterialSymbols.CalendarMonth,
+                                value =
+                                    if (selectedDateMillis != null) {
+                                        formatPickedDate(context.resources, selectedDateMillis)
+                                    } else {
+                                        stringResource(R.string.calendar_create_event_select_date)
+                                    },
+                                onClick = { showDatePicker = true },
                                 modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                PickerFieldButton(
-                                    icon = MaterialSymbols.Schedule,
-                                    value = formatPickedTime(timePickerState.hour, timePickerState.minute),
-                                    onClick = { showTimePicker = true },
-                                    modifier = Modifier.weight(1f),
-                                )
-                                AppIconButton(onClick = { hasTime = false }, tooltip = stringResource(R.string.common_action_clear)) {
-                                    Icon(
-                                        imageVector = MaterialSymbols.Close,
-                                        contentDescription = stringResource(R.string.common_action_clear),
-                                    )
-                                }
-                            }
-                        } else {
+                                contentPadding = pickerFieldPadding,
+                            )
                             PickerFieldButton(
                                 icon = MaterialSymbols.Schedule,
-                                value = stringResource(R.string.common_time),
+                                value =
+                                    if (hasTime) {
+                                        formatPickedTime(timePickerState.hour, timePickerState.minute)
+                                    } else {
+                                        stringResource(R.string.common_time)
+                                    },
                                 onClick = { showTimePicker = true },
                                 modifier = Modifier.fillMaxWidth(),
+                                contentPadding = pickerFieldPadding,
+                                onClear = if (hasTime) {
+                                    { hasTime = false }
+                                } else {
+                                    null
+                                },
                             )
                         }
-                        belowTime()
+
+                        Column {
+                            belowTime()
+                        }
                     }
                 },
                 confirmButton = {
-                    AppTextButton(
+                    AppButton(
                         onClick = {
-                            val utcDateMillis = selectedDateMillis ?: return@AppTextButton
-                            val localDayMillis = utcMidnightToLocalMidnight(utcDateMillis)
-                            val dateTimeMillis = if (hasTime) {
-                                localDayMillis +
-                                    timePickerState.hour * 60L * 60L * 1000L +
-                                    timePickerState.minute * 60L * 1000L
-                            } else {
-                                localDayMillis
-                            }
+                            val dateTimeMillis = scheduledMillis ?: return@AppButton
                             onConfirm(reminderTitle.trim(), dateTimeMillis, !hasTime)
                         },
                         enabled = canSave,
@@ -287,9 +281,23 @@ internal fun ReminderFormDialog(
     }
 }
 
-private fun formatPickedDate(utcMillis: Long): String {
-    val localMillis = utcMidnightToLocalMidnight(utcMillis)
-    return SimpleDateFormat("EEE, MMM d, yyyy", Locale.getDefault()).format(Date(localMillis))
+private val pickerFieldPadding =
+    PaddingValues(horizontal = DesignTokens.SpacingLarge, vertical = DesignTokens.SpacingSmall)
+
+/** Today, Tomorrow, or a short date ("Thu, Dec 17"), with the year only when it isn't this one. */
+private fun formatPickedDate(resources: Resources, utcMillis: Long): String {
+    val date = Instant.ofEpochMilli(utcMillis).atZone(ZoneId.of("UTC")).toLocalDate()
+    val today = LocalDate.now()
+    return when (date) {
+        today -> resources.getString(R.string.calendar_relative_today)
+        today.plusDays(1) -> resources.getString(R.string.calendar_relative_tomorrow)
+        else -> {
+            val locale = resources.configuration.locales[0]
+            val skeleton = if (date.year == today.year) "EEEMMMd" else "EEEMMMdyyyy"
+            val pattern = DateFormat.getBestDateTimePattern(locale, skeleton)
+            SimpleDateFormat(pattern, locale).format(Date(utcMidnightToLocalMidnight(utcMillis)))
+        }
+    }
 }
 
 @Composable
