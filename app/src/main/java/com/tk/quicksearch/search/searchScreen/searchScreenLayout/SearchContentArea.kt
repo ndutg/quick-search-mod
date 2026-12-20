@@ -647,7 +647,7 @@ internal fun SearchContentArea(
                             },
                         )
                     }
-                    if (!isOverlayPresentation) {
+                    if (true) { // mod: overlay widgets (Patch 12)
                         AppDropdownMenuDivider()
                         AppDropdownMenuItem(
                             text = stringResource(R.string.widgets_panel_title),

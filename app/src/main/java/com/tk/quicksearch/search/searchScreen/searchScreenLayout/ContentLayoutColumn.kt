@@ -41,7 +41,7 @@ internal fun ContentLayoutColumn(
     deferredSearchHistory: @Composable () -> Unit,
     item: @Composable (ItemPriorityConfig.ItemType) -> Unit,
 ) {
-    val homeWidgets = rememberHomePinnedWidgets(enabled = !isOverlayPresentation)
+    val homeWidgets = rememberHomePinnedWidgets(enabled = true) // mod: overlay widgets (Patch 12)
     // The container only depends on whether any widget is pinned, so typing a query keeps the same
     // layout tree instead of rebuilding every section.
     val sharedHomeWidgetHost = LocalHomeWidgetHost.current
