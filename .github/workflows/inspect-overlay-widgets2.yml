@@ -1,0 +1,34 @@
+name: Inspect overlay widgets 2 (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: restore-wallpaper-feature
+
+      - name: Where the home widget area is created and wired
+        run: |
+          grep -rn -F -e "rememberWidgetsPanelHost" -e "WidgetsPanelScreen(" -e "HomeAddWidgetSheet(" -e "rememberWidgetAddFlow" -e "homeWidget" -e "HomeWidget" app/src/main/java | grep -v -F "/widgetsPanel/" || true
+
+      - name: isOverlayPresentation usage with context
+        run: |
+          grep -rn -F -B3 -A6 "isOverlayPresentation" app/src/main/java/com/tk/quicksearch/search/searchScreen || true
+
+      - name: SearchRoute signature
+        run: |
+          f=$(grep -rl -F "fun SearchRoute(" app/src/main/java | head -n1)
+          echo "== $f =="
+          n=$(grep -n -F "fun SearchRoute(" "$f" | head -n1 | cut -d: -f1)
+          sed -n "$((n-5)),$((n+90))p" "$f" | cat -n
+
+      - name: MainActivity widget wiring
+        run: |
+          grep -n -i -F -B4 -A12 "widget" app/src/main/java/com/tk/quicksearch/app/MainActivity.kt | head -n 250
