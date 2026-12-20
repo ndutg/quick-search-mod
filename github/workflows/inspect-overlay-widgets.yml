@@ -1,0 +1,57 @@
+name: Inspect overlay widgets (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: restore-wallpaper-feature
+
+      - name: How is the overlay launched (Activity vs Service window)
+        run: |
+          echo "===== Manifest: overlay / activity / service entries ====="
+          grep -n -i -F -e "overlay" -e "<activity" -e "<service" -e "appwidget" -e "BIND_APPWIDGET" app/src/main/AndroidManifest.xml || true
+          echo
+          echo "===== Window overlay usage ====="
+          grep -rn -F -e "TYPE_APPLICATION_OVERLAY" -e "WindowManager.LayoutParams" -e "addView(" app/src/main/java || true
+
+      - name: Android widget hosting
+        run: |
+          echo "===== AppWidget API usage ====="
+          grep -rln -F -e "AppWidgetHost" -e "AppWidgetManager" -e "AppWidgetProviderInfo" -e "ACTION_APPWIDGET" app/src/main/java || echo "NO ANDROID WIDGET HOSTING FOUND"
+          echo
+          grep -rn -F -e "AppWidgetHost" -e "startListening" -e "stopListening" -e "createView(" -e "allocateAppWidgetId" -e "bindAppWidgetId" app/src/main/java || true
+
+      - name: Widget gating in overlay / search screen
+        run: |
+          echo "===== Files mentioning widget ====="
+          grep -rli -F "widget" app/src/main/java | sort
+          echo
+          echo "===== Overlay flags near widget logic ====="
+          grep -rn -i -F -e "isOverlay" -e "overlayMode" -e "isOverlayPresentation" -e "OverlayMode" app/src/main/java | grep -i -F "widget" || echo "(no single-line overlay+widget gate found)"
+          echo
+          echo "===== forOverlayBackground and overlay state transforms ====="
+          grep -rn -F -e "forOverlayBackground" -e "fun forOverlay" -e "copy(" app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt || true
+
+      - name: Dump key files
+        run: |
+          for f in \
+            app/src/main/java/com/tk/quicksearch/overlay/OverlayRoot.kt \
+            app/src/main/java/com/tk/quicksearch/search/searchScreen/OverlaySplitLayout.kt ; do
+            echo "=================== $f ==================="
+            [ -f "$f" ] && cat -n "$f" || echo "MISSING"
+          done
+          echo
+          echo "=================== Widget-related files (first 400 lines each) ==================="
+          for f in $(grep -rli -F -e "AppWidgetHost" -e "WidgetHost" app/src/main/java | sort -u); do
+            echo "------------------- $f -------------------"
+            head -n 400 "$f" | cat -n
+          done
