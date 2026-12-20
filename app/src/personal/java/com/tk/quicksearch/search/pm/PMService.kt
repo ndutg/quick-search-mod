@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.fragment.app.FragmentActivity
 import com.tk.quicksearch.BuildConfig
+import com.tk.quicksearch.R
 import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextCache
@@ -27,7 +28,8 @@ import kotlinx.coroutines.withContext
  *
  * Only for the author's own phone: both apps must be signed with [PERSONAL_KEY_SHA256], which signs
  * neither the published releases nor anyone else's builds, so nobody else sees a setting or results.
- * Release builds only, as a debug build's memory can be read over adb; F-Droid builds leave it out.
+ * Personal release builds only: a debug build's memory can be read over adb, and published builds
+ * compile the stand-ins in `src/public` instead.
  *
  * The master password is asked for once, to connect. After that a fingerprint unlocks the vault for
  * [SESSION_MS], or until Quick Search leaves the screen. Nothing decrypted is ever written.
@@ -44,7 +46,13 @@ internal object PMService {
         private set
     var isConnected by mutableStateOf(false)
         private set
+
+    /** The user's own name for PM, shown in place of "PM"; null for the default. */
+    var customName by mutableStateOf<String?>(null)
+        private set
     private var items by mutableStateOf<List<PMItem>>(emptyList())
+
+    private var isNameLoaded = false
 
     /** The vault [items] was read from. */
     private var indexedVault: String? = null
@@ -79,6 +87,10 @@ internal object PMService {
                         if (saved || (available && PMIndexStore.exists(appContext))) vaultState(appContext) else null,
                     )
                 }
+            if (available && !isNameLoaded) {
+                customName = withContext(Dispatchers.IO) { PMPreferences(appContext).getName() }
+                isNameLoaded = true
+            }
             isAvailable = available
             if (state?.invalidates(index?.removalId) == true) {
                 forget(appContext)
@@ -87,6 +99,15 @@ internal object PMService {
                 show(index)
             }
         }
+    }
+
+    fun displayName(context: Context): String = customName ?: context.getString(R.string.pm_title)
+
+    /** A blank [name] goes back to the default. It is kept while disconnected. */
+    fun rename(context: Context, name: String) {
+        val trimmed = name.trim().takeIf { it.isNotEmpty() }
+        customName = trimmed
+        PMPreferences(context).setName(trimmed)
     }
 
     /** Title and website matches, best first. Reads only the index in memory. */
@@ -104,6 +125,15 @@ internal object PMService {
                 .map { it.first }
         lastSearch = Search(query, items, results)
         return results
+    }
+
+    /** Throws when there is no vault to connect to, or it can't be used, before asking for its password. */
+    suspend fun requireVault(context: Context) {
+        val appContext = context.applicationContext
+        withContext(Dispatchers.IO) {
+            if (vaultState(appContext)?.present == false) throw PMException(PMError.VAULT_MISSING)
+            readVault(appContext)
+        }
     }
 
     /** Checks the master password, then keeps the key it derives behind a fingerprint. False when cancelled. */
