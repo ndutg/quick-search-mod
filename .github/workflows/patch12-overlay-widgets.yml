@@ -1,0 +1,83 @@
+name: Patch 12 - Widgets in overlay
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: restore-wallpaper-feature
+          fetch-depth: 0
+
+      - name: Apply Patch 12
+        run: |
+          cat > /tmp/patch12.py <<'PY'
+          import sys
+
+          MARK = "// mod: overlay widgets (Patch 12)"
+          BASE = "app/src/main/java/com/tk/quicksearch/search/searchScreen/searchScreenLayout/"
+          failed = False
+
+          # 12a: load pinned Home widgets in overlay too
+          p = BASE + "ContentLayoutColumn.kt"
+          s = open(p, encoding="utf-8").read()
+          old = "rememberHomePinnedWidgets(enabled = !isOverlayPresentation)"
+          new = "rememberHomePinnedWidgets(enabled = true) " + MARK
+          if MARK in s:
+              print("12a already applied")
+          elif s.count(old) == 1:
+              s = s.replace(old, new)
+              open(p, "w", encoding="utf-8").write(s)
+              print("12a applied")
+          else:
+              print("12a FAILED: anchor count = " + str(s.count(old)))
+              failed = True
+
+          # 12b: show the Widgets entry in the background menu in overlay too
+          p = BASE + "SearchContentArea.kt"
+          s = open(p, encoding="utf-8").read()
+          old = "if (!isOverlayPresentation) {"
+          new = "if (true) { " + MARK
+          if MARK in s:
+              print("12b already applied")
+          elif s.count(old) == 1:
+              i = s.find(old)
+              window = s[i:i + 600]
+              if "widgets_panel_title" not in window:
+                  print("12b FAILED: anchor is not the Widgets menu block")
+                  failed = True
+              else:
+                  s = s.replace(old, new)
+                  open(p, "w", encoding="utf-8").write(s)
+                  print("12b applied")
+          else:
+              print("12b FAILED: anchor count = " + str(s.count(old)))
+              failed = True
+
+          sys.exit(1 if failed else 0)
+          PY
+          python3 /tmp/patch12.py
+
+      - name: Verify
+        run: |
+          grep -rn -F "mod: overlay widgets (Patch 12)" app/src/main/java
+          test "$(grep -rl -F 'mod: overlay widgets (Patch 12)' app/src/main/java | wc -l)" -eq 2
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "mod: show and add Home widgets in overlay (Patch 12)"
+            git push origin restore-wallpaper-feature
+          fi
