@@ -609,6 +609,45 @@ jobs:
                   print("Re-applied Patch 11")
           PYEOF
           python3 /tmp/patch11.py
+          
+      - name: Patch 12 - Widgets in overlay
+        run: |
+          cat > /tmp/patch12.py <<'PY'
+          import sys
+
+          MARK = "// mod: overlay widgets (Patch 12)"
+          BASE = "app/src/main/java/com/tk/quicksearch/search/searchScreen/searchScreenLayout/"
+          failed = False
+
+          p = BASE + "ContentLayoutColumn.kt"
+          s = open(p, encoding="utf-8").read()
+          old = "rememberHomePinnedWidgets(enabled = !isOverlayPresentation)"
+          new = "rememberHomePinnedWidgets(enabled = true) " + MARK
+          if MARK in s:
+              print("12a already applied")
+          elif s.count(old) == 1:
+              open(p, "w", encoding="utf-8").write(s.replace(old, new))
+              print("12a applied")
+          else:
+              print("12a FAILED: anchor count = " + str(s.count(old)))
+              failed = True
+
+          p = BASE + "SearchContentArea.kt"
+          s = open(p, encoding="utf-8").read()
+          old = "if (!isOverlayPresentation) {"
+          new = "if (true) { " + MARK
+          if MARK in s:
+              print("12b already applied")
+          elif s.count(old) == 1 and "widgets_panel_title" in s[s.find(old):s.find(old) + 600]:
+              open(p, "w", encoding="utf-8").write(s.replace(old, new))
+              print("12b applied")
+          else:
+              print("12b FAILED: anchor missing, duplicated, or no longer the Widgets menu block")
+              failed = True
+
+          sys.exit(1 if failed else 0)
+          PY
+          python3 /tmp/patch12.py
 
       - name: Commit re-applied patches
         run: |
@@ -650,6 +689,8 @@ jobs:
           check "Patch 9  Home look in overlay"    'grep -qF "mod: Home look over wallpaper (Patch 9)" $J/search/searchScreen/OverlaySplitLayout.kt'
           check "Patch 10 alarm phrases"           'grep -qF "mod: accept alarm phrases (Patch 10)" $J/tools/setAlarm/SetAlarmHandler.kt'
           check "Patch 11 single reminder pill"    'grep -qF "mod: hide duplicate reminder pill (Patch 11)" $J/search/searchScreen/SearchQuickActionPills.kt'
+          check "Patch 12a widgets load in overlay" 'grep -qF "mod: overlay widgets (Patch 12)" $J/search/searchScreen/searchScreenLayout/ContentLayoutColumn.kt'
+          check "Patch 12b Widgets menu in overlay" 'grep -qF "mod: overlay widgets (Patch 12)" $J/search/searchScreen/searchScreenLayout/SearchContentArea.kt'
           check "Old Patch 4b removed"             '! grep -qF "mod: draw the chosen wallpaper behind the overlay" $J/overlay/OverlayRoot.kt'
           if [ "$FAIL" != "0" ]; then
             echo ""
