@@ -7,8 +7,10 @@ import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldColors
@@ -17,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.VisualTransformation
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppShapes
@@ -44,7 +45,6 @@ fun AppOutlinedTextField(
     trailingIcon: (@Composable () -> Unit)? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
     colors: TextFieldColors = dialogTextFieldColors(),
 ) {
     OutlinedTextField(
@@ -64,7 +64,6 @@ fun AppOutlinedTextField(
         trailingIcon = trailingIcon,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
-        visualTransformation = visualTransformation,
         colors = colors,
     )
 }
@@ -107,6 +106,34 @@ fun AppOutlinedTextField(
         onKeyboardAction = onKeyboardAction,
         inputTransformation = inputTransformation,
         outputTransformation = outputTransformation,
+        colors = dialogTextFieldColors(),
+    )
+}
+
+/** Outlined password field: every character stays hidden, including the one just typed. */
+@Composable
+fun AppOutlinedSecureTextField(
+    state: TextFieldState,
+    label: String?,
+    modifier: Modifier = Modifier,
+    isError: Boolean = false,
+    shape: Shape = AppShapes.extraSmall,
+    supportingText: (@Composable () -> Unit)? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    onKeyboardAction: KeyboardActionHandler? = null,
+    inputTransformation: InputTransformation? = null,
+) {
+    OutlinedSecureTextField(
+        state = state,
+        label = label?.let { { Text(it) } },
+        modifier = modifier,
+        isError = isError,
+        shape = shape,
+        supportingText = supportingText,
+        keyboardOptions = keyboardOptions,
+        onKeyboardAction = onKeyboardAction,
+        inputTransformation = inputTransformation,
+        textObfuscationMode = TextObfuscationMode.Hidden,
         colors = dialogTextFieldColors(),
     )
 }
