@@ -8,8 +8,6 @@ import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.drawable.BitmapDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -21,15 +19,23 @@ import androidx.annotation.RequiresApi
 import com.tk.quicksearch.shared.util.WallpaperUtils
 import java.io.File
 import java.io.FileOutputStream
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
-/** mod: live wallpaper capture (Patch 13). Opt-in; does nothing while disabled. */
+/** mod: live wallpaper capture (Patch 13, 13k). Opt-in; no thumbnail fallback. */
 object ModLiveWallpaperCapture {
     private const val TAG = "ModLiveCapture"
     private const val PREFS = "mod_live_capture"
     private const val KEY_ENABLED = "enabled"
     private const val KEY_PENDING = "pending"
+    private const val KEY_LAST_EVENT = "last_event"
+    private const val KEY_LAST_RESULT = "last_result"
     private const val DIR = "mod_live_capture"
     private const val SETTLE_MS = 1200L
+    private const val RETRY_MS = 1000L
+    private const val FORCE_DELAY_MS = 3000L
+    private const val MAX_ATTEMPTS = 3
     private const val MAX_FILES = 8
 
     @Volatile private var appContext: Context? = null
@@ -41,6 +47,13 @@ object ModLiveWallpaperCapture {
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    private fun stamp(): String = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
+
+    private fun record(context: Context, key: String, text: String) {
+        prefs(context).edit().putString(key, stamp() + "  " + text).apply()
+        Log.i(TAG, key + ": " + text)
+    }
 
     fun isEnabled(context: Context): Boolean = prefs(context).getBoolean(KEY_ENABLED, false)
 
@@ -59,7 +72,6 @@ object ModLiveWallpaperCapture {
         notifySubscription()
     }
 
-    /** True while a capture is waiting, so the accessibility service listens for window changes. */
     val isActive: Boolean
         get() {
             val context = appContext ?: return false
@@ -103,7 +115,10 @@ object ModLiveWallpaperCapture {
     fun requestRecapture(context: Context) {
         currentKey(context)?.let { captureFile(context, it).delete() }
         WallpaperUtils.invalidateWallpaperCache()
-        if (isEnabled(context) && isLiveWallpaper(context)) setPending(context, true)
+        if (isEnabled(context) && isLiveWallpaper(context)) {
+            prefs(context).edit().putBoolean(KEY_PENDING, true).apply()
+            notifySubscription()
+        }
     }
 
     private fun decode(file: File, divisor: Int, maxDimension: Int): Bitmap? = runCatching {
@@ -127,21 +142,6 @@ object ModLiveWallpaperCapture {
         )
     }
 
-    private fun loadThumbnail(context: Context, maxDimension: Int): Bitmap? = runCatching {
-        val info = WallpaperManager.getInstance(context).wallpaperInfo ?: return@runCatching null
-        val drawable = info.loadThumbnail(context.packageManager) ?: return@runCatching null
-        if (drawable is BitmapDrawable && drawable.bitmap != null) {
-            return@runCatching fitWithin(drawable.bitmap.copy(Bitmap.Config.ARGB_8888, false), maxDimension)
-        }
-        val w = drawable.intrinsicWidth
-        val h = drawable.intrinsicHeight
-        if (w <= 0 || h <= 0) return@runCatching null
-        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        drawable.setBounds(0, 0, w, h)
-        drawable.draw(Canvas(bitmap))
-        fitWithin(bitmap, maxDimension)
-    }.getOrNull()
-
     fun attach(service: AccessibilityService, onSubscriptionChanged: () -> Unit) {
         this.appContext = service.applicationContext
         this.service = service
@@ -160,20 +160,43 @@ object ModLiveWallpaperCapture {
     }
 
     fun onWindowStateChanged(service: AccessibilityService, event: AccessibilityEvent?) {
-        val pkg = event?.packageName?.toString() ?: return
+        if (event == null) return
+        val context = service.applicationContext
+        if (!isEnabled(context)) return
+        val pkg = event.packageName?.toString() ?: return
+        val launcher = defaultLauncherPackage(context)
+        // Small floating windows (speed meters, bubbles, popups) must not cancel a capture.
+        if (pkg != launcher && !event.isFullScreen) return
         lastPackage = pkg
+        if (isPending(context)) record(context, KEY_LAST_EVENT, pkg)
         cancelScheduled()
-        if (!isActive) return
-        val launcher = defaultLauncherPackage(service) ?: return
-        if (pkg != launcher) return
-        val task = Runnable { captureIfStillHome(service, launcher) }
+        if (!isPending(context) || launcher == null || pkg != launcher) return
+        schedule(service, launcher, SETTLE_MS, 1, false)
+    }
+
+    private fun schedule(service: AccessibilityService, launcher: String?, delay: Long, attempt: Int, force: Boolean) {
+        cancelScheduled()
+        val task = Runnable { captureNow(service, launcher, attempt, force) }
         pendingCapture = task
-        mainHandler.postDelayed(task, SETTLE_MS)
+        mainHandler.postDelayed(task, delay)
     }
 
     private fun cancelScheduled() {
         pendingCapture?.let { mainHandler.removeCallbacks(it) }
         pendingCapture = null
+    }
+
+    /** Manual capture: whatever is on screen in 3 seconds. Returns false when it can't run. */
+    fun captureSoon(context: Context): Boolean {
+        val s = service
+        if (s == null) {
+            record(context, KEY_LAST_RESULT, "service not running - turn it off and on")
+            return false
+        }
+        if (!isEnabled(context)) return false
+        val launcher = defaultLauncherPackage(context)
+        mainHandler.post { schedule(s, launcher, FORCE_DELAY_MS, 1, true) }
+        return true
     }
 
     fun defaultLauncherPackage(context: Context): String? = runCatching {
@@ -182,17 +205,28 @@ object ModLiveWallpaperCapture {
         resolved?.activityInfo?.packageName?.takeIf { it != "android" }
     }.getOrNull()
 
-    private fun captureIfStillHome(service: AccessibilityService, launcher: String) {
+    private fun captureNow(service: AccessibilityService, launcher: String?, attempt: Int, force: Boolean) {
         pendingCapture = null
-        if (!isActive || lastPackage != launcher) return
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         val context = service.applicationContext
+        if (!isEnabled(context)) return
+        if (!force) {
+            if (!isPending(context)) return
+            if (lastPackage != launcher) {
+                record(context, KEY_LAST_RESULT, "skipped: " + (lastPackage ?: "unknown") + " was in front")
+                return
+            }
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            record(context, KEY_LAST_RESULT, "needs Android 11 or newer")
+            return
+        }
         val key = currentKey(context)
         if (key == null) {
+            record(context, KEY_LAST_RESULT, "no live wallpaper active")
             setPending(context, false)
             return
         }
-        runCatching {
+        try {
             service.takeScreenshot(
                 Display.DEFAULT_DISPLAY,
                 service.mainExecutor,
@@ -202,19 +236,41 @@ object ModLiveWallpaperCapture {
                     }
 
                     override fun onFailure(errorCode: Int) {
-                        Log.w(TAG, "takeScreenshot failed: " + errorCode)
+                        val reason = errorText(errorCode)
+                        record(context, KEY_LAST_RESULT, "failed: " + reason + " (attempt " + attempt + ")")
+                        if (attempt < MAX_ATTEMPTS) {
+                            schedule(service, launcher, RETRY_MS, attempt + 1, force)
+                        } else {
+                            Toast.makeText(context, "Live wallpaper capture failed: " + reason, Toast.LENGTH_LONG).show()
+                        }
                     }
                 },
             )
-        }.onFailure { Log.w(TAG, "takeScreenshot threw", it) }
+        } catch (e: Exception) {
+            record(context, KEY_LAST_RESULT, "error: " + e.javaClass.simpleName + " " + (e.message ?: ""))
+        }
+    }
+
+    private fun errorText(code: Int): String = when (code) {
+        1 -> "internal error"
+        2 -> "no screenshot access - turn the service off and on"
+        3 -> "too soon after the last screenshot"
+        4 -> "invalid display"
+        5 -> "invalid window"
+        6 -> "secure window on screen"
+        else -> "code " + code
     }
 
     @RequiresApi(Build.VERSION_CODES.R)
     private fun handleScreenshot(context: Context, key: String, result: AccessibilityService.ScreenshotResult) {
         val buffer = result.hardwareBuffer
         try {
-            val hardware = Bitmap.wrapHardwareBuffer(buffer, result.colorSpace) ?: return
-            val software = hardware.copy(Bitmap.Config.ARGB_8888, false) ?: return
+            val hardware = Bitmap.wrapHardwareBuffer(buffer, result.colorSpace)
+            val software = hardware?.copy(Bitmap.Config.ARGB_8888, false)
+            if (software == null) {
+                record(context, KEY_LAST_RESULT, "failed: could not read screenshot pixels")
+                return
+            }
             val cropped = cropSystemBars(software)
             val dir = captureDir(context)
             if (!dir.exists()) dir.mkdirs()
@@ -222,9 +278,10 @@ object ModLiveWallpaperCapture {
             prune(dir)
             setPending(context, false)
             WallpaperUtils.invalidateWallpaperCache()
+            record(context, KEY_LAST_RESULT, "saved")
             Toast.makeText(context, "Live wallpaper captured", Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            Log.w(TAG, "Saving capture failed", e)
+            record(context, KEY_LAST_RESULT, "error saving: " + e.javaClass.simpleName)
         } finally {
             runCatching { buffer.close() }
         }
@@ -251,12 +308,15 @@ object ModLiveWallpaperCapture {
 
     fun statusText(context: Context): String {
         val live = isLiveWallpaper(context)
+        val p = prefs(context)
         val lines = mutableListOf<String>()
         lines += "Live wallpaper active: " + (if (live) "yes" else "no")
         lines += "Accessibility service running: " + (if (service != null) "yes" else "no")
         lines += "Default launcher: " + (defaultLauncherPackage(context) ?: "not detected")
         if (live) lines += "Capture for this wallpaper: " + (if (hasCaptureForCurrent(context)) "saved" else "not yet")
         lines += "Waiting to capture: " + (if (isEnabled(context) && isPending(context)) "yes - go to your home screen" else "no")
+        lines += "Last event: " + (p.getString(KEY_LAST_EVENT, null) ?: "none")
+        lines += "Last result: " + (p.getString(KEY_LAST_RESULT, null) ?: "none")
         return lines.joinToString("\n")
     }
 }
