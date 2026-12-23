@@ -39,6 +39,7 @@ class LockScreenAccessibilityService : AccessibilityService() {
         // screen change.
         runFeature("SpeedBump") { SpeedBumpLaunchWatcher.attach(this) { updateWindowEventSubscription() } }
         runFeature("App Lock") { AppLockLaunchWatcher.attach(this) { updateWindowEventSubscription() } }
+        runFeature("Live capture") { com.tk.quicksearch.mod.ModLiveWallpaperCapture.attach(this) { updateWindowEventSubscription() } } // mod: live wallpaper capture (Patch 13c)
         updateWindowEventSubscription()
         runFeature("edge gesture") {
             edgeGestureOverlay =
@@ -75,6 +76,7 @@ class LockScreenAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            runFeature("Live capture") { com.tk.quicksearch.mod.ModLiveWallpaperCapture.onWindowStateChanged(this, event) } // mod: live wallpaper capture (Patch 13e)
             // A locked app is unlocked before its SpeedBump pause; the pause follows once the app
             // comes forward again.
             val unlockStarted =
@@ -88,7 +90,7 @@ class LockScreenAccessibilityService : AccessibilityService() {
     }
 
     private fun updateWindowEventSubscription() {
-        val active = SpeedBumpLaunchWatcher.isActive || AppLockLaunchWatcher.isActive
+        val active = SpeedBumpLaunchWatcher.isActive || AppLockLaunchWatcher.isActive || com.tk.quicksearch.mod.ModLiveWallpaperCapture.isActive // mod: live wallpaper capture (Patch 13d)
         val eventTypes = if (active) AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED else 0
         runCatching { serviceInfo = serviceInfo?.apply { this.eventTypes = eventTypes } }
     }
@@ -98,6 +100,7 @@ class LockScreenAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         SpeedBumpLaunchWatcher.detach()
         AppLockLaunchWatcher.detach()
+        com.tk.quicksearch.mod.ModLiveWallpaperCapture.detach() // mod: live wallpaper capture (Patch 13f)
         edgeGestureOverlay?.detach()
         edgeGestureOverlay = null
         floatingButtonOverlay?.detach()

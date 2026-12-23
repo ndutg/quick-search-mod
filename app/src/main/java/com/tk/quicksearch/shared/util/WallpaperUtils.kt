@@ -206,6 +206,7 @@ object WallpaperUtils {
      * wallpaper, and that one still reads fine.
      */
     fun isLiveWallpaperActive(context: Context): Boolean {
+        if (com.tk.quicksearch.mod.ModLiveWallpaperCapture.isEnabled(context)) return false // mod: live wallpaper capture (Patch 13b)
         return runCatching {
             val wallpaperManager = WallpaperManager.getInstance(context)
             if (wallpaperManager.wallpaperInfo == null) return@runCatching false
@@ -479,6 +480,7 @@ object WallpaperUtils {
     ): Bitmap? {
         return try {
             val wallpaperManager = WallpaperManager.getInstance(context)
+            com.tk.quicksearch.mod.ModLiveWallpaperCapture.loadBitmap(context, divisor, maxDimension)?.let { return it } // mod: live wallpaper capture (Patch 13a)
             decodeSubsampledSystemWallpaperFile(wallpaperManager, divisor, maxDimension)?.let { return it }
             val wallpaperDrawable = wallpaperManager.drawable
             try {

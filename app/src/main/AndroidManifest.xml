@@ -1005,6 +1005,19 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+            <!-- mod: live wallpaper capture (Patch 13h) -->
+        <activity
+            android:name="com.tk.quicksearch.mod.ModLiveCaptureActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="QS Live Wallpaper"
+            android:taskAffinity="com.tk.quicksearch.modlivecapture"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>
