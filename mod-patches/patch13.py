@@ -61,4 +61,26 @@ block = """        <!-- mod: live wallpaper capture (Patch 13h) -->
     """
 edit(man, "13h", "</application>", block + "</application>", done_marker="ModLiveCaptureActivity")
 
+BLOCK_13J = """        <!-- mod: live wallpaper capture tile (Patch 13j) -->
+        <service
+            android:name="com.tk.quicksearch.mod.ModLiveCaptureTile"
+            android:exported="true"
+            android:icon="@android:drawable/ic_menu_gallery"
+            android:label="Live wallpaper capture"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <activity-alias
+            android:name="com.tk.quicksearch.mod.ModLiveCapturePrefs"
+            android:exported="true"
+            android:targetActivity="com.tk.quicksearch.mod.ModLiveCaptureActivity">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+        </activity-alias>
+    """
+edit(man, "13j", "</application>", BLOCK_13J + "</application>", done_marker="ModLiveCaptureTile")
+
 sys.exit(1 if failed else 0)

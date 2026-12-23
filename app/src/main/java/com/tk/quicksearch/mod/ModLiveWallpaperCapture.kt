@@ -97,7 +97,7 @@ object ModLiveWallpaperCapture {
             decode(file, divisor, maxDimension)?.let { return it }
         }
         setPending(context, true)
-        return loadThumbnail(context, maxDimension)
+        return null // no thumbnail fallback (Patch 13j)
     }
 
     fun requestRecapture(context: Context) {
