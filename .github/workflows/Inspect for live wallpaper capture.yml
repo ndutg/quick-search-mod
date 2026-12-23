@@ -1,4 +1,4 @@
-name: Inspect for live wallpaper capture (read-only)
+name: Inspect for Patch 13 (read-only)
 
 on:
   workflow_dispatch:
@@ -14,35 +14,21 @@ jobs:
         with:
           ref: restore-wallpaper-feature
 
-      - name: Accessibility service
+      - name: WallpaperCard layout (toggle placement)
         run: |
-          echo "== Manifest =="
-          grep -n -F -B3 -A14 "BIND_ACCESSIBILITY_SERVICE" app/src/main/AndroidManifest.xml || echo "NO ACCESSIBILITY SERVICE IN MANIFEST"
-          echo "== Service classes =="
-          grep -rln -F ": AccessibilityService()" app/src/main/java || echo "NO SERVICE CLASS"
-          echo "== Config xml =="
-          grep -rl -F "accessibility-service" app/src/main/res || true
-          for f in $(grep -rl -F "accessibility-service" app/src/main/res); do echo "--- $f"; cat -n "$f"; done
-          echo "== takeScreenshot usage =="
-          grep -rn -F -e "takeScreenshot" -e "canTakeScreenshot" app/src/main || echo "none"
+          sed -n '60,260p' app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt | cat -n
 
-      - name: Dump accessibility service class
+      - name: SearchScreenWallpaper reload triggers
         run: |
-          for f in $(grep -rl -F ": AccessibilityService()" app/src/main/java); do
-            echo "=================== $f"; cat -n "$f"
-          done
+          sed -n '60,200p' app/src/main/java/com/tk/quicksearch/search/searchScreen/searchRoute/SearchScreenWallpaper.kt | cat -n
 
-      - name: Wallpaper loading
+      - name: Shared page wallpaper used by overlay
         run: |
-          grep -rn -F -e "getDrawable" -e "peekDrawable" -e "getWallpaperFile" -e "wallpaperInfo" -e "getWallpaperId" -e "getWallpaperColors" -e "invalidateWallpaperCache" app/src/main/java || true
-          f=$(grep -rl -F "object WallpaperUtils" app/src/main/java | head -n1)
-          echo "=================== $f"; cat -n "$f"
+          grep -rn -F "fun rememberSharedPageWallpaper" app/src/main/java
+          f=$(grep -rl -F "fun rememberSharedPageWallpaper" app/src/main/java | head -n1)
+          n=$(grep -n -F "fun rememberSharedPageWallpaper" "$f" | head -n1 | cut -d: -f1)
+          sed -n "${n},$((n+70))p" "$f" | cat -n
 
-      - name: Where SYSTEM_WALLPAPER bitmap is consumed
+      - name: Existing isLiveWallpaperActive callers
         run: |
-          grep -rn -F "BackgroundSource.SYSTEM_WALLPAPER" app/src/main/java | head -n 60
-
-      - name: WallpaperCard toggle area
-        run: |
-          f=app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt
-          grep -n -F -e "Switch" -e "Toggle" -e "fun " -e "mod:" "$f" | head -n 80
+          grep -rn -F "isLiveWallpaperActive" app/src/main/java || true
