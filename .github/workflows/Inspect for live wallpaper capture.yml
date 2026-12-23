@@ -1,0 +1,48 @@
+name: Inspect for live wallpaper capture (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: restore-wallpaper-feature
+
+      - name: Accessibility service
+        run: |
+          echo "== Manifest =="
+          grep -n -F -B3 -A14 "BIND_ACCESSIBILITY_SERVICE" app/src/main/AndroidManifest.xml || echo "NO ACCESSIBILITY SERVICE IN MANIFEST"
+          echo "== Service classes =="
+          grep -rln -F ": AccessibilityService()" app/src/main/java || echo "NO SERVICE CLASS"
+          echo "== Config xml =="
+          grep -rl -F "accessibility-service" app/src/main/res || true
+          for f in $(grep -rl -F "accessibility-service" app/src/main/res); do echo "--- $f"; cat -n "$f"; done
+          echo "== takeScreenshot usage =="
+          grep -rn -F -e "takeScreenshot" -e "canTakeScreenshot" app/src/main || echo "none"
+
+      - name: Dump accessibility service class
+        run: |
+          for f in $(grep -rl -F ": AccessibilityService()" app/src/main/java); do
+            echo "=================== $f"; cat -n "$f"
+          done
+
+      - name: Wallpaper loading
+        run: |
+          grep -rn -F -e "getDrawable" -e "peekDrawable" -e "getWallpaperFile" -e "wallpaperInfo" -e "getWallpaperId" -e "getWallpaperColors" -e "invalidateWallpaperCache" app/src/main/java || true
+          f=$(grep -rl -F "object WallpaperUtils" app/src/main/java | head -n1)
+          echo "=================== $f"; cat -n "$f"
+
+      - name: Where SYSTEM_WALLPAPER bitmap is consumed
+        run: |
+          grep -rn -F "BackgroundSource.SYSTEM_WALLPAPER" app/src/main/java | head -n 60
+
+      - name: WallpaperCard toggle area
+        run: |
+          f=app/src/main/java/com/tk/quicksearch/settings/appearanceSettings/WallpaperCard.kt
+          grep -n -F -e "Switch" -e "Toggle" -e "fun " -e "mod:" "$f" | head -n 80
