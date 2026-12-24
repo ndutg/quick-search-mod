@@ -609,7 +609,7 @@ jobs:
                   print("Re-applied Patch 11")
           PYEOF
           python3 /tmp/patch11.py
-          
+
       - name: Patch 12 - Widgets in overlay
         run: |
           cat > /tmp/patch12.py <<'PY'
@@ -649,6 +649,14 @@ jobs:
           PY
           python3 /tmp/patch12.py
 
+      - name: Patch 13 - Live wallpaper capture (opt-in)
+        run: |
+          if [ ! -f mod-patches/patch13.py ]; then
+            echo "mod-patches/patch13.py missing - was the feature branch checked out?"
+            exit 1
+          fi
+          python3 mod-patches/patch13.py
+
       - name: Commit re-applied patches
         run: |
           git add -A
@@ -670,28 +678,35 @@ jobs:
               FAIL=1
             fi
           }
-          check "Patch 1  READ_MEDIA_IMAGES"       'grep -q READ_MEDIA_IMAGES app/src/main/AndroidManifest.xml'
-          check "Patch 2  scrim"                   'grep -qF "Dark scrim for text readability" $J/search/searchScreen/SearchScreenBackground.kt'
-          check "Patch 2  single Color import"     '[ "$(grep -cxF "import androidx.compose.ui.graphics.Color" $J/search/searchScreen/SearchScreenBackground.kt)" = "1" ]'
-          check "Patch 3  unfreeze refresh"        'grep -A3 onPackageChanged $J/search/data/AppsRepository.kt | grep -q invalidate'
-          check "Patch 4  settings enabled"        'grep -qF "mod: allow Home Background in overlay mode" $J/settings/appearanceSettings/WallpaperCard.kt'
-          check "Patch 4d wallpaper source"        'grep -qF "mod: overlay wallpaper source (Patch 4d)" $J/overlay/OverlayRoot.kt'
-          check "Patch 4e overlay blur"            'grep -qF "mod: blurred overlay wallpaper (Patch 4e)" $J/overlay/OverlayRoot.kt'
-          check "Patch 4f smooth blur"             'grep -qF "fun modBoxBlur" $J/overlay/OverlayCardSurfaces.kt'
-          check "Patch 4g background blur"         'grep -qF "Patch 4g" $J/overlay/OverlayRoot.kt && grep -qF "Patch 4g" $J/overlay/OverlayCardSurfaces.kt'
-          check "Patch 4i tint value"              'grep -qF "ModOverlayWallpaper.tintAlpha =" $J/overlay/OverlayRoot.kt'
-          check "Patch 5  Home blur curve"         'grep -qF "mod: gentle blur curve (Patch 5)" $J/search/searchScreen/SearchScreenBackground.kt'
-          check "Patch 5  preview blur curve"      'grep -qF "wallpaperBlurRadius * wallpaperBlurRadius" $J/settings/appearanceSettings/WallpaperCard.kt'
-          check "Patch 5  overlay blur curve"      'grep -qF "mod: gentle blur curve (Patch 5)" $J/overlay/OverlayRoot.kt'
-          check "Patch 6  frosted widgets"         'grep -qF "mod: frosted widgets in overlay (Patch 6)" $J/overlay/OverlayRoot.kt'
-          check "Patch 7  Home card colours"       'grep -rqF "ModOverlayWallpaper.bitmap != null) null else" app/src/main/java'
-          check "Patch 9  wallpaper in cards"      'grep -qF "mod: wallpaper inside overlay cards (Patch 9)" $J/overlay/OverlayCardSurfaces.kt'
-          check "Patch 9  Home look in overlay"    'grep -qF "mod: Home look over wallpaper (Patch 9)" $J/search/searchScreen/OverlaySplitLayout.kt'
-          check "Patch 10 alarm phrases"           'grep -qF "mod: accept alarm phrases (Patch 10)" $J/tools/setAlarm/SetAlarmHandler.kt'
-          check "Patch 11 single reminder pill"    'grep -qF "mod: hide duplicate reminder pill (Patch 11)" $J/search/searchScreen/SearchQuickActionPills.kt'
+          check "Patch 1  READ_MEDIA_IMAGES"        'grep -q READ_MEDIA_IMAGES app/src/main/AndroidManifest.xml'
+          check "Patch 2  scrim"                    'grep -qF "Dark scrim for text readability" $J/search/searchScreen/SearchScreenBackground.kt'
+          check "Patch 2  single Color import"      '[ "$(grep -cxF "import androidx.compose.ui.graphics.Color" $J/search/searchScreen/SearchScreenBackground.kt)" = "1" ]'
+          check "Patch 3  unfreeze refresh"         'grep -A3 onPackageChanged $J/search/data/AppsRepository.kt | grep -q invalidate'
+          check "Patch 4  settings enabled"         'grep -qF "mod: allow Home Background in overlay mode" $J/settings/appearanceSettings/WallpaperCard.kt'
+          check "Patch 4d wallpaper source"         'grep -qF "mod: overlay wallpaper source (Patch 4d)" $J/overlay/OverlayRoot.kt'
+          check "Patch 4e overlay blur"             'grep -qF "mod: blurred overlay wallpaper (Patch 4e)" $J/overlay/OverlayRoot.kt'
+          check "Patch 4f smooth blur"              'grep -qF "fun modBoxBlur" $J/overlay/OverlayCardSurfaces.kt'
+          check "Patch 4g background blur"          'grep -qF "Patch 4g" $J/overlay/OverlayRoot.kt && grep -qF "Patch 4g" $J/overlay/OverlayCardSurfaces.kt'
+          check "Patch 4i tint value"               'grep -qF "ModOverlayWallpaper.tintAlpha =" $J/overlay/OverlayRoot.kt'
+          check "Patch 5  Home blur curve"          'grep -qF "mod: gentle blur curve (Patch 5)" $J/search/searchScreen/SearchScreenBackground.kt'
+          check "Patch 5  preview blur curve"       'grep -qF "wallpaperBlurRadius * wallpaperBlurRadius" $J/settings/appearanceSettings/WallpaperCard.kt'
+          check "Patch 5  overlay blur curve"       'grep -qF "mod: gentle blur curve (Patch 5)" $J/overlay/OverlayRoot.kt'
+          check "Patch 6  frosted widgets"          'grep -qF "mod: frosted widgets in overlay (Patch 6)" $J/overlay/OverlayRoot.kt'
+          check "Patch 7  Home card colours"        'grep -rqF "ModOverlayWallpaper.bitmap != null) null else" app/src/main/java'
+          check "Patch 9  wallpaper in cards"       'grep -qF "mod: wallpaper inside overlay cards (Patch 9)" $J/overlay/OverlayCardSurfaces.kt'
+          check "Patch 9  Home look in overlay"     'grep -qF "mod: Home look over wallpaper (Patch 9)" $J/search/searchScreen/OverlaySplitLayout.kt'
+          check "Patch 10 alarm phrases"            'grep -qF "mod: accept alarm phrases (Patch 10)" $J/tools/setAlarm/SetAlarmHandler.kt'
+          check "Patch 11 single reminder pill"     'grep -qF "mod: hide duplicate reminder pill (Patch 11)" $J/search/searchScreen/SearchQuickActionPills.kt'
           check "Patch 12a widgets load in overlay" 'grep -qF "mod: overlay widgets (Patch 12)" $J/search/searchScreen/searchScreenLayout/ContentLayoutColumn.kt'
           check "Patch 12b Widgets menu in overlay" 'grep -qF "mod: overlay widgets (Patch 12)" $J/search/searchScreen/searchScreenLayout/SearchContentArea.kt'
-          check "Old Patch 4b removed"             '! grep -qF "mod: draw the chosen wallpaper behind the overlay" $J/overlay/OverlayRoot.kt'
+          check "Patch 13 mod files"                '[ -f $J/mod/ModLiveWallpaperCapture.kt ] && [ -f $J/mod/ModLiveCaptureActivity.kt ] && [ -f $J/mod/ModLiveCaptureTile.kt ]'
+          check "Patch 13k capture fixes"           'grep -qF captureSoon $J/mod/ModLiveWallpaperCapture.kt'
+          check "Patch 13a/b wallpaper hooks"       'grep -qF "(Patch 13a)" $J/shared/util/WallpaperUtils.kt && grep -qF "(Patch 13b)" $J/shared/util/WallpaperUtils.kt'
+          check "Patch 13c-f service hooks"         '[ "$(grep -cF "(Patch 13" $J/search/searchScreen/LockScreenAccessibilityService.kt)" = "4" ]'
+          check "Patch 13g screenshot capability"   'grep -qF canTakeScreenshot app/src/main/res/xml/lock_screen_accessibility_service.xml'
+          check "Patch 13h settings screen"         'grep -qF ModLiveCaptureActivity app/src/main/AndroidManifest.xml'
+          check "Patch 13j QS tile"                 'grep -qF ModLiveCaptureTile app/src/main/AndroidManifest.xml'
+          check "Old Patch 4b removed"              '! grep -qF "mod: draw the chosen wallpaper behind the overlay" $J/overlay/OverlayRoot.kt'
           if [ "$FAIL" != "0" ]; then
             echo ""
             echo "STOPPED: one or more patches are missing. Nothing was pushed - send me this log."
