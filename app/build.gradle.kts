@@ -25,14 +25,17 @@ android {
         applicationId = "com.tk.quicksearch"
         minSdk = 24
         targetSdk = 37
-        versionCode = 122
-        versionName = "5.6"
+        versionCode = 123
+        versionName = "5.7"
         // Ringing reminders take over a locked or idle screen with ReminderAlertActivity. Google Play
         // limits the full-screen intent permission to alarm and calling apps, so that build turns it off.
         buildConfigField("boolean", "REMINDER_FULL_SCREEN_ALERT", "true")
         // Tapping an APK result starts the system installer. Google Play restricts the install packages
         // permission, so that build opens the APK's folder instead.
         buildConfigField("boolean", "APK_INSTALL", "true")
+        // Weather and AI questions can use the current location, and sites in the In-App Browser can ask for it. The Google
+        // Play build leaves out the location permission, so it turns this off.
+        buildConfigField("boolean", "DEVICE_LOCATION", "true")
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
 
@@ -52,6 +55,8 @@ android {
             buildConfigField("boolean", "REMINDER_FULL_SCREEN_ALERT", "false")
             // APK results open their folder; src/googlePlay drops the install permission.
             buildConfigField("boolean", "APK_INSTALL", "false")
+            // No current location for weather, AI questions, or sites; src/googlePlay drops the location permissions.
+            buildConfigField("boolean", "DEVICE_LOCATION", "false")
         }
         create("github") {
             dimension = "distribution"
@@ -193,6 +198,7 @@ dependencies {
     implementation(libs.reorderable)
     implementation(libs.androidx.browser)
     implementation(libs.androidx.webkit)
+    implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.room.runtime)
     implementation(libs.kotlin.parcelize.runtime)
     ksp(libs.androidx.room.compiler)

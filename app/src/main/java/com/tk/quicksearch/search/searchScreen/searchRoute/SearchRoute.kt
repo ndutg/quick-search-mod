@@ -400,6 +400,8 @@ fun SearchRoute(
                     openSettings = onCustomizeSearchEnginesClick,
                 ),
             LocalSearchTargetAlternateOpen provides openSearchTargetAlternate,
+            com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions provides remember(viewModel) { com.tk.quicksearch.tools.speedTest.SpeedTestActions(viewModel::executeSpeedTest, viewModel::acceptSpeedTestConsent) },
+            com.tk.quicksearch.tools.placeFinder.LocalPlaceFinderActions provides com.tk.quicksearch.tools.placeFinder.rememberPlaceFinderActions(viewModel::executePlaceFinder),
             com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard provides gestures.homeWidgetEditGuard,
         ) {
             SearchScreenComposable(
@@ -462,6 +464,7 @@ fun SearchRoute(
                         onDeleteFolder = viewModel::deleteAppFolder,
                         onMoveFolderToWidgetsPanel = viewModel::moveAppFolderToWidgetsPanel,
                         onPinAllAppsFolder = viewModel::pinAllAppsFolder,
+                        onSaveAllAppsFolders = viewModel::saveAllAppsFolders,
                     )
                 },
             onSuggestionTabSelected = viewModel::setSelectedAppSuggestionTab,
@@ -538,8 +541,8 @@ fun SearchRoute(
             onAppSettingWebSuggestionsCountChange = viewModel::setWebSuggestionsCount,
             isAppSettingToggleChecked = isAppSettingToggleChecked,
             appSettingWebSuggestionsCount = uiState.webSuggestionsCount,
-            appSettingPhoneAppGridColumns = uiState.phoneAppGridColumns,
-            onAppSettingPhoneAppGridColumnsChange = viewModel::setPhoneAppGridColumns,
+            appSettingAppGridColumns = uiState.appGridColumns,
+            onAppSettingAppGridColumnsChange = viewModel::setAppGridColumns,
             appSettingAppResultRowCount = uiState.appResultRowCount,
             onAppSettingAppResultRowCountChange = viewModel::setAppResultRowCount,
             onPinSetting = viewModel::pinSetting,
@@ -582,10 +585,10 @@ fun SearchRoute(
                             viewModel.executeDictionaryLookup()
                         uiState.weatherEnabled &&
                                 WeatherIntentParser.parseConfirmed(trimmedQuery)?.let { weatherQuery ->
-                                    uiState.weatherLocationConfigured ||
-                                        weatherQuery.requestedLocation?.isNotBlank() == true
+                                    uiState.weatherLocationConfigured || weatherQuery.requestedLocation?.isNotBlank() == true
                                 } == true ->
                             viewModel.executeWeatherLookup()
+                        uiState.isBooleanSettingEnabled(com.tk.quicksearch.tools.speedTest.SpeedTestSetting) && com.tk.quicksearch.tools.speedTest.SpeedTestIntentParser.matches(trimmedQuery) -> viewModel.executeSpeedTest()
                         else -> viewModel.openSearchTarget(query, target)
                     }
                 } else {

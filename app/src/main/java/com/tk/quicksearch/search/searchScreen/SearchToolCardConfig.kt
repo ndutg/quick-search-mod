@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 @Composable
 internal fun toolCardConfig(
@@ -19,11 +20,15 @@ internal fun toolCardConfig(
     showWeatherSearchCard: Boolean,
     weatherLocation: String?,
     onWeatherSearchClick: () -> Unit,
+    showSpeedTestCard: Boolean,
+    onSpeedTestClick: () -> Unit,
+    showPlaceFinderSearchCard: Boolean,
+    onPlaceFinderClick: () -> Unit,
     showCustomToolSearchCard: Boolean,
     customToolName: String?,
     onCustomToolSearchClick: () -> Unit,
     showTaskerIntentCard: Boolean,
-    taskerIntentName: String?,
+    taskerIntent: TaskerIntentTool?,
     onTaskerIntentClick: () -> Unit,
 ): ToolCardConfig? {
     return if (isSearchHistoryExpanded) {
@@ -63,19 +68,32 @@ internal fun toolCardConfig(
                                     icon = MaterialSymbols.Cloud,
                                     onClick = onWeatherSearchClick,
                             )
+                    showSpeedTestCard ->
+                            ToolCardConfig(
+                                    label = stringResource(R.string.check_internet_speed),
+                                    icon = MaterialSymbols.Speed,
+                                    onClick = onSpeedTestClick,
+                            )
+                    showPlaceFinderSearchCard ->
+                            ToolCardConfig(
+                                    label = stringResource(R.string.place_finder_find),
+                                    icon = MaterialSymbols.LocationOn,
+                                    onClick = onPlaceFinderClick,
+                            )
                     showCustomToolSearchCard ->
                             ToolCardConfig(
                                     label = customToolName.orEmpty(),
                                     icon = MaterialSymbols.Construction,
                                     onClick = onCustomToolSearchClick,
                             )
-                    showTaskerIntentCard ->
+                    showTaskerIntentCard && taskerIntent != null ->
                             ToolCardConfig(
                                     label = stringResource(
                                             R.string.tasker_intent_action,
-                                            taskerIntentName.orEmpty(),
+                                            stringResource(taskerIntent.app.nameRes),
+                                            taskerIntent.name,
                                     ),
-                                    appIconPackage = com.tk.quicksearch.tools.tasker.TaskerIntegration.PACKAGE_NAME,
+                                    appIconPackage = taskerIntent.app.packageName,
                                     onClick = onTaskerIntentClick,
                             )
                     else -> null

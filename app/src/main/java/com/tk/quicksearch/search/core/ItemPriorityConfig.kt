@@ -39,6 +39,8 @@ object ItemPriorityConfig {
         WORD_CLOCK_RESULT,
         DICTIONARY_RESULT,
         WEATHER_RESULT,
+        SPEED_TEST_RESULT,
+        PLACE_FINDER_RESULT,
         OTHER_RESULTS,
         QUICK_ANSWER_RESULT,
 
@@ -93,6 +95,8 @@ object ItemPriorityConfig {
             add(ItemType.WORD_CLOCK_RESULT)
             add(ItemType.DICTIONARY_RESULT)
             add(ItemType.WEATHER_RESULT)
+            add(ItemType.SPEED_TEST_RESULT)
+            add(ItemType.PLACE_FINDER_RESULT)
             add(ItemType.OTHER_RESULTS)
             add(ItemType.QUICK_ANSWER_RESULT)
             addAll(sectionItemTypes)

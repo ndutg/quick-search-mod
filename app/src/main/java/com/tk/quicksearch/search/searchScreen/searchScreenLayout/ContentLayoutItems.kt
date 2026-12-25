@@ -31,6 +31,8 @@ import com.tk.quicksearch.search.searchScreen.SearchLayoutSpec
 import com.tk.quicksearch.search.searchScreen.ToolResultVisibility
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
 import com.tk.quicksearch.search.other.OtherSearchResults
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderResult
+import com.tk.quicksearch.tools.speedTest.SpeedTestResult
 
 @Composable
 internal fun NonSectionLayoutItem(
@@ -220,6 +222,29 @@ internal fun NonSectionLayoutItem(
                     WeatherResult(
                         weatherState = state.weatherState,
                         showWallpaperBackground = effectiveShowWallpaperBackground,
+                        onSearchOnGoogle = { query ->
+                            onSearchTargetClick(query, SearchTarget.Engine(SearchEngine.GOOGLE))
+                        },
+                    )
+                }
+            }
+
+            ItemPriorityConfig.ItemType.SPEED_TEST_RESULT -> {
+                if (toolResults.speedTest) {
+                    SpeedTestResult(
+                        speedTestState = state.speedTestState,
+                        showWallpaperBackground = effectiveShowWallpaperBackground,
+                    )
+                }
+            }
+
+            ItemPriorityConfig.ItemType.PLACE_FINDER_RESULT -> {
+                if (toolResults.placeFinder) {
+                    PlaceFinderResult(
+                        state = state.placeFinderState,
+                        showWallpaperBackground = effectiveShowWallpaperBackground,
+                        onGeminiModelInfoClick = onGeminiModelInfoClick,
+                        onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
                         onSearchOnGoogle = { query ->
                             onSearchTargetClick(query, SearchTarget.Engine(SearchEngine.GOOGLE))
                         },

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.data.preferences.UiPreferences
@@ -33,7 +34,7 @@ internal class SearchViewModelLegacyPreferenceState(
     var appSuggestionsEnabled: Boolean = true
     var showAllAppsButton: Boolean = false
     var showAppLabels: Boolean = true
-    var phoneAppGridColumns: Int = UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS
+    var appGridColumns: AppColumns = AppColumns.Default
     var appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP
     var appIconShape: AppIconShape = AppIconShape.DEFAULT
     var launcherAppIcon: LauncherAppIcon = LauncherAppIcon.DEFAULT
@@ -58,6 +59,7 @@ internal class SearchViewModelLegacyPreferenceState(
     var lockedWorldClockAlias: Boolean = false
     var lockedDictionaryAlias: Boolean = false
     var lockedWeatherAlias: Boolean = false
+    var lockedPlaceFinderAlias: Boolean = false
     var lockedCustomToolId: String? = null
     var lockedTaskerIntentId: String? = null
     var clearQueryOnLaunch: Boolean = clearQueryOnLaunch
@@ -88,7 +90,7 @@ internal class SearchViewModelLegacyPreferenceState(
         appSuggestionsEnabled = prefCache.appSuggestionsEnabled
         showAllAppsButton = prefCache.showAllAppsButton
         showAppLabels = prefCache.showAppLabels
-        phoneAppGridColumns = prefCache.phoneAppGridColumns
+        appGridColumns = prefCache.appGridColumns
         appIconSizeStep = prefCache.appIconSizeStep
         appIconShape = prefCache.appIconShape
         launcherAppIcon = prefCache.launcherAppIcon
@@ -112,6 +114,7 @@ internal class SearchViewModelLegacyPreferenceState(
         lockedWorldClockAlias = prefCache.lockedWorldClockAlias
         lockedDictionaryAlias = prefCache.lockedDictionaryAlias
         lockedWeatherAlias = prefCache.lockedWeatherAlias
+        lockedPlaceFinderAlias = prefCache.lockedPlaceFinderAlias
         clearQueryOnLaunch = prefCache.clearQueryOnLaunch
         amazonDomain = prefCache.amazonDomain
     }

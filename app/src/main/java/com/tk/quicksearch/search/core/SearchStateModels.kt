@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -25,6 +26,8 @@ import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderState
+import com.tk.quicksearch.tools.speedTest.SpeedTestState
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 // SearchViewModel keeps its state in these four classes so each keystroke only copies
@@ -109,6 +112,8 @@ data class SearchResultsState(
         val worldClockState: WorldClockState = WorldClockState(),
         val dictionaryState: DictionaryState = DictionaryState(),
         val weatherState: WeatherState = WeatherState(),
+        val speedTestState: SpeedTestState = SpeedTestState(),
+        val placeFinderState: PlaceFinderState = PlaceFinderState(),
         val screenTimeState: ScreenTimeState = ScreenTimeState.Hidden,
         val QuickAnswerState: QuickAnswerState = QuickAnswerState(),
         val webSuggestions: List<String> = emptyList(),
@@ -123,6 +128,7 @@ data class SearchResultsState(
         val isWorldClockAliasMode: Boolean = false,
         val isDictionaryAliasMode: Boolean = false,
         val isWeatherAliasMode: Boolean = false,
+        val isPlaceFinderAliasMode: Boolean = false,
         val detectedCustomToolId: String? = null,
         val detectedTaskerIntentId: String? = null,
         // Recent items (shown when query is blank)
@@ -286,7 +292,8 @@ data class SearchUiConfigState(
         val overlayTransparency: Float = UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY,
         // App display preferences
         val showAppLabels: Boolean = true,
-        val phoneAppGridColumns: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
+        val appGridColumns: AppColumns = AppColumns.Default,
+        val allAppsColumns: AppColumns = AppColumns.Default,
         val appIconSizeStep: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
         val appIconShape: AppIconShape = AppIconShape.DEFAULT,
         val launcherAppIcon: LauncherAppIcon = LauncherAppIcon.DEFAULT,

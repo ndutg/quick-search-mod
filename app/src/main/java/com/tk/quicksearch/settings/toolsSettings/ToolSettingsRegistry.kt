@@ -9,6 +9,8 @@ import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
+import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
 
 internal object ToolSettingId {
     const val CURRENCY_CONVERTER = "currency_converter"
@@ -63,7 +65,7 @@ internal object ToolSettingsRegistry {
             ToolSettingDefinition(
                 id = ToolSettingId.DICTIONARY,
                 settingsOrder = 3,
-                searchSettingsOrder = 6,
+                searchSettingsOrder = 7,
                 aliasFeatureId = AliasHandler.DICTIONARY_ALIAS_FEATURE_ID,
                 titleResId = R.string.dictionary_toggle_title,
                 defaultDescriptionResId = R.string.dictionary_toggle_desc,
@@ -105,6 +107,28 @@ internal object ToolSettingsRegistry {
                 toggleKey = AppSettingsToggleKey.WEATHER,
                 keywords = listOf("forecast", "temperature", "location"),
                 aiBackedModelConfigurable = true,
+            ),
+            ToolSettingDefinition(
+                id = SpeedTestSetting.preferenceKey,
+                settingsOrder = 6,
+                searchSettingsOrder = 5,
+                titleResId = SpeedTestSetting.titleRes,
+                defaultDescriptionResId = R.string.speed_test_toggle_desc,
+                iconProvider = { MaterialSymbols.Speed },
+                booleanSetting = SpeedTestSetting,
+            ),
+            ToolSettingDefinition(
+                id = PlaceFinderSetting.preferenceKey,
+                // Last in the list.
+                settingsOrder = 100,
+                searchSettingsOrder = 100,
+                aliasFeatureId = AliasHandler.PLACE_FINDER_ALIAS_FEATURE_ID,
+                titleResId = PlaceFinderSetting.titleRes,
+                defaultDescriptionResId = R.string.place_finder_toggle_desc,
+                iconProvider = { MaterialSymbols.LocationOn },
+                requiresLlmApiKey = true,
+                requiresLlmApiKeyDescriptionResId = R.string.currency_converter_requires_gemini_key,
+                booleanSetting = PlaceFinderSetting,
             ),
         )
         (inlineTools + standaloneTools).sortedBy { it.settingsOrder }

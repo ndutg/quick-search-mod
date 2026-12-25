@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -26,6 +27,8 @@ import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderState
+import com.tk.quicksearch.tools.speedTest.SpeedTestState
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 sealed class ScreenVisibilityState {
@@ -320,7 +323,8 @@ data class SearchUiState(
         val maskUnsupportedIconPackIcons: Boolean = true,
         // App display
         val showAppLabels: Boolean = true,
-        val phoneAppGridColumns: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
+        val appGridColumns: AppColumns = AppColumns.Default,
+        val allAppsColumns: AppColumns = AppColumns.Default,
         val appIconSizeStep: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
         val appIconShape: AppIconShape = AppIconShape.DEFAULT,
         val launcherAppIcon: LauncherAppIcon = LauncherAppIcon.DEFAULT,
@@ -378,6 +382,8 @@ data class SearchUiState(
         val worldClockState: WorldClockState = WorldClockState(),
         val dictionaryState: DictionaryState = DictionaryState(),
         val weatherState: WeatherState = WeatherState(),
+        val speedTestState: SpeedTestState = SpeedTestState(),
+        val placeFinderState: PlaceFinderState = PlaceFinderState(),
         val screenTimeState: ScreenTimeState = ScreenTimeState.Hidden,
         val webSuggestions: List<String> = emptyList(),
         val webSuggestionsLoading: Boolean = false,
@@ -390,6 +396,7 @@ data class SearchUiState(
         val isWorldClockAliasMode: Boolean = false,
         val isDictionaryAliasMode: Boolean = false,
         val isWeatherAliasMode: Boolean = false,
+        val isPlaceFinderAliasMode: Boolean = false,
         val detectedCustomToolId: String? = null,
         val detectedTaskerIntentId: String? = null,
         val webSuggestionWasSelected: Boolean = false,
@@ -517,6 +524,8 @@ fun SearchUiState(
                 worldClockState = results.worldClockState,
                 dictionaryState = results.dictionaryState,
                 weatherState = results.weatherState,
+                speedTestState = results.speedTestState,
+                placeFinderState = results.placeFinderState,
                 screenTimeState = results.screenTimeState,
                 QuickAnswerState = results.QuickAnswerState,
                 webSuggestions = results.webSuggestions,
@@ -531,6 +540,7 @@ fun SearchUiState(
                 isWorldClockAliasMode = results.isWorldClockAliasMode,
                 isDictionaryAliasMode = results.isDictionaryAliasMode,
                 isWeatherAliasMode = results.isWeatherAliasMode,
+                isPlaceFinderAliasMode = results.isPlaceFinderAliasMode,
                 detectedCustomToolId = results.detectedCustomToolId,
                 detectedTaskerIntentId = results.detectedTaskerIntentId,
                 recentItems = results.recentItems,
@@ -650,7 +660,8 @@ fun SearchUiState(
                 resultCardStyle = config.resultCardStyle,
                 overlayTransparency = config.overlayTransparency,
                 showAppLabels = config.showAppLabels,
-                phoneAppGridColumns = config.phoneAppGridColumns,
+                appGridColumns = config.appGridColumns,
+                allAppsColumns = config.allAppsColumns,
                 appIconSizeStep = config.appIconSizeStep,
                 appIconShape = config.appIconShape,
                 launcherAppIcon = config.launcherAppIcon,

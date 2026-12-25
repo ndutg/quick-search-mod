@@ -1,5 +1,7 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
+import com.tk.quicksearch.search.folders.isFolderResult
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -40,7 +42,7 @@ internal interface SearchPreferencesStateAccess {
     var appSuggestionsEnabled: Boolean
     var showAllAppsButton: Boolean
     var showAppLabels: Boolean
-    var phoneAppGridColumns: Int
+    var appGridColumns: AppColumns
     var appIconSizeStep: Int
     var appIconShape: AppIconShape
     var launcherAppIcon: LauncherAppIcon
@@ -273,11 +275,11 @@ internal class SearchPreferencesDelegate(
         )
     }
 
-    fun setPhoneAppGridColumns(columns: Int) {
+    fun setAppGridColumns(columns: AppColumns) {
         scope.launch(Dispatchers.IO) {
-            userPreferences.setPhoneAppGridColumns(columns)
-            stateAccess.phoneAppGridColumns = columns
-            updateConfigState { state -> state.copy(phoneAppGridColumns = columns) }
+            userPreferences.setAppGridColumns(columns)
+            stateAccess.appGridColumns = columns
+            updateConfigState { state -> state.copy(appGridColumns = columns) }
             refreshAppSuggestions()
             stateAccess.saveStartupSurfaceSnapshotAsync(allowDuringQuery = true)
         }
@@ -680,7 +682,7 @@ internal class SearchPreferencesDelegate(
             buildList {
                 addAll(state.pinnedApps.map { it.packageName })
                 addAll(state.recentApps.map { it.packageName })
-                addAll(state.searchResults.map { it.packageName })
+                addAll(state.searchResults.filterNot { it.isFolderResult() }.map { it.packageName })
             }
 
         iconPackHandler.setIconPackPackage(

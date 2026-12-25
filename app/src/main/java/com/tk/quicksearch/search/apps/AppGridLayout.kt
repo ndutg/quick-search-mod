@@ -33,6 +33,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.common.AddToHomeHandler
 import com.tk.quicksearch.search.apps.AppIconShape
@@ -75,7 +76,7 @@ internal fun AppGrid(
         pinnedPackageNames: Set<String>,
         shortcutsByPackage: Map<String, List<StaticShortcut>>,
         rowCount: Int = ROW_COUNT,
-        phoneColumnOverride: Int = 5,
+        appColumns: AppColumns,
         appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
         iconPackPackage: String?,
         showAppLabels: Boolean,
@@ -94,6 +95,7 @@ internal fun AppGrid(
         onFolderClick: (ResolvedAppFolder) -> Unit = {},
         onDeleteFolder: (ResolvedAppFolder) -> Unit = {},
         onMoveFolderToWidgetsPanel: ((ResolvedAppFolder) -> Unit)? = null,
+        canMoveFolderToWidgetsPanel: (ResolvedAppFolder) -> Boolean = { true },
         dropTarget: AppGridDropTarget? = null,
 ) {
     var displayedEntries by remember(reorderPinnedApps) { mutableStateOf(entries) }
@@ -119,7 +121,7 @@ internal fun AppGrid(
                     ?.size
                     ?.let { it >= FolderPreviewSlotCount } == true
     var measuredItemHeightPx by remember { mutableStateOf(0f) }
-    val maxVisibleColumns = getAppGridColumns(phoneColumnOverride)
+    val maxVisibleColumns = getAppGridColumns(appColumns)
     val columns =
             remember(entries, maxVisibleColumns) {
                 if (entries.isEmpty()) {
@@ -141,8 +143,15 @@ internal fun AppGrid(
                 displayedEntries.take(visibleAppLimit)
             }
     val orderedEntries =
-            remember(visibleEntries, oneHandedMode, columns) {
-                appsInVisualGridOrder(visibleEntries, columns, oneHandedMode)
+            remember(visibleEntries, oneHandedMode, columns, reorderPinnedApps) {
+                if (reorderPinnedApps) {
+                    // Already filled to whole rows, and drags index into this exact order.
+                    appsInVisualGridOrder(visibleEntries, columns, oneHandedMode)
+                } else {
+                    appsInPaddedVisualGridOrder(visibleEntries, columns, oneHandedMode) {
+                        AppGridEntry.Gap("grid_filler:$it")
+                    }
+                }
             }
     val predictedAppKey = remember(predictedTarget, suppressTopResultIndicator) {
         if (suppressTopResultIndicator) {
@@ -524,7 +533,13 @@ internal fun AppGrid(
                                 folder = entry.folder,
                                 onClick = { onFolderClick(entry.folder) },
                                 onDelete = { onDeleteFolder(entry.folder) },
-                                onMoveToWidgetsPanel = onMoveFolderToWidgetsPanel?.let { move -> { move(entry.folder) } },
+                                onMoveToWidgetsPanel =
+                                        onMoveFolderToWidgetsPanel
+                                                ?.takeIf { canMoveFolderToWidgetsPanel(entry.folder) }
+                                                ?.let { move -> { move(entry.folder) } },
+                                isPredicted = entry.key == predictedAppKey,
+                                isFlatResult = isFlatResult,
+                                showFullName = showFullAppNames,
                                 iconPackPackage = iconPackPackage,
                                 showLabel = showAppLabels,
                                 isOverlayPresentation = isOverlayPresentation,
@@ -616,7 +631,10 @@ internal fun AppGrid(
                                                 isDragging = isThisDragging,
                                                 dragOffset = entryDragOffset,
                                         )
-                        if (entry is AppGridEntry.Gap) {
+                        if (entry is AppGridEntry.Gap && !reorderPinnedApps) {
+                            // Shares its row with real tiles, which set the height.
+                            Spacer(modifier = Modifier.width(rowItemWidth))
+                        } else if (entry is AppGridEntry.Gap) {
                             // Sized like a tile so a row of only empty cells keeps its height.
                             Spacer(
                                     modifier =
@@ -634,7 +652,13 @@ internal fun AppGrid(
                                     folder = entry.folder,
                                     onClick = { onFolderClick(entry.folder) },
                                     onDelete = { onDeleteFolder(entry.folder) },
-                                    onMoveToWidgetsPanel = onMoveFolderToWidgetsPanel?.let { move -> { move(entry.folder) } },
+                                    onMoveToWidgetsPanel =
+                                        onMoveFolderToWidgetsPanel
+                                                ?.takeIf { canMoveFolderToWidgetsPanel(entry.folder) }
+                                                ?.let { move -> { move(entry.folder) } },
+                                isPredicted = entry.key == predictedAppKey,
+                                isFlatResult = isFlatResult,
+                                showFullName = showFullAppNames,
                                     iconPackPackage = iconPackPackage,
                                     showLabel = showAppLabels,
                                     isOverlayPresentation = isOverlayPresentation,

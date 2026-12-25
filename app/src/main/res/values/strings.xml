@@ -97,10 +97,10 @@
     <string name="icon_picker_download_icon_packs">Download</string>
     <string name="icon_picker_search">Search icons</string>
     <string name="icon_picker_title">Change icon for "%1$s"</string>
+    <string name="icon_picker_choose_file">Choose image file</string>
     <string name="action_change_wallpaper">Change Wallpaper</string>
     <string name="action_clear_all_history">Clear History</string>
     <string name="action_copy_content">Copy Content</string>
-    <string name="action_edit_icon">Edit Icon</string>
     <string name="action_edit_nickname">Edit Nickname</string>
     <string name="action_edit_trigger">Edit Trigger</string>
     <string name="action_exclude_extension">Hide .%s files</string>
@@ -119,6 +119,25 @@
     <string name="action_open">Open</string>
     <string name="action_open_in_split_screen">Split Screen</string>
     <string name="action_open_folder">Open Folder</string>
+    <string name="action_convert">Convert</string>
+    <string name="file_conversion_title">Convert to</string>
+    <string name="file_conversion_converting">Converting to %1$s…</string>
+    <string name="file_conversion_waiting">Waiting to start</string>
+    <string name="file_conversion_background">Convert in background</string>
+    <string name="file_conversion_stop">Stop</string>
+    <string name="file_conversion_failed">Couldn’t convert this file</string>
+    <string name="file_conversion_saved">Saved converted file to downloads</string>
+    <string name="file_conversion_unsupported">This phone can’t convert this file.</string>
+    <string name="file_conversion_image_per_page">One image per page</string>
+    <string name="file_conversion_channel">File conversions</string>
+    <string name="action_reduce_size">Reduce Size</string>
+    <string name="file_size_reduction_large">Large</string>
+    <string name="file_size_reduction_current">Current size: %1$s</string>
+    <string name="file_size_reduction_running">Reducing size…</string>
+    <string name="file_size_reduction_background">Continue in background</string>
+    <string name="file_size_reduction_failed">Couldn’t reduce this file’s size</string>
+    <string name="file_size_reduction_unsupported">This file can’t be made much smaller.</string>
+    <string name="file_size_reduction_pdf_note">Pages become images, so text can’t be selected.</string>
     <string name="action_open_keyboard">Open Keyboard</string>
     <string name="action_open_settings">Open settings</string>
     <string name="keyboard_shortcut_open_top_result">Open top result or search</string>
@@ -228,7 +247,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Type this alias at the start of your query to quickly initiate search with %1$s.</string>
     <string name="dialog_alias_info_search_type">Type this alias at the start of your query to trigger the %1$s search.</string>
     <string name="dialog_alias_info_tool">Type this alias at the start of your query to enter into %1$s mode.</string>
-    <string name="dialog_app_shortcut_icon_message">Choose an image for \"%1$s\". This only changes how the shortcut appears in Quick Search.</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="dialog_reset">Reset</string>
     <string name="dialog_choose_contact_action_title">Choose an Action to Replace %1$s</string>
@@ -399,9 +417,9 @@
     <string name="error_uninstall_app">Unable to uninstall %1$s</string>
     <string name="error_uninstall_self">You can\u2019t uninstall Quick Search from here.</string>
     <string name="failed_to_refresh_apps">Failed to refresh apps</string>
-    <string name="settings_app_columns_4" translatable="false">4</string>
-    <string name="settings_app_columns_5" translatable="false">5</string>
     <string name="settings_app_columns_title">Apps Per Row</string>
+    <string name="settings_app_columns_suggestions_and_results">App Suggestions and Results</string>
+    <string name="settings_app_columns_all_apps_drawer">All Apps Drawer</string>
     <string name="settings_app_result_rows_title">App Result Rows</string>
     <string name="settings_app_icon_size_percent" translatable="false">%1$d%%</string>
     <string name="settings_app_icon_size_title">App Icon Size</string>
@@ -1062,11 +1080,14 @@
     <string name="ai_error_selected_model_unavailable">Selected model isn\'t available. Please choose another model in settings.</string>
     <string name="settings_quick_answer_personal_context">Personal Context</string>
     <string name="settings_quick_answer_personal_context_hint">Add any context you want AI to use when generating answers.</string>
+    <string name="settings_ai_current_location_title">Send Current Location</string>
+    <string name="settings_ai_current_location_desc">Share your location with the AI when you ask a question.</string>
     <string name="settings_quick_answer_personal_context_unsupported">Personal context is not available for this model.</string>
     <string name="settings_quick_answer_setup_nav_title">Quick Answer</string>
     <string name="settings_quick_answer_setup_title">Set up Quick Answer</string>
     <string name="settings_quick_answer_setup_desc">Add an API key to get AI answers without leaving the app</string>
     <string name="settings_quick_answer_thinking_label">Thinking</string>
+    <string name="settings_quick_answer_fast_mode_label">Fast Mode</string>
     <string name="settings_edit_search_engine_dialog_title">Edit Search Engine</string>
     <string name="settings_gemini_api_config_desc">Configure your AI provider for AI-powered search and tools</string>
     <string name="settings_gemini_api_desc">Configure AI provider</string>
@@ -1226,8 +1247,39 @@
     <string name="weather_toggle_desc">Weather for selected location</string>
     <string name="weather_location_label">Default Location</string>
     <string name="weather_location_hint">Example: New York, NY</string>
+    <string name="weather_current_location">Current Location</string>
+    <string name="weather_location_permission_error">Allow location access in Permissions to get weather for your current location.</string>
+    <string name="weather_current_location_error">Couldn\'t find your location. Check that location is turned on.</string>
     <string name="weather_error_location_required">Enter a location or configure a default location in Settings</string>
     <string name="get_weather">Get weather</string>
+    <string name="check_internet_speed">Check Internet Speed</string>
+    <string name="speed_test_toggle_title">Internet Speed Test</string>
+    <string name="speed_test_toggle_desc">Measure download and upload speed</string>
+    <string name="speed_test_consent">The test is run by Measurement Lab (M-Lab), which publishes your IP address and results as open data. It can use several hundred MB of data.</string>
+    <string name="speed_test_privacy_policy">Privacy policy</string>
+    <string name="speed_test_start">Agree and start</string>
+    <string name="speed_test_again">Test again</string>
+    <string name="speed_test_download">Download</string>
+    <string name="speed_test_upload">Upload</string>
+    <string name="speed_test_latency">Latency: %1$s ms</string>
+    <string name="speed_test_server">Server: %1$s</string>
+    <string name="speed_test_error_connection">Couldn’t finish the speed test. Check your connection and try again.</string>
+    <string name="speed_test_error_unavailable">No speed test server is available right now. Try again later.</string>
+    <string name="place_finder_toggle_title">Place Finder</string>
+    <string name="place_finder_toggle_desc">Find a place’s address, rating, and phone number with AI</string>
+    <string name="search_hint_place_finder">Search for a place</string>
+    <string name="place_finder_find">Find place</string>
+    <string name="place_finder_directions">Directions</string>
+    <string name="place_finder_website">Website</string>
+    <string name="place_finder_hours_today">Today’s hours</string>
+    <string name="place_finder_closed_today">Closed today</string>
+    <string name="place_finder_open_24_hours">Open 24 hours</string>
+    <string name="place_finder_rating_description">Rated %1$s out of 5</string>
+    <string name="place_finder_without_web_search">Answered without web search, so details may be out of date.</string>
+    <string name="place_finder_error_no_web_search">The selected AI model can’t search the web. Choose another model or add a web search provider in AI settings.</string>
+    <string name="place_finder_error_not_found">Couldn’t find that place. Try adding a city or more details.</string>
+    <string name="speed_test_unit" translatable="false">Mbps</string>
+    <string name="speed_test_attribution" translatable="false">Measurement Lab</string>
     <string name="weather_temperature_unit_label">Temperature Unit</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
@@ -1402,6 +1454,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Enables gestures, floating button, and SpeedBump.</string>
     <string name="permissions_microphone_title">Microphone</string>
     <string name="permissions_microphone_desc">Needed for voice typing right in the search bar, with a subtle animation instead of a full-screen prompt.</string>
+    <string name="permissions_location_desc">Needed for local weather, AI searches that use your location, and websites that ask for it.</string>
     <string name="permissions_contacts_desc">Needed to search your contacts.</string>
     <string name="permissions_files_desc">Needed to search through your documents and other files.</string>
     <string name="permissions_files_title">Files Access</string>
@@ -1443,6 +1496,9 @@
     <string name="in_app_browser_unblock_ads">Unblock Ads</string>
     <string name="in_app_browser_block_ads">Block Ads</string>
     <string name="in_app_browser_desktop_mode">Desktop Mode</string>
+    <string name="in_app_browser_location_title">Allow Location Access?</string>
+    <string name="in_app_browser_location_message">%1$s wants to use your location.</string>
+    <string name="in_app_browser_location_allow">Allow</string>
     <string name="open_with_engine">Open with %1$s</string>
     <string name="search_engine_ai_mode">AI mode</string>
     <string name="search_engine_amazon" translatable="false">Amazon</string>
@@ -1524,20 +1580,23 @@
     <string name="settings_triggers_desc">View and manage trigger words you have set</string>
     <string name="settings_triggers_empty">You have no triggers set.</string>
     <string name="settings_triggers_title">Triggers</string>
-    <string name="tasker_integration_title">Tasker Actions</string>
-    <string name="tasker_integration_description">Create Tasker actions using broadcast intents.</string>
-    <string name="tasker_add_intent_title">Add Tasker Broadcast Intent</string>
+    <string name="tasker_integration_title">Automation Actions</string>
+    <string name="tasker_integration_description">Trigger Tasker or MacroDroid using broadcast intents.</string>
+    <string name="tasker_add_intent_title">Add Broadcast Intent</string>
     <string name="tasker_add_intent_description">In Tasker app, create an Intent Received profile with the same action. Quick Search sends the query in the \"query\" extra.</string>
+    <string name="macrodroid_add_intent_description">In MacroDroid app, create a macro with an Intent Received trigger and the same action. To use the query, add an extra named \"query\" with the value * and save it to a variable.</string>
+    <string name="automation_app_tasker" translatable="false">Tasker</string>
+    <string name="automation_app_macrodroid" translatable="false">MacroDroid</string>
     <string name="tasker_alias_conflict">This alias is already in use</string>
     <string name="tasker_intent_name_label">Broadcast Intent Name</string>
     <string name="tasker_broadcast_action_label">Broadcast Action</string>
     <string name="tasker_broadcast_action_placeholder" translatable="false">com.example.MY_TASK</string>
     <string name="tasker_add_intent_button">Add Intent</string>
     <string name="tasker_saved_alias">Alias: %1$s</string>
-    <string name="tasker_delete_intent">Delete Tasker intent</string>
-    <string name="tasker_intent_action">Tasker Intent (%1$s)</string>
-    <string name="tasker_not_installed">Tasker is not installed</string>
-    <string name="tasker_broadcast_failed">Could not send the Tasker broadcast</string>
+    <string name="tasker_delete_intent">Delete intent</string>
+    <string name="tasker_intent_action">%1$s Intent (%2$s)</string>
+    <string name="tasker_not_installed">%1$s is not installed</string>
+    <string name="tasker_broadcast_failed">Could not send the %1$s broadcast</string>
     <string name="app_menu_usage_today">Used for %1$s today · %2$s</string>
     <string name="app_menu_version">Version %1$s</string>
     <string name="hidden_features_enabled">Hidden features enabled</string>
