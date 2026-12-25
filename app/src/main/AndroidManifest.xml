@@ -28,6 +28,10 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Keeps a file conversion running while the app is in the background or the screen is off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <!-- Reminders -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
@@ -64,6 +68,11 @@
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <!-- Voice search in the search bar (SpeechRecognizer); without it the system voice screen opens. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Current location for weather, and for sites in the In-App Browser that the user allows
+         (BuildConfig.DEVICE_LOCATION); the Google Play build removes these. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <!-- Storage Permissions -->
     <uses-permission
@@ -947,6 +956,28 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/at_a_glance_widget_info" />
         </receiver>
+
+        <!-- File conversion: the work itself, and its notifications' buttons. -->
+        <service
+            android:name=".search.fileConversion.FileConversionService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <receiver
+            android:name=".search.fileConversion.FileConversionStopReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".search.fileConversion.FileConversionDismissReceiver"
+            android:exported="false" />
+
+        <activity
+            android:name=".search.fileConversion.FileConversionActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <!-- Quick Settings Tile Service -->
         <service

@@ -1,6 +1,7 @@
 package com.tk.quicksearch.searchEngines
 
 import com.tk.quicksearch.searchEngines.SearchEngine
+import com.tk.quicksearch.search.appSettings.BooleanSetting
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
 import com.tk.quicksearch.search.core.SearchTarget
@@ -8,12 +9,15 @@ import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
 import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.hasTriggerAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
 import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
 import com.tk.quicksearch.searchEngines.AliasValidator.splitAliasCodes
+import com.tk.quicksearch.tools.tasker.AutomationApp
+import com.tk.quicksearch.tools.tasker.TaskerIntegration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -24,13 +28,15 @@ class AliasHandler(
     private val uiStateUpdater: ((SearchUiState) -> SearchUiState) -> Unit,
     private val quickAnswerHandler: QuickAnswerHandler,
     private val searchTargetsProvider: () -> List<SearchTarget>,
-    private val isTaskerInstalled: () -> Boolean,
+    private val installedAutomationApps: () -> Set<AutomationApp>,
 ) {
     data class FeatureAliasDefinition(
         val featureId: String,
         val toolType: SearchToolType? = null,
         val standaloneMode: StandaloneFeatureAliasMode? = null,
         val requiresLlmApiKey: Boolean = false,
+        /** Set for a tool whose alias stops working, and types normally, while the tool is off. */
+        val requiredSetting: BooleanSetting? = null,
     )
 
     enum class StandaloneFeatureAliasMode {
@@ -38,6 +44,7 @@ class AliasHandler(
         WORD_CLOCK,
         DICTIONARY,
         WEATHER,
+        PLACE_FINDER,
     }
 
     companion object {
@@ -46,6 +53,8 @@ class AliasHandler(
         const val DICTIONARY_ALIAS_FEATURE_ID = "dictionary_mode"
         const val WEATHER_ALIAS_FEATURE_ID = "weather_mode"
         const val DEFAULT_WEATHER_ALIAS = "wtr"
+        const val PLACE_FINDER_ALIAS_FEATURE_ID = "place_finder_mode"
+        const val DEFAULT_PLACE_FINDER_ALIAS = "plc"
         const val SEARCH_SECTION_APPS_ALIAS_ID = SearchSectionRegistry.SEARCH_SECTION_APPS_ALIAS_ID
         const val SEARCH_SECTION_APP_SHORTCUTS_ALIAS_ID =
             SearchSectionRegistry.SEARCH_SECTION_APP_SHORTCUTS_ALIAS_ID
@@ -83,11 +92,18 @@ class AliasHandler(
                     featureId = WEATHER_ALIAS_FEATURE_ID,
                     standaloneMode = StandaloneFeatureAliasMode.WEATHER,
                 ),
+                FeatureAliasDefinition(
+                    featureId = PLACE_FINDER_ALIAS_FEATURE_ID,
+                    standaloneMode = StandaloneFeatureAliasMode.PLACE_FINDER,
+                    requiresLlmApiKey = true,
+                    requiredSetting = PlaceFinderSetting,
+                ),
             )
 
         val TOOL_ALIAS_IDS = FEATURE_ALIAS_DEFINITIONS.mapTo(linkedSetOf()) { it.featureId }
         private val FEATURE_ALIAS_DEFINITIONS_BY_ID: Map<String, FeatureAliasDefinition> =
             FEATURE_ALIAS_DEFINITIONS.associateBy { it.featureId }
+        private val SWITCHABLE_FEATURE_ALIASES = FEATURE_ALIAS_DEFINITIONS.filter { it.requiredSetting != null }
         val SEARCH_SECTION_ALIAS_IDS = SearchSectionRegistry.searchSectionAliasIds
 
         // File types the Files alias filter chips offer; each alias opens Files with that chip selected.
@@ -105,7 +121,10 @@ class AliasHandler(
     private val loadLock = Any()
 
     // PackageManager lookups are binder calls; resolve once per load and on resume, never per keystroke.
-    @Volatile private var taskerInstalled = false
+    @Volatile private var automationApps: Set<AutomationApp> = emptySet()
+
+    /** The app each saved automation action targets, by tool ID. */
+    @Volatile private var automationToolApps: Map<String, AutomationApp> = emptyMap()
 
     @Volatile private var cachedPrefixAliases: CachedAliasMap<AliasTarget>? = null
 
@@ -118,7 +137,8 @@ class AliasHandler(
         val aliasCodes: Map<String, String>,
         val aliasEnabled: Map<String, Boolean>,
         val hasLlmApiKey: Boolean,
-        val taskerInstalled: Boolean,
+        val automationApps: Set<AutomationApp>,
+        val unavailableFeatureIds: Set<String>,
         val aliases: Map<String, T>,
     ) {
         fun matches(
@@ -126,22 +146,24 @@ class AliasHandler(
             aliasCodes: Map<String, String>,
             aliasEnabled: Map<String, Boolean>,
             hasLlmApiKey: Boolean,
-            taskerInstalled: Boolean,
+            automationApps: Set<AutomationApp>,
+            unavailableFeatureIds: Set<String>,
         ): Boolean =
             this.targets === targets &&
                 this.aliasCodes === aliasCodes &&
                 this.aliasEnabled === aliasEnabled &&
                 this.hasLlmApiKey == hasLlmApiKey &&
-                this.taskerInstalled == taskerInstalled
+                this.automationApps == automationApps &&
+                this.unavailableFeatureIds == unavailableFeatureIds
     }
 
-    /** Re-checks whether Tasker is installed. Call off the main thread. */
-    fun refreshTaskerInstalled() {
-        taskerInstalled = isTaskerInstalled()
+    /** Re-checks which automation apps are installed. Call off the main thread. */
+    fun refreshInstalledAutomationApps() {
+        automationApps = installedAutomationApps()
     }
 
     private fun loadFromPreferences() {
-        taskerInstalled = isTaskerInstalled()
+        automationApps = installedAutomationApps()
         val targets =
             searchTargetsProvider().ifEmpty {
                 SearchEngine.visibleEntries().map { SearchTarget.Engine(it) }
@@ -153,12 +175,17 @@ class AliasHandler(
         userPreferences.getCustomTools().forEach { tool ->
             if (tool.id !in disabledCustomTools) codes[tool.id] = normalizedStoredAlias(tool.id)
         }
-        if (taskerInstalled) {
-            userPreferences.getTaskerIntentTools().forEach { codes[it.id] = normalizedStoredAlias(it.id) }
+        // With no automation app the settings page is hidden, so its aliases must not block others.
+        if (automationApps.isNotEmpty()) {
+            val automationTools = userPreferences.getTaskerIntentTools()
+            automationToolApps = automationTools.associate { it.id to it.app }
+            automationTools.forEach { codes[it.id] = normalizedStoredAlias(it.id) }
         }
         for (sectionAliasId in SEARCH_SECTION_ALIAS_IDS + FILE_TYPE_ALIAS_IDS.values) {
             codes[sectionAliasId] = userPreferences.getAliasCodeAllowSingleChar(sectionAliasId).orEmpty()
         }
+
+        seedPlaceFinderAlias(codes)
 
         aliasCodes = codes
         aliasEnabled = codes.mapValues { it.value.isNotEmpty() }
@@ -195,6 +222,16 @@ class AliasHandler(
             userPreferences.setAliasCodeAllowSingleChar(toolAliasId, normalizedAlias)
         }
         return normalizedAlias
+    }
+
+    /** Gives the tool its first alias, unless the user already uses that word for something else. */
+    private fun seedPlaceFinderAlias(codes: MutableMap<String, String>) {
+        if (userPreferences.getAliasCode(PLACE_FINDER_ALIAS_FEATURE_ID) != null) return
+        val alias = DEFAULT_PLACE_FINDER_ALIAS
+        if (hasExactAliasConflict(alias, codes.filterValues { it.isNotBlank() })) return
+        if (hasTriggerAliasConflict(alias, userPreferences.getAllTriggerWordsById().values)) return
+        userPreferences.setAliasCode(PLACE_FINDER_ALIAS_FEATURE_ID, alias)
+        codes[PLACE_FINDER_ALIAS_FEATURE_ID] = alias
     }
 
     private fun ensureInitialized() {
@@ -252,7 +289,8 @@ class AliasHandler(
             if (normalizedCode.isEmpty()) {
                 if (engineTarget != null) {
                     userPreferences.setAliasCode(engineTarget, "")
-                } else if (targetId == WEATHER_ALIAS_FEATURE_ID) {
+                } else if (targetId == WEATHER_ALIAS_FEATURE_ID || targetId == PLACE_FINDER_ALIAS_FEATURE_ID) {
+                    // Stored as empty, so the default alias doesn't come back.
                     userPreferences.setAliasCode(targetId, "")
                 } else {
                     userPreferences.clearAliasCode(targetId)
@@ -341,22 +379,32 @@ class AliasHandler(
         return Pair(match.queryWithoutAlias, match.target)
     }
 
+    /** False while the alias's tool lacks an AI provider key or is turned off. */
+    fun isFeatureAliasAvailable(definition: FeatureAliasDefinition): Boolean =
+        (!definition.requiresLlmApiKey || quickAnswerHandler.hasAnyLlmApiKeyCached()) &&
+            definition.requiredSetting?.let(userPreferences::isBooleanSettingEnabled) != false
+
     private fun leadingAliases(): Map<String, AliasTarget> {
         val targets = searchTargetsProvider()
         val codes = aliasCodes
         val enabled = aliasEnabled
         val hasLlmApiKey = quickAnswerHandler.isQuickAnswerAvailableCached()
-        val tasker = taskerInstalled
+        val installedApps = automationApps
+        val unavailableFeatures =
+            SWITCHABLE_FEATURE_ALIASES.filterNot(::isFeatureAliasAvailable).mapTo(HashSet()) { it.featureId }
         cachedPrefixAliases?.let { cached ->
-            if (cached.matches(targets, codes, enabled, hasLlmApiKey, tasker)) return cached.aliases
+            if (cached.matches(targets, codes, enabled, hasLlmApiKey, installedApps, unavailableFeatures)) {
+                return cached.aliases
+            }
         }
         val aliases = HashMap<String, AliasTarget>(codes.size + 16)
         collectLeadingSearchTargetAliases(aliases, targets, codes, enabled, hasLlmApiKey)
-        collectLeadingFeatureAliases(aliases, codes)
+        collectLeadingFeatureAliases(aliases, codes, unavailableFeatures)
         collectLeadingSectionAliases(aliases, codes, enabled)
         collectLeadingCustomToolAliases(aliases, codes, enabled)
-        collectLeadingTaskerIntentAliases(aliases, codes, enabled, tasker)
-        cachedPrefixAliases = CachedAliasMap(targets, codes, enabled, hasLlmApiKey, tasker, aliases)
+        collectLeadingTaskerIntentAliases(aliases, codes, enabled, installedApps)
+        cachedPrefixAliases =
+            CachedAliasMap(targets, codes, enabled, hasLlmApiKey, installedApps, unavailableFeatures, aliases)
         return aliases
     }
 
@@ -408,8 +456,10 @@ class AliasHandler(
     private fun collectLeadingFeatureAliases(
         aliases: MutableMap<String, AliasTarget>,
         codes: Map<String, String>,
+        unavailableFeatureIds: Set<String>,
     ) {
         TOOL_ALIAS_IDS.forEach { featureAliasId ->
+            if (featureAliasId in unavailableFeatureIds) return@forEach
             val code = codes[featureAliasId] ?: userPreferences.getAliasCode(featureAliasId).orEmpty()
             if (code.isNotEmpty()) {
                 splitAliasCodes(code).forEach {
@@ -435,11 +485,12 @@ class AliasHandler(
         aliases: MutableMap<String, AliasTarget>,
         codes: Map<String, String>,
         enabled: Map<String, Boolean>,
-        tasker: Boolean,
+        installedApps: Set<AutomationApp>,
     ) {
-        if (!tasker) return
+        if (installedApps.isEmpty()) return
+        val toolApps = automationToolApps
         codes.forEach { (id, alias) ->
-            if (id.startsWith("tasker_intent:") && alias.isNotEmpty() && enabled[id] == true) {
+            if (id.startsWith(TaskerIntegration.TOOL_ID_PREFIX) && toolApps[id] in installedApps && alias.isNotEmpty() && enabled[id] == true) {
                 splitAliasCodes(alias).forEach { aliases[it] = AliasTarget.Feature(id) }
             }
         }

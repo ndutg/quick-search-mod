@@ -1,5 +1,7 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderHandler
+import com.tk.quicksearch.tools.speedTest.Ndt7SpeedTestClient
 import kotlinx.coroutines.flow.Flow
 import android.app.Application
 import android.content.Context
@@ -41,7 +43,7 @@ import com.tk.quicksearch.tools.aiTools.DictionaryHandler
 import com.tk.quicksearch.tools.aiTools.WeatherHandler
 import com.tk.quicksearch.tools.aiTools.WorldClockHandler
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
-import com.tk.quicksearch.tools.tasker.TaskerIntegration
+import com.tk.quicksearch.tools.tasker.AutomationApp
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -197,6 +199,8 @@ internal class SearchHandlerContainer(
 
     val dictionaryHandler by lazy { DictionaryHandler(appContext) }
     val weatherHandler by lazy { WeatherHandler(appContext, userPreferences) }
+    val placeFinderHandler by lazy { PlaceFinderHandler(appContext, userPreferences) }
+    val speedTestClient by lazy { Ndt7SpeedTestClient() }
 
     val appSearchManager by lazy {
         AppSearchManager(
@@ -262,11 +266,7 @@ internal class SearchHandlerContainer(
             uiStateUpdater = updateUiState,
             quickAnswerHandler = quickAnswerHandler,
             searchTargetsProvider = { searchEngineManager.searchTargetsOrder },
-            isTaskerInstalled = {
-                runCatching {
-                    appContext.packageManager.getPackageInfo(TaskerIntegration.PACKAGE_NAME, 0)
-                }.isSuccess
-            },
+            installedAutomationApps = { AutomationApp.installed(appContext) },
         )
     }
 

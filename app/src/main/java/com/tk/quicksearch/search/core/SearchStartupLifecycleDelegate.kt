@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -87,7 +88,7 @@ internal data class SearchLoadedPreferencesSnapshot(
     val selectedAppSuggestionTab: AppSuggestionTabType,
     val enabledAppSuggestionTabs: Set<AppSuggestionTabType>,
     val showAppLabels: Boolean,
-    val phoneAppGridColumns: Int,
+    val appGridColumns: AppColumns,
     val appIconSizeStep: Int,
     val appIconShape: AppIconShape,
     val launcherAppIcon: LauncherAppIcon,
@@ -249,8 +250,8 @@ internal class SearchStartupLifecycleDelegate(
                     loadPinnedAndExcludedCalendarEvents()
                 }
             refreshAppUsageMetadata()
-            // Tasker can be uninstalled while the app is in the background.
-            scope.launch(Dispatchers.IO) { aliasHandler.refreshTaskerInstalled() }
+            // Automation apps can be installed or uninstalled while the app is in the background.
+            scope.launch(Dispatchers.IO) { aliasHandler.refreshInstalledAutomationApps() }
         }
 
         scope.launch(Dispatchers.IO) { searchEngineManager.refreshDefaultBrowserPackage() }
@@ -507,7 +508,7 @@ internal class SearchStartupLifecycleDelegate(
                     dictionaryEnabled = userPreferences.isDictionaryEnabled(),
                     weatherEnabled = userPreferences.isWeatherEnabled(),
                     weatherLocationConfigured = userPreferences.getWeatherLocation().isNotBlank(),
-                    weatherLocation = userPreferences.getWeatherLocation(),
+                    weatherLocation = userPreferences.getWeatherLocationLabel(),
                     customTools = customTools,
                     disabledCustomToolIds = userPreferences.getDisabledCustomTools(),
                     taskerIntentTools = userPreferences.getTaskerIntentTools(),

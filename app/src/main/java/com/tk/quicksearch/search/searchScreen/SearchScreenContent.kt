@@ -260,7 +260,6 @@ internal fun SearchScreenContent(
     val isCurrencyConverterAliasMode = state.isCurrencyConverterAliasMode
     val isWorldClockAliasMode = state.isWorldClockAliasMode
     val isDictionaryAliasMode = state.isDictionaryAliasMode
-    val isWeatherAliasMode = state.isWeatherAliasMode
     val activeCustomTool = state.detectedCustomToolId?.let { id -> state.customTools.find { it.id == id } }
     val activeTaskerIntent = state.detectedTaskerIntentId?.let { id -> state.taskerIntentTools.find { it.id == id } }
     val triggerLookup by
@@ -276,11 +275,6 @@ internal fun SearchScreenContent(
     val trimmedQuery = state.query.trim()
     val cardVisibility = searchCardVisibility(state, activeCustomTool != null)
     val toolResults = cardVisibility.toolResults
-    val showCurrencyConverterSearchCard = cardVisibility.showCurrencyConverterSearchCard
-    val showDictionarySearchCard = cardVisibility.showDictionarySearchCard
-    val showWorldClockSearchCard = cardVisibility.showWorldClockSearchCard
-    val showWeatherSearchCard = cardVisibility.showWeatherSearchCard
-    val showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard
     val showAiFollowUpAction = cardVisibility.showAiFollowUpAction
     LaunchedEffect(showAiFollowUpAction) {
         if (!showAiFollowUpAction) {
@@ -289,11 +283,13 @@ internal fun SearchScreenContent(
         }
     }
     val showTaskerIntentCard = activeTaskerIntent != null
+    val speedTestActions = com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions.current
+    val placeFinderActions = com.tk.quicksearch.tools.placeFinder.LocalPlaceFinderActions.current
     val isToolAliasMode =
             isCurrencyConverterAliasMode ||
                     isWorldClockAliasMode ||
                     isDictionaryAliasMode ||
-                    isWeatherAliasMode ||
+                    state.isWeatherAliasMode || state.isPlaceFinderAliasMode ||
                     activeCustomTool != null
                     || activeTaskerIntent != null
                     || cardVisibility.isQuickSearchHelpQuery
@@ -360,7 +356,7 @@ internal fun SearchScreenContent(
                             !isCurrencyConverterAliasMode &&
                             !isWorldClockAliasMode &&
                             !isDictionaryAliasMode &&
-                            !isWeatherAliasMode &&
+                            !state.isWeatherAliasMode && !state.isPlaceFinderAliasMode &&
                             activeCustomTool == null
             ) {
                 stringResource(R.string.keyboard_switch_to_number)
@@ -383,12 +379,7 @@ internal fun SearchScreenContent(
         enabledTargets = enabledTargets,
         isImeVisible = isImeVisible,
         isPhysicalKeyboardConnected = isPhysicalKeyboardConnected,
-        isQuickSearchHelpQuery = cardVisibility.isQuickSearchHelpQuery,
-        showCurrencyConverterSearchCard = showCurrencyConverterSearchCard,
-        showDictionarySearchCard = showDictionarySearchCard,
-        showWeatherSearchCard = showWeatherSearchCard,
-        showWorldClockSearchCard = showWorldClockSearchCard,
-        toolResults = toolResults,
+        cardVisibility = cardVisibility,
     )
     val isNonSubmittableSuggestionsTab = predictedState.isNonSubmittableSuggestionsTab
     val firstSubmittableGridApp = predictedState.firstSubmittableGridApp
@@ -422,18 +413,22 @@ internal fun SearchScreenContent(
         onShowAiFollowUpInput = { isAiFollowUpInputVisible = true },
         showQuickSearchHelpCard = cardVisibility.showQuickSearchHelpCard,
         onQuickSearchHelpClick = onQuickSearchHelpClick,
-        showCurrencyConverterSearchCard = showCurrencyConverterSearchCard,
+        showCurrencyConverterSearchCard = cardVisibility.showCurrencyConverterSearchCard,
         onCurrencyConversionClick = onCurrencyConversionClick,
-        showDictionarySearchCard = showDictionarySearchCard,
+        showDictionarySearchCard = cardVisibility.showDictionarySearchCard,
         onDictionarySearchClick = onDictionarySearchClick,
-        showWeatherSearchCard = showWeatherSearchCard,
+        showWeatherSearchCard = cardVisibility.showWeatherSearchCard,
         weatherLocation = cardVisibility.weatherLocation,
         onWeatherSearchClick = onWeatherSearchClick,
-        showCustomToolSearchCard = showCustomToolSearchCard,
+        showSpeedTestCard = cardVisibility.showSpeedTestCard,
+        onSpeedTestClick = speedTestActions.start,
+        showPlaceFinderSearchCard = cardVisibility.showPlaceFinderSearchCard,
+        onPlaceFinderClick = placeFinderActions.find,
+        showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard,
         customToolName = activeCustomTool?.name,
         onCustomToolSearchClick = onCustomToolSearchClick,
         showTaskerIntentCard = showTaskerIntentCard,
-        taskerIntentName = activeTaskerIntent?.name,
+        taskerIntent = activeTaskerIntent,
         onTaskerIntentClick = onTaskerIntentClick,
     )
     val showOnlyToolActionInCompactSection = activeToolCardConfig != null &&
@@ -480,7 +475,7 @@ internal fun SearchScreenContent(
     AutoOpenTopResult(state, autoOpenQuery) {
         // A tool, alias, or expanded view in front means no regular result is on top.
         val hasRegularTopResult = !hideResultsForTopMatchSubmit && layout.nothingExpanded &&
-            activeToolCardConfig == null && !showWorldClockSearchCard && suffixAliasMatchIgnoringTrailingSpace == null &&
+            activeToolCardConfig == null && !cardVisibility.showWorldClockSearchCard && suffixAliasMatchIgnoringTrailingSpace == null &&
             (!isOtherSearchResultVisible || shouldSubmitTopMatch)
         if (hasRegularTopResult && openTopLocalResult(
                 state = state,
@@ -546,7 +541,8 @@ internal fun SearchScreenContent(
                 isCurrencyConverterAliasMode = isCurrencyConverterAliasMode,
                 isWorldClockAliasMode = isWorldClockAliasMode,
                 isDictionaryAliasMode = isDictionaryAliasMode,
-                isWeatherAliasMode = isWeatherAliasMode,
+                isWeatherAliasMode = state.isWeatherAliasMode,
+                isPlaceFinderAliasMode = state.isPlaceFinderAliasMode,
                 detectedCustomToolId = state.detectedCustomToolId,
                 detectedTaskerIntentId = state.detectedTaskerIntentId,
                 activeToolType = activeToolType,
@@ -583,17 +579,21 @@ internal fun SearchScreenContent(
                         onSearchTargetClick = onSearchTargetClick,
                         isQuickSearchHelpQuery = cardVisibility.isQuickSearchHelpQuery,
                         onQuickSearchHelpClick = onQuickSearchHelpClick,
-                        showCurrencyConverterSearchCard = showCurrencyConverterSearchCard,
+                        showCurrencyConverterSearchCard = cardVisibility.showCurrencyConverterSearchCard,
                         onCurrencyConversionClick = onCurrencyConversionClick,
-                        showDictionarySearchCard = showDictionarySearchCard,
+                        showDictionarySearchCard = cardVisibility.showDictionarySearchCard,
                         onDictionarySearchClick = onDictionarySearchClick,
-                        showWeatherSearchCard = showWeatherSearchCard,
+                        showWeatherSearchCard = cardVisibility.showWeatherSearchCard,
                         onWeatherSearchClick = onWeatherSearchClick,
-                        showCustomToolSearchCard = showCustomToolSearchCard,
+                        showSpeedTestCard = cardVisibility.showSpeedTestCard,
+                        onSpeedTestClick = speedTestActions.start,
+                        showPlaceFinderSearchCard = cardVisibility.showPlaceFinderSearchCard,
+                        onPlaceFinderClick = placeFinderActions.find,
+                        showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard,
                         onCustomToolSearchClick = onCustomToolSearchClick,
                         showTaskerIntentCard = showTaskerIntentCard,
                         onTaskerIntentClick = onTaskerIntentClick,
-                        showWorldClockSearchCard = showWorldClockSearchCard,
+                        showWorldClockSearchCard = cardVisibility.showWorldClockSearchCard,
                         onWorldClockSearchClick = onWorldClockSearchClick,
                         firstSubmittableGridApp = firstSubmittableGridApp,
                         onAppClick = onAppClick,

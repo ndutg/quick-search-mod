@@ -17,6 +17,15 @@ import com.tk.quicksearch.tools.aiTools.WeatherHandler
 import com.tk.quicksearch.tools.aiTools.WeatherIntentParser
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.tools.inlineSearch.detectInlineSearchTool
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderHandler
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderState
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderStatus
+import com.tk.quicksearch.tools.speedTest.Ndt7SpeedTestClient
+import com.tk.quicksearch.tools.speedTest.SpeedTestException
+import com.tk.quicksearch.tools.speedTest.SpeedTestIntentParser
+import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
+import com.tk.quicksearch.tools.speedTest.SpeedTestState
+import com.tk.quicksearch.tools.speedTest.SpeedTestStatus
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +39,7 @@ internal data class ToolAliasState(
     val lockedWorldClockAlias: Boolean,
     val lockedDictionaryAlias: Boolean,
     val lockedWeatherAlias: Boolean,
+    val lockedPlaceFinderAlias: Boolean,
     val lockedCustomToolId: String? = null,
 )
 
@@ -45,6 +55,8 @@ internal class SearchToolCoordinator(
     private val worldClockHandler: WorldClockHandler,
     private val dictionaryHandler: DictionaryHandler,
     private val weatherHandler: WeatherHandler,
+    private val placeFinderHandler: () -> PlaceFinderHandler,
+    private val speedTestClient: () -> Ndt7SpeedTestClient,
     private val toolAliasStateProvider: () -> ToolAliasState,
     private val hasApiKeyProvider: () -> Boolean,
     private val currentResultsProvider: () -> SearchResultsState,
@@ -63,6 +75,14 @@ internal class SearchToolCoordinator(
     private var dictionaryQueryVersion: Long = 0L
     private var weatherJob: Job? = null
     private var weatherQueryVersion: Long = 0L
+    private var speedTestJob: Job? = null
+
+    @Volatile
+    private var speedTestVersion: Long = 0L
+    private var placeFinderJob: Job? = null
+
+    @Volatile
+    private var placeFinderVersion: Long = 0L
 
     fun cancelInactive(activeCard: SearchViewModel.ActiveInformationCard) {
         if (activeCard != SearchViewModel.ActiveInformationCard.CURRENCY_CONVERTER) {
@@ -76,6 +96,14 @@ internal class SearchToolCoordinator(
         }
         if (activeCard != SearchViewModel.ActiveInformationCard.WEATHER) {
             weatherJob?.cancel()
+        }
+        if (activeCard != SearchViewModel.ActiveInformationCard.SPEED_TEST) {
+            speedTestVersion++
+            speedTestJob?.cancel()
+        }
+        if (activeCard != SearchViewModel.ActiveInformationCard.PLACE_FINDER) {
+            placeFinderVersion++
+            placeFinderJob?.cancel()
         }
     }
 
@@ -485,7 +513,7 @@ internal class SearchToolCoordinator(
         if (!isBlankWeatherAlias() || userPreferences.getWeatherLocation().isBlank()) return
         scope.launch(Dispatchers.Main) {
             if (!isBlankWeatherAlias()) return@launch
-            val home = userPreferences.getWeatherLocation().takeIf { it.isNotBlank() } ?: return@launch
+            val home = userPreferences.getWeatherLocationLabel().takeIf { it.isNotBlank() } ?: return@launch
             setQuery(home)
             executeWeatherLookup()
         }
@@ -549,6 +577,97 @@ internal class SearchToolCoordinator(
                     },
                 )
             }
+    }
+
+    /** Starts a speed test, or first asks to agree to what M-Lab publishes about it. */
+    fun executeSpeedTest() {
+        val trimmedQuery = currentQueryProvider().trim()
+        if (!userPreferences.isBooleanSettingEnabled(SpeedTestSetting)) return
+        if (!SpeedTestIntentParser.matches(trimmedQuery)) return
+
+        clearInformationCardsExcept(SearchViewModel.ActiveInformationCard.SPEED_TEST)
+        speedTestJob?.cancel()
+        val version = ++speedTestVersion
+        val hasConsent = userPreferences.hasSpeedTestConsent()
+        val running = SpeedTestState(status = SpeedTestStatus.Running, activeQuery = trimmedQuery)
+        updateResultsState { state ->
+            state.copy(speedTestState = if (hasConsent) running else running.copy(status = SpeedTestStatus.NeedsConsent))
+        }
+        if (!hasConsent) return
+
+        // A cancelled test can still report once more; its version no longer matches by then.
+        fun update(speedTestState: SpeedTestState) =
+            updateResultsState { if (version == speedTestVersion) it.copy(speedTestState = speedTestState) else it }
+        speedTestJob =
+            scope.launch(workerDispatcher) {
+                try {
+                    val result =
+                        speedTestClient().run { progress ->
+                            update(running.copy(phase = progress.phase, progress = progress.fraction, measurement = progress.measurement))
+                        }
+                    update(running.copy(status = SpeedTestStatus.Success, measurement = result))
+                } catch (e: SpeedTestException) {
+                    update(running.copy(status = SpeedTestStatus.Error, error = e.error))
+                }
+            }
+    }
+
+    fun acceptSpeedTestConsent() {
+        userPreferences.setSpeedTestConsent()
+        executeSpeedTest()
+    }
+
+    fun clearStaleSpeedTest(trimmedQuery: String) {
+        if (currentResultsProvider().speedTestState.activeQuery != trimmedQuery) clearSpeedTest()
+    }
+
+    fun clearSpeedTest() {
+        if (currentResultsProvider().speedTestState.status == SpeedTestStatus.Idle) return
+        speedTestVersion++
+        speedTestJob?.cancel()
+        updateResultsState { it.copy(speedTestState = SpeedTestState()) }
+    }
+
+    /** Looks up the typed place. Runs only from its alias: on submit, or at once when the alias follows the query. */
+    fun executePlaceFinder() {
+        val trimmedQuery = currentQueryProvider().trim()
+        if (trimmedQuery.isBlank() || !toolAliasStateProvider().lockedPlaceFinderAlias) return
+
+        clearInformationCardsExcept(SearchViewModel.ActiveInformationCard.PLACE_FINDER)
+        placeFinderJob?.cancel()
+        val version = ++placeFinderVersion
+        val loading = PlaceFinderState(status = PlaceFinderStatus.Loading, activeQuery = trimmedQuery)
+        // Set before launching so the "Find place" button never shows between the tap and the card.
+        updateResultsState { it.copy(placeFinderState = loading) }
+        placeFinderJob =
+            scope.launch(workerDispatcher) {
+                val finished =
+                    placeFinderHandler().find(trimmedQuery).fold(
+                        onSuccess = { loading.copy(status = PlaceFinderStatus.Success, place = it) },
+                        onFailure = { error ->
+                            loading.copy(
+                                status = PlaceFinderStatus.Error,
+                                errorMessage = error.message ?: appContext.getString(R.string.quick_answer_error_generic),
+                            )
+                        },
+                    )
+                updateResultsState { if (version == placeFinderVersion) it.copy(placeFinderState = finished) else it }
+            }
+    }
+
+    fun clearStalePlaceFinder(trimmedQuery: String) {
+        if (!toolAliasStateProvider().lockedPlaceFinderAlias ||
+            currentResultsProvider().placeFinderState.activeQuery != trimmedQuery
+        ) {
+            clearPlaceFinder()
+        }
+    }
+
+    fun clearPlaceFinder() {
+        if (currentResultsProvider().placeFinderState.status == PlaceFinderStatus.Idle) return
+        placeFinderVersion++
+        placeFinderJob?.cancel()
+        updateResultsState { it.copy(placeFinderState = PlaceFinderState()) }
     }
 }
 

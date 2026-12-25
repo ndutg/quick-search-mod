@@ -62,7 +62,7 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
                         dictionaryEnabled = userPreferences.isDictionaryEnabled(),
                         weatherEnabled = userPreferences.isWeatherEnabled(),
                         weatherLocationConfigured = userPreferences.getWeatherLocation().isNotBlank(),
-                        weatherLocation = userPreferences.getWeatherLocation(),
+                        weatherLocation = userPreferences.getWeatherLocationLabel(),
                         customTools = customTools,
                         disabledCustomToolIds = userPreferences.getDisabledCustomTools(),
                         taskerIntentTools = userPreferences.getTaskerIntentTools(),
@@ -116,7 +116,9 @@ internal fun SearchStartupLifecycleDelegate.shouldRetainDirectOrGeminiQueryOnSto
         return state.QuickAnswerState.status != QuickAnswerStatus.Idle ||
             state.currencyConverterState.status != CurrencyConverterStatus.Idle ||
             state.worldClockState.status != WorldClockStatus.Idle ||
-            state.dictionaryState.status != DictionaryStatus.Idle
+            state.dictionaryState.status != DictionaryStatus.Idle ||
+            // Its buttons open the dialer or Maps; the place is still there when the user comes back.
+            state.placeFinderState.status != com.tk.quicksearch.tools.placeFinder.PlaceFinderStatus.Idle
     }
 
 internal fun SearchStartupLifecycleDelegate.refreshAppsUsageAndPermissions() {
@@ -134,7 +136,7 @@ internal fun SearchStartupLifecycleDelegate.initializeWithCacheMinimal(
         val startupPrefs = getStartupConfig()?.startupPreferences
         val labelsEnabled = startupPrefs?.showAppLabels ?: userPreferences.shouldShowAppLabels()
         val columnsForPhone =
-            startupPrefs?.phoneAppGridColumns ?: userPreferences.getPhoneAppGridColumns()
+            startupPrefs?.appGridColumns ?: userPreferences.getAppGridColumns()
         val appIconSizeStep =
             startupPrefs?.appIconSizeStep ?: userPreferences.getAppIconSizeStep()
 
@@ -160,7 +162,7 @@ internal fun SearchStartupLifecycleDelegate.initializeWithCacheMinimal(
                 selectedAppSuggestionTab = userPreferences.getSelectedAppSuggestionTab(),
                 enabledAppSuggestionTabs = userPreferences.getEnabledAppSuggestionTabs(),
                 showAppLabels = labelsEnabled,
-                phoneAppGridColumns = columnsForPhone,
+                appGridColumns = columnsForPhone,
                 appIconSizeStep = appIconSizeStep,
                 isStartupCoreSurfaceReady = true,
             )

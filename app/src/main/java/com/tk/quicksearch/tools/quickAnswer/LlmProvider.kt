@@ -35,6 +35,8 @@ data class LlmRequest(
     val modelId: String,
     val useGroundingWithGoogleSearch: Boolean,
     val thinkingEnabled: Boolean = false,
+    /** Trades some search depth for speed; set by providers that support it. */
+    val fastModeEnabled: Boolean = false,
     val useSystemInstruction: Boolean,
     val systemInstruction: String? = null,
     val responseMimeType: String = "text/plain",
@@ -65,6 +67,7 @@ data class QuickAnswerLlmProviderId(
         private const val CUSTOM_PREFIX = "custom:"
 
         val GEMINI = QuickAnswerLlmProviderId("gemini")
+        val PERPLEXITY = QuickAnswerLlmProviderId("perplexity")
         val OPENAI = QuickAnswerLlmProviderId("openai")
         val ANTHROPIC = QuickAnswerLlmProviderId("anthropic")
         val GROQ = QuickAnswerLlmProviderId("groq")

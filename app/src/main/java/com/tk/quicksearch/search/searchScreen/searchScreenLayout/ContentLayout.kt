@@ -385,8 +385,10 @@ internal fun ContentLayout(
             null
         }
     val nowPlaying = rememberNowPlayingGlance(enabled = !hasQuery)
+    // The Place Finder alias opens on an empty screen, ready for a place.
     val hasAtAGlanceSection =
-        hasStandaloneTodayCalendarSection || atAGlanceItems.isNotEmpty() || nowPlaying != null
+        !state.isPlaceFinderAliasMode &&
+            (hasStandaloneTodayCalendarSection || atAGlanceItems.isNotEmpty() || nowPlaying != null)
     val pinnedCalendarEventsForPinnedBlock =
         if (!hasQuery && standaloneTodayEventIds.isNotEmpty()) {
             renderingState.pinnedCalendarEvents.filterNot { it.eventId in standaloneTodayEventIds }
@@ -740,6 +742,7 @@ internal fun ContentLayout(
             showTopMatchesSection = showTopMatches,
             topMatches = displayedTopMatches,
             rendersAppsSection = rendersAppsSection,
+            cardLayoutEnabled = !LocalCompactLayoutEnabled.current,
         )
     val bottomAnchoredList = remember { BottomAnchoredList() }
     val contentModifier =
@@ -768,7 +771,7 @@ internal fun ContentLayout(
             isOverlayPresentation = isOverlayPresentation,
             endsWithOverlayAppGrid =
                 isOverlayPresentation && isReversed && hasQuery && !isExpanded && !LocalCompactLayoutEnabled.current &&
-                    bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection),
+                    bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection, cardLayoutEnabled = true),
             isScrollInProgress = isScrollInProgress,
             modifier = contentModifier,
             topMatches = {

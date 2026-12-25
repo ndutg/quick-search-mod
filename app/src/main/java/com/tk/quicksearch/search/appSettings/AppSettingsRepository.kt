@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.appSettings
 
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.app.offersGitHubUpdates
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.notchGesture.NotchGestureSupport
@@ -92,7 +93,7 @@ class AppSettingsRepository(
                 id = AI_MODEL_SETTING_ID,
                 titleRes = R.string.settings_quick_answer_model_label,
                 destination = AppSettingsRouteAction.AI_MODEL,
-                keywords = listOf("ai model", "llm", "thinking", "web search", "grounding"),
+                keywords = listOf("ai model", "llm", "thinking", "web search", "grounding", "fast mode"),
             )
             addPageShortcut(SettingsDetailType.API_KEY_SETUP)
             addPageShortcut(SettingsDetailType.TOOLS)
@@ -105,13 +106,13 @@ class AppSettingsRepository(
                 destination = AppSettingsRouteAction.APP_NOTIFICATIONS,
                 keywords = listOf("at a glance", "notification rules", "notification filter", "keywords"),
             )
-            if (context.isTaskerInstalled()) {
+            if (context.hasAutomationApp()) {
                 addNavigation(
                     id = "app_settings_tasker_integration",
                     titleRes = R.string.tasker_integration_title,
                     descriptionRes = R.string.tasker_integration_description,
                     destination = AppSettingsTarget.Page(SettingsDetailType.TASKER_INTEGRATION),
-                    keywords = listOf("tasker", "broadcast", "intent", "automation", "action", "alias"),
+                    keywords = listOf("tasker", "macrodroid", "macro", "broadcast", "intent", "automation", "action", "alias"),
                 )
             }
             addNavigation(
@@ -191,6 +192,7 @@ class AppSettingsRepository(
             addPageShortcut(SettingsDetailType.FILES)
             BooleanSettings.entries
                 .filter { it != BooleanSettings.GITHUB_UPDATES || offersGitHubUpdates }
+                .filter { it != BooleanSettings.AI_CURRENT_LOCATION || BuildConfig.DEVICE_LOCATION }
                 .forEach { addBooleanSetting(it.setting) }
             addNavigation(
                 id = "app_settings_refresh_data",
