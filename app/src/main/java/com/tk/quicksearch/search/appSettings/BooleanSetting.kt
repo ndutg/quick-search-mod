@@ -62,6 +62,17 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("search engine", "app", "app links", "browser", "open links"),
         ),
     ),
+    /** Shown as a Drawer / Full Screen choice, not a switch. Off is the drawer; on is a Custom Tab. */
+    IN_APP_BROWSER_FULL_SCREEN(
+        BooleanSetting(
+            preferenceKey = "in_app_browser_full_screen",
+            defaultValue = false,
+            searchId = "app_setting_in_app_browser_style",
+            titleRes = R.string.browser_in_app_name,
+            descriptionRes = R.string.in_app_browser_style_desc,
+            keywords = listOf("drawer", "full screen", "fullscreen", "custom tab", "open links", "web page"),
+        ),
+    ),
     OPEN_KEYBOARD_BUTTON(
         BooleanSetting(
             preferenceKey = "open_keyboard_button_enabled",
@@ -166,6 +177,20 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             titleRes = R.string.settings_ai_current_location_title,
             descriptionRes = R.string.settings_ai_current_location_desc,
             keywords = listOf("ai", "gps", "nearby", "context", "personal context"),
+        ),
+    ),
+    /**
+     * Only applies, and only shows, while Place Finder is on in builds with
+     * BuildConfig.DEVICE_LOCATION. On by default, but counts as off without the location permission.
+     */
+    PLACE_FINDER_CURRENT_LOCATION(
+        BooleanSetting(
+            preferenceKey = "place_finder_current_location_enabled",
+            defaultValue = true,
+            searchId = "app_toggle_place_finder_current_location",
+            titleRes = R.string.place_finder_current_location,
+            descriptionRes = R.string.place_finder_toggle_title,
+            keywords = listOf("gps", "nearby", "maps", "places"),
         ),
     ),
     /** Only applies, and only shows, in the GitHub build; see [offersGitHubUpdates]. */

@@ -1110,6 +1110,13 @@
     <string name="update_card_title">Đã có bản cập nhật mới cho Quick Search!</string>
     <string name="action_update">Cập nhật</string>
     <string name="update_card_ready_title">Đã tải xuống bản cập nhật. Khởi động lại Quick Search để hoàn tất cài đặt.</string>
+    <string name="action_rate">Đánh giá</string>
+    <string name="nudge_reddit_title">Theo dõi chúng tôi trên Reddit</string>
+    <string name="nudge_reddit_desc">Tham gia thảo luận, chia sẻ góp ý và nhận thông tin mới</string>
+    <string name="nudge_reddit_action">Mở Reddit</string>
+    <string name="nudge_features_title">Khám phá tất cả tính năng</string>
+    <string name="nudge_features_desc">Xem mọi điều Quick Search có thể làm</string>
+    <string name="nudge_features_action">Khám phá</string>
     <string name="action_restart">Khởi động lại</string>
     <string name="settings_github_updates_title">Kiểm tra bản cập nhật</string>
     <string name="settings_github_updates_desc">Hiện thẻ trên Màn hình chính khi GitHub có phiên bản mới</string>
@@ -1225,6 +1232,7 @@
     <string name="speed_test_error_unavailable">Hiện không có máy chủ kiểm tra tốc độ nào. Hãy thử lại sau.</string>
     <string name="place_finder_toggle_title">Tìm địa điểm</string>
     <string name="place_finder_toggle_desc">Tìm địa chỉ, điểm đánh giá và số điện thoại của địa điểm bằng AI</string>
+    <string name="place_finder_current_location">Dùng vị trí hiện tại cho kết quả</string>
     <string name="search_hint_place_finder">Tìm một địa điểm</string>
     <string name="place_finder_find">Tìm địa điểm</string>
     <string name="place_finder_directions">Chỉ đường</string>
@@ -1322,6 +1330,7 @@
     <string name="widget_countdown_progress_hint">Hiển thị bao nhiêu thời gian kể từ khi bạn đặt ngày đã trôi qua.</string>
     <string name="widget_world_clock_widget_title">Tiện ích đồng hồ thế giới</string>
     <string name="widget_reminders_widget_title">Tiện ích nhắc nhở</string>
+    <string name="widget_screen_time_widget_title">Tiện ích thời gian sử dụng màn hình</string>
     <string name="widget_calendar_widget_title">Tiện ích lịch</string>
     <string name="widget_calendar_previous_month">Tháng trước</string>
     <string name="widget_calendar_next_month">Tháng sau</string>
@@ -1450,6 +1459,9 @@
     <string name="in_app_browser_unblock_ads">Bỏ chặn quảng cáo</string>
     <string name="in_app_browser_block_ads">Chặn quảng cáo</string>
     <string name="in_app_browser_desktop_mode">Giao diện máy tính</string>
+    <string name="in_app_browser_style_desc">Chọn cách mở trang web trong ứng dụng</string>
+    <string name="in_app_browser_style_drawer">Ngăn</string>
+    <string name="in_app_browser_style_full_screen">Toàn màn hình</string>
     <string name="in_app_browser_location_title">Cho phép truy cập vị trí?</string>
     <string name="in_app_browser_location_message">%1$s muốn sử dụng vị trí của bạn.</string>
     <string name="in_app_browser_location_allow">Cho phép</string>

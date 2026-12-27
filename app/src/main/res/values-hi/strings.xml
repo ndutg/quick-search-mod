@@ -1125,6 +1125,13 @@
     <string name="update_card_title">क्विक सर्च के लिए नया अपडेट उपलब्ध है!</string>
     <string name="action_update">अपडेट करें</string>
     <string name="update_card_ready_title">अपडेट डाउनलोड हो गया। इंस्टॉल पूरा करने के लिए Quick Search को रीस्टार्ट करें।</string>
+    <string name="action_rate">रेट करें</string>
+    <string name="nudge_reddit_title">Reddit पर हमें फ़ॉलो करें</string>
+    <string name="nudge_reddit_desc">चर्चाओं में शामिल हों, फ़ीडबैक दें और अपडेट पाएं</string>
+    <string name="nudge_reddit_action">Reddit खोलें</string>
+    <string name="nudge_features_title">सभी फ़ीचर्स जानें</string>
+    <string name="nudge_features_desc">देखें कि Quick Search क्या-क्या कर सकता है</string>
+    <string name="nudge_features_action">एक्सप्लोर करें</string>
     <string name="action_restart">रीस्टार्ट करें</string>
     <string name="settings_github_updates_title">अपडेट देखें</string>
     <string name="settings_github_updates_desc">GitHub पर नया वर्शन आने पर होम पर कार्ड दिखाएं</string>
@@ -1240,6 +1247,7 @@
     <string name="speed_test_error_unavailable">अभी कोई स्पीड टेस्ट सर्वर उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="place_finder_toggle_title">स्थान खोजक</string>
     <string name="place_finder_toggle_desc">AI से किसी जगह का पता, रेटिंग और फ़ोन नंबर खोजें</string>
+    <string name="place_finder_current_location">नतीजों के लिए मौजूदा लोकेशन का इस्तेमाल करें</string>
     <string name="search_hint_place_finder">कोई जगह खोजें</string>
     <string name="place_finder_find">जगह खोजें</string>
     <string name="place_finder_directions">दिशा-निर्देश</string>
@@ -1337,6 +1345,7 @@
     <string name="widget_countdown_progress_hint">दिखाता है कि तारीख सेट करने के बाद से कितना समय बीत चुका है।</string>
     <string name="widget_world_clock_widget_title">विश्व घड़ी विजेट</string>
     <string name="widget_reminders_widget_title">रिमाइंडर विजेट</string>
+    <string name="widget_screen_time_widget_title">स्क्रीन टाइम विजेट</string>
     <string name="widget_calendar_widget_title">कैलेंडर विजेट</string>
     <string name="widget_calendar_previous_month">पिछला महीना</string>
     <string name="widget_calendar_next_month">अगला महीना</string>
@@ -1466,6 +1475,9 @@
     <string name="in_app_browser_unblock_ads">विज्ञापन अनब्लॉक करें</string>
     <string name="in_app_browser_block_ads">विज्ञापन ब्लॉक करें</string>
     <string name="in_app_browser_desktop_mode">डेस्कटॉप मोड</string>
+    <string name="in_app_browser_style_desc">चुनें कि ऐप में वेब पेज कैसे खुलें</string>
+    <string name="in_app_browser_style_drawer">ड्रॉअर</string>
+    <string name="in_app_browser_style_full_screen">पूरी स्क्रीन</string>
     <string name="in_app_browser_location_title">लोकेशन की पहुंच की अनुमति दें?</string>
     <string name="in_app_browser_location_message">%1$s आपकी लोकेशन का इस्तेमाल करना चाहता है।</string>
     <string name="in_app_browser_location_allow">अनुमति दें</string>

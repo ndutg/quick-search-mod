@@ -1185,6 +1185,13 @@
     <string name="update_card_title">يتوفر تحديث جديد لـ Quick Search!</string>
     <string name="action_update">تحديث</string>
     <string name="update_card_ready_title">تم تنزيل التحديث. أعد تشغيل Quick Search لإكمال التثبيت.</string>
+    <string name="action_rate">تقييم</string>
+    <string name="nudge_reddit_title">تابعنا على Reddit</string>
+    <string name="nudge_reddit_desc">انضم إلى النقاشات وشارك ملاحظاتك واطّلع على المستجدات</string>
+    <string name="nudge_reddit_action">فتح Reddit</string>
+    <string name="nudge_features_title">اكتشف جميع الميزات</string>
+    <string name="nudge_features_desc">اطّلع على كل ما يمكن لتطبيق Quick Search فعله</string>
+    <string name="nudge_features_action">استكشاف</string>
     <string name="action_restart">إعادة التشغيل</string>
     <string name="settings_github_updates_title">التحقق من التحديثات</string>
     <string name="settings_github_updates_desc">عرض بطاقة على الشاشة الرئيسية عند توفر إصدار جديد على GitHub</string>
@@ -1300,6 +1307,7 @@
     <string name="speed_test_error_unavailable">لا يتوفر خادم لاختبار السرعة الآن. حاول مرة أخرى لاحقًا.</string>
     <string name="place_finder_toggle_title">البحث عن الأماكن</string>
     <string name="place_finder_toggle_desc">اعثر على عنوان المكان وتقييمه ورقم هاتفه بالذكاء الاصطناعي</string>
+    <string name="place_finder_current_location">استخدام الموقع الحالي للنتائج</string>
     <string name="search_hint_place_finder">ابحث عن مكان</string>
     <string name="place_finder_find">البحث عن المكان</string>
     <string name="place_finder_directions">الاتجاهات</string>
@@ -1397,6 +1405,7 @@
     <string name="widget_countdown_progress_hint">يعرض مقدار ما مضى من الوقت منذ تعيين التاريخ.</string>
     <string name="widget_world_clock_widget_title">أداة الساعة العالمية</string>
     <string name="widget_reminders_widget_title">أداة التذكيرات</string>
+    <string name="widget_screen_time_widget_title">أداة وقت استخدام الشاشة</string>
     <string name="widget_calendar_widget_title">أداة التقويم</string>
     <string name="widget_calendar_previous_month">الشهر السابق</string>
     <string name="widget_calendar_next_month">الشهر التالي</string>
@@ -1530,6 +1539,9 @@
     <string name="in_app_browser_unblock_ads">إلغاء حظر الإعلانات</string>
     <string name="in_app_browser_block_ads">حظر الإعلانات</string>
     <string name="in_app_browser_desktop_mode">وضع سطح المكتب</string>
+    <string name="in_app_browser_style_desc">اختر كيفية فتح صفحات الويب في التطبيق</string>
+    <string name="in_app_browser_style_drawer">درج</string>
+    <string name="in_app_browser_style_full_screen">ملء الشاشة</string>
     <string name="in_app_browser_location_title">هل تريد السماح بالوصول إلى الموقع؟</string>
     <string name="in_app_browser_location_message">يريد %1$s استخدام موقعك.</string>
     <string name="in_app_browser_location_allow">السماح</string>

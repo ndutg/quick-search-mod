@@ -1152,6 +1152,13 @@
     <string name="update_card_title">New update is available for Quick Search!</string>
     <string name="action_update">Update</string>
     <string name="update_card_ready_title">Update downloaded. Restart Quick Search to finish installing.</string>
+    <string name="action_rate">Rate</string>
+    <string name="nudge_reddit_title">Follow us on Reddit</string>
+    <string name="nudge_reddit_desc">Join discussions, share feedback, and get updates</string>
+    <string name="nudge_reddit_action">Open Reddit</string>
+    <string name="nudge_features_title">Discover all features</string>
+    <string name="nudge_features_desc">See everything Quick Search can do</string>
+    <string name="nudge_features_action">Explore</string>
     <string name="action_restart">Restart</string>
     <string name="settings_github_updates_title">Check for updates</string>
     <string name="settings_github_updates_desc">Show a card on Home when GitHub has a new version</string>
@@ -1267,6 +1274,7 @@
     <string name="speed_test_error_unavailable">No speed test server is available right now. Try again later.</string>
     <string name="place_finder_toggle_title">Place Finder</string>
     <string name="place_finder_toggle_desc">Find a place’s address, rating, and phone number with AI</string>
+    <string name="place_finder_current_location">Use current location for results</string>
     <string name="search_hint_place_finder">Search for a place</string>
     <string name="place_finder_find">Find place</string>
     <string name="place_finder_directions">Directions</string>
@@ -1366,6 +1374,7 @@
     <string name="widget_countdown_progress_hint">Shows how much of the time from when you set the date has passed.</string>
     <string name="widget_world_clock_widget_title">World Clock Widget</string>
     <string name="widget_reminders_widget_title">Reminders Widget</string>
+    <string name="widget_screen_time_widget_title">Screen Time Widget</string>
     <string name="widget_calendar_widget_title">Calendar Widget</string>
     <string name="widget_calendar_previous_month">Previous month</string>
     <string name="widget_calendar_next_month">Next month</string>
@@ -1496,6 +1505,9 @@
     <string name="in_app_browser_unblock_ads">Unblock Ads</string>
     <string name="in_app_browser_block_ads">Block Ads</string>
     <string name="in_app_browser_desktop_mode">Desktop Mode</string>
+    <string name="in_app_browser_style_desc">Choose how web pages open in the app</string>
+    <string name="in_app_browser_style_drawer">Drawer</string>
+    <string name="in_app_browser_style_full_screen">Full Screen</string>
     <string name="in_app_browser_location_title">Allow Location Access?</string>
     <string name="in_app_browser_location_message">%1$s wants to use your location.</string>
     <string name="in_app_browser_location_allow">Allow</string>

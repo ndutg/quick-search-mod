@@ -1125,6 +1125,13 @@
     <string name="update_card_title">Quick Search এর জন্য নতুন আপডেট উপলব্ধ!</string>
     <string name="action_update">আপডেট</string>
     <string name="update_card_ready_title">আপডেট ডাউনলোড হয়েছে। ইনস্টল করা শেষ করতে Quick Search পুনরায় চালু করুন।</string>
+    <string name="action_rate">রেট দিন</string>
+    <string name="nudge_reddit_title">Reddit-এ আমাদের অনুসরণ করুন</string>
+    <string name="nudge_reddit_desc">আলোচনায় যোগ দিন, মতামত জানান এবং আপডেট পান</string>
+    <string name="nudge_reddit_action">Reddit খুলুন</string>
+    <string name="nudge_features_title">সব বৈশিষ্ট্য আবিষ্কার করুন</string>
+    <string name="nudge_features_desc">Quick Search কী কী করতে পারে তা দেখুন</string>
+    <string name="nudge_features_action">ঘুরে দেখুন</string>
     <string name="action_restart">রিস্টার্ট করুন</string>
     <string name="settings_github_updates_title">আপডেট চেক করুন</string>
     <string name="settings_github_updates_desc">GitHub-এ নতুন ভার্সন এলে হোমে একটি কার্ড দেখান</string>
@@ -1240,6 +1247,7 @@
     <string name="speed_test_error_unavailable">এই মুহূর্তে কোনো গতি পরীক্ষার সার্ভার উপলব্ধ নেই। পরে আবার চেষ্টা করুন।</string>
     <string name="place_finder_toggle_title">স্থান অনুসন্ধান</string>
     <string name="place_finder_toggle_desc">AI দিয়ে কোনো স্থানের ঠিকানা, রেটিং ও ফোন নম্বর খুঁজুন</string>
+    <string name="place_finder_current_location">ফলাফলের জন্য বর্তমান অবস্থান ব্যবহার করুন</string>
     <string name="search_hint_place_finder">একটি জায়গা খুঁজুন</string>
     <string name="place_finder_find">স্থান খুঁজুন</string>
     <string name="place_finder_directions">দিকনির্দেশ</string>
@@ -1337,6 +1345,7 @@
     <string name="widget_countdown_progress_hint">আপনি যখন তারিখ সেট করেছেন তখন থেকে কত সময় কেটে গেছে তা দেখায়।</string>
     <string name="widget_world_clock_widget_title">বিশ্ব ঘড়ি উইজেট</string>
     <string name="widget_reminders_widget_title">রিমাইন্ডার উইজেট</string>
+    <string name="widget_screen_time_widget_title">স্ক্রিন টাইম উইজেট</string>
     <string name="widget_calendar_widget_title">ক্যালেন্ডার উইজেট</string>
     <string name="widget_calendar_previous_month">আগের মাস</string>
     <string name="widget_calendar_next_month">পরের মাস</string>
@@ -1466,6 +1475,9 @@
     <string name="in_app_browser_unblock_ads">বিজ্ঞাপনগুলি আনব্লক করুন</string>
     <string name="in_app_browser_block_ads">বিজ্ঞাপন ব্লক করুন</string>
     <string name="in_app_browser_desktop_mode">ডেস্কটপ মোড</string>
+    <string name="in_app_browser_style_desc">অ্যাপে ওয়েব পেজ কীভাবে খুলবে তা বেছে নিন</string>
+    <string name="in_app_browser_style_drawer">ড্রয়ার</string>
+    <string name="in_app_browser_style_full_screen">পূর্ণ স্ক্রিন</string>
     <string name="in_app_browser_location_title">অবস্থান অ্যাক্সেসের অনুমতি দেবেন?</string>
     <string name="in_app_browser_location_message">%1$s আপনার অবস্থান ব্যবহার করতে চায়।</string>
     <string name="in_app_browser_location_allow">অনুমতি দিন</string>

@@ -1110,6 +1110,13 @@
     <string name="update_card_title">Quick Search 有新更新可用！</string>
     <string name="action_update">更新</string>
     <string name="update_card_ready_title">更新已下载。重启 Quick Search 以完成安装。</string>
+    <string name="action_rate">评分</string>
+    <string name="nudge_reddit_title">在 Reddit 上关注我们</string>
+    <string name="nudge_reddit_desc">参与讨论、分享反馈并获取最新动态</string>
+    <string name="nudge_reddit_action">打开 Reddit</string>
+    <string name="nudge_features_title">探索全部功能</string>
+    <string name="nudge_features_desc">了解 Quick Search 的所有功能</string>
+    <string name="nudge_features_action">探索</string>
     <string name="action_restart">重启</string>
     <string name="settings_github_updates_title">检查更新</string>
     <string name="settings_github_updates_desc">GitHub 有新版本时在主屏幕显示卡片</string>
@@ -1225,6 +1232,7 @@
     <string name="speed_test_error_unavailable">目前没有可用的测速服务器。请稍后重试。</string>
     <string name="place_finder_toggle_title">地点查找</string>
     <string name="place_finder_toggle_desc">用 AI 查找地点的地址、评分和电话号码</string>
+    <string name="place_finder_current_location">使用当前位置查找结果</string>
     <string name="search_hint_place_finder">搜索地点</string>
     <string name="place_finder_find">查找地点</string>
     <string name="place_finder_directions">路线</string>
@@ -1322,6 +1330,7 @@
     <string name="widget_countdown_progress_hint">显示自设定日期以来已过去的时间比例。</string>
     <string name="widget_world_clock_widget_title">世界时钟小部件</string>
     <string name="widget_reminders_widget_title">提醒小部件</string>
+    <string name="widget_screen_time_widget_title">屏幕使用时间小部件</string>
     <string name="widget_calendar_widget_title">日历小部件</string>
     <string name="widget_calendar_previous_month">上个月</string>
     <string name="widget_calendar_next_month">下个月</string>
@@ -1450,6 +1459,9 @@
     <string name="in_app_browser_unblock_ads">取消拦截广告</string>
     <string name="in_app_browser_block_ads">拦截广告</string>
     <string name="in_app_browser_desktop_mode">桌面模式</string>
+    <string name="in_app_browser_style_desc">选择在应用内打开网页的方式</string>
+    <string name="in_app_browser_style_drawer">抽屉</string>
+    <string name="in_app_browser_style_full_screen">全屏</string>
     <string name="in_app_browser_location_title">允许访问位置信息？</string>
     <string name="in_app_browser_location_message">%1$s 想要使用您的位置信息。</string>
     <string name="in_app_browser_location_allow">允许</string>

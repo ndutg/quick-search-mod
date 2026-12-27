@@ -65,8 +65,17 @@ internal abstract class NotedEndAlias {
         fun activeAliasesById(context: Context): Map<String, String> = emptyMap()
 
         fun sendIfTriggered(context: Context, query: String, onAdded: () -> Unit) = Unit
+
+        fun openIfTriggered(context: Context, query: String, onOpened: () -> Unit) = Unit
     }
 }
+
+internal object NotedToDoListAlias {
+    fun isShowing(query: String): Boolean = false
+}
+
+@Composable
+internal fun NotedToDoCard(showWallpaperBackground: Boolean) = Unit
 
 internal object NotedQuickNoteMirror {
     fun withNotedText(context: Context, note: NoteInfo): NoteInfo = note

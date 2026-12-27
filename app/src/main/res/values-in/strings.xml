@@ -1121,6 +1121,13 @@
     <string name="update_card_title">Pembaruan baru tersedia untuk Quick Search!</string>
     <string name="action_update">Perbarui</string>
     <string name="update_card_ready_title">Pembaruan telah diunduh. Mulai ulang Quick Search untuk menyelesaikan pemasangan.</string>
+    <string name="action_rate">Beri Nilai</string>
+    <string name="nudge_reddit_title">Ikuti kami di Reddit</string>
+    <string name="nudge_reddit_desc">Ikut berdiskusi, beri masukan, dan dapatkan kabar terbaru</string>
+    <string name="nudge_reddit_action">Buka Reddit</string>
+    <string name="nudge_features_title">Temukan semua fitur</string>
+    <string name="nudge_features_desc">Lihat semua yang bisa dilakukan Quick Search</string>
+    <string name="nudge_features_action">Jelajahi</string>
     <string name="action_restart">Mulai ulang</string>
     <string name="settings_github_updates_title">Periksa pembaruan</string>
     <string name="settings_github_updates_desc">Tampilkan kartu di Beranda saat ada versi baru di GitHub</string>
@@ -1236,6 +1243,7 @@
     <string name="speed_test_error_unavailable">Tidak ada server tes kecepatan yang tersedia saat ini. Coba lagi nanti.</string>
     <string name="place_finder_toggle_title">Pencari Tempat</string>
     <string name="place_finder_toggle_desc">Temukan alamat, rating, dan nomor telepon suatu tempat dengan AI</string>
+    <string name="place_finder_current_location">Gunakan lokasi saat ini untuk hasil</string>
     <string name="search_hint_place_finder">Cari tempat</string>
     <string name="place_finder_find">Cari tempat</string>
     <string name="place_finder_directions">Rute</string>
@@ -1333,6 +1341,7 @@
     <string name="widget_countdown_progress_hint">Menampilkan seberapa banyak waktu yang telah berlalu sejak Anda menetapkan tanggal.</string>
     <string name="widget_world_clock_widget_title">Widget Jam Dunia</string>
     <string name="widget_reminders_widget_title">Widget Pengingat</string>
+    <string name="widget_screen_time_widget_title">Widget Waktu Layar</string>
     <string name="widget_calendar_widget_title">Widget Kalender</string>
     <string name="widget_calendar_previous_month">Bulan sebelumnya</string>
     <string name="widget_calendar_next_month">Bulan berikutnya</string>
@@ -1461,6 +1470,9 @@
     <string name="in_app_browser_unblock_ads">Buka blokir iklan</string>
     <string name="in_app_browser_block_ads">Blokir iklan</string>
     <string name="in_app_browser_desktop_mode">Mode Desktop</string>
+    <string name="in_app_browser_style_desc">Pilih cara halaman web dibuka di aplikasi</string>
+    <string name="in_app_browser_style_drawer">Laci</string>
+    <string name="in_app_browser_style_full_screen">Layar Penuh</string>
     <string name="in_app_browser_location_title">Izinkan Akses Lokasi?</string>
     <string name="in_app_browser_location_message">%1$s ingin menggunakan lokasi Anda.</string>
     <string name="in_app_browser_location_allow">Izinkan</string>

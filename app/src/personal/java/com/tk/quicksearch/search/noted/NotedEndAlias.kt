@@ -15,11 +15,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * An alias typed at the end of a query that sends the text before it to Noted. Set under More Options >
- * Noted Integration, and works only while that toggle is on. Unlike other end aliases, it fires as
- * soon as its last letter is typed, even when "trigger after space" is on.
+ * An alias set under More Options > Noted Integration, which works only while that toggle is on.
+ * Unlike other aliases, it fires as soon as its last letter is typed, even when "trigger after
+ * space" is on.
  */
-internal abstract class NotedEndAlias(
+internal abstract class NotedAlias(
     /** The alias's target id in [AliasPreferences]; it is stored and backed up like other aliases. */
     val aliasTargetId: String,
     /** Used until the user saves or clears an alias; a cleared alias stays cleared. */
@@ -34,12 +34,6 @@ internal abstract class NotedEndAlias(
     @Volatile
     private var cached: CachedAlias? = null
 
-    protected abstract val addedMessage: Int
-    protected abstract val failedMessage: Int
-
-    /** Hands [text] to Noted. Returns whether Noted took it. */
-    protected abstract suspend fun send(repository: NotedRepository, text: String): Boolean
-
     private fun currentAlias(context: Context): CachedAlias {
         val version = SearchCustomizationStore.version
         val existing = cached
@@ -48,6 +42,9 @@ internal abstract class NotedEndAlias(
         val codes = splitAliasCodes(loaded).toSet()
         return CachedAlias(version, loaded, codes).also { cached = it }
     }
+
+    /** Whether [word], in lowercase, is one of this alias's codes. */
+    protected fun matches(context: Context, word: String): Boolean = word in currentAlias(context).codes
 
     /**
      * The saved alias, [defaultAlias] when never set, or "" when cleared. Cached per customization
@@ -71,6 +68,18 @@ internal abstract class NotedEndAlias(
         val stored = preferences.getAliasCode(aliasTargetId).orEmpty()
         cached = CachedAlias(SearchCustomizationStore.version, stored, splitAliasCodes(stored).toSet())
     }
+}
+
+/** An alias typed at the end of a query that sends the text before it to Noted. */
+internal abstract class NotedEndAlias(
+    aliasTargetId: String,
+    defaultAlias: String,
+) : NotedAlias(aliasTargetId, defaultAlias) {
+    protected abstract val addedMessage: Int
+    protected abstract val failedMessage: Int
+
+    /** Hands [text] to Noted. Returns whether Noted took it. */
+    protected abstract suspend fun send(repository: NotedRepository, text: String): Boolean
 
     private fun dispatchSend(context: Context, text: String, onAdded: () -> Unit) {
         val appContext = context.applicationContext
@@ -89,8 +98,10 @@ internal abstract class NotedEndAlias(
         private const val MIN_CLEAR_DELAY_MS = 100L
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-        /** Every Noted end alias, in the order their pills show. */
-        val all: List<NotedEndAlias> = listOf(NotedQuickNoteAlias, NotedTaskAlias)
+        private val endAliases: List<NotedEndAlias> = listOf(NotedQuickNoteAlias, NotedTaskAlias)
+
+        /** Every Noted alias, in the order their pills show. */
+        val all: List<NotedAlias> = endAliases + NotedToDoListAlias + ShoppingListTrigger
 
         /** [activeAliasById] of every Noted alias. */
         fun activeAliasesById(context: Context): Map<String, String> =
@@ -110,10 +121,14 @@ internal abstract class NotedEndAlias(
             val lastWordStart = trimmed.indexOfLast { it.isWhitespace() } + 1
             if (lastWordStart == 0) return
             val lastWord = trimmed.lowercaseRange(lastWordStart)
-            val alias = all.firstOrNull { lastWord in it.currentAlias(context).codes } ?: return
+            val alias = endAliases.firstOrNull { it.matches(context, lastWord) } ?: return
             val text = trimmed.substring(0, lastWordStart).trim()
             if (text.isNotEmpty()) alias.dispatchSend(context, text, onAdded)
         }
+
+        /** Opens the shopping list when [query] is just its trigger. [onOpened] runs once it opened. */
+        fun openIfTriggered(context: Context, query: String, onOpened: () -> Unit) =
+            ShoppingListTrigger.openIfTriggered(context, query, onOpened)
     }
 }
 
@@ -132,4 +147,29 @@ internal object NotedTaskAlias : NotedEndAlias(aliasTargetId = "noted_task", def
 
     override suspend fun send(repository: NotedRepository, text: String) =
         repository.createTask(text, dueAtMillis = null, isDueTimeSet = false)
+}
+
+/** "td": typed on its own, shows the open tasks of Noted's To Do list in place of the results. */
+internal object NotedToDoListAlias : NotedAlias(aliasTargetId = "noted_to_do_list", defaultAlias = "td") {
+    /**
+     * Whether [query] shows [NotedToDoCard]. Reads only memory, so UI code can ask while composing;
+     * the context comes from the availability check that every query runs first.
+     */
+    fun isShowing(query: String): Boolean {
+        val word = query.trim()
+        if (word.isEmpty()) return false
+        val context = NotedIntegration.checkedContext ?: return false
+        return matches(context, word.lowercase()) && NotedIntegration.isEnabled(context)
+    }
+}
+
+/** "ng": typed on its own, opens the shopping list in TickTick. */
+internal object ShoppingListTrigger : NotedAlias(aliasTargetId = "ticktick_shopping_list", defaultAlias = "ng") {
+    fun openIfTriggered(context: Context, query: String, onOpened: () -> Unit) {
+        if (query.isEmpty() || !NotedIntegration.isEnabled(context)) return
+        if (!matches(context, query.lowercase())) return
+        if (!TickTickShoppingList.open(context, onOpened)) {
+            AppMessages.show(context.applicationContext, R.string.shopping_list_open_failed)
+        }
+    }
 }
