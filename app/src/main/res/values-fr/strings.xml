@@ -1126,6 +1126,13 @@
     <string name="update_card_title">Une nouvelle mise à jour est disponible pour Quick Search !</string>
     <string name="action_update">Mettre à jour</string>
     <string name="update_card_ready_title">Mise à jour téléchargée. Redémarrez Quick Search pour terminer l’installation.</string>
+    <string name="action_rate">Noter</string>
+    <string name="nudge_reddit_title">Suivez-nous sur Reddit</string>
+    <string name="nudge_reddit_desc">Participez aux discussions, donnez votre avis et suivez les nouveautés</string>
+    <string name="nudge_reddit_action">Ouvrir Reddit</string>
+    <string name="nudge_features_title">Découvrez toutes les fonctionnalités</string>
+    <string name="nudge_features_desc">Voyez tout ce que Quick Search peut faire</string>
+    <string name="nudge_features_action">Explorer</string>
     <string name="action_restart">Redémarrer</string>
     <string name="settings_github_updates_title">Rechercher les mises à jour</string>
     <string name="settings_github_updates_desc">Afficher une carte sur l’accueil quand une nouvelle version est disponible sur GitHub</string>
@@ -1241,6 +1248,7 @@
     <string name="speed_test_error_unavailable">Aucun serveur de test n’est disponible pour le moment. Réessayez plus tard.</string>
     <string name="place_finder_toggle_title">Recherche de lieux</string>
     <string name="place_finder_toggle_desc">Trouvez l’adresse, la note et le numéro de téléphone d’un lieu avec l’IA</string>
+    <string name="place_finder_current_location">Utiliser la position actuelle pour les résultats</string>
     <string name="search_hint_place_finder">Rechercher un lieu</string>
     <string name="place_finder_find">Trouver le lieu</string>
     <string name="place_finder_directions">Itinéraire</string>
@@ -1338,6 +1346,7 @@
     <string name="widget_countdown_progress_hint">Indique la part du temps écoulée depuis que vous avez choisi la date.</string>
     <string name="widget_world_clock_widget_title">Widget d\'horloge mondiale</string>
     <string name="widget_reminders_widget_title">Widget de rappels</string>
+    <string name="widget_screen_time_widget_title">Widget de temps d’écran</string>
     <string name="widget_calendar_widget_title">Widget d\'agenda</string>
     <string name="widget_calendar_previous_month">Mois précédent</string>
     <string name="widget_calendar_next_month">Mois suivant</string>
@@ -1467,6 +1476,9 @@
     <string name="in_app_browser_unblock_ads">Débloquer les pubs</string>
     <string name="in_app_browser_block_ads">Bloquer les pubs</string>
     <string name="in_app_browser_desktop_mode">Mode ordinateur</string>
+    <string name="in_app_browser_style_desc">Choisir comment les pages web s’ouvrent dans l’application</string>
+    <string name="in_app_browser_style_drawer">Tiroir</string>
+    <string name="in_app_browser_style_full_screen">Plein écran</string>
     <string name="in_app_browser_location_title">Autoriser l’accès à la localisation ?</string>
     <string name="in_app_browser_location_message">%1$s souhaite utiliser votre position.</string>
     <string name="in_app_browser_location_allow">Autoriser</string>

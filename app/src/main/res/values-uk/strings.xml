@@ -1141,6 +1141,13 @@
     <string name="update_card_title">Нове оновлення доступне для Quick Search!</string>
     <string name="action_update">Оновити</string>
     <string name="update_card_ready_title">Оновлення завантажено. Перезапустіть Quick Search, щоб завершити встановлення.</string>
+    <string name="action_rate">Оцінити</string>
+    <string name="nudge_reddit_title">Стежте за нами в Reddit</string>
+    <string name="nudge_reddit_desc">Долучайтеся до обговорень, діліться відгуками та дізнавайтеся новини</string>
+    <string name="nudge_reddit_action">Відкрити Reddit</string>
+    <string name="nudge_features_title">Відкрийте для себе всі функції</string>
+    <string name="nudge_features_desc">Дізнайтеся про все, що вміє Quick Search</string>
+    <string name="nudge_features_action">Переглянути</string>
     <string name="action_restart">Перезапустити</string>
     <string name="settings_github_updates_title">Перевіряти оновлення</string>
     <string name="settings_github_updates_desc">Показувати картку на головному екрані, коли на GitHub є нова версія</string>
@@ -1255,6 +1262,7 @@
     <string name="speed_test_error_unavailable">Зараз немає доступних серверів для тесту швидкості. Спробуйте пізніше.</string>
     <string name="place_finder_toggle_title">Пошук місць</string>
     <string name="place_finder_toggle_desc">Знайдіть адресу, рейтинг і телефон місця за допомогою ШІ</string>
+    <string name="place_finder_current_location">Використовувати поточне розташування для результатів</string>
     <string name="search_hint_place_finder">Знайдіть місце</string>
     <string name="place_finder_find">Знайти місце</string>
     <string name="place_finder_directions">Маршрут</string>
@@ -1351,6 +1359,7 @@
     <string name="widget_countdown_progress_hint">Показує, скільки часу минуло з моменту встановлення дати.</string>
     <string name="widget_world_clock_widget_title">Віджет світового часу</string>
     <string name="widget_reminders_widget_title">Віджет нагадувань</string>
+    <string name="widget_screen_time_widget_title">Віджет екранного часу</string>
     <string name="widget_calendar_widget_title">Віджет календаря</string>
     <string name="widget_calendar_previous_month">Попередній місяць</string>
     <string name="widget_calendar_next_month">Наступний місяць</string>
@@ -1480,6 +1489,9 @@
     <string name="in_app_browser_unblock_ads">Розблокувати рекламу</string>
     <string name="in_app_browser_block_ads">Блокувати рекламу</string>
     <string name="in_app_browser_desktop_mode">Версія для ПК</string>
+    <string name="in_app_browser_style_desc">Виберіть, як відкривати вебсторінки в застосунку</string>
+    <string name="in_app_browser_style_drawer">Панель</string>
+    <string name="in_app_browser_style_full_screen">Повний екран</string>
     <string name="in_app_browser_location_title">Дозволити доступ до розташування?</string>
     <string name="in_app_browser_location_message">Сайт %1$s хоче використовувати ваше розташування.</string>
     <string name="in_app_browser_location_allow">Дозволити</string>

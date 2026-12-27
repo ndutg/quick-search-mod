@@ -9,15 +9,19 @@ import android.provider.Settings
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.AppSettingsAction
 import com.tk.quicksearch.search.appSettings.AppSettingsTarget
+import com.tk.quicksearch.search.data.preferences.UiPreferences
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 
 private const val QUICK_SEARCH_DEVELOPMENT_URL = "https://github.com/teja2495/quick-search"
+private const val SUBREDDIT_URL = "https://www.reddit.com/r/QuickSearchApp/"
 
 internal data class AppSettingsDestinationHandlers(
     val onOpenSettingsDetail: (SettingsDetailType) -> Unit,
     val onRefreshData: () -> Unit,
     val onSendFeedback: () -> Unit,
     val onRateQuickSearch: () -> Unit,
+    val onOpenSubreddit: () -> Unit,
     val onOpenDevelopmentPage: () -> Unit,
     val onSetDefaultAssistant: () -> Unit,
     val onSetDefaultLauncher: () -> Unit,
@@ -35,7 +39,9 @@ internal fun handleAppSettingsDestination(
     }
 }
 
+/** Opens the Play listing. The user has now been to rate the app, so it stops asking them to. */
 internal fun launchRateQuickSearch(context: Context) {
+    UiPreferences(context).recordNudgeCompleted(Nudge.RATE_APP)
     val packageName = context.packageName
     try {
         context.startActivity(
@@ -53,6 +59,15 @@ internal fun launchRateQuickSearch(context: Context) {
                 ),
             )
         }
+    }
+}
+
+/** Opens the subreddit, and stops asking the user to follow it. */
+internal fun launchSubreddit(context: Context) {
+    UiPreferences(context).recordNudgeCompleted(Nudge.FOLLOW_ON_REDDIT)
+    // Fails only when nothing on the device can open a web link.
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SUBREDDIT_URL)))
     }
 }
 

@@ -1125,6 +1125,13 @@
     <string name="update_card_title">Quick Search க்கு புதிய புதுப்பிப்பு கிடைக்கிறது!</string>
     <string name="action_update">புதுப்பிக்கவும்</string>
     <string name="update_card_ready_title">புதுப்பிப்பு பதிவிறக்கப்பட்டது. நிறுவுவதை முடிக்க Quick Search ஐ மறுதொடக்கம் செய்யவும்.</string>
+    <string name="action_rate">மதிப்பிடு</string>
+    <string name="nudge_reddit_title">Reddit-இல் எங்களைப் பின்தொடருங்கள்</string>
+    <string name="nudge_reddit_desc">விவாதங்களில் சேருங்கள், கருத்துகளைப் பகிருங்கள், புதிய தகவல்களைப் பெறுங்கள்</string>
+    <string name="nudge_reddit_action">Reddit-ஐத் திற</string>
+    <string name="nudge_features_title">அனைத்து அம்சங்களையும் கண்டறியுங்கள்</string>
+    <string name="nudge_features_desc">Quick Search செய்யக்கூடிய அனைத்தையும் பாருங்கள்</string>
+    <string name="nudge_features_action">ஆராயுங்கள்</string>
     <string name="action_restart">மறுதொடக்கம்</string>
     <string name="settings_github_updates_title">புதுப்பிப்புகளைச் சரிபார்</string>
     <string name="settings_github_updates_desc">GitHub இல் புதிய பதிப்பு வரும்போது முகப்பில் கார்டைக் காட்டு</string>
@@ -1240,6 +1247,7 @@
     <string name="speed_test_error_unavailable">இப்போது வேகச் சோதனை சேவையகம் எதுவும் கிடைக்கவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="place_finder_toggle_title">இடம் கண்டறிதல்</string>
     <string name="place_finder_toggle_desc">AI மூலம் ஒரு இடத்தின் முகவரி, மதிப்பீடு, தொலைபேசி எண்ணைக் கண்டறியவும்</string>
+    <string name="place_finder_current_location">முடிவுகளுக்கு தற்போதைய இருப்பிடத்தைப் பயன்படுத்து</string>
     <string name="search_hint_place_finder">ஒரு இடத்தைத் தேடுங்கள்</string>
     <string name="place_finder_find">இடத்தைக் கண்டறி</string>
     <string name="place_finder_directions">வழிகள்</string>
@@ -1337,6 +1345,7 @@
     <string name="widget_countdown_progress_hint">நீங்கள் தேதியை அமைத்ததில் இருந்து எவ்வளவு நேரம் கடந்துவிட்டது என்பதைக் காட்டுகிறது.</string>
     <string name="widget_world_clock_widget_title">உலக கடிகார விட்ஜெட்</string>
     <string name="widget_reminders_widget_title">நினைவூட்டல்கள் விட்ஜெட்</string>
+    <string name="widget_screen_time_widget_title">திரை நேர விட்ஜெட்</string>
     <string name="widget_calendar_widget_title">நாள்காட்டி விட்ஜெட்</string>
     <string name="widget_calendar_previous_month">முந்தைய மாதம்</string>
     <string name="widget_calendar_next_month">அடுத்த மாதம்</string>
@@ -1466,6 +1475,9 @@
     <string name="in_app_browser_unblock_ads">விளம்பரங்களை தடைநீக்கு</string>
     <string name="in_app_browser_block_ads">விளம்பரங்களைத் தடு</string>
     <string name="in_app_browser_desktop_mode">டெஸ்க்டாப் பயன்முறை</string>
+    <string name="in_app_browser_style_desc">பயன்பாட்டில் இணையப் பக்கங்கள் எவ்வாறு திறக்க வேண்டும் என்பதைத் தேர்வுசெய்யவும்</string>
+    <string name="in_app_browser_style_drawer">டிராயர்</string>
+    <string name="in_app_browser_style_full_screen">முழுத் திரை</string>
     <string name="in_app_browser_location_title">இருப்பிட அணுகலை அனுமதிக்கவா?</string>
     <string name="in_app_browser_location_message">%1$s உங்கள் இருப்பிடத்தைப் பயன்படுத்த விரும்புகிறது.</string>
     <string name="in_app_browser_location_allow">அனுமதி</string>

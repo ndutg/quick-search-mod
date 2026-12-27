@@ -192,7 +192,10 @@ class AppSettingsRepository(
             addPageShortcut(SettingsDetailType.FILES)
             BooleanSettings.entries
                 .filter { it != BooleanSettings.GITHUB_UPDATES || offersGitHubUpdates }
-                .filter { it != BooleanSettings.AI_CURRENT_LOCATION || BuildConfig.DEVICE_LOCATION }
+                .filter {
+                    BuildConfig.DEVICE_LOCATION ||
+                        (it != BooleanSettings.AI_CURRENT_LOCATION && it != BooleanSettings.PLACE_FINDER_CURRENT_LOCATION)
+                }
                 .forEach { addBooleanSetting(it.setting) }
             addNavigation(
                 id = "app_settings_refresh_data",
@@ -254,6 +257,13 @@ class AppSettingsRepository(
                     keywords = listOf("review"),
                 )
             }
+            addNavigation(
+                id = "app_settings_follow_on_reddit",
+                titleRes = R.string.nudge_reddit_title,
+                descriptionRes = R.string.nudge_reddit_desc,
+                destination = AppSettingsAction.FOLLOW_ON_REDDIT,
+                keywords = listOf("subreddit", "community", "join"),
+            )
             addNavigation(
                 id = "app_settings_development",
                 titleRes = R.string.settings_feedback_github_title,

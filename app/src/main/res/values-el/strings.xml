@@ -1125,6 +1125,13 @@
     <string name="update_card_title">Μια νέα ενημέρωση είναι διαθέσιμη για το Quick Search!</string>
     <string name="action_update">Ενημέρωση</string>
     <string name="update_card_ready_title">Η ενημέρωση λήφθηκε. Επανεκκινήστε το Quick Search για να ολοκληρωθεί η εγκατάσταση.</string>
+    <string name="action_rate">Αξιολόγηση</string>
+    <string name="nudge_reddit_title">Ακολουθήστε μας στο Reddit</string>
+    <string name="nudge_reddit_desc">Συμμετέχετε σε συζητήσεις, στείλτε σχόλια και μάθετε τα νέα</string>
+    <string name="nudge_reddit_action">Άνοιγμα Reddit</string>
+    <string name="nudge_features_title">Ανακαλύψτε όλες τις δυνατότητες</string>
+    <string name="nudge_features_desc">Δείτε όλα όσα μπορεί να κάνει το Quick Search</string>
+    <string name="nudge_features_action">Εξερεύνηση</string>
     <string name="action_restart">Επανεκκίνηση</string>
     <string name="settings_github_updates_title">Έλεγχος για ενημερώσεις</string>
     <string name="settings_github_updates_desc">Εμφάνιση κάρτας στην αρχική όταν υπάρχει νέα έκδοση στο GitHub</string>
@@ -1240,6 +1247,7 @@
     <string name="speed_test_error_unavailable">Δεν υπάρχει διαθέσιμος διακομιστής δοκιμής ταχύτητας αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="place_finder_toggle_title">Εύρεση τοποθεσιών</string>
     <string name="place_finder_toggle_desc">Βρείτε τη διεύθυνση, τη βαθμολογία και το τηλέφωνο ενός μέρους με AI</string>
+    <string name="place_finder_current_location">Χρήση τρέχουσας τοποθεσίας για αποτελέσματα</string>
     <string name="search_hint_place_finder">Αναζήτηση τοποθεσίας</string>
     <string name="place_finder_find">Εύρεση μέρους</string>
     <string name="place_finder_directions">Οδηγίες</string>
@@ -1337,6 +1345,7 @@
     <string name="widget_countdown_progress_hint">Δείχνει πόσος χρόνος έχει περάσει από τότε που ορίσατε την ημερομηνία.</string>
     <string name="widget_world_clock_widget_title">Γραφικό στοιχείο παγκόσμιου ρολογιού</string>
     <string name="widget_reminders_widget_title">Γραφικό στοιχείο υπενθυμίσεων</string>
+    <string name="widget_screen_time_widget_title">Γραφικό στοιχείο χρόνου οθόνης</string>
     <string name="widget_calendar_widget_title">Γραφικό στοιχείο ημερολογίου</string>
     <string name="widget_calendar_previous_month">Προηγούμενος μήνας</string>
     <string name="widget_calendar_next_month">Επόμενος μήνας</string>
@@ -1466,6 +1475,9 @@
     <string name="in_app_browser_unblock_ads">Άρση αποκλεισμού διαφημίσεων</string>
     <string name="in_app_browser_block_ads">Αποκλεισμός διαφημίσεων</string>
     <string name="in_app_browser_desktop_mode">Λειτουργία υπολογιστή</string>
+    <string name="in_app_browser_style_desc">Επιλέξτε πώς ανοίγουν οι ιστοσελίδες στην εφαρμογή</string>
+    <string name="in_app_browser_style_drawer">Συρτάρι</string>
+    <string name="in_app_browser_style_full_screen">Πλήρης οθόνη</string>
     <string name="in_app_browser_location_title">Να επιτρέπεται η πρόσβαση στην τοποθεσία;</string>
     <string name="in_app_browser_location_message">Το %1$s θέλει να χρησιμοποιήσει την τοποθεσία σας.</string>
     <string name="in_app_browser_location_allow">Να επιτρέπεται</string>

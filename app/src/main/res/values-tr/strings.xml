@@ -1125,6 +1125,13 @@
     <string name="update_card_title">Quick Search için yeni bir güncelleme mevcut!</string>
     <string name="action_update">Güncelle</string>
     <string name="update_card_ready_title">Güncelleme indirildi. Kurulumu tamamlamak için Quick Search’ü yeniden başlatın.</string>
+    <string name="action_rate">Değerlendir</string>
+    <string name="nudge_reddit_title">Bizi Reddit\'te takip et</string>
+    <string name="nudge_reddit_desc">Tartışmalara katıl, geri bildirim paylaş ve yeniliklerden haberdar ol</string>
+    <string name="nudge_reddit_action">Reddit\'i aç</string>
+    <string name="nudge_features_title">Tüm özellikleri keşfet</string>
+    <string name="nudge_features_desc">Quick Search\'ün yapabildiği her şeyi gör</string>
+    <string name="nudge_features_action">Keşfet</string>
     <string name="action_restart">Yeniden başlat</string>
     <string name="settings_github_updates_title">Güncellemeleri denetle</string>
     <string name="settings_github_updates_desc">GitHub’da yeni sürüm olduğunda ana ekranda kart göster</string>
@@ -1240,6 +1247,7 @@
     <string name="speed_test_error_unavailable">Şu anda kullanılabilir hız testi sunucusu yok. Daha sonra tekrar deneyin.</string>
     <string name="place_finder_toggle_title">Yer Bulucu</string>
     <string name="place_finder_toggle_desc">Yapay zekâ ile bir yerin adresini, puanını ve telefon numarasını bulun</string>
+    <string name="place_finder_current_location">Sonuçlar için mevcut konumu kullan</string>
     <string name="search_hint_place_finder">Bir yer arayın</string>
     <string name="place_finder_find">Yeri bul</string>
     <string name="place_finder_directions">Yol tarifi</string>
@@ -1337,6 +1345,7 @@
     <string name="widget_countdown_progress_hint">Tarihi belirlediğinizden bu yana geçen sürenin oranını gösterir.</string>
     <string name="widget_world_clock_widget_title">Dünya Saati Widget\'ı</string>
     <string name="widget_reminders_widget_title">Hatırlatıcılar Widget\'ı</string>
+    <string name="widget_screen_time_widget_title">Ekran Süresi Widget\'ı</string>
     <string name="widget_calendar_widget_title">Takvim Widget\'ı</string>
     <string name="widget_calendar_previous_month">Önceki ay</string>
     <string name="widget_calendar_next_month">Sonraki ay</string>
@@ -1466,6 +1475,9 @@
     <string name="in_app_browser_unblock_ads">Reklam engelini kaldır</string>
     <string name="in_app_browser_block_ads">Reklamları engelle</string>
     <string name="in_app_browser_desktop_mode">Masaüstü Modu</string>
+    <string name="in_app_browser_style_desc">Web sayfalarının uygulamada nasıl açılacağını seçin</string>
+    <string name="in_app_browser_style_drawer">Çekmece</string>
+    <string name="in_app_browser_style_full_screen">Tam ekran</string>
     <string name="in_app_browser_location_title">Konum erişimine izin verilsin mi?</string>
     <string name="in_app_browser_location_message">%1$s konumunuzu kullanmak istiyor.</string>
     <string name="in_app_browser_location_allow">İzin ver</string>

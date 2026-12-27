@@ -34,6 +34,7 @@ import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabCheckboxes
 import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
+import com.tk.quicksearch.settings.settingsDetailScreen.InAppBrowserStyleChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.AutoOpenTopResultCheckboxes
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.search.core.AppTheme
@@ -47,6 +48,7 @@ import com.tk.quicksearch.settings.appearanceSettings.FONT_SIZE_STEPS
 import com.tk.quicksearch.settings.appearanceSettings.SteppedTransparency
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineCompactRowChoices
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineStyleChoices
+import com.tk.quicksearch.settings.toolsSettings.PlaceFinderLocationCheckbox
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -116,6 +118,10 @@ data class AppSettingInlineControls(
     val onAutoOpenAppsOnlyChange: (Boolean) -> Unit = {},
     val autoOpenSearchEngine: Boolean = false,
     val onAutoOpenSearchEngineChange: (Boolean) -> Unit = {},
+    val inAppBrowserFullScreen: Boolean = false,
+    val onInAppBrowserFullScreenChange: (Boolean) -> Unit = {},
+    val placeFinderCurrentLocation: Boolean = false,
+    val onPlaceFinderCurrentLocationChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
     val onAliasTriggerAfterSpaceChange: (Boolean) -> Unit = {},
 )
@@ -135,6 +141,7 @@ internal val AppSettingResult.hasInlineControl: Boolean
             id == SEARCH_RESULT_RANKING_SETTING_ID ||
             id == APP_SUGGESTION_TABS_SETTING_ID ||
             id == ALL_APPS_SETTING_ID ||
+            id == BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting.searchId ||
             destination == AppSettingsRouteAction.AI_MODEL
 
 @Composable
@@ -223,6 +230,12 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
                 checked = controls.showAllAppsButton,
                 onCheckedChange = controls.onShowAllAppsButtonChange,
                 modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
+            )
+        setting.id == BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting.searchId ->
+            InAppBrowserStyleChoice(
+                fullScreen = controls.inAppBrowserFullScreen,
+                onSelect = controls.onInAppBrowserFullScreenChange,
+                modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
             )
         setting.destination == AppSettingsRouteAction.AI_MODEL -> AiModelInlineContent(controls.aiModel)
     }
@@ -409,6 +422,17 @@ internal fun AutoOpenTopResultInlineCheckboxes() {
         onAppsOnlyChange = controls.onAutoOpenAppsOnlyChange,
         searchEngine = controls.autoOpenSearchEngine,
         onSearchEngineChange = controls.onAutoOpenSearchEngineChange,
+        modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
+/** Use current location for results, nested under the Place Finder row while it's on. */
+@Composable
+internal fun PlaceFinderLocationInlineCheckbox() {
+    val controls = LocalAppSettingInlineControls.current
+    PlaceFinderLocationCheckbox(
+        checked = controls.placeFinderCurrentLocation,
+        onCheckedChange = controls.onPlaceFinderCurrentLocationChange,
         modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
     )
 }

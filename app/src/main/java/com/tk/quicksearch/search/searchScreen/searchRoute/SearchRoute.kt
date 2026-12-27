@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.search.nudge.performNudgeAction
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.apps.AllAppsDrawerController
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
@@ -50,7 +51,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.BooleanSettings
-import com.tk.quicksearch.app.UpdateHelper
 import com.tk.quicksearch.search.core.ItemCustomizationRemover
 import com.tk.quicksearch.search.core.LocalItemCustomizationRemover
 import com.tk.quicksearch.search.core.SearchUiState
@@ -174,7 +174,7 @@ fun SearchRoute(
     val getSecondaryContactCardAction: (Long) -> com.tk.quicksearch.search.contacts.models.ContactCardAction? =
         remember(contactActionsVersion) { { contactId -> viewModel.getSecondaryContactCardAction(contactId) } }
 
-    val undoActions = rememberRouteUndoActions(viewModel, uiState, overlaySnackbarHostState)
+    val undoActions = rememberRouteUndoActions(viewModel, uiState, overlaySnackbarHostState, isOverlayPresentation)
     val snackbarHostState = undoActions.snackbarHostState
     val popupUndoSnackbar = undoActions.popupUndoSnackbar
     val onHideAppWithUndo = undoActions.onHideAppWithUndo
@@ -468,16 +468,14 @@ fun SearchRoute(
                     )
                 },
             onSuggestionTabSelected = viewModel::setSelectedAppSuggestionTab,
-            onUpdateClick = {
+            onNudgeClick = { nudge ->
                 (context as? Activity)?.let { activity ->
-                    if (uiState.isUpdateReadyToInstall) {
-                        UpdateHelper.completeUpdate(activity)
-                    } else {
-                        UpdateHelper.startUpdate(activity, viewModel::onUpdateStateChanged)
-                    }
+                    viewModel.nudgeCoordinator.onActed(nudge)
+                    performNudgeAction(nudge, activity, viewModel::onUpdateStateChanged, onOpenAppSettingDestination)
                 }
             },
-            onUpdateNotNowClick = viewModel::dismissUpdateForNow,
+            onNudgeDismiss = { nudge -> viewModel.nudgeCoordinator.onDismissed(nudge) },
+            onNudgeShown = { nudge -> viewModel.nudgeCoordinator.onShown(nudge) },
             onContactClick = { contact: com.tk.quicksearch.search.models.ContactInfo ->
                 viewModel.openContact(contact)
             },
