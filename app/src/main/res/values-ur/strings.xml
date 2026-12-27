@@ -117,14 +117,18 @@
     <string name="action_open_in_split_screen">تقسیم شدہ اسکرین</string>
     <string name="action_open_folder">فولڈر کھولیں</string>
     <string name="action_convert">تبدیل کریں</string>
+    <string name="action_convert_to_format">%1$s میں تبدیل کریں</string>
     <string name="file_conversion_title">اس میں تبدیل کریں</string>
     <string name="file_conversion_converting">%1$s میں تبدیل ہو رہا ہے…</string>
     <string name="file_conversion_waiting">شروع ہونے کا انتظار ہے</string>
     <string name="file_conversion_background">پس منظر میں تبدیل کریں</string>
+    <string name="file_conversion_keep_open">عمل مکمل ہونے تک Quick Search کھلا رکھیں۔</string>
     <string name="file_conversion_stop">روکیں</string>
     <string name="file_conversion_failed">یہ فائل تبدیل نہیں ہو سکی</string>
+    <string name="file_conversion_interrupted">فائل کی تبدیلی بیچ میں رک گئی</string>
+    <string name="file_conversion_restart">تبدیلی دوبارہ شروع کریں</string>
+    <string name="file_size_reduction_interrupted">سائز کم کرنے کا عمل بیچ میں رک گیا</string>
     <string name="file_conversion_saved">تبدیل شدہ فائل ڈاؤن لوڈز میں محفوظ کی گئی</string>
-    <string name="file_conversion_unsupported">یہ فون اس فائل کو تبدیل نہیں کر سکتا۔</string>
     <string name="file_conversion_image_per_page">ہر صفحے کی ایک تصویر</string>
     <string name="file_conversion_channel">فائل کی تبدیلیاں</string>
     <string name="action_reduce_size">سائز کم کریں</string>
@@ -395,7 +399,7 @@
     <string name="show_in_recents_toggle_title">حالیہ ایپس میں دکھائیں</string>
     <string name="show_in_recents_toggle_desc">اپنے آلے کی حالیہ ایپس میں Quick Search دکھائیں</string>
     <string name="web_search_suggestions_title">ویب تجاویز</string>
-    <string name="web_search_suggestions_desc">جیسے جیسے آپ ٹائپ کرتے ہیں تلاش تجویز کریں</string>
+    <string name="web_search_suggestions_desc">خودکار تکمیل کی تجاویز حاصل کرنے کے لیے آپ کی تلاشیں Google کو بھیجی جاتی ہیں</string>
 
     <!-- ============================================================================
          Apps
@@ -1040,7 +1044,8 @@
     <string name="settings_api_key_setup_desc">AI فراہم کنندگان کے ماڈلز تک رسائی کے لیے ان کی API کلیدیں سیٹ کریں۔</string>
     <string name="settings_api_key_setup_nav_desc">فراہم کنندگان کی API کلیدیں شامل کریں یا ہٹائیں</string>
     <string name="settings_configure_api_key_title">API کلید کو ترتیب دیں</string>
-    <string name="settings_custom_provider_base_url_hint">مثال: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">HTTPS پتہ درج کریں (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">مثال: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">بنیادی URL</string>
     <string name="custom_provider_models_load_failed">اس فراہم کنندہ سے ماڈلز لوڈ نہیں کیے جا سکے: %1$s</string>
     <string name="error_local_network_permission">اس مقامی سرور تک پہنچنے کے لیے Android کی ترتیبات میں Quick Search کو قریبی آلات کی اجازت دیں۔</string>
@@ -1168,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">تیار کردہ از</string>
     <string name="settings_feedback_github_desc">اس پروجیکٹ کا سورس کوڈ GitHub پر دیکھیں</string>
     <string name="settings_feedback_github_title">ڈویلپمنٹ</string>
-    <string name="settings_feedback_rate_desc">اگر آپ کو یہ ایپ مفید لگے تو 5 اسٹار ریٹنگ دیں 🙏</string>
+    <string name="settings_feedback_rate_desc">Quick Search پسند آ رہا ہے؟ Google Play پر آپ کی ریٹنگ واقعی مدد کرتی ہے 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search کو درجہ دیں</string>
     <string name="settings_feedback_send_desc">بگز کی اطلاع دیں یا نئی خصوصیات کی درخواست کریں</string>
     <string name="settings_feedback_send_title">تاثرات بھیجیں</string>
@@ -1235,8 +1240,8 @@
     <string name="check_internet_speed">انٹرنیٹ کی رفتار چیک کریں</string>
     <string name="speed_test_toggle_title">انٹرنیٹ اسپیڈ ٹیسٹ</string>
     <string name="speed_test_toggle_desc">ڈاؤن لوڈ اور اپ لوڈ کی رفتار ناپیں</string>
-    <string name="speed_test_consent">یہ ٹیسٹ Measurement Lab (M-Lab) چلاتا ہے، جو آپ کا IP پتہ اور نتائج اوپن ڈیٹا کے طور پر شائع کرتا ہے۔ اس میں کئی سو MB ڈیٹا خرچ ہو سکتا ہے۔</string>
-    <string name="speed_test_privacy_policy">رازداری کی پالیسی</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) آپ کا IP پتہ، اس سے اخذ کردہ تخمینی مقام اور نتائج کھلے ڈیٹا کے طور پر شائع کرتی ہے۔ ٹیسٹ میں کئی سو MB استعمال ہو سکتے ہیں۔</string>
+    <string name="common_privacy_policy">رازداری کی پالیسی</string>
     <string name="speed_test_start">متفق ہوں اور شروع کریں</string>
     <string name="speed_test_again">دوبارہ ٹیسٹ کریں</string>
     <string name="speed_test_download">ڈاؤن لوڈ</string>

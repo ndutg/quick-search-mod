@@ -117,14 +117,18 @@
     <string name="action_open_in_split_screen">分屏</string>
     <string name="action_open_folder">打开文件夹</string>
     <string name="action_convert">转换</string>
+    <string name="action_convert_to_format">转换为 %1$s</string>
     <string name="file_conversion_title">转换为</string>
     <string name="file_conversion_converting">正在转换为 %1$s…</string>
     <string name="file_conversion_waiting">等待开始</string>
     <string name="file_conversion_background">在后台转换</string>
+    <string name="file_conversion_keep_open">请保持 Quick Search 打开，直到处理完成。</string>
     <string name="file_conversion_stop">停止</string>
     <string name="file_conversion_failed">无法转换此文件</string>
+    <string name="file_conversion_interrupted">文件转换已中断</string>
+    <string name="file_conversion_restart">重新开始转换</string>
+    <string name="file_size_reduction_interrupted">文件大小缩减已中断</string>
     <string name="file_conversion_saved">转换后的文件已保存到“下载”</string>
-    <string name="file_conversion_unsupported">此手机无法转换该文件。</string>
     <string name="file_conversion_image_per_page">每页一张图片</string>
     <string name="file_conversion_channel">文件转换</string>
     <string name="action_reduce_size">减小文件大小</string>
@@ -394,7 +398,7 @@
     <string name="show_in_recents_toggle_title">在最近使用的应用中显示</string>
     <string name="show_in_recents_toggle_desc">在设备的最近使用应用中显示 Quick Search</string>
     <string name="web_search_suggestions_title">网络联想建议</string>
-    <string name="web_search_suggestions_desc">输入时提供搜索建议</string>
+    <string name="web_search_suggestions_desc">您的搜索内容会发送给 Google，以获取自动补全建议</string>
 
     <!-- ============================================================================
          Apps
@@ -1026,7 +1030,8 @@
     <string name="settings_api_key_setup_desc">配置 API 密钥以访问对应 AI 提供商的模型。</string>
     <string name="settings_api_key_setup_nav_desc">添加或移除提供商的 API 密钥</string>
     <string name="settings_configure_api_key_title">配置 API 密钥</string>
-    <string name="settings_custom_provider_base_url_hint">例如：https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">请输入 HTTPS 地址 (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">例如：https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">接口根地址 (Base URL)</string>
     <string name="custom_provider_models_load_failed">无法从此提供商加载模型：%1$s</string>
     <string name="error_local_network_permission">请在 Android 设置中为 Quick Search 允许“附近的设备”，以访问此本地服务器。</string>
@@ -1153,7 +1158,7 @@
     <string name="settings_feedback_developer_made_by">创作者</string>
     <string name="settings_feedback_github_desc">在 GitHub 上查看此开源项目的源码</string>
     <string name="settings_feedback_github_title">开发进度</string>
-    <string name="settings_feedback_rate_desc">如果您觉得本应用对您有所帮助，请留下 5 星好评 🙏</string>
+    <string name="settings_feedback_rate_desc">喜欢 Quick Search 吗？在 Google Play 上评分对我们很有帮助 🙏</string>
     <string name="settings_feedback_rate_title">为 Quick Search 评分</string>
     <string name="settings_feedback_send_desc">反馈故障 Bug 或提交新功能需求</string>
     <string name="settings_feedback_send_title">发送反馈</string>
@@ -1220,8 +1225,8 @@
     <string name="check_internet_speed">检测网速</string>
     <string name="speed_test_toggle_title">网速测试</string>
     <string name="speed_test_toggle_desc">测量下载和上传速度</string>
-    <string name="speed_test_consent">测试由 Measurement Lab (M-Lab) 提供，它会将您的 IP 地址和测试结果作为开放数据公布。测试可能消耗数百 MB 流量。</string>
-    <string name="speed_test_privacy_policy">隐私政策</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) 会将你的 IP 地址、据此推断的大致位置和测试结果作为开放数据发布。测试可能消耗数百 MB 流量。</string>
+    <string name="common_privacy_policy">隐私政策</string>
     <string name="speed_test_start">同意并开始</string>
     <string name="speed_test_again">重新测试</string>
     <string name="speed_test_download">下载</string>

@@ -115,6 +115,7 @@ class AppSettingsRepository(
                     keywords = listOf("tasker", "macrodroid", "macro", "broadcast", "intent", "automation", "action", "alias"),
                 )
             }
+            addPageShortcut(SettingsDetailType.PRIVACY_POLICY)
             addNavigation(
                 id = "app_settings_export_settings",
                 titleRes = R.string.settings_backup_export_title,

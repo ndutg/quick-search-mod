@@ -39,6 +39,7 @@ class CustomOpenAiCompatibleLlmProvider(
     /** Asks for local network access when this provider's server needs it. False means it's blocked. */
     suspend fun requestLocalNetworkAccess(context: Context): Boolean {
         val baseUrl = config?.baseUrl ?: return true
+        if (!isAllowedAiEndpoint(baseUrl)) return true // Report the URL error before requesting access.
         return !LocalNetworkAccess.isNeededForServer(context, baseUrl) || LocalNetworkAccess.request(context)
     }
 
@@ -52,6 +53,9 @@ class CustomOpenAiCompatibleLlmProvider(
         val providerConfig =
             config
                 ?: return Result.failure(IllegalStateException("Custom provider is no longer available"))
+        if (!isAllowedAiEndpoint(providerConfig.baseUrl)) {
+            return Result.failure(IOException(context.getString(aiEndpointHintRes)))
+        }
         // Also runs in background refreshes, so this only reports missing access and never asks.
         if (LocalNetworkAccess.isNeededForServer(context, providerConfig.baseUrl)) {
             return Result.failure(localNetworkError(context))
@@ -84,6 +88,9 @@ class CustomOpenAiCompatibleLlmProvider(
         val providerConfig =
             config
                 ?: return Result.failure(IllegalStateException("Custom provider is no longer available"))
+        if (!isAllowedAiEndpoint(providerConfig.baseUrl)) {
+            return Result.failure(IOException(context.getString(aiEndpointHintRes)))
+        }
         if (!requestLocalNetworkAccess(context)) return Result.failure(localNetworkError(context))
         val client =
             OpenAiClient(
