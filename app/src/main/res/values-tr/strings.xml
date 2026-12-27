@@ -117,14 +117,18 @@
     <string name="action_open_in_split_screen">Bölünmüş ekran</string>
     <string name="action_open_folder">Klasörü aç</string>
     <string name="action_convert">Dönüştür</string>
+    <string name="action_convert_to_format">%1$s biçimine dönüştür</string>
     <string name="file_conversion_title">Şuna dönüştür</string>
     <string name="file_conversion_converting">%1$s biçimine dönüştürülüyor…</string>
     <string name="file_conversion_waiting">Başlamayı bekliyor</string>
     <string name="file_conversion_background">Arka planda dönüştür</string>
+    <string name="file_conversion_keep_open">İşlem bitene kadar Quick Search uygulamasını açık tutun.</string>
     <string name="file_conversion_stop">Durdur</string>
     <string name="file_conversion_failed">Bu dosya dönüştürülemedi</string>
+    <string name="file_conversion_interrupted">Dosya dönüştürme yarıda kesildi</string>
+    <string name="file_conversion_restart">Dönüştürmeyi yeniden başlat</string>
+    <string name="file_size_reduction_interrupted">Boyut küçültme yarıda kesildi</string>
     <string name="file_conversion_saved">Dönüştürülen dosya İndirilenler\'e kaydedildi</string>
-    <string name="file_conversion_unsupported">Bu telefon bu dosyayı dönüştüremiyor.</string>
     <string name="file_conversion_image_per_page">Sayfa başına bir görsel</string>
     <string name="file_conversion_channel">Dosya dönüştürmeleri</string>
     <string name="action_reduce_size">Boyutu küçült</string>
@@ -395,7 +399,7 @@
     <string name="show_in_recents_toggle_title">Son kullanılan uygulamalarda göster</string>
     <string name="show_in_recents_toggle_desc">Quick Search\'ü cihazınızın son kullanılan uygulamalarında göster</string>
     <string name="web_search_suggestions_title">Web önerileri</string>
-    <string name="web_search_suggestions_desc">Yazarken arama önerileri göster</string>
+    <string name="web_search_suggestions_desc">Otomatik tamamlama önerilerini almak için sorgularınız Google\'a gönderilir</string>
 
     <!-- ============================================================================
          Apps
@@ -1040,7 +1044,8 @@
     <string name="settings_api_key_setup_desc">İlgili AI sağlayıcısındaki modellere erişmek için API anahtarlarını yapılandır.</string>
     <string name="settings_api_key_setup_nav_desc">Sağlayıcı API anahtarlarını ekle veya kaldır</string>
     <string name="settings_configure_api_key_title">API anahtarını yapılandır</string>
-    <string name="settings_custom_provider_base_url_hint">Örnek: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Bir HTTPS adresi girin (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Örnek: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Temel URL</string>
     <string name="custom_provider_models_load_failed">Bu sağlayıcıdan modeller yüklenemedi: %1$s</string>
     <string name="error_local_network_permission">Bu yerel sunucuya erişmek için Android ayarlarında Quick Search\'e Yakındaki cihazlar iznini verin.</string>
@@ -1168,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">Geliştiren</string>
     <string name="settings_feedback_github_desc">Bu projenin kaynak kodunu GitHub\'da görüntüle</string>
     <string name="settings_feedback_github_title">Geliştirme</string>
-    <string name="settings_feedback_rate_desc">Uygulamayı faydalı buluyorsan 5 yıldız ver 🙏</string>
+    <string name="settings_feedback_rate_desc">Quick Search\'ü beğendin mi? Google Play\'de vereceğin puan gerçekten yardımcı olur 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search\'ü değerlendir</string>
     <string name="settings_feedback_send_desc">Hataları bildir veya özellik iste</string>
     <string name="settings_feedback_send_title">Geri bildirim gönder</string>
@@ -1235,8 +1240,8 @@
     <string name="check_internet_speed">İnternet hızını ölç</string>
     <string name="speed_test_toggle_title">İnternet Hız Testi</string>
     <string name="speed_test_toggle_desc">İndirme ve yükleme hızını ölçün</string>
-    <string name="speed_test_consent">Testi, IP adresinizi ve sonuçlarınızı açık veri olarak yayımlayan Measurement Lab (M-Lab) yürütür. Birkaç yüz MB veri kullanabilir.</string>
-    <string name="speed_test_privacy_policy">Gizlilik politikası</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) IP adresinizi, bu adresten tahmin edilen yaklaşık konumunuzu ve sonuçlarınızı açık veri olarak yayımlar. Test birkaç yüz MB veri kullanabilir.</string>
+    <string name="common_privacy_policy">Gizlilik politikası</string>
     <string name="speed_test_start">Kabul et ve başlat</string>
     <string name="speed_test_again">Yeniden test et</string>
     <string name="speed_test_download">İndirme</string>

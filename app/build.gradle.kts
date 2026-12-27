@@ -15,6 +15,76 @@ val pmProduct =
 require(pmProduct.matches(Regex("[A-Za-z]*"))) { "Invalid PM product name" }
 val pmNamespace = pmProduct.lowercase().ifEmpty { "pm" }
 
+// Keep Play's feature list, @help context and release notes in sync with the tools it ships. Release-note points
+// ending in this label are left out of Play's current notes. PREVIOUS_RELEASE_NOTES.md ships unchanged, label included.
+val nonPlayReleaseNoteLabel = "(Not available in Google Play version)"
+
+abstract class PlayToolDocs : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val documents: ConfigurableFileCollection
+
+    @get:Input
+    abstract val nonPlayLabel: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val output = outputDirectory.get().asFile
+        output.deleteRecursively()
+        output.mkdirs()
+        for (document in documents) {
+            val lines = document.readText().lineSequence()
+            output.resolve(document.name).writeText(
+                lines.filterNot {
+                    it.trimEnd().endsWith(nonPlayLabel.get()) ||
+                        (document.name == "FEATURES.md" && it.contains("speed test", ignoreCase = true))
+                }.joinToString("\n") { line ->
+                        line.replace("; videos to MP4 or M4A", "")
+                            .replace("PDF, video, audio file", "PDF, audio file")
+                            .replace("document, video, or audio file", "document, or audio file")
+                            .replace("Everything happens on your device, and it can continue in the background.",
+                                "Keep Quick Search open while it processes the file on your device.")
+                    },
+            )
+        }
+    }
+}
+
+// PRIVACY_POLICY.md stays at the repo root, where its public link points; the app shows a copy of the same file.
+abstract class BundledPrivacyPolicy : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val document: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val source = document.get().asFile
+        source.copyTo(outputDirectory.get().asFile.resolve(source.name), overwrite = true)
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val policy = tasks.register<BundledPrivacyPolicy>("bundle${variant.name.replaceFirstChar { it.uppercase() }}PrivacyPolicy") {
+            document.set(rootProject.layout.projectDirectory.file("PRIVACY_POLICY.md"))
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(policy, BundledPrivacyPolicy::outputDirectory)
+    }
+    onVariants(selector().withFlavor("distribution" to "googlePlay")) { variant ->
+        val docs = tasks.register<PlayToolDocs>("generate${variant.name.replaceFirstChar { it.uppercase() }}ToolDocs") {
+            documents.from(fileTree("src/main/assets") { include("FEATURES.md", "RELEASE_NOTES.md") })
+            nonPlayLabel.set(nonPlayReleaseNoteLabel)
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(docs, PlayToolDocs::outputDirectory)
+    }
+}
+
 android {
     namespace = "com.tk.quicksearch"
     compileSdk {
@@ -36,6 +106,13 @@ android {
         // Weather and AI questions can use the current location, and sites in the In-App Browser can ask for it. The Google
         // Play build leaves out the location permission, so it turns this off.
         buildConfigField("boolean", "DEVICE_LOCATION", "true")
+        buildConfigField("boolean", "INTERNET_SPEED_TEST", "true")
+        buildConfigField("boolean", "VIDEO_SIZE_REDUCTION", "true")
+        buildConfigField("boolean", "BACKGROUND_FILE_CONVERSION", "true")
+        // Sends typed text to Google, so the Play build waits for the user to turn it on.
+        buildConfigField("boolean", "WEB_SUGGESTIONS_ON_BY_DEFAULT", "true")
+        // Lets custom AI providers use http://, such as a server on the local network. Play requires encryption.
+        buildConfigField("boolean", "HTTP_AI_PROVIDERS", "true")
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
 
@@ -57,6 +134,11 @@ android {
             buildConfigField("boolean", "APK_INSTALL", "false")
             // No current location for weather, AI questions, or sites; src/googlePlay drops the location permissions.
             buildConfigField("boolean", "DEVICE_LOCATION", "false")
+            buildConfigField("boolean", "INTERNET_SPEED_TEST", "false")
+            buildConfigField("boolean", "VIDEO_SIZE_REDUCTION", "false")
+            buildConfigField("boolean", "BACKGROUND_FILE_CONVERSION", "false")
+            buildConfigField("boolean", "WEB_SUGGESTIONS_ON_BY_DEFAULT", "false")
+            buildConfigField("boolean", "HTTP_AI_PROVIDERS", "false")
         }
         create("github") {
             dimension = "distribution"
@@ -197,6 +279,7 @@ dependencies {
     implementation(libs.androidx.browser)
     implementation(libs.androidx.webkit)
     implementation(libs.androidx.media3.transformer)
+    implementation(libs.androidx.heifwriter)
     implementation(libs.androidx.room.runtime)
     implementation(libs.kotlin.parcelize.runtime)
     ksp(libs.androidx.room.compiler)

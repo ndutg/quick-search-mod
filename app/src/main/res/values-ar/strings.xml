@@ -117,14 +117,18 @@
     <string name="action_open_in_split_screen">تقسيم الشاشة</string>
     <string name="action_open_folder">فتح المجلد</string>
     <string name="action_convert">تحويل</string>
+    <string name="action_convert_to_format">تحويل إلى %1$s</string>
     <string name="file_conversion_title">تحويل إلى</string>
     <string name="file_conversion_converting">جارٍ التحويل إلى %1$s…</string>
     <string name="file_conversion_waiting">في انتظار البدء</string>
     <string name="file_conversion_background">التحويل في الخلفية</string>
+    <string name="file_conversion_keep_open">أبقِ Quick Search مفتوحًا حتى تكتمل العملية.</string>
     <string name="file_conversion_stop">إيقاف</string>
     <string name="file_conversion_failed">تعذّر تحويل هذا الملف</string>
+    <string name="file_conversion_interrupted">توقّف تحويل الملف قبل اكتماله</string>
+    <string name="file_conversion_restart">إعادة بدء التحويل</string>
+    <string name="file_size_reduction_interrupted">توقّف تصغير حجم الملف قبل اكتماله</string>
     <string name="file_conversion_saved">تم حفظ الملف المحوَّل في التنزيلات</string>
-    <string name="file_conversion_unsupported">لا يمكن لهذا الهاتف تحويل هذا الملف.</string>
     <string name="file_conversion_image_per_page">صورة واحدة لكل صفحة</string>
     <string name="file_conversion_channel">تحويل الملفات</string>
     <string name="action_reduce_size">تصغير الحجم</string>
@@ -399,7 +403,7 @@
     <string name="show_in_recents_toggle_title">إظهار في التطبيقات الحديثة</string>
     <string name="show_in_recents_toggle_desc">إظهار Quick Search في التطبيقات الحديثة على جهازك</string>
     <string name="web_search_suggestions_title">اقتراحات الويب</string>
-    <string name="web_search_suggestions_desc">اقتراح عمليات بحث أثناء الكتابة</string>
+    <string name="web_search_suggestions_desc">تُرسَل عمليات بحثك إلى Google لجلب اقتراحات الإكمال التلقائي</string>
 
     <!-- ============================================================================
          Apps
@@ -1096,7 +1100,8 @@
     <string name="settings_api_key_setup_desc">إعداد مفاتيح API للوصول إلى النماذج من مزود AI المعني.</string>
     <string name="settings_api_key_setup_nav_desc">إضافة أو إزالة مفاتيح API للمزودين</string>
     <string name="settings_configure_api_key_title">إعداد مفتاح API</string>
-    <string name="settings_custom_provider_base_url_hint">مثال: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">أدخل عنوان HTTPS (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">مثال: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">الرابط الأساسي (Base URL)</string>
     <string name="custom_provider_models_load_failed">تعذّر تحميل النماذج من هذا المزوّد: %1$s</string>
     <string name="error_local_network_permission">اسمح بإذن الأجهزة المجاورة لتطبيق Quick Search من إعدادات Android للوصول إلى هذا الخادم المحلي.</string>
@@ -1228,7 +1233,7 @@
     <string name="settings_feedback_developer_made_by">تطوير</string>
     <string name="settings_feedback_github_desc">عرض الكود المصدري للمشروع على GitHub</string>
     <string name="settings_feedback_github_title">المساهمة والتطوير</string>
-    <string name="settings_feedback_rate_desc">اترك تقييم 5 نجوم إذا وجدت هذا التطبيق مفيداً 🙏</string>
+    <string name="settings_feedback_rate_desc">هل يعجبك Quick Search؟ تقييمك على Google Play يساعدنا كثيرًا 🙏</string>
     <string name="settings_feedback_rate_title">تقييم تطبيق Quick Search</string>
     <string name="settings_feedback_send_desc">الإبلاغ عن الأخطاء أو طلب ميزات جديدة</string>
     <string name="settings_feedback_send_title">إرسال الملاحظات</string>
@@ -1295,8 +1300,8 @@
     <string name="check_internet_speed">فحص سرعة الإنترنت</string>
     <string name="speed_test_toggle_title">اختبار سرعة الإنترنت</string>
     <string name="speed_test_toggle_desc">قياس سرعة التنزيل والرفع</string>
-    <string name="speed_test_consent">يُجري الاختبار Measurement Lab (M-Lab)، الذي ينشر عنوان IP الخاص بك والنتائج كبيانات مفتوحة. وقد يستهلك عدة مئات من الميغابايت.</string>
-    <string name="speed_test_privacy_policy">سياسة الخصوصية</string>
+    <string name="speed_test_consent">ينشر Measurement Lab (M-Lab) عنوان IP وموقعك التقريبي المستنتج منه ونتائجك كبيانات مفتوحة. قد يستهلك الاختبار عدة مئات من الميغابايت.</string>
+    <string name="common_privacy_policy">سياسة الخصوصية</string>
     <string name="speed_test_start">موافقة وبدء</string>
     <string name="speed_test_again">إعادة الاختبار</string>
     <string name="speed_test_download">التنزيل</string>

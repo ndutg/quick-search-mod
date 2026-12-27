@@ -116,14 +116,18 @@
     <string name="action_open_in_split_screen">Відкрити в режимі розділеного екрана</string>
     <string name="action_open_folder">Відкрити папку</string>
     <string name="action_convert">Конвертувати</string>
+    <string name="action_convert_to_format">Конвертувати в %1$s</string>
     <string name="file_conversion_title">Конвертувати в</string>
     <string name="file_conversion_converting">Конвертація в %1$s…</string>
     <string name="file_conversion_waiting">Очікує початку</string>
     <string name="file_conversion_background">Конвертувати у фоні</string>
+    <string name="file_conversion_keep_open">Не закривайте Quick Search до завершення операції.</string>
     <string name="file_conversion_stop">Зупинити</string>
     <string name="file_conversion_failed">Не вдалося конвертувати цей файл</string>
+    <string name="file_conversion_interrupted">Конвертацію файлу перервано</string>
+    <string name="file_conversion_restart">Почати конвертацію знову</string>
+    <string name="file_size_reduction_interrupted">Зменшення розміру перервано</string>
     <string name="file_conversion_saved">Конвертований файл збережено в Завантаження</string>
-    <string name="file_conversion_unsupported">Цей телефон не може конвертувати цей файл.</string>
     <string name="file_conversion_image_per_page">Одне зображення на сторінку</string>
     <string name="file_conversion_channel">Конвертація файлів</string>
     <string name="action_reduce_size">Зменшити розмір</string>
@@ -394,7 +398,7 @@
     <string name="show_in_recents_toggle_title">Показати в останніх застосунках</string>
     <string name="show_in_recents_toggle_desc">Показати Quick Search в останніх застосунках вашого пристрою</string>
     <string name="web_search_suggestions_title">Веб-пропозиції</string>
-    <string name="web_search_suggestions_desc">Пропонувати пошук під час введення</string>
+    <string name="web_search_suggestions_desc">Ваші запити надсилаються в Google для отримання підказок автозаповнення</string>
     <!-- ============================================================================
          Apps
          ============================================================================ -->
@@ -1055,7 +1059,8 @@
     <string name="settings_api_key_setup_desc">Налаштуйте ключі API для доступу до моделей відповідного постачальника ШІ.</string>
     <string name="settings_api_key_setup_nav_desc">Додайте або видаліть ключі API постачальника</string>
     <string name="settings_configure_api_key_title">Налаштувати ключ API</string>
-    <string name="settings_custom_provider_base_url_hint">Приклад: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Введіть HTTPS-адресу (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Приклад: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Базовий URL</string>
     <string name="custom_provider_models_load_failed">Не вдалося завантажити моделі від цього постачальника: %1$s</string>
     <string name="error_local_network_permission">Щоб підключитися до цього локального сервера, дозвольте Quick Search доступ «Пристрої поблизу» в налаштуваннях Android.</string>
@@ -1184,7 +1189,7 @@
     <string name="settings_feedback_developer_made_by">Зроблено</string>
     <string name="settings_feedback_github_desc">Перегляньте вихідний код цього проєкту на GitHub</string>
     <string name="settings_feedback_github_title">Розробка</string>
-    <string name="settings_feedback_rate_desc">Поставте оцінку 5 зірок, якщо цей застосунок вам корисний 🙏</string>
+    <string name="settings_feedback_rate_desc">Подобається Quick Search? Оцінка в Google Play справді допомагає 🙏</string>
     <string name="settings_feedback_rate_title">Оцінити Quick Search</string>
     <string name="settings_feedback_send_desc">Повідомляйте про помилки або запитуйте функції</string>
     <string name="settings_feedback_send_title">Надіслати відгук</string>
@@ -1250,8 +1255,8 @@
     <string name="check_internet_speed">Перевірити швидкість інтернету</string>
     <string name="speed_test_toggle_title">Тест швидкості інтернету</string>
     <string name="speed_test_toggle_desc">Вимірювання швидкості завантаження й вивантаження</string>
-    <string name="speed_test_consent">Тест проводить Measurement Lab (M-Lab), який публікує вашу IP-адресу та результати як відкриті дані. Він може використати кілька сотень МБ трафіку.</string>
-    <string name="speed_test_privacy_policy">Політика конфіденційності</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) публікує вашу IP-адресу, визначене за нею приблизне місцеперебування та результати як відкриті дані. Тест може використати кількасот МБ.</string>
+    <string name="common_privacy_policy">Політика конфіденційності</string>
     <string name="speed_test_start">Погодитися й почати</string>
     <string name="speed_test_again">Перевірити знову</string>
     <string name="speed_test_download">Завантаження</string>

@@ -117,14 +117,18 @@
     <string name="action_open_in_split_screen">Chia màn hình</string>
     <string name="action_open_folder">Mở thư mục</string>
     <string name="action_convert">Chuyển đổi</string>
+    <string name="action_convert_to_format">Chuyển đổi sang %1$s</string>
     <string name="file_conversion_title">Chuyển đổi sang</string>
     <string name="file_conversion_converting">Đang chuyển đổi sang %1$s…</string>
     <string name="file_conversion_waiting">Đang chờ bắt đầu</string>
     <string name="file_conversion_background">Chuyển đổi trong nền</string>
+    <string name="file_conversion_keep_open">Hãy giữ Quick Search mở cho đến khi hoàn tất.</string>
     <string name="file_conversion_stop">Dừng</string>
     <string name="file_conversion_failed">Không thể chuyển đổi tệp này</string>
+    <string name="file_conversion_interrupted">Quá trình chuyển đổi tệp bị gián đoạn</string>
+    <string name="file_conversion_restart">Chuyển đổi lại từ đầu</string>
+    <string name="file_size_reduction_interrupted">Quá trình giảm kích thước bị gián đoạn</string>
     <string name="file_conversion_saved">Đã lưu tệp đã chuyển đổi vào mục tải xuống</string>
-    <string name="file_conversion_unsupported">Điện thoại này không thể chuyển đổi tệp này.</string>
     <string name="file_conversion_image_per_page">Một hình ảnh mỗi trang</string>
     <string name="file_conversion_channel">Chuyển đổi tệp</string>
     <string name="action_reduce_size">Giảm kích thước</string>
@@ -394,7 +398,7 @@
     <string name="show_in_recents_toggle_title">Hiển thị trong Ứng dụng gần đây</string>
     <string name="show_in_recents_toggle_desc">Hiển thị Quick Search trong các ứng dụng gần đây trên thiết bị của bạn</string>
     <string name="web_search_suggestions_title">Đề xuất trên web</string>
-    <string name="web_search_suggestions_desc">Đề xuất tìm kiếm khi bạn nhập</string>
+    <string name="web_search_suggestions_desc">Các truy vấn của bạn được gửi đến Google để lấy gợi ý tự động hoàn thành</string>
 
     <!-- ============================================================================
          Apps
@@ -1026,7 +1030,8 @@
     <string name="settings_api_key_setup_desc">Định cấu hình khóa API để truy cập các mô hình từ nhà cung cấp AI tương ứng.</string>
     <string name="settings_api_key_setup_nav_desc">Thêm hoặc xóa khóa API của nhà cung cấp</string>
     <string name="settings_configure_api_key_title">Định cấu hình khóa API</string>
-    <string name="settings_custom_provider_base_url_hint">Ví dụ: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Nhập địa chỉ HTTPS (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Ví dụ: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">URL cơ sở</string>
     <string name="custom_provider_models_load_failed">Không thể tải mô hình từ nhà cung cấp này: %1$s</string>
     <string name="error_local_network_permission">Cho phép Thiết bị ở gần cho Quick Search trong cài đặt Android để truy cập máy chủ cục bộ này.</string>
@@ -1153,7 +1158,7 @@
     <string name="settings_feedback_developer_made_by">Phát triển bởi</string>
     <string name="settings_feedback_github_desc">Xem mã nguồn của dự án này trên GitHub</string>
     <string name="settings_feedback_github_title">Phát triển</string>
-    <string name="settings_feedback_rate_desc">Để lại xếp hạng 5 sao nếu bạn thấy ứng dụng này hữu ích 🙏</string>
+    <string name="settings_feedback_rate_desc">Bạn thích Quick Search? Một lượt đánh giá trên Google Play thực sự rất hữu ích 🙏</string>
     <string name="settings_feedback_rate_title">Đánh giá Quick Search</string>
     <string name="settings_feedback_send_desc">Báo cáo lỗi hoặc yêu cầu tính năng</string>
     <string name="settings_feedback_send_title">Gửi phản hồi</string>
@@ -1220,8 +1225,8 @@
     <string name="check_internet_speed">Kiểm tra tốc độ internet</string>
     <string name="speed_test_toggle_title">Kiểm tra tốc độ mạng</string>
     <string name="speed_test_toggle_desc">Đo tốc độ tải xuống và tải lên</string>
-    <string name="speed_test_consent">Bài kiểm tra do Measurement Lab (M-Lab) thực hiện. Tổ chức này công bố địa chỉ IP và kết quả của bạn dưới dạng dữ liệu mở. Bài kiểm tra có thể dùng vài trăm MB dữ liệu.</string>
-    <string name="speed_test_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) công bố địa chỉ IP, vị trí gần đúng suy ra từ IP và kết quả của bạn dưới dạng dữ liệu mở. Bài kiểm tra có thể dùng vài trăm MB.</string>
+    <string name="common_privacy_policy">Chính sách quyền riêng tư</string>
     <string name="speed_test_start">Đồng ý và bắt đầu</string>
     <string name="speed_test_again">Kiểm tra lại</string>
     <string name="speed_test_download">Tải xuống</string>
