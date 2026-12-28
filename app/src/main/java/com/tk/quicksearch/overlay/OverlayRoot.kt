@@ -411,10 +411,10 @@ fun OverlayRoot(
                                                     .NOTIFICATION_HISTORY,
                             )
                             handleClose()
-                                        },                                                onOpenWidgetsPanelFromSwipe = {
+                                        },                                                onOpenPageFromSwipe = { page ->
                             OverlayModeController.openMainActivity(
                                     context,
-                                    openWidgetsPanel = true,
+                                    openPage = page,
                                     overlayReturnQuery = viewModel.uiState.value.query,
                             )
                             handleClose()
