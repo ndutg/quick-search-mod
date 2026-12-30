@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.searchScreen
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadSlot
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.search.searchScreen.components.LocalQuickActionPillsFloat
+import com.tk.quicksearch.search.searchScreen.components.FloatingOpenKeyboardAction
 import com.tk.quicksearch.search.searchScreen.components.OpenKeyboardAction
 import com.tk.quicksearch.search.searchScreen.components.openKeyboardNavigationBarBand
 import androidx.compose.runtime.DisposableEffect
@@ -279,17 +280,12 @@ internal fun SearchScreenBottomChrome(
 
         // Composed from the pill's enter until its exit animation ends.
         var openKeyboardActionComposed by remember { mutableStateOf(false) }
-        // In the overlay the buttons float in its surface tones: over the dimmed backdrop beside the
-        // compact engine pill (the cards' width, in the cards' tone), or inside the full-width
-        // bottom card (one step up, in the row tone, so they separate from it).
-        val overlayTones = LocalOverlaySurfaceTones.current
+        // In the overlay the buttons float as cards on the dimmed backdrop, like the tool actions.
+        // When something else needs the full-width bottom card, they sit inside it, one step up in
+        // the row tone, so they separate from it.
         val openKeyboardOnBackdrop = bottomArea.openKeyboardOnBackdrop
         val openKeyboardOverlayButtonColor =
-                when {
-                    !layout.isOverlay || overlayTones == null -> null
-                    openKeyboardOnBackdrop -> overlayTones.cardFill
-                    else -> overlayTones.rowFill
-                }
+                if (layout.isOverlay) LocalOverlaySurfaceTones.current?.rowFill else null
         Box(
                 modifier =
                         Modifier.fillMaxWidth()
@@ -318,6 +314,8 @@ internal fun SearchScreenBottomChrome(
                     enter =
                                     expandVertically(
                                             expandFrom = Alignment.Bottom,
+                                            // A floating card is never cut off by the space opening for it.
+                                            clip = !openKeyboardOnBackdrop,
                                             animationSpec = tween(durationMillis = AppMotion.DurationLarge, easing = AppMotion.EmphasizedEasing),
                                     ),
                     exit =
@@ -326,6 +324,7 @@ internal fun SearchScreenBottomChrome(
                             } else {
                                 shrinkVertically(
                                         shrinkTowards = Alignment.Top,
+                                        clip = !openKeyboardOnBackdrop,
                                         animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedAccelerateEasing),
                                 )
                             },
@@ -339,26 +338,51 @@ internal fun SearchScreenBottomChrome(
                                 transitionSpec = { tween(durationMillis = AppMotion.DurationMedium, easing = AppMotion.EmphasizedEasing) },
                                 label = "openKeyboardButtonsAlpha",
                         ) { if (it == EnterExitState.PreEnter) 0f else 1f }
-                OpenKeyboardAction(
+                // Keep the Open Keyboard surface in the same vertical-swipe path as the fixed search
+                // field and engine strip. This routes configured keyboard gestures first, then the
+                // regular Home swipe actions.
+                val actionModifier = Modifier.fillMaxWidth().collapseUnderRisingKeyboard().then(bottomBarSwipeModifier)
+                // The search bar's own mic already covers voice search.
+                val showMic = !state.searchBarStyle.showMicIcon
+                if (openKeyboardOnBackdrop) {
+                    // Waits for the results card to start making room, then fades and grows into place.
+                    val reveal =
+                            transition.animateFloat(
+                                    transitionSpec = {
+                                        if (targetState == EnterExitState.PostExit) {
+                                            tween(durationMillis = AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)
+                                        } else {
+                                            tween(
+                                                    durationMillis = AppMotion.DurationMedium,
+                                                    delayMillis = AppMotion.DurationQuick,
+                                                    easing = AppMotion.EmphasizedDecelerateEasing,
+                                            )
+                                        }
+                                    },
+                                    label = "floatingOpenKeyboardReveal",
+                            ) { if (it == EnterExitState.Visible) 1f else 0f }
+                    FloatingOpenKeyboardAction(
+                            text = openKeyboardText,
+                            onClick = onOpenKeyboardActionClicked,
+                            onVoiceClick = onVoiceClick,
+                            showMic = showMic,
+                            reveal = { reveal.value },
+                            modifier = actionModifier,
+                    )
+                } else OpenKeyboardAction(
                         text = openKeyboardText,
                         onVoiceClick = onVoiceClick,
-                        // The search bar's own mic already covers voice search.
-                        showMic = !state.searchBarStyle.showMicIcon,
+                        showMic = showMic,
                         showWallpaperBackground = state.showWallpaperBackground,
                         contentAlpha = { buttonsAlpha },
                         overlayButtonColor = openKeyboardOverlayButtonColor,
-                        horizontalPadding =
-                                if (openKeyboardOnBackdrop) 0.dp else DesignTokens.ContentHorizontalPadding,
                         // Only the engine strip / AI follow-up input bring their own bottom spacing.
                         padTop =
                                 isSearchHistoryExpanded ||
                                         (!isAiFollowUpInputVisible &&
                                                 state.searchEnginesState is
                                                         com.tk.quicksearch.search.core.SearchEnginesVisibility.Hidden),
-                        // Keep the Open Keyboard surface in the same vertical-swipe path as
-                        // the fixed search field and engine strip. This routes configured
-                        // keyboard gestures first, then the regular Home swipe actions.
-                        modifier = Modifier.fillMaxWidth().collapseUnderRisingKeyboard().then(bottomBarSwipeModifier),
+                        modifier = actionModifier,
                         onClick = {
                             onOpenKeyboardActionClicked()
                         },
