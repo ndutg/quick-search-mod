@@ -194,7 +194,15 @@ internal fun SettingsDetailLevel1Screen(
                         .settingsContentWidth()
                         .fillMaxHeight()
                         .align(Alignment.CenterHorizontally)
-                        .padding(horizontal = DesignTokens.ContentHorizontalPadding)
+                        .padding(
+                            horizontal =
+                                // Same card width as Tools & Extensions.
+                                if (detailType == SettingsDetailType.SEARCH_RESULTS) {
+                                    DesignTokens.SpacingLarge
+                                } else {
+                                    DesignTokens.ContentHorizontalPadding
+                                },
+                        )
                         .settingsScrollClip(scrollState)
                         .verticalScroll(scrollState)
                         .padding(bottom = DesignTokens.SectionTopPadding),
@@ -714,6 +722,7 @@ internal fun SettingsDetailLevel1Screen(
                     SettingsDetailType.API_KEY_SETUP,
                     SettingsDetailType.UNIT_CONVERTER_INFO,
                     SettingsDetailType.DATE_CALCULATOR_INFO,
+                    SettingsDetailType.NOTIFICATION_SUMMARY,
                     SettingsDetailType.CUSTOM_TOOL_EDITOR,
                     SettingsDetailType.TASKER_INTEGRATION,
                     SettingsDetailType.NICKNAMES,
