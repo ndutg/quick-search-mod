@@ -269,9 +269,18 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
 - **All Apps folders.** Material 3 has no launcher folder pattern. The All Apps drawer groups apps the
   way the Pinned tab does, with the same shared pieces (`FolderMergeState`, `FolderGridItem`,
   `AppFolderPopup`): hold an app and rest it on another to make a folder. The drawer's folders are its own
-  (`AllAppsFoldersState`) and don't affect Home. They show only under the name sort, before the
-  sorted apps in either direction; other sorts, searching, and selecting apps to uninstall list every app
-  individually. The drawer always opens sorted by name.
+  (`AllAppsFoldersState`) and don't affect Home. They show only under the name and
+  category sorts, before the sorted apps in either direction; other sorts, searching, and selecting apps to
+  uninstall list every app individually. The drawer always opens sorted by name.
+- **All Apps category sort.** The Category order groups apps by their Android app category
+  (`AppCategory.kt`) under `titleSmall` `Accent` headings (`AppCategorySections.kt`), with no background
+  behind the apps. Tapping a heading collapses the category into a rounded `DrawerTileBackground` card
+  (`largeIncreased` corners) holding only the heading. The motion follows Home's collapsible sections
+  (`AppMotion.containerTransform`, `AppCategorySectionLayout`), except that the card stays on the heading
+  and shows only while the apps are hidden, never behind them. The collapsed set lives in memory only.
+  Searching shows every match and hides the chevrons. Each app stays its own grid item, for drag and drop.
+  The user's folders stay on top. Categories go by name, and apps by name within each; Other, for apps
+  that declare no category, is last in both directions.
 - **Loading.** Every indeterminate wait uses `AppLoadingIndicator`, Material 3 Expressive's
   `LoadingIndicator`, which is still experimental in material3 1.5 (the wrapper holds the opt-in).
   Quick Answer is the exception: blurred words in soft color drift in and out of focus across the card
@@ -303,18 +312,18 @@ mode.
   Its corners ease to the bottom search bar card's fixed radius
   (`SearchBarStyle.DEFAULT_CORNER_RADIUS_DP`) when quick-action pills or a tool action show below the
   engines, and a second engine row keeps the one-row pill's corners.
-- With inline engines and the bar at the top, the bottom chrome is one square-cornered, full-width
-  band on the keyboard. A tool action (Get weather, Ask follow up, …) and the quick-action pills
-  (Number Keyboard, Call, …) replace that band: each button is an overlay card of its own
-  (`Modifier.overlayCard`), straight on the dimmed backdrop, and Open Keyboard floats with them.
+- With inline engines and the bar at the top, a tool action (Get weather, Ask follow up, …), the
+  quick-action pills (Number Keyboard, Call, …), and Open Keyboard are each an overlay card of their
+  own (`Modifier.overlayCard`), straight on the dimmed backdrop. Only an engine alias card or the AI
+  follow-up input puts a square-cornered, full-width band behind the bottom chrome.
 - A bottom search bar floats as its own card. It shares that card (`InsetSearchCard`) with the compact
   engine row, a tool action (Ask follow up, …), or the quick-action pills (Number Keyboard, Call, …)
   when any of them show. The regular search screen shares the card for the engine row and tool
   action too.
 - While the number pad is up, a bottom search bar always takes that card, which goes full bleed,
   opaque, and without its outline to dock onto the pad.
-- With compact engines, the Open Keyboard buttons float over the dimmed backdrop at the cards' width in
-  the card tone; otherwise they sit in the bottom band in the row tone.
+- Open Keyboard looks like a tool action (`ToolActionButton`) at the cards' width, with either engine
+  style. Only when that full-width band shows does it sit inside it, in the row tone.
 
 **Color**
 
@@ -326,9 +335,9 @@ mode.
   uses `surfaceContainer` with `surfaceContainerHighest`/`surfaceContainerLowest`, and AMOLED uses black
   with the AMOLED card color.
 - Every surface is see-through by the same amount, Appearance > Theme > Overlay Transparency (5% by
-  default, shown only in overlay mode). AMOLED stays opaque and hides the slider. Where Android can't
-  blur behind the overlay (`rememberMaxOverlayTransparency()`), it is capped at 50%, in the overlay and
-  on the sliders, without changing the saved value.
+  default, shown only in overlay mode). AMOLED stays opaque and hides the slider. Where nothing
+  can blur behind the overlay (`rememberMaxOverlayTransparency()`), it is capped at 50%, in the overlay
+  and on the sliders, without changing the saved value.
 - Paint `cardFill` on cards, `rowFill` on surfaces on a card, and `fill(tone)` on anything else straight
   on the backdrop. `rowFill` is the lightest tint that turns the card tone into the row tone, because a
   see-through row tone would stack with the card into a nearly solid fill. `card` and `row` are opaque:
@@ -343,8 +352,9 @@ mode.
   bar's border (`chrome`: the search bar, engine pill, and shared bottom card) and the result cards'
   border (`results`: the results card and pinned glance bubble).
 - Light mode adds a soft, wide black shadow. The search bar drops its accent glow and tinted shadow.
-- The app behind is blurred (Android 12+) and dimmed, more heavily where blur is off. The pinned glance
-  bubble has neither.
+- The app behind is blurred (Android 12+) and dimmed, more heavily where blur is off. Android's window
+  blur is used first, then Samsung's own (`SamsungWindowBlur`), since One UI keeps Android's off. The
+  pinned glance bubble has neither blur nor dim.
 - Appearance hides the search bar's and result cards' transparency and blur options in overlay mode.
   The result cards' border options show only there.
 
@@ -502,7 +512,7 @@ too. Other search fields keep `MaterialSymbols.Search`.
 | `AppBottomPopup` | Bottom sheet (floating) | Bottom-anchored floating popup with the drawer header, 28dp corners, and a 640dp max width. Opens by sliding up from the bottom (`rememberPopupWindowEnterProgress`) instead of the platform window animation, so it doesn't jump while the host's keyboard closes. With the host's keyboard open, the slide waits (at most 350ms) until that keyboard is mostly closed, so it doesn't cover the popup. `animateSizeChanges` animates height changes with the bottom anchored. `belowCardContent` pins actions below the scrolling content so they never scroll away; `showContentScrollbar` shows a scrollbar near the popup's edge while the content overflows (a primary-tinted 3dp thumb on a 1dp hairline rail). `backgroundContent` draws a decoration behind the whole popup (pair it with a transparent `contentCardColor`); `dismissible = false` turns off tap outside, swipe down and back, so only the popup's own action closes it (reserved for the one-time anniversary popup) |
 | `ItemMenuPopup` | Menu (expressive) | Long-press action menus: tonal quick-action tiles, segmented option rows, and pill buttons on `surfaceContainerHighest`. Contact action popups reuse its tiles, and the file conversion and reduce size popup its tiles (with an optional quieter `detail` line) and buttons. Reflow options so gaps fall only at the end of the last row |
 | `AppDropdownMenu`, `AppDropdownMenuItem`, `AppSelectableDropdownMenuItem`, `AppCheckboxDropdownMenuItem`, `AppDropdownMenuDivider`, `AppOverflowMenu` | Expressive vertical menu | All anchored menus use Material 3’s `DropdownMenuPopup` and `DropdownMenuGroup` with rounded surfaces and scrollable, inset rows. Deviation: the surface is `surfaceContainerHighest` in dark mode and `surfaceContainerLowest` (white) in light mode, with a level-3 shadow (`AppDropdownMenuDefaults.containerColor`), not Material's `surfaceContainerLow`, which blends into the drawers and sheets menus open over. Light mode avoids the highest container because the light scheme keeps Material's baseline lavender-grey containers, which clash with the accent pill. Single-choice rows (sort) are transparent until selected, then a `secondaryContainer` pill (matching the tonal sort button) with a trailing check. On/off options (the In-App Browser's Desktop mode) use a trailing Material checkbox with checkbox semantics; `leadingCheckbox` puts it in the icon's place instead (All Apps' Private Space Apps). Destructive actions use the error role and retain their confirmation flow. |
-| `AppSortControls` (`AppSortControls.kt`) | Split button + menu | Full-width row: a split button whose "Sort by" half stretches across the free space and opens the criteria menu (as wide as the split button) and whose trailing half toggles the direction (`connectedButtonShapes`), followed by optional `trailingActions` sized with `SortRowIconButtonSize` (All Apps adds the uninstall-selection toggle). Used by Manage Apps and the All Apps drawer. |
+| `AppSortControls` (`AppSortControls.kt`) | Split button + menu | Full-width row: a split button whose "Sort by" half stretches across the free space and opens the criteria menu (as wide as the split button) and whose trailing half toggles the direction (`connectedButtonShapes`), followed by optional `trailingActions` sized with `SortRowIconButtonSize` and colored with `sortRowIconButtonColors()`, since `secondaryContainer` can match the sheet (All Apps adds the uninstall-selection toggle). Used by Manage Apps and the All Apps drawer. |
 | `AppUndoSnackbarHost`, `AppUndoSnackbarPopup`, `rememberUndoSnackbarController()` | Snackbar | Undo after a removal. Put the host in a screen's root overlay; settings pages without one use the popup. It lifts above `Modifier.undoSnackbarAvoidArea()` so it never covers the bottom search bar. `showMessage` shows a message with no action |
 | `AppMessages`, `AppMessageSnackbarHost` (`AppMessages.kt`) | Snackbar | Brief feedback in place of a `Toast`. `AppMessages.show(context, text or @StringRes, long)` works from any thread and goes to the highest-priority host registered by a resumed screen, falling back to a `Toast` when none is. An optional `AppMessages.Action` adds a button to the snackbar; a `Toast` can't show it, so offer that action elsewhere too. The search route and overlay register their undo snackbar with `AppMessages.HostEffect(controller, ScreenHostPriority)`; navigation's root and `WidgetConfigScaffold` (with `inScaffold = true`) hold an `AppMessageSnackbarHost` at fallback priority |
 | `AppDatePickerDialog` | Date picker dialog | Picking a date. Wraps Material's `DatePickerDialog` and `DatePicker` with `AppTextButton` confirm and cancel actions. Create its state with `rememberAppDatePickerState`, so weeks start on the phone's first day |
@@ -537,7 +547,7 @@ too. Other search fields keep `MaterialSymbols.Search`.
 | `BottomChromeBand` | The full-bleed surface docked above the keyboard, with a hairline on top: the compact engine strip, the AI follow-up input, and the quick-action pills when they are on their own |
 | `InsetSearchCard` (`searchEngines/engineStrip/`) | The rounded card a bottom search bar shares with the compact engine row, tool action, AI follow-up input, or quick-action pills below it. Its border width and corner radius are fixed outside the overlay. While the keyboard or number pad is open (only the number pad in the overlay) it goes full bleed and squares its bottom corners |
 | `Modifier.overlayCard` (`overlay/OverlayCardSurfaces.kt`) | Any floating overlay card (see [Overlay surfaces](#overlay-surfaces)). Does nothing outside the overlay |
-| `OpenKeyboardAction` | Home's bottom keyboard strip, as a `ConnectedButtonRow` |
+| `OpenKeyboardAction` | Home's bottom keyboard strip, as a `ConnectedButtonRow`. On the overlay's backdrop, `FloatingOpenKeyboardAction` replaces it with floating `ToolActionButton` cards |
 | `SearchNumberPad` (`searchScreen/numberPad/`) | The in-app number pad that stands in for the system keyboard after the Number Keyboard pill or in calculator mode. Material 3 has no keypad component, so it is built from filled tonal `Surface` keys that are pills at rest and morph to rounded squares while pressed (`pressMorphShape`): digits on `surfaceContainerHighest`, symbols on `secondaryContainer`, ABC on `tertiaryContainer`, delete on `primaryContainer`. It sits on an opaque surface matching the compact engine card, which goes full bleed and fades to opaque above it as it does over the keyboard, and keeps left-to-right digit order in RTL, as dialers do |
 | `HomeSectionHeaderRow`, `GlanceStatusRow`, `GlanceActionChip` (`searchScreenLayout/`, `searchScreenLayout/glance/`) | Home section titles, At a Glance rows, and their pill actions. `HomeCollapsibleSection` is a home section that collapses to its `HomeSectionHeaderRow` (Pinned, and At a Glance with its item count in brackets while collapsed); collapsed in the card layout, the header sits in a card of its own, and expanding is one container transform (`HomeExpandingCardSection`): the card grows into the content while the title rises out of its top, on `AppMotion.containerTransform`. With Compact Layout's Show Section Titles in Home off (`LocalHomeSectionTitlesVisible` false), every Home section title is dropped and its content is always expanded. `GlanceStatusRow`'s `footer` sits below the row and outside its tap target, lined up with the text, for controls that need their own semantics (a text field). `titleTrailing` puts a small control right after the title text, centered on its first line, such as the app notification row's expand chevron, so the top corner keeps only the dismiss ✕. Its buttons use `glanceCompactSlot`, which lays them out at their visual size so their 48dp touch targets overflow instead of making the title line or row taller |
 | `InAppBrowserHost` (`inAppBrowser/`) | The In-App Browser, a Material 3 modal bottom sheet: search engines, bookmarks, and links set to open in the In-App Browser load in a WebView inside an `AppBottomSheet` that takes up 95% of the screen height. The drawer's content has 12dp horizontal padding, and the page is clipped to `AppShapes.large` corners. Until the first page draws, the page area shows a centered `AppLoadingIndicator` on `DialogBackground`, which fades out once the page commits; it covers both the wait for the sheet to settle and the blank WebView, whose own background is black in dark mode. The address bar is an `AppFloatingToolbar` pill with no shadow, docked below the page (outside the WebView) in thumb reach: a back button (shown only once there's a page to go back to), the site with a lock for HTTPS and the domain without `www.` in `onSurfaceVariant`, a ⋮ button anchoring an `AppDropdownMenu` (Open in browser, Copy link, Share), like the calendar event menu, and close as a tonal `AppIconButton` in an `AccentTintTonal` circle with an `Accent` icon. It stays on screen while the page scrolls, and collapses while the keyboard is open unless its menu is open. While the page loads, the pill itself fills with `AccentTintSubtle` from the start edge in step with the page's progress (like a browser's address bar), runs to the end and fades out when the page finishes, and starts over on each new page; it reports the progress to TalkBack. This stands in for a `LinearProgressIndicator`, which would add a second loading surface above the page. It closes from the drag handle, the close button, or a pull down that starts while the page is at its top, which moves the drawer through the sheet's nested scrolling so it follows the finger and closes past the sheet's threshold. Back steps through the page's history and a tap outside does nothing; the WebView otherwise keeps its own drags so the drawer doesn't take them. Hosted by the main and overlay activities; with neither on screen (shortcut trampolines), or with In-App Browser set to Full Screen in More Options, links open in a Custom Tab |

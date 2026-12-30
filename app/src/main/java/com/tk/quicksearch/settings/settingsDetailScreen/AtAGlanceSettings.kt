@@ -39,6 +39,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.appNotifications.AppNotificationsSettingsRow
 import com.tk.quicksearch.appNotifications.WidgetAppNotificationsSettingsRow
@@ -184,6 +185,7 @@ fun AtAGlanceSettingsSection(
     /** App-wide boolean settings, for options nested under a toggle (the album color gradient). */
     booleanSettings: Map<String, Boolean> = emptyMap(),
     onApplySettingsCommand: ((SettingsCommand) -> Unit)? = null,
+    onOpenRoutines: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val appContext = context.applicationContext
@@ -374,8 +376,33 @@ fun AtAGlanceSettingsSection(
                 AppNotificationsSettingsRow(hasNotificationAccess, isFirst, isLast)
             }
         }
+    val routinesTitle = stringResource(R.string.routines_title)
+    val routinesDescription = stringResource(R.string.routines_desc)
+    val routinesRow =
+        onOpenRoutines?.takeIf { BuildConfig.DEVICE_LOCATION }?.let { onOpen ->
+            GlanceToggle("$routinesTitle $routinesDescription") { isFirst, isLast ->
+                SettingsToggleRow(
+                    title = routinesTitle,
+                    subtitle = routinesDescription,
+                    checked = false,
+                    onCheckedChange = {},
+                    onRowClick = onOpen,
+                    showSwitch = false,
+                    trailingAction = {
+                        Icon(
+                            imageVector = MaterialSymbols.ChevronRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    },
+                    isFirstItem = isFirst,
+                    isLastItem = isLast,
+                )
+            }
+        }
     val toggles =
         customInfoToggles + listOfNotNull(
+            routinesRow,
             notificationToggle(
                 item = GlanceItem.NOW_PLAYING,
                 title = stringResource(R.string.section_media),

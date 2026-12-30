@@ -23,6 +23,7 @@ import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenState
 import com.tk.quicksearch.settings.toolsSettings.DateCalculatorInfoSection
 import com.tk.quicksearch.settings.toolsSettings.UnitConverterInfoSection
 import com.tk.quicksearch.shared.permissions.PermissionHelper
+import com.tk.quicksearch.settings.routinesSettings.RoutinesSettingsSection
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -221,7 +222,12 @@ internal fun ColumnScope.SettingsNestedDetailBody(
                 searchQuery = atAGlanceSearchQuery,
                 booleanSettings = state.booleanSettings,
                 onApplySettingsCommand = callbacks.onApplySettingsCommand,
+                onOpenRoutines = { onNavigateToDetail(SettingsDetailType.ROUTINES) },
             )
+        }
+
+        SettingsDetailType.ROUTINES -> {
+            RoutinesSettingsSection(modifier = Modifier.fillMaxWidth())
         }
 
         SettingsDetailType.EDGE_GESTURE -> {
