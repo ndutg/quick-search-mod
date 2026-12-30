@@ -169,7 +169,7 @@ enum class SettingsDetailType(
         ),
     ),
     TOOLS(
-        titleResId = R.string.settings_tools_title,
+        titleResId = R.string.settings_tools_extensions_title,
         level = 2,
         searchShortcut = SettingsPageSearchShortcut(
             id = "app_settings_tools",
@@ -274,6 +274,11 @@ enum class SettingsDetailType(
     ),
     DATE_CALCULATOR_INFO(
         titleResId = R.string.date_calculator_info_title,
+        level = 3,
+        fallbackBackDestination = { SettingsDetailType.TOOLS },
+    ),
+    NOTIFICATION_SUMMARY(
+        titleResId = R.string.notification_summary_title,
         level = 3,
         fallbackBackDestination = { SettingsDetailType.TOOLS },
     ),

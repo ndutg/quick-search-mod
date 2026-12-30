@@ -281,14 +281,13 @@ internal fun SearchScreenContent(
     val showTaskerIntentCard = activeTaskerIntent != null
     val speedTestActions = com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions.current
     val placeFinderActions = com.tk.quicksearch.tools.placeFinder.LocalPlaceFinderActions.current
+    val onNotificationSummary = com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction.current.takeIf { cardVisibility.showNotificationSummaryCard }
     val isToolAliasMode =
             isCurrencyConverterAliasMode ||
                     isWorldClockAliasMode ||
                     isDictionaryAliasMode ||
                     state.isWeatherAliasMode || state.isPlaceFinderAliasMode ||
-                    activeCustomTool != null
-                    || activeTaskerIntent != null
-                    || cardVisibility.isQuickSearchHelpQuery
+                    activeCustomTool != null || activeTaskerIntent != null || cardVisibility.isQuickSearchHelpQuery
     val numberPad = LocalSearchNumberPad.current
     val isNumberPadVisible = numberPad?.isVisible == true
     val layout = searchLayoutSpec(
@@ -418,6 +417,7 @@ internal fun SearchScreenContent(
         onWeatherSearchClick = onWeatherSearchClick,
         showSpeedTestCard = cardVisibility.showSpeedTestCard,
         onSpeedTestClick = speedTestActions.start,
+        onNotificationSummaryClick = onNotificationSummary,
         showPlaceFinderSearchCard = cardVisibility.showPlaceFinderSearchCard,
         onPlaceFinderClick = placeFinderActions.find,
         showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard,
@@ -586,6 +586,7 @@ internal fun SearchScreenContent(
                         onWeatherSearchClick = onWeatherSearchClick,
                         showPlaceFinderSearchCard = cardVisibility.showPlaceFinderSearchCard,
                         onPlaceFinderClick = placeFinderActions.find,
+                        onNotificationSummaryClick = onNotificationSummary,
                         showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard,
                         onCustomToolSearchClick = onCustomToolSearchClick,
                         showTaskerIntentCard = showTaskerIntentCard,

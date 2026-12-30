@@ -992,6 +992,8 @@
     <string name="settings_tools_desc">Calculadora, conversor de unidades, diccionario y más</string>
     <string name="settings_tools_info_examples_header">Aquí tienes algunos ejemplos de lo que puedes preguntar en la barra de búsqueda</string>
     <string name="settings_tools_title">Herramientas</string>
+    <string name="settings_extensions_title">Extensiones</string>
+    <string name="settings_tools_extensions_title">Herramientas y extensiones</string>
     <string name="settings_at_a_glance_title">De un vistazo</string>
     <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Información personalizada</string>
@@ -1342,6 +1344,15 @@
     <string name="speed_test_error_unavailable">No hay ningún servidor de prueba disponible en este momento. Inténtalo más tarde.</string>
     <string name="place_finder_toggle_title">Buscador de lugares</string>
     <string name="place_finder_toggle_desc">Encuentra la dirección, la valoración y el teléfono de un lugar con IA</string>
+    <string name="notification_summary_action">Resumir notificaciones</string>
+    <string name="notification_summary_title">Resumen de notificaciones</string>
+    <string name="notification_summary_toggle_desc">Obtén un resumen con IA buscando «notification summary»</string>
+    <string name="notification_summary_apps_title">Resumir notificaciones de</string>
+    <string name="notification_summary_needs_access">Quick Search necesita acceso a las notificaciones para resumirlas</string>
+    <string name="notification_summary_allow_access">Permitir acceso a las notificaciones</string>
+    <string name="notification_summary_read_error">No se pudieron leer tus notificaciones. Inténtalo de nuevo.</string>
+    <string name="notification_summary_empty">No hay notificaciones para resumir</string>
+    <string name="notification_summary_privacy_note">Tus notificaciones actuales se envían al proveedor de IA del modelo seleccionado. Nunca se usa la búsqueda web.</string>
     <string name="place_finder_current_location">Usar la ubicación actual para los resultados</string>
     <string name="search_hint_place_finder">Busca un lugar</string>
     <string name="place_finder_find">Buscar lugar</string>
