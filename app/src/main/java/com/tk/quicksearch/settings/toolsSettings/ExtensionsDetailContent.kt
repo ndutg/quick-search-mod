@@ -41,8 +41,8 @@ internal fun ColumnScope.ExtensionsDetailContent(
                 .weight(1f)
                 .align(Alignment.CenterHorizontally)
                 .padding(
-                    start = DesignTokens.SpacingLarge,
-                    end = DesignTokens.SpacingLarge,
+                    start = DesignTokens.ScreenHorizontalPadding,
+                    end = DesignTokens.ScreenHorizontalPadding,
                     bottom = DesignTokens.SpacingXXLarge,
                 ),
     ) {
@@ -73,11 +73,11 @@ internal fun ColumnScope.ExtensionsDetailContent(
     }
 
     pendingType?.let { type ->
-        ExtensionAliasDialog(
-            type = type,
+        RequiredAliasDialog(
+            setting = type.setting,
             shortcutCodes = state.shortcutCodes,
-            onSave = { code ->
-                callbacks.onSetSearchSectionAlias(type.aliasFeatureId, code)
+            onSave = { aliasId, code ->
+                callbacks.onSetSearchSectionAlias(aliasId, code)
                 setEnabled(type, true)
             },
             onDismiss = { pendingType = null },

@@ -16,7 +16,7 @@ class ExtensionSourcesTest {
         for (type in ExtensionType.entries) {
             assertFalse(type.setting.defaultValue)
             assertTrue(type.setting in registeredBooleanSettings)
-            assertEquals(type, ExtensionType.forSetting(type.setting))
+            assertEquals(type.aliasFeatureId, AliasHandler.requiredAliasIdFor(type.setting))
         }
     }
 
@@ -26,7 +26,7 @@ class ExtensionSourcesTest {
             OpenLibrarySource.parseSearch(
                 """{"docs":[
                 {"key":"/works/OL1W","title":"Dune","author_name":["Frank Herbert"],"first_publish_year":1965,
-                 "cover_i":42,"ratings_average":4.31},
+                 "cover_i":42,"ratings_average":4.31,"ratings_count":26,"number_of_pages_median":412},
                 {"key":"/works/OL2W","title":"Bare","description":"Known.\n----------\nSee also"},
                 {"title":"No key"}]}""",
             )
@@ -35,12 +35,30 @@ class ExtensionSourcesTest {
         assertEquals("https://openlibrary.org/works/OL1W", books[0].pageUrl)
         assertEquals("https://covers.openlibrary.org/b/id/42-M.jpg", books[0].imageUrl)
         assertEquals(ExtensionRating.OutOfFive(4.31), books[0].rating)
+        assertEquals("https://covers.openlibrary.org/b/id/42-L.jpg", books[0].largeImageUrl)
+        assertEquals(26, books[0].ratingCount)
+        assertEquals(412, books[0].pageCount)
+        assertNull(books[1].ratingCount)
+        assertNull(books[1].pageCount)
         assertFalse(books[0].hasDetails)
         assertNull(books[1].subtitle)
         assertNull(books[1].imageUrl)
         assertNull(books[1].rating)
         assertEquals("Known.", books[1].description)
         assertTrue(books[1].hasDetails)
+    }
+
+    @Test
+    fun pickingAResultSwapsItWithTheOneInTheCard() {
+        val (a, b, c) = listOf("a", "b", "c").map { ExtensionResult(id = it, title = it, pageUrl = "") }
+        val picked = c.copy(description = "Cached details")
+        val state = ExtensionState(selected = a, others = listOf(b, c)).withSelected(picked)
+        assertEquals(picked, state.selected)
+        assertEquals(listOf(b, a), state.others)
+        assertEquals(listOf(b, picked), state.withSelected(a).others)
+        val loadedRow = b.copy(category = "Action")
+        assertEquals(listOf(loadedRow, a), state.withRow(loadedRow).others)
+        assertEquals(state, state.withRow(picked))
     }
 
     @Test
@@ -61,7 +79,7 @@ class ExtensionSourcesTest {
         ) = CinemetaSource.parseSearch(
             kind,
             titles.withIndex().joinToString(",", """{"metas":[""", "]}") { (i, title) ->
-                """{"id":"tt$i","name":"$title","releaseInfo":"2008"}"""
+                """{"id":"tt$i","name":"$title","releaseInfo":"2008","poster":"https://img.example/poster/small/tt$i/img"}"""
             },
         )
         val merged =
@@ -71,6 +89,7 @@ class ExtensionSourcesTest {
                 list(CinemetaSource.SERIES, "Breaking Bad"),
             )
         assertEquals(listOf("Breaking Bad", "El Camino: A Breaking Bad Movie", "Unrelated"), merged.map { it.title })
+        assertEquals("https://img.example/poster/medium/tt0/img", merged.first().largeImageUrl)
         // The same number in both catalogs stays two different results.
         assertEquals(merged.size, merged.map { it.id }.distinct().size)
     }
@@ -84,7 +103,11 @@ class ExtensionSourcesTest {
                 """{"meta":{"releaseInfo":"1995","genres":["Crime","Drama","Action"],"runtime":"170 min",
                 "imdbRating":"8.3","description":"A heist."}}""",
             )
-        assertEquals("1995 · Crime, Drama · 170 min", detailed.subtitle)
+        assertEquals("1995", detailed.subtitle)
+        assertEquals(170, detailed.runtimeMinutes)
+        assertEquals(170, CinemetaSource.parseRuntimeMinutes("2h 50min"))
+        assertNull(CinemetaSource.parseRuntimeMinutes("N/A"))
+        assertEquals("Crime, Drama", detailed.category)
         assertEquals(ExtensionRating.OutOfTen(8.3), detailed.rating)
         assertEquals("A heist.", detailed.description)
         assertTrue(detailed.hasDetails)
@@ -101,7 +124,8 @@ class ExtensionSourcesTest {
                     "owner":{"login":"square","avatar_url":"https://avatars.example/1"}}]}""",
                 ).single()
         assertEquals("okhttp", repo.title)
-        assertEquals("square · Kotlin", repo.subtitle)
+        assertEquals("square", repo.subtitle)
+        assertEquals("Kotlin", repo.category)
         assertNull(repo.description)
         assertEquals(ExtensionRating.Stars(45000.0), repo.rating)
         assertTrue(repo.hasDetails)
@@ -123,14 +147,53 @@ class ExtensionSourcesTest {
                 """{"strReleaseDate":"Oct 10, 2007","strGenres":"Action","strDescription":"Think &amp; <b>play</b>",
                 "ReviewSummary":{"cRecommendationsPositive":98,"cRecommendationsNegative":2}}""",
             )
-        assertEquals("2007 · Action", detailed.subtitle)
+        assertEquals("2007", detailed.subtitle)
+        assertEquals("Action", detailed.category)
+        assertEquals(100, detailed.ratingCount)
         assertEquals("Think & play", detailed.description)
         assertEquals(ExtensionRating.PercentPositive(98.0), detailed.rating)
         assertNull(SteamSource.parseDetails(games.first(), "{}").rating)
-        assertEquals(
-            "https://img.example/h.jpg",
-            SteamSource.parseHeaderImage("400", """{"400":{"data":{"header_image":"https://img.example/h.jpg"}}}"""),
-        )
+    }
+
+    @Test
+    fun steamFillsAnEmptyHoverCardFromTheStorePage() {
+        val game = ExtensionResult(id = "400", title = "GTA+", pageUrl = "", hasDetails = false)
+        val store =
+            SteamSource.parseStoreDetails(
+                game,
+                """{"400":{"data":{"header_image":"https://img.example/h.jpg","short_description":"Join &amp; play",
+                "genres":[{"description":"Action"},{"description":"RPG"}],"release_date":{"date":"4 Mar, 2025"}}}}""",
+            )
+        assertEquals("2025", store.subtitle)
+        assertEquals("Action, RPG", store.category)
+        assertEquals("Join & play", store.description)
+        assertEquals("https://img.example/h.jpg", store.largeImageUrl)
+        assertTrue(store.hasDetails)
+        // What the hover card leaves out keeps the store page's value.
+        assertEquals(store, SteamSource.parseDetails(store, "{}"))
+    }
+
+    @Test
+    fun cardWaitsForTheBannerInsteadOfShowingTheThumbnail() {
+        val found =
+            ExtensionResult(id = "1", title = "Game", pageUrl = "", imageUrl = "small", hasDetails = false)
+        assertNull(found.cardImageUrl)
+        assertEquals("large", found.copy(largeImageUrl = "large").cardImageUrl)
+        assertEquals("small", found.copy(hasDetails = true).cardImageUrl)
+    }
+
+    @Test
+    fun steamOrderStandsUnlessATitleMatchesExactly() {
+        fun titles(query: String) =
+            SteamSource
+                .parseSearch(
+                    query,
+                    """{"items":[{"type":"app","id":1,"name":"Grand Theft Auto V"},{"type":"app","id":2,"name":"GTA+"},
+                    {"type":"app","id":3,"name":"Portal™"}]}""",
+                ).map { it.title }
+        assertEquals("Grand Theft Auto V", titles("gta").first())
+        assertEquals("GTA+", titles("gta+").first())
+        assertEquals("Portal™", titles("portal").first())
     }
 
     @Test

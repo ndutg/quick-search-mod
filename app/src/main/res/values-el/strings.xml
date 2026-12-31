@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Πληκτρολογήστε αυτή τη συντομογραφία στην αρχή του ερωτήματός σας για γρήγορη έναρξη αναζήτησης με %1$s.</string>
     <string name="dialog_alias_info_search_type">Πληκτρολογήστε αυτή τη συντομογραφία στην αρχή του ερωτήματός σας για να ενεργοποιήσετε την αναζήτηση %1$s.</string>
     <string name="dialog_alias_info_tool">Πληκτρολογήστε αυτή τη συντομογραφία στην αρχή του ερωτήματός σας για να εισέλθετε στη λειτουργία %1$s.</string>
+    <string name="dialog_alias_info_notification_summary">Πληκτρολογήστε αυτή τη συντομογραφία και ένα κενό για σύνοψη των τρεχουσών ειδοποιήσεών σας.</string>
     <string name="dialog_cancel">Ακύρωση</string>
     <string name="dialog_reset">Επαναφορά</string>
     <string name="dialog_choose_contact_action_title">Επιλέξτε μια ενέργεια για να αντικαταστήσετε το %1$s</string>
@@ -870,15 +871,13 @@
     <string name="app_usage_source_title">Πηγή προτάσεων εφαρμογών</string>
     <string name="app_usage_source_desc">Κατάταξη για «Πρόσφατες» και «Συχνότερα χρησιμοποιούμενα» με βάση όσα αναφέρει το σύστημα ή μόνο τις εφαρμογές που ανοίγεις από το Quick Search.</string>
     <string name="app_usage_source_system">Σύστημα</string>
-    <string name="speech_to_text_model_title">Μοντέλο μετατροπής ομιλίας σε κείμενο</string>
-    <string name="speech_to_text_model_desc">Τι μετατρέπει τη φωνή σας σε κείμενο. Το TinyASR λειτουργεί εκτός σύνδεσης στη συσκευή σας αφού κατεβάσετε τις γλώσσες σας.</string>
+    <string name="speech_to_text_model_title">Χρήση TinyASR για φωνητική πληκτρολόγηση</string>
+    <string name="speech_to_text_model_desc">Το ελαφρύ μοντέλο μετατροπής ομιλίας σε κείμενο του Telegram, που λειτουργεί στη συσκευή σας.</string>
     <string name="speech_to_text_downloading">Λήψη… %1$d%%</string>
-    <string name="speech_to_text_ready">Έτοιμο. Η φωνή σας παραμένει στη συσκευή σας.</string>
-    <string name="speech_to_text_needed">Το μοντέλο για τη γλώσσα σας δεν έχει ληφθεί ακόμα. Μέχρι να είναι έτοιμο, χρησιμοποιείται το Σύστημα.</string>
-    <string name="speech_to_text_download_failed">Η λήψη απέτυχε. Μέχρι να είναι έτοιμο το μοντέλο, χρησιμοποιείται το Σύστημα.</string>
-    <string name="speech_to_text_unsupported">Το TinyASR δεν υποστηρίζει τη γλώσσα σας, γι\' αυτό χρησιμοποιείται το Σύστημα.</string>
+    <string name="speech_to_text_needed">Το μοντέλο για τη γλώσσα σας δεν έχει ληφθεί ακόμα.</string>
+    <string name="speech_to_text_download_failed">Η λήψη απέτυχε.</string>
+    <string name="speech_to_text_unsupported">Το TinyASR δεν υποστηρίζει τη γλώσσα σας.</string>
     <string name="speech_to_text_choose_languages">Επιλογή γλωσσών</string>
-    <string name="speech_to_text_languages_hint">Επιλέξτε τις γλώσσες που μιλάτε. Αν είναι περισσότερες από μία, το TinyASR εντοπίζει ποια χρησιμοποιείτε.</string>
     <string name="speech_to_text_some_needed">Ορισμένες από τις γλώσσες σας δεν έχουν ληφθεί ακόμα.</string>
     <string name="speech_to_text_some_failed">Η λήψη απέτυχε. Ορισμένες από τις γλώσσες σας δεν είναι ακόμα έτοιμες.</string>
     <string name="settings_more_options_search_card_desc">Υποδείξεις αναζήτησης, άνοιγμα πληκτρολογίου κ.λπ.</string>
@@ -1369,13 +1368,12 @@
     <string name="place_finder_toggle_desc">Βρείτε τη διεύθυνση, τη βαθμολογία και το τηλέφωνο ενός μέρους με AI</string>
     <string name="notification_summary_action">Σύνοψη ειδοποιήσεων</string>
     <string name="notification_summary_title">Περίληψη ειδοποιήσεων</string>
-    <string name="notification_summary_toggle_desc">Λάβετε σύνοψη με AI αναζητώντας «notification summary»</string>
+    <string name="notification_summary_toggle_desc">Λάβετε μια γρήγορη σύνοψη των τρεχουσών ειδοποιήσεών σας</string>
     <string name="notification_summary_apps_title">Σύνοψη ειδοποιήσεων από</string>
     <string name="notification_summary_needs_access">Το Quick Search χρειάζεται πρόσβαση στις ειδοποιήσεις για να τις συνοψίσει</string>
     <string name="notification_summary_allow_access">Να επιτρέπεται η πρόσβαση στις ειδοποιήσεις</string>
     <string name="notification_summary_read_error">Δεν ήταν δυνατή η ανάγνωση των ειδοποιήσεών σας. Δοκιμάστε ξανά.</string>
     <string name="notification_summary_empty">Δεν υπάρχουν ειδοποιήσεις για σύνοψη</string>
-    <string name="notification_summary_privacy_note">Οι τρέχουσες ειδοποιήσεις σας αποστέλλονται στον πάροχο AI του επιλεγμένου μοντέλου. Η αναζήτηση ιστού δεν χρησιμοποιείται ποτέ.</string>
     <string name="place_finder_current_location">Χρήση τρέχουσας τοποθεσίας για αποτελέσματα</string>
     <string name="search_hint_place_finder">Αναζήτηση τοποθεσίας</string>
     <string name="place_finder_find">Εύρεση μέρους</string>
@@ -1400,11 +1398,21 @@
     <string name="extension_error_rate_limited">Πάρα πολλές αναζητήσεις. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.</string>
     <string name="extension_no_results">Δεν υπάρχουν αποτελέσματα για «%1$s»</string>
     <string name="extension_view_on">Προβολή στο %1$s</string>
+    <string name="extension_read_more">Διαβάστε περισσότερα</string>
+    <string name="extension_read_less">Λιγότερα</string>
     <string name="extension_rating_out_of_ten">Βαθμολογία %1$s στα 10</string>
     <string name="extension_rating_positive">%1$s θετικές</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d αστέρι</item>
         <item quantity="other">%1$d αστέρια</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d αξιολόγηση</item>
+        <item quantity="other">%1$d αξιολογήσεις</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d σελίδα</item>
+        <item quantity="other">%1$d σελίδες</item>
     </plurals>
     <string name="place_finder_without_web_search">Απαντήθηκε χωρίς αναζήτηση στον ιστό, οπότε τα στοιχεία μπορεί να μην είναι ενημερωμένα.</string>
     <string name="place_finder_error_no_web_search">Το επιλεγμένο μοντέλο AI δεν μπορεί να κάνει αναζήτηση στον ιστό. Επιλέξτε άλλο μοντέλο ή προσθέστε πάροχο αναζήτησης ιστού στις ρυθμίσεις AI.</string>

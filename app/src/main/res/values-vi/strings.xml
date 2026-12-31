@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Nhập bí danh này khi bắt đầu truy vấn của bạn để nhanh chóng bắt đầu tìm kiếm bằng %1$s.</string>
     <string name="dialog_alias_info_search_type">Nhập bí danh này vào đầu truy vấn của bạn để kích hoạt tìm kiếm %1$s.</string>
     <string name="dialog_alias_info_tool">Nhập bí danh này khi bắt đầu truy vấn của bạn để chuyển sang chế độ %1$s.</string>
+    <string name="dialog_alias_info_notification_summary">Nhập bí danh này kèm theo dấu cách để tóm tắt các thông báo hiện tại của bạn.</string>
     <string name="dialog_cancel">Hủy bỏ</string>
     <string name="dialog_reset">Đặt lại</string>
     <string name="dialog_choose_contact_action_title">Chọn một hành động để thay thế %1$s</string>
@@ -858,15 +859,13 @@
     <string name="app_usage_source_title">Nguồn đề xuất ứng dụng</string>
     <string name="app_usage_source_desc">Xếp hạng Gần đây và Được sử dụng nhiều nhất theo dữ liệu của hệ thống, hoặc chỉ theo các ứng dụng mở từ Quick Search.</string>
     <string name="app_usage_source_system">Hệ thống</string>
-    <string name="speech_to_text_model_title">Mô hình chuyển giọng nói thành văn bản</string>
-    <string name="speech_to_text_model_desc">Thành phần chuyển giọng nói của bạn thành văn bản. TinyASR hoạt động ngoại tuyến trên thiết bị sau khi bạn tải ngôn ngữ của mình xuống.</string>
+    <string name="speech_to_text_model_title">Dùng TinyASR để nhập liệu bằng giọng nói</string>
+    <string name="speech_to_text_model_desc">Mô hình chuyển giọng nói thành văn bản gọn nhẹ của Telegram, chạy ngay trên thiết bị.</string>
     <string name="speech_to_text_downloading">Đang tải xuống… %1$d%%</string>
-    <string name="speech_to_text_ready">Sẵn sàng. Giọng nói của bạn chỉ ở trên thiết bị.</string>
-    <string name="speech_to_text_needed">Mô hình cho ngôn ngữ của bạn chưa được tải xuống. Hệ thống được dùng cho đến khi mô hình sẵn sàng.</string>
-    <string name="speech_to_text_download_failed">Tải xuống không thành công. Hệ thống được dùng cho đến khi mô hình sẵn sàng.</string>
-    <string name="speech_to_text_unsupported">TinyASR không hỗ trợ ngôn ngữ của bạn nên Hệ thống được dùng.</string>
+    <string name="speech_to_text_needed">Mô hình cho ngôn ngữ của bạn chưa được tải xuống.</string>
+    <string name="speech_to_text_download_failed">Tải xuống không thành công.</string>
+    <string name="speech_to_text_unsupported">TinyASR không hỗ trợ ngôn ngữ của bạn.</string>
     <string name="speech_to_text_choose_languages">Chọn ngôn ngữ</string>
-    <string name="speech_to_text_languages_hint">Chọn các ngôn ngữ bạn nói. Nếu có nhiều hơn một, TinyASR sẽ phát hiện ngôn ngữ bạn đang dùng.</string>
     <string name="speech_to_text_some_needed">Một số ngôn ngữ của bạn chưa được tải xuống.</string>
     <string name="speech_to_text_some_failed">Tải xuống không thành công. Một số ngôn ngữ của bạn chưa sẵn sàng.</string>
     <string name="settings_more_options_search_card_desc">Gợi ý tìm kiếm, mở bàn phím, v.v.</string>
@@ -1354,13 +1353,12 @@
     <string name="place_finder_toggle_desc">Tìm địa chỉ, điểm đánh giá và số điện thoại của địa điểm bằng AI</string>
     <string name="notification_summary_action">Tóm tắt thông báo</string>
     <string name="notification_summary_title">Bản tóm tắt thông báo</string>
-    <string name="notification_summary_toggle_desc">Nhận bản tóm tắt bằng AI khi tìm “notification summary”</string>
+    <string name="notification_summary_toggle_desc">Nhận bản tóm tắt nhanh các thông báo hiện tại của bạn</string>
     <string name="notification_summary_apps_title">Tóm tắt thông báo từ</string>
     <string name="notification_summary_needs_access">Quick Search cần quyền truy cập thông báo để tóm tắt thông báo của bạn</string>
     <string name="notification_summary_allow_access">Cho phép truy cập thông báo</string>
     <string name="notification_summary_read_error">Không thể đọc thông báo của bạn. Hãy thử lại.</string>
     <string name="notification_summary_empty">Không có thông báo nào để tóm tắt</string>
-    <string name="notification_summary_privacy_note">Các thông báo hiện tại của bạn được gửi đến nhà cung cấp AI của mô hình đã chọn. Tìm kiếm trên web không bao giờ được sử dụng.</string>
     <string name="place_finder_current_location">Dùng vị trí hiện tại cho kết quả</string>
     <string name="search_hint_place_finder">Tìm một địa điểm</string>
     <string name="place_finder_find">Tìm địa điểm</string>
@@ -1385,10 +1383,18 @@
     <string name="extension_error_rate_limited">Quá nhiều lượt tìm kiếm. Hãy đợi một phút rồi thử lại.</string>
     <string name="extension_no_results">Không có kết quả cho “%1$s”</string>
     <string name="extension_view_on">Xem trên %1$s</string>
+    <string name="extension_read_more">Đọc thêm</string>
+    <string name="extension_read_less">Thu gọn</string>
     <string name="extension_rating_out_of_ten">Được đánh giá %1$s trên 10</string>
     <string name="extension_rating_positive">%1$s tích cực</string>
     <plurals name="extension_rating_stars">
         <item quantity="other">%1$d sao</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="other">%1$d lượt đánh giá</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="other">%1$d trang</item>
     </plurals>
     <string name="place_finder_without_web_search">Trả lời mà không tìm kiếm trên web nên thông tin có thể đã cũ.</string>
     <string name="place_finder_error_no_web_search">Mô hình AI đã chọn không thể tìm kiếm trên web. Hãy chọn mô hình khác hoặc thêm nhà cung cấp tìm kiếm web trong cài đặt AI.</string>

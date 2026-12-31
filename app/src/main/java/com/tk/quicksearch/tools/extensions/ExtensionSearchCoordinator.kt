@@ -9,8 +9,11 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 
 /**
  * Runs extension searches while an extension's alias is active: after a pause in typing, or right
@@ -29,6 +32,7 @@ internal class ExtensionSearchCoordinator(
 ) {
     private val sources = ExtensionType.entries.associateWith { lazy { it.createSource() } }
     private val searchCache = LruCache<Pair<ExtensionType, String>, List<ExtensionResult>>(SEARCH_CACHE_SIZE)
+    private val rowInfoCache = LruCache<Pair<ExtensionType, String>, ExtensionResult>(DETAILS_CACHE_SIZE)
     private val detailsCache = LruCache<Pair<ExtensionType, String>, ExtensionResult>(DETAILS_CACHE_SIZE)
 
     private var pendingJob: Job? = null
@@ -80,10 +84,11 @@ internal class ExtensionSearchCoordinator(
                         publish(searchVersion) { loading.copy(status = ExtensionStatus.Empty) }
                         return@launch
                     }
+                    val others = results.drop(1).map { cachedOrSame(type, it) }
                     publish(searchVersion) {
-                        loading.copy(status = ExtensionStatus.Success, selected = best, others = results.drop(1))
+                        loading.copy(status = ExtensionStatus.Success, selected = best, others = others)
                     }
-                    loadDetails(type, best, searchVersion)
+                    loadMissingInfo(type, best, others, searchVersion)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -94,16 +99,17 @@ internal class ExtensionSearchCoordinator(
             }
     }
 
-    /** Shows [result] in the card and drops the list below it. */
+    /** Swaps [result] into the card; the other matches stay listed below it. */
     fun select(result: ExtensionResult) {
         val state = currentResults().extensionState
         val type = state.type ?: return
-        if (state.status != ExtensionStatus.Success) return
+        if (state.status != ExtensionStatus.Success || state.selected?.id == result.id) return
         searchJob?.cancel()
         val selectVersion = ++version
         val selected = cachedOrSame(type, result)
-        updateResultsState { it.copy(extensionState = it.extensionState.copy(selected = selected, others = emptyList())) }
-        searchJob = scope.launch(workerDispatcher) { loadDetails(type, selected, selectVersion) }
+        val others = state.withSelected(selected).others
+        updateResultsState { it.copy(extensionState = it.extensionState.withSelected(selected)) }
+        searchJob = scope.launch(workerDispatcher) { loadMissingInfo(type, selected, others, selectVersion) }
     }
 
     fun cancel() {
@@ -131,7 +137,35 @@ internal class ExtensionSearchCoordinator(
     private fun cachedOrSame(
         type: ExtensionType,
         result: ExtensionResult,
-    ): ExtensionResult = detailsCache.get(type to result.id) ?: result
+    ): ExtensionResult = detailsCache.get(type to result.id) ?: rowInfoCache.get(type to result.id) ?: result
+
+    /** The card first, then the list's rows a few at a time, so the free sources aren't flooded. */
+    private suspend fun loadMissingInfo(
+        type: ExtensionType,
+        selected: ExtensionResult,
+        others: List<ExtensionResult>,
+        expectedVersion: Long,
+    ) = coroutineScope {
+        launch { loadDetails(type, selected, expectedVersion) }
+        val source = sources.getValue(type).value
+        if (!source.searchLacksRowInfo) return@coroutineScope
+        val requests = Semaphore(MAX_ROW_REQUESTS)
+        others
+            .filter { !it.hasDetails && rowInfoCache.get(type to it.id) == null }
+            .forEach { row -> launch { requests.withPermit { loadRowInfo(source, type, row, expectedVersion) } } }
+    }
+
+    /** A row whose info can't be loaded keeps just its title. */
+    private suspend fun loadRowInfo(
+        source: ExtensionSource,
+        type: ExtensionType,
+        row: ExtensionResult,
+        expectedVersion: Long,
+    ) {
+        val loaded = attempt { source.loadRowInfo(row) }.getOrNull() ?: return
+        (if (loaded.hasDetails) detailsCache else rowInfoCache).put(type to row.id, loaded)
+        publish(expectedVersion) { it.withRow(loaded) }
+    }
 
     /** Fills in the card. What the search returned stays on screen if this fails. */
     private suspend fun loadDetails(
@@ -173,5 +207,6 @@ internal class ExtensionSearchCoordinator(
         const val MIN_QUERY_LENGTH = 2
         const val SEARCH_CACHE_SIZE = 32
         const val DETAILS_CACHE_SIZE = 64
+        const val MAX_ROW_REQUESTS = 3
     }
 }
