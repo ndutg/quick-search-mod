@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.voiceAssistant
 
+import com.tk.quicksearch.overlay.ModOverlayWallpaper
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -147,8 +148,8 @@ internal fun VoiceAssistantLayer(
         LocalImageBackgroundIsDark provides null,
         LocalHomeTextColorOverride provides null,
         LocalCompactLayoutEnabled provides false,
-        LocalOverlayResultCardColor provides null,
-        LocalOverlayDividerColor provides null,
+        LocalOverlayResultCardColor provides (if (ModOverlayWallpaper.bitmap != null) null else null),
+        LocalOverlayDividerColor provides (if (ModOverlayWallpaper.bitmap != null) null else null),
         LocalResultCardStyle provides ResultCardStyle(cornerRadiusDp = state.resultCardStyle.cornerRadiusDp),
         LocalAmoledThemeActive provides surfaceColors.amoledSurfacesActive,
         LocalAmoledPopupsActive provides surfaceColors.amoledPopupsActive,
