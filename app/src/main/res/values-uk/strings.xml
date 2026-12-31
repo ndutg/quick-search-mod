@@ -305,6 +305,18 @@
     <string name="desc_voice_search_icon">Розпочати голосовий пошук</string>
     <string name="desc_voice_search_stop">Припинити слухати</string>
     <string name="voice_search_listening">Слухаю…</string>
+    <string name="voice_assistant_title">Голосовий помічник</string>
+    <string name="voice_assistant_tap_to_speak">Торкніться, щоб говорити</string>
+    <string name="voice_assistant_show_more_results">Показати більше результатів</string>
+    <string name="voice_assistant_calling">Телефонуємо: %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Не вдається зателефонувати через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Не вдається почати відеодзвінок через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call">Не вдається почати відеодзвінок: %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Не вдається написати через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_email">Не вдається написати на ел. пошту: %1$s</string>
+    <string name="voice_assistant_alarm_set">Будильник встановлено на %1$s</string>
+    <string name="voice_assistant_note_saved">Нотатку збережено</string>
+    <string name="voice_assistant_save_failed">Не вдалося зберегти</string>
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
          ============================================================================ -->
@@ -870,6 +882,17 @@
     <string name="app_usage_source_title">Джерело пропозицій застосунків</string>
     <string name="app_usage_source_desc">Упорядковувати «Останні» та «Найбільш використовувані» за даними системи або лише за застосунками, відкритими з Quick Search.</string>
     <string name="app_usage_source_system">Система</string>
+    <string name="speech_to_text_model_title">Модель розпізнавання мовлення</string>
+    <string name="speech_to_text_model_desc">Те, що перетворює ваш голос на текст. TinyASR працює на пристрої без інтернету після завантаження ваших мов.</string>
+    <string name="speech_to_text_downloading">Завантаження… %1$d %%</string>
+    <string name="speech_to_text_ready">Готово. Ваш голос залишається на пристрої.</string>
+    <string name="speech_to_text_needed">Модель для вашої мови ще не завантажено. Доки вона не готова, використовується варіант «Система».</string>
+    <string name="speech_to_text_download_failed">Не вдалося завантажити. Доки модель не готова, використовується варіант «Система».</string>
+    <string name="speech_to_text_unsupported">TinyASR не підтримує вашу мову, тому використовується варіант «Система».</string>
+    <string name="speech_to_text_choose_languages">Вибрати мови</string>
+    <string name="speech_to_text_languages_hint">Виберіть мови, якими ви розмовляєте. Якщо їх кілька, TinyASR визначить, яку ви використовуєте.</string>
+    <string name="speech_to_text_some_needed">Деякі з ваших мов ще не завантажено.</string>
+    <string name="speech_to_text_some_failed">Не вдалося завантажити. Деякі з ваших мов ще не готові.</string>
     <string name="settings_more_options_search_card_desc">Пошукові підказки, відкрита клавіатура тощо.</string>
     <string name="settings_calendar_options_card_desc">Відкрити події з, минулі події тощо.</string>
     <string name="settings_compact_layout_desc">Макет без карток на головній сторінці та в Пошуку, щоб розмістити більше вмісту на екрані</string>
@@ -1175,6 +1198,7 @@
     <string name="settings_quick_answer_setup_desc">Додайте ключ API, щоб отримувати відповіді ШІ прямо в застосунку</string>
     <string name="settings_quick_answer_thinking_label">Мислення</string>
     <string name="settings_quick_answer_fast_mode_label">Швидкий режим</string>
+    <string name="settings_decision_model_label">Модель рішень</string>
     <string name="settings_edit_search_engine_dialog_title">Редагувати пошукову систему</string>
     <string name="settings_gemini_api_config_desc">Налаштуйте свого постачальника ШІ для пошуку та інструментів на основі ШІ</string>
     <string name="settings_gemini_api_desc">Налаштувати постачальника ШІ</string>
@@ -1377,6 +1401,28 @@
     <string name="place_finder_opens_next">Відчиниться %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Відчинено цілодобово</string>
     <string name="place_finder_rating_description">Рейтинг %1$s з 5</string>
+    <string name="extension_books_title">Книги</string>
+    <string name="extension_books_desc">Обкладинка, рейтинг і опис книги з Open Library</string>
+    <string name="extension_movies_tv_title">Фільми й серіали</string>
+    <string name="extension_movies_tv_desc">Постер, рейтинг IMDb і опис фільму чи серіалу</string>
+    <string name="extension_github_desc">Зірки й опис репозиторію</string>
+    <string name="extension_games_desc">Обкладинка, рейтинг і опис гри для ПК зі Steam</string>
+    <string name="search_hint_extension_books">Знайдіть книгу</string>
+    <string name="search_hint_extension_movies_tv">Знайдіть фільм або серіал</string>
+    <string name="search_hint_extension_github">Знайдіть репозиторій</string>
+    <string name="search_hint_extension_games">Знайдіть гру</string>
+    <string name="extension_error_generic">Не вдалося завантажити результати. Перевірте з’єднання й спробуйте ще раз.</string>
+    <string name="extension_error_rate_limited">Забагато запитів. Зачекайте хвилину й спробуйте ще раз.</string>
+    <string name="extension_no_results">Немає результатів за запитом «%1$s»</string>
+    <string name="extension_view_on">Відкрити в %1$s</string>
+    <string name="extension_rating_out_of_ten">Рейтинг %1$s з 10</string>
+    <string name="extension_rating_positive">%1$s позитивних</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d зірка</item>
+        <item quantity="few">%1$d зірки</item>
+        <item quantity="many">%1$d зірок</item>
+        <item quantity="other">%1$d зірки</item>
+    </plurals>
     <string name="place_finder_without_web_search">Відповідь без пошуку в інтернеті, тож дані можуть бути застарілими.</string>
     <string name="place_finder_error_no_web_search">Вибрана модель ШІ не може шукати в інтернеті. Виберіть іншу модель або додайте постачальника вебпошуку в налаштуваннях ШІ.</string>
     <string name="place_finder_error_not_found">Місце не знайдено. Додайте місто або більше подробиць.</string>

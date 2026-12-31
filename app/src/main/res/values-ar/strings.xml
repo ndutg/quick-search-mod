@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">بدء البحث الصوتي</string>
     <string name="desc_voice_search_stop">إيقاف الاستماع</string>
     <string name="voice_search_listening">جارٍ الاستماع…</string>
+    <string name="voice_assistant_title">المساعد الصوتي</string>
+    <string name="voice_assistant_tap_to_speak">انقر للتحدث</string>
+    <string name="voice_assistant_show_more_results">عرض المزيد من النتائج</string>
+    <string name="voice_assistant_calling">جارٍ الاتصال بـ %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">لا يمكن الاتصال بـ %1$s عبر %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">لا يمكن إجراء مكالمة فيديو مع %1$s عبر %2$s</string>
+    <string name="voice_assistant_cannot_video_call">لا يمكن إجراء مكالمة فيديو مع %1$s</string>
+    <string name="voice_assistant_cannot_message_on">لا يمكن مراسلة %1$s عبر %2$s</string>
+    <string name="voice_assistant_cannot_email">لا يمكن إرسال بريد إلكتروني إلى %1$s</string>
+    <string name="voice_assistant_alarm_set">تم ضبط المنبه على %1$s</string>
+    <string name="voice_assistant_note_saved">تم حفظ الملاحظة</string>
+    <string name="voice_assistant_save_failed">تعذّر الحفظ</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -906,6 +918,17 @@
     <string name="app_usage_source_title">مصدر اقتراحات التطبيقات</string>
     <string name="app_usage_source_desc">رتّب «الأخيرة» و«الأكثر استخداماً» حسب بيانات النظام، أو حسب التطبيقات المفتوحة من Quick Search فقط.</string>
     <string name="app_usage_source_system">النظام</string>
+    <string name="speech_to_text_model_title">نموذج تحويل الكلام إلى نص</string>
+    <string name="speech_to_text_model_desc">ما يحوّل صوتك إلى نص. يعمل TinyASR على جهازك بلا إنترنت بعد تنزيل لغاتك.</string>
+    <string name="speech_to_text_downloading">جارٍ التنزيل… %1$d%%</string>
+    <string name="speech_to_text_ready">جاهز. يبقى صوتك على جهازك.</string>
+    <string name="speech_to_text_needed">لم يُنزَّل نموذج لغتك بعد. يُستخدم خيار النظام حتى يصبح جاهزًا.</string>
+    <string name="speech_to_text_download_failed">فشل التنزيل. يُستخدم خيار النظام حتى يصبح النموذج جاهزًا.</string>
+    <string name="speech_to_text_unsupported">لا يدعم TinyASR لغتك، لذلك يُستخدم خيار النظام.</string>
+    <string name="speech_to_text_choose_languages">اختيار اللغات</string>
+    <string name="speech_to_text_languages_hint">اختر اللغات التي تتحدثها. عند اختيار أكثر من لغة، يتعرّف TinyASR على اللغة التي تستخدمها.</string>
+    <string name="speech_to_text_some_needed">لم تُنزَّل بعض لغاتك بعد.</string>
+    <string name="speech_to_text_some_failed">فشل التنزيل. بعض لغاتك ليست جاهزة بعد.</string>
     <string name="settings_more_options_search_card_desc">تلميحات البحث، فتح لوحة المفاتيح، إلخ.</string>
     <string name="settings_calendar_options_card_desc">فتح الأحداث باستخدام، الأحداث السابقة، إلخ.</string>
     <string name="settings_compact_layout_desc">تخطيط بدون بطاقات في الشاشة الرئيسية والبحث لعرض محتوى أكثر على الشاشة</string>
@@ -1216,6 +1239,7 @@
     <string name="settings_quick_answer_setup_desc">أضف مفتاح API للحصول على إجابات AI دون مغادرة التطبيق</string>
     <string name="settings_quick_answer_thinking_label">التفكير</string>
     <string name="settings_quick_answer_fast_mode_label">الوضع السريع</string>
+    <string name="settings_decision_model_label">نموذج القرار</string>
     <string name="settings_edit_search_engine_dialog_title">تعديل محرك البحث</string>
     <string name="settings_gemini_api_config_desc">إعداد مزود AI المفضل لديك لتفعيل ميزات البحث والأدوات المدعومة بـ AI</string>
     <string name="settings_gemini_api_desc">إعداد مزود AI</string>
@@ -1422,6 +1446,30 @@
     <string name="place_finder_opens_next">يفتح %2$s %1$s</string>
     <string name="place_finder_open_24_hours">مفتوح 24 ساعة</string>
     <string name="place_finder_rating_description">التقييم %1$s من 5</string>
+    <string name="extension_books_title">كتب</string>
+    <string name="extension_books_desc">ابحث عن غلاف الكتاب وتقييمه ووصفه على Open Library</string>
+    <string name="extension_movies_tv_title">الأفلام والتلفزيون</string>
+    <string name="extension_movies_tv_desc">ابحث عن ملصق الفيلم أو المسلسل وتقييمه على IMDb ووصفه</string>
+    <string name="extension_github_desc">ابحث عن عدد نجوم المستودع ووصفه</string>
+    <string name="extension_games_desc">ابحث عن غلاف لعبة الكمبيوتر وتقييمها ووصفها على Steam</string>
+    <string name="search_hint_extension_books">ابحث عن كتاب</string>
+    <string name="search_hint_extension_movies_tv">ابحث عن فيلم أو مسلسل</string>
+    <string name="search_hint_extension_github">ابحث عن مستودع</string>
+    <string name="search_hint_extension_games">ابحث عن لعبة</string>
+    <string name="extension_error_generic">تعذّر تحميل النتائج. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="extension_error_rate_limited">عمليات بحث كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.</string>
+    <string name="extension_no_results">لا توجد نتائج لـ “%1$s”</string>
+    <string name="extension_view_on">عرض على %1$s</string>
+    <string name="extension_rating_out_of_ten">التقييم %1$s من 10</string>
+    <string name="extension_rating_positive">%1$s إيجابية</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة (%1$d)</item>
+        <item quantity="two">نجمتان (%1$d)</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
     <string name="place_finder_without_web_search">تمت الإجابة بدون بحث على الويب، لذا قد تكون التفاصيل قديمة.</string>
     <string name="place_finder_error_no_web_search">لا يستطيع نموذج الذكاء الاصطناعي المحدد البحث على الويب. اختر نموذجًا آخر أو أضف موفّر بحث على الويب في إعدادات الذكاء الاصطناعي.</string>
     <string name="place_finder_error_not_found">تعذّر العثور على هذا المكان. جرّب إضافة مدينة أو مزيد من التفاصيل.</string>

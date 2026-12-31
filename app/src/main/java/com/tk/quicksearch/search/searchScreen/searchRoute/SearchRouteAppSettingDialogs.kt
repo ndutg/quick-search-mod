@@ -28,8 +28,11 @@ import com.tk.quicksearch.settings.settingsScreen.AppLanguagePickerDialog
 import com.tk.quicksearch.settings.settingsScreen.SettingsBackupFlow
 import com.tk.quicksearch.settings.settingsScreen.SettingsBackupRequest
 import com.tk.quicksearch.settings.shared.applySettingsCommand
+import com.tk.quicksearch.settings.toolsSettings.ExtensionAliasDialog
 import com.tk.quicksearch.shared.util.AppLanguageManager
+import com.tk.quicksearch.tools.quickAnswer.DecisionModelPickerDialog
 import com.tk.quicksearch.tools.quickAnswer.ModelPickerDialog
+import com.tk.quicksearch.tools.quickAnswer.rememberDecisionModelState
 
 /** Settings dialogs opened directly from app-setting search results. */
 internal enum class AppSettingRouteDialog {
@@ -39,6 +42,7 @@ internal enum class AppSettingRouteDialog {
     PINNED_NOTIFICATION_ITEMS,
     API_KEY_REQUIRED,
     AI_MODEL,
+    DECISION_MODEL,
     APP_LANGUAGE,
     EXPORT_SETTINGS,
     IMPORT_SETTINGS,
@@ -129,6 +133,10 @@ internal fun AppSettingRouteDialogs(
                 configuredProviderIds = uiState.llmApiKeyLast4ByProvider.keys,
             )
         }
+        AppSettingRouteDialog.DECISION_MODEL ->
+            rememberDecisionModelState(uiState.llmApiKeyLast4ByProvider.keys)?.let { state ->
+                DecisionModelPickerDialog(state = state, onDismiss = onDismiss)
+            }
         AppSettingRouteDialog.APP_LANGUAGE -> {
             val context = LocalContext.current
             val languageOptions = remember(context) { AppLanguageManager.getAvailableLanguages(context) }
@@ -159,6 +167,18 @@ internal fun AppSettingRouteDialogs(
         onRequestHandled = onDismiss,
         onSettingsImported = viewModel::onSettingsImported,
     )
+
+    settingActions.pendingExtension.value?.let { extension ->
+        ExtensionAliasDialog(
+            type = extension,
+            shortcutCodes = uiState.shortcutCodes,
+            onSave = { code ->
+                viewModel.setAlias(extension.aliasFeatureId, code)
+                viewModel.applySettingsCommand(SettingsCommand.SetBoolean(extension.setting, true))
+            },
+            onDismiss = { settingActions.pendingExtension.value = null },
+        )
+    }
 
     settingActions.activeGestureDialog.value?.let { target ->
         // Keyed so tapping another gesture row starts a fresh dialog chain.

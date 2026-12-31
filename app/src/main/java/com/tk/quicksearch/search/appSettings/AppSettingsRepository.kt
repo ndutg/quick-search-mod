@@ -12,6 +12,7 @@ import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.isDefaultDigitalAssistant
 import com.tk.quicksearch.search.data.preferences.RATE_QUICK_SEARCH_ENABLED
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.tools.extensions.ExtensionType
 
 class AppSettingsRepository(
     private val context: Context,
@@ -94,6 +95,12 @@ class AppSettingsRepository(
                 titleRes = R.string.settings_quick_answer_model_label,
                 destination = AppSettingsRouteAction.AI_MODEL,
                 keywords = listOf("ai model", "llm", "thinking", "web search", "grounding", "fast mode"),
+            )
+            addNavigation(
+                id = "app_settings_decision_model",
+                titleRes = R.string.settings_decision_model_label,
+                destination = AppSettingsRouteAction.DECISION_MODEL,
+                keywords = listOf("decisions api", "ai model", "llm"),
             )
             addPageShortcut(SettingsDetailType.API_KEY_SETUP)
             addPageShortcut(SettingsDetailType.TOOLS)
@@ -199,6 +206,7 @@ class AppSettingsRepository(
                         (it != BooleanSettings.AI_CURRENT_LOCATION && it != BooleanSettings.PLACE_FINDER_CURRENT_LOCATION)
                 }
                 .forEach { addBooleanSetting(it.setting) }
+            ExtensionType.entries.forEach { addBooleanSetting(it.setting) }
             addNavigation(
                 id = "app_settings_refresh_data",
                 titleRes = R.string.settings_refresh_data_title,

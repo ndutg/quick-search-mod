@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">Sprachsuche starten</string>
     <string name="desc_voice_search_stop">Zuhören beenden</string>
     <string name="voice_search_listening">Hört zu…</string>
+    <string name="voice_assistant_title">Sprachassistent</string>
+    <string name="voice_assistant_tap_to_speak">Zum Sprechen tippen</string>
+    <string name="voice_assistant_show_more_results">Weitere Ergebnisse anzeigen</string>
+    <string name="voice_assistant_calling">%1$s wird angerufen…</string>
+    <string name="voice_assistant_cannot_call_on">%1$s kann nicht über %2$s angerufen werden</string>
+    <string name="voice_assistant_cannot_video_call_on">Kein Videoanruf mit %1$s über %2$s möglich</string>
+    <string name="voice_assistant_cannot_video_call">Kein Videoanruf mit %1$s möglich</string>
+    <string name="voice_assistant_cannot_message_on">%1$s kann über %2$s keine Nachricht erhalten</string>
+    <string name="voice_assistant_cannot_email">E-Mail an %1$s nicht möglich</string>
+    <string name="voice_assistant_alarm_set">Wecker auf %1$s gestellt</string>
+    <string name="voice_assistant_note_saved">Notiz gespeichert</string>
+    <string name="voice_assistant_save_failed">Speichern fehlgeschlagen</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -858,6 +870,17 @@
     <string name="app_usage_source_title">Quelle für App-Vorschläge</string>
     <string name="app_usage_source_desc">„Zuletzt verwendet“ und „Am häufigsten verwendet“ nach den Angaben des Systems sortieren oder nur nach Apps, die über Quick Search geöffnet wurden.</string>
     <string name="app_usage_source_system">System</string>
+    <string name="speech_to_text_model_title">Spracherkennungsmodell</string>
+    <string name="speech_to_text_model_desc">Wandelt deine Stimme in Text um. TinyASR funktioniert offline auf deinem Gerät, sobald du deine Sprachen heruntergeladen hast.</string>
+    <string name="speech_to_text_downloading">Wird heruntergeladen… %1$d %%</string>
+    <string name="speech_to_text_ready">Bereit. Deine Stimme bleibt auf deinem Gerät.</string>
+    <string name="speech_to_text_needed">Das Modell für deine Sprache ist noch nicht heruntergeladen. Bis es bereit ist, wird „System“ verwendet.</string>
+    <string name="speech_to_text_download_failed">Download fehlgeschlagen. Bis das Modell bereit ist, wird „System“ verwendet.</string>
+    <string name="speech_to_text_unsupported">TinyASR unterstützt deine Sprache nicht, daher wird „System“ verwendet.</string>
+    <string name="speech_to_text_choose_languages">Sprachen auswählen</string>
+    <string name="speech_to_text_languages_hint">Wähle die Sprachen, die du sprichst. Bei mehreren erkennt TinyASR, welche du gerade verwendest.</string>
+    <string name="speech_to_text_some_needed">Einige deiner Sprachen sind noch nicht heruntergeladen.</string>
+    <string name="speech_to_text_some_failed">Download fehlgeschlagen. Einige deiner Sprachen sind noch nicht bereit.</string>
     <string name="settings_more_options_search_card_desc">Suchhinweise, Tastatur öffnen usw.</string>
     <string name="settings_calendar_options_card_desc">Termine öffnen mit, vergangene Termine usw.</string>
     <string name="settings_compact_layout_desc">Kartenloses Layout auf Startseite und in der Suche, damit mehr Inhalt auf den Bildschirm passt</string>
@@ -1160,6 +1183,7 @@
     <string name="settings_quick_answer_setup_desc">API-Schlüssel hinzufügen, um KI-Antworten direkt in der App zu erhalten</string>
     <string name="settings_quick_answer_thinking_label">Nachdenken</string>
     <string name="settings_quick_answer_fast_mode_label">Schneller Modus</string>
+    <string name="settings_decision_model_label">Entscheidungsmodell</string>
     <string name="settings_edit_search_engine_dialog_title">Suchmaschine bearbeiten</string>
     <string name="settings_gemini_api_config_desc">AI-Anbieter für KI-gestützte Suche und Tools konfigurieren</string>
     <string name="settings_gemini_api_desc">AI-Anbieter konfigurieren</string>
@@ -1362,6 +1386,26 @@
     <string name="place_finder_opens_next">Öffnet %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">24 Stunden geöffnet</string>
     <string name="place_finder_rating_description">Mit %1$s von 5 bewertet</string>
+    <string name="extension_books_title">Bücher</string>
+    <string name="extension_books_desc">Cover, Bewertung und Beschreibung eines Buchs bei Open Library nachschlagen</string>
+    <string name="extension_movies_tv_title">Filme &amp; Serien</string>
+    <string name="extension_movies_tv_desc">Poster, IMDb-Bewertung und Beschreibung eines Films oder einer Serie nachschlagen</string>
+    <string name="extension_github_desc">Sterne und Beschreibung eines Repositorys nachschlagen</string>
+    <string name="extension_games_desc">Cover, Bewertung und Beschreibung eines PC-Spiels bei Steam nachschlagen</string>
+    <string name="search_hint_extension_books">Nach einem Buch suchen</string>
+    <string name="search_hint_extension_movies_tv">Nach einem Film oder einer Serie suchen</string>
+    <string name="search_hint_extension_github">Nach einem Repository suchen</string>
+    <string name="search_hint_extension_games">Nach einem Spiel suchen</string>
+    <string name="extension_error_generic">Ergebnisse konnten nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="extension_error_rate_limited">Zu viele Suchanfragen. Warte eine Minute und versuche es noch einmal.</string>
+    <string name="extension_no_results">Keine Ergebnisse für „%1$s“</string>
+    <string name="extension_view_on">Bei %1$s ansehen</string>
+    <string name="extension_rating_out_of_ten">Mit %1$s von 10 bewertet</string>
+    <string name="extension_rating_positive">%1$s positiv</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d Stern</item>
+        <item quantity="other">%1$d Sterne</item>
+    </plurals>
     <string name="place_finder_without_web_search">Ohne Websuche beantwortet, daher können Angaben veraltet sein.</string>
     <string name="place_finder_error_no_web_search">Das ausgewählte KI-Modell kann nicht im Web suchen. Wähle ein anderes Modell oder füge in den KI-Einstellungen einen Websuchanbieter hinzu.</string>
     <string name="place_finder_error_not_found">Dieser Ort wurde nicht gefunden. Füge eine Stadt oder weitere Angaben hinzu.</string>

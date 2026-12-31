@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">Запустить голосовой поиск</string>
     <string name="desc_voice_search_stop">Остановить прослушивание</string>
     <string name="voice_search_listening">Слушаю…</string>
+    <string name="voice_assistant_title">Голосовой помощник</string>
+    <string name="voice_assistant_tap_to_speak">Нажмите, чтобы говорить</string>
+    <string name="voice_assistant_show_more_results">Показать больше результатов</string>
+    <string name="voice_assistant_calling">Звоним: %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Не удаётся позвонить через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Не удаётся начать видеозвонок через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call">Не удаётся начать видеозвонок: %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Не удаётся написать через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_email">Не удаётся написать на эл. почту: %1$s</string>
+    <string name="voice_assistant_alarm_set">Будильник установлен на %1$s</string>
+    <string name="voice_assistant_note_saved">Заметка сохранена</string>
+    <string name="voice_assistant_save_failed">Не удалось сохранить</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -882,6 +894,17 @@
     <string name="app_usage_source_title">Источник подсказок приложений</string>
     <string name="app_usage_source_desc">Упорядочивать «Недавние» и «Часто используемые» по данным системы или только по приложениям, открытым из Quick Search.</string>
     <string name="app_usage_source_system">Система</string>
+    <string name="speech_to_text_model_title">Модель распознавания речи</string>
+    <string name="speech_to_text_model_desc">То, что превращает ваш голос в текст. TinyASR работает на устройстве без интернета после загрузки ваших языков.</string>
+    <string name="speech_to_text_downloading">Загрузка… %1$d %%</string>
+    <string name="speech_to_text_ready">Готово. Ваш голос остаётся на устройстве.</string>
+    <string name="speech_to_text_needed">Модель для вашего языка ещё не загружена. Пока она не готова, используется вариант «Система».</string>
+    <string name="speech_to_text_download_failed">Не удалось загрузить. Пока модель не готова, используется вариант «Система».</string>
+    <string name="speech_to_text_unsupported">TinyASR не поддерживает ваш язык, поэтому используется вариант «Система».</string>
+    <string name="speech_to_text_choose_languages">Выбрать языки</string>
+    <string name="speech_to_text_languages_hint">Выберите языки, на которых вы говорите. Если их несколько, TinyASR определит, какой вы используете.</string>
+    <string name="speech_to_text_some_needed">Некоторые из ваших языков ещё не загружены.</string>
+    <string name="speech_to_text_some_failed">Не удалось загрузить. Некоторые из ваших языков ещё не готовы.</string>
     <string name="settings_more_options_search_card_desc">Подсказки поиска, открытие клавиатуры и т. д.</string>
     <string name="settings_calendar_options_card_desc">Чем открывать события, прошедшие события и т. д.</string>
     <string name="settings_compact_layout_desc">Макет без карточек на главном экране и в поиске, чтобы на экране помещалось больше контента</string>
@@ -1188,6 +1211,7 @@
     <string name="settings_quick_answer_setup_desc">Добавьте API-ключ, чтобы получать ответы ИИ, не выходя из приложения</string>
     <string name="settings_quick_answer_thinking_label">Рассуждения</string>
     <string name="settings_quick_answer_fast_mode_label">Быстрый режим</string>
+    <string name="settings_decision_model_label">Модель решений</string>
     <string name="settings_edit_search_engine_dialog_title">Редактировать поисковую систему</string>
     <string name="settings_gemini_api_config_desc">Настройте AI-провайдера для поиска и инструментов на базе искусственного интеллекта</string>
     <string name="settings_gemini_api_desc">Настройка AI-провайдера</string>
@@ -1392,6 +1416,28 @@
     <string name="place_finder_opens_next">Откроется %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Открыто круглосуточно</string>
     <string name="place_finder_rating_description">Рейтинг %1$s из 5</string>
+    <string name="extension_books_title">Книги</string>
+    <string name="extension_books_desc">Обложка, рейтинг и описание книги из Open Library</string>
+    <string name="extension_movies_tv_title">Фильмы и сериалы</string>
+    <string name="extension_movies_tv_desc">Постер, рейтинг IMDb и описание фильма или сериала</string>
+    <string name="extension_github_desc">Звёзды и описание репозитория</string>
+    <string name="extension_games_desc">Обложка, рейтинг и описание игры для ПК из Steam</string>
+    <string name="search_hint_extension_books">Найдите книгу</string>
+    <string name="search_hint_extension_movies_tv">Найдите фильм или сериал</string>
+    <string name="search_hint_extension_github">Найдите репозиторий</string>
+    <string name="search_hint_extension_games">Найдите игру</string>
+    <string name="extension_error_generic">Не удалось загрузить результаты. Проверьте подключение и повторите попытку.</string>
+    <string name="extension_error_rate_limited">Слишком много запросов. Подождите минуту и повторите попытку.</string>
+    <string name="extension_no_results">Нет результатов по запросу «%1$s»</string>
+    <string name="extension_view_on">Открыть в %1$s</string>
+    <string name="extension_rating_out_of_ten">Рейтинг %1$s из 10</string>
+    <string name="extension_rating_positive">%1$s положительных</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
     <string name="place_finder_without_web_search">Ответ дан без поиска в интернете, данные могут быть устаревшими.</string>
     <string name="place_finder_error_no_web_search">Выбранная модель ИИ не умеет искать в интернете. Выберите другую модель или добавьте поставщика веб-поиска в настройках ИИ.</string>
     <string name="place_finder_error_not_found">Место не найдено. Добавьте город или другие подробности.</string>

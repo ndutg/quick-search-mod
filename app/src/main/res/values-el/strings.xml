@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">Έναρξη φωνητικής αναζήτησης</string>
     <string name="desc_voice_search_stop">Διακοπή ακρόασης</string>
     <string name="voice_search_listening">Ακρόαση…</string>
+    <string name="voice_assistant_title">Φωνητικός βοηθός</string>
+    <string name="voice_assistant_tap_to_speak">Πατήστε για να μιλήσετε</string>
+    <string name="voice_assistant_show_more_results">Εμφάνιση περισσότερων αποτελεσμάτων</string>
+    <string name="voice_assistant_calling">Κλήση: %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Δεν είναι δυνατή η κλήση στο %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Δεν είναι δυνατή η βιντεοκλήση στο %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call">Δεν είναι δυνατή η βιντεοκλήση: %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Δεν είναι δυνατή η αποστολή μηνύματος στο %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_email">Δεν είναι δυνατή η αποστολή email: %1$s</string>
+    <string name="voice_assistant_alarm_set">Το ξυπνητήρι ορίστηκε για τις %1$s</string>
+    <string name="voice_assistant_note_saved">Η σημείωση αποθηκεύτηκε</string>
+    <string name="voice_assistant_save_failed">Δεν ήταν δυνατή η αποθήκευση</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -858,6 +870,17 @@
     <string name="app_usage_source_title">Πηγή προτάσεων εφαρμογών</string>
     <string name="app_usage_source_desc">Κατάταξη για «Πρόσφατες» και «Συχνότερα χρησιμοποιούμενα» με βάση όσα αναφέρει το σύστημα ή μόνο τις εφαρμογές που ανοίγεις από το Quick Search.</string>
     <string name="app_usage_source_system">Σύστημα</string>
+    <string name="speech_to_text_model_title">Μοντέλο μετατροπής ομιλίας σε κείμενο</string>
+    <string name="speech_to_text_model_desc">Τι μετατρέπει τη φωνή σας σε κείμενο. Το TinyASR λειτουργεί εκτός σύνδεσης στη συσκευή σας αφού κατεβάσετε τις γλώσσες σας.</string>
+    <string name="speech_to_text_downloading">Λήψη… %1$d%%</string>
+    <string name="speech_to_text_ready">Έτοιμο. Η φωνή σας παραμένει στη συσκευή σας.</string>
+    <string name="speech_to_text_needed">Το μοντέλο για τη γλώσσα σας δεν έχει ληφθεί ακόμα. Μέχρι να είναι έτοιμο, χρησιμοποιείται το Σύστημα.</string>
+    <string name="speech_to_text_download_failed">Η λήψη απέτυχε. Μέχρι να είναι έτοιμο το μοντέλο, χρησιμοποιείται το Σύστημα.</string>
+    <string name="speech_to_text_unsupported">Το TinyASR δεν υποστηρίζει τη γλώσσα σας, γι\' αυτό χρησιμοποιείται το Σύστημα.</string>
+    <string name="speech_to_text_choose_languages">Επιλογή γλωσσών</string>
+    <string name="speech_to_text_languages_hint">Επιλέξτε τις γλώσσες που μιλάτε. Αν είναι περισσότερες από μία, το TinyASR εντοπίζει ποια χρησιμοποιείτε.</string>
+    <string name="speech_to_text_some_needed">Ορισμένες από τις γλώσσες σας δεν έχουν ληφθεί ακόμα.</string>
+    <string name="speech_to_text_some_failed">Η λήψη απέτυχε. Ορισμένες από τις γλώσσες σας δεν είναι ακόμα έτοιμες.</string>
     <string name="settings_more_options_search_card_desc">Υποδείξεις αναζήτησης, άνοιγμα πληκτρολογίου κ.λπ.</string>
     <string name="settings_calendar_options_card_desc">Άνοιγμα συμβάντων με, προηγούμενα συμβάντα κ.λπ.</string>
     <string name="settings_compact_layout_desc">Διάταξη χωρίς κάρτες στην αρχική και την αναζήτηση για να χωράει περισσότερο περιεχόμενο στην οθόνη</string>
@@ -1160,6 +1183,7 @@
     <string name="settings_quick_answer_setup_desc">Προσθέστε ένα κλειδί API για απαντήσεις AI χωρίς να φύγετε από την εφαρμογή</string>
     <string name="settings_quick_answer_thinking_label">Σκέψη</string>
     <string name="settings_quick_answer_fast_mode_label">Γρήγορη λειτουργία</string>
+    <string name="settings_decision_model_label">Μοντέλο αποφάσεων</string>
     <string name="settings_edit_search_engine_dialog_title">Επεξεργασία μηχανής αναζήτησης</string>
     <string name="settings_gemini_api_config_desc">Διαμορφώστε τον πάροχο AI για αναζήτηση και εργαλεία με υποστήριξη AI</string>
     <string name="settings_gemini_api_desc">Διαμόρφωση παρόχου AI</string>
@@ -1362,6 +1386,26 @@
     <string name="place_finder_opens_next">Ανοίγει %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Ανοιχτά όλο το 24ωρο</string>
     <string name="place_finder_rating_description">Βαθμολογία %1$s στα 5</string>
+    <string name="extension_books_title">Βιβλία</string>
+    <string name="extension_books_desc">Βρείτε το εξώφυλλο, τη βαθμολογία και την περιγραφή ενός βιβλίου στο Open Library</string>
+    <string name="extension_movies_tv_title">Ταινίες και τηλεόραση</string>
+    <string name="extension_movies_tv_desc">Βρείτε την αφίσα, τη βαθμολογία IMDb και την περιγραφή μιας ταινίας ή σειράς</string>
+    <string name="extension_github_desc">Βρείτε τα αστέρια και την περιγραφή ενός αποθετηρίου</string>
+    <string name="extension_games_desc">Βρείτε το εξώφυλλο, τη βαθμολογία και την περιγραφή ενός παιχνιδιού PC στο Steam</string>
+    <string name="search_hint_extension_books">Αναζητήστε ένα βιβλίο</string>
+    <string name="search_hint_extension_movies_tv">Αναζητήστε ταινία ή σειρά</string>
+    <string name="search_hint_extension_github">Αναζητήστε ένα αποθετήριο</string>
+    <string name="search_hint_extension_games">Αναζητήστε ένα παιχνίδι</string>
+    <string name="extension_error_generic">Δεν ήταν δυνατή η φόρτωση των αποτελεσμάτων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="extension_error_rate_limited">Πάρα πολλές αναζητήσεις. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.</string>
+    <string name="extension_no_results">Δεν υπάρχουν αποτελέσματα για «%1$s»</string>
+    <string name="extension_view_on">Προβολή στο %1$s</string>
+    <string name="extension_rating_out_of_ten">Βαθμολογία %1$s στα 10</string>
+    <string name="extension_rating_positive">%1$s θετικές</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d αστέρι</item>
+        <item quantity="other">%1$d αστέρια</item>
+    </plurals>
     <string name="place_finder_without_web_search">Απαντήθηκε χωρίς αναζήτηση στον ιστό, οπότε τα στοιχεία μπορεί να μην είναι ενημερωμένα.</string>
     <string name="place_finder_error_no_web_search">Το επιλεγμένο μοντέλο AI δεν μπορεί να κάνει αναζήτηση στον ιστό. Επιλέξτε άλλο μοντέλο ή προσθέστε πάροχο αναζήτησης ιστού στις ρυθμίσεις AI.</string>
     <string name="place_finder_error_not_found">Δεν βρέθηκε αυτό το μέρος. Προσθέστε μια πόλη ή περισσότερες λεπτομέρειες.</string>

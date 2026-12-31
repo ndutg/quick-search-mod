@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.appSettings
 import androidx.annotation.StringRes
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
+import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.tools.notificationSummary.NotificationSummarySetting
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
@@ -87,6 +88,20 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             titleRes = R.string.app_usage_source_title,
             descriptionRes = R.string.app_usage_source_desc,
             keywords = listOf("recents", "recent apps", "most used", "usage access", "app usage", "system", "launch history"),
+        ),
+    ),
+    /**
+     * Shown as a System / TinyASR choice, not a switch. On turns voice into text on the device with
+     * TinyASR, which downloads its model when chosen; off uses Android's speech recognition service.
+     */
+    SPEECH_TO_TEXT_TINY_ASR(
+        BooleanSetting(
+            preferenceKey = "speech_to_text_tiny_asr",
+            defaultValue = false,
+            searchId = "app_setting_speech_to_text_model",
+            titleRes = R.string.speech_to_text_model_title,
+            descriptionRes = R.string.speech_to_text_model_desc,
+            keywords = listOf("voice", "voice typing", "voice search", "mic", "microphone", "dictation", "offline", "tinyasr"),
         ),
     ),
     OPEN_KEYBOARD_BUTTON(
@@ -229,6 +244,7 @@ internal val registeredBooleanSettings: List<BooleanSetting>
         if (BuildConfig.INTERNET_SPEED_TEST) add(SpeedTestSetting)
         add(PlaceFinderSetting)
         add(NotificationSummarySetting)
+        ExtensionType.entries.mapTo(this) { it.setting }
     }
 
 /** Reuses the startup preference batch. Unset keys are resolved by the definition's default. */

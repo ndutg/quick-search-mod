@@ -12,6 +12,8 @@ import com.tk.quicksearch.search.searchScreen.forOverlayBackground
 import com.tk.quicksearch.search.searchScreen.forPinnedGlanceOnly
 import android.Manifest
 import android.app.Activity
+import com.tk.quicksearch.search.voiceAssistant.LocalVoiceAssistantController
+import com.tk.quicksearch.search.voiceAssistant.rememberVoiceAssistantController
 import com.tk.quicksearch.search.voiceSearch.rememberVoiceInputStarter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -129,6 +131,10 @@ fun SearchRoute(
         .let { if (pinnedGlanceOnly) it.forPinnedGlanceOnly() else it }
     val context = LocalContext.current
     val startVoiceInput = rememberVoiceInputStarter(viewModel::onVoiceQueryChange)
+    val voiceAssistantController =
+        rememberVoiceAssistantController(viewModel).takeIf {
+            !pinnedGlanceOnly && uiState.isBooleanSettingEnabled(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting)
+        }
 
     val nicknameUpdateVersion = uiState.nicknameUpdateVersion
     val getAppNickname: (String) -> String? =
@@ -377,6 +383,7 @@ fun SearchRoute(
     Box(modifier = containerModifier) {
         CompositionLocalProvider(
             LocalHomeHorizontalSwipeHandler provides handleHomeHorizontalSwipe,
+            LocalVoiceAssistantController provides voiceAssistantController,
             LocalAllAppsDrawerController provides gestures.allAppsDrawer,
             LocalItemCustomizationRemover provides itemCustomizationRemover,
             LocalAppLockAuthenticator provides requestBiometricAuthentication,
@@ -400,6 +407,7 @@ fun SearchRoute(
             LocalSearchTargetAlternateOpen provides openSearchTargetAlternate,
             com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions provides remember(viewModel) { com.tk.quicksearch.tools.speedTest.SpeedTestActions(viewModel::executeSpeedTest, viewModel::acceptSpeedTestConsent) },
             com.tk.quicksearch.tools.placeFinder.LocalPlaceFinderActions provides com.tk.quicksearch.tools.placeFinder.rememberPlaceFinderActions(viewModel::executePlaceFinder),
+            com.tk.quicksearch.tools.extensions.LocalExtensionActions provides com.tk.quicksearch.tools.extensions.rememberExtensionActions(viewModel::executeExtensionSearch, viewModel::selectExtensionResult),
             com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction provides viewModel::requestNotificationSummary,
             com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard provides gestures.homeWidgetEditGuard,
         ) {
