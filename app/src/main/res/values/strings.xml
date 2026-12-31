@@ -311,6 +311,18 @@
     <string name="desc_voice_search_icon">Start voice search</string>
     <string name="desc_voice_search_stop">Stop listening</string>
     <string name="voice_search_listening">Listening…</string>
+    <string name="voice_assistant_title">Voice Assistant</string>
+    <string name="voice_assistant_tap_to_speak">Tap to speak</string>
+    <string name="voice_assistant_show_more_results">Show more results</string>
+    <string name="voice_assistant_calling">Calling %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Can\'t call %1$s on %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Can\'t video call %1$s on %2$s</string>
+    <string name="voice_assistant_cannot_video_call">Can\'t video call %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Can\'t message %1$s on %2$s</string>
+    <string name="voice_assistant_cannot_email">Can\'t email %1$s</string>
+    <string name="voice_assistant_alarm_set">Alarm set for %1$s</string>
+    <string name="voice_assistant_note_saved">Note saved</string>
+    <string name="voice_assistant_save_failed">Couldn\'t save it</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -876,6 +888,18 @@
     <string name="app_usage_source_title">App Suggestions Source</string>
     <string name="app_usage_source_desc">Rank Recents and Most Used based on what the system reports, or only on apps opened from Quick Search.</string>
     <string name="app_usage_source_system">System</string>
+    <string name="speech_to_text_model_title">Speech to Text Model</string>
+    <string name="speech_to_text_model_desc">What turns your voice into text. TinyASR works offline on your device after you download your languages.</string>
+    <string name="speech_to_text_downloading">Downloading… %1$d%%</string>
+    <string name="speech_to_text_ready">Ready. Your voice stays on your device.</string>
+    <string name="speech_to_text_needed">The model for your language isn\'t downloaded yet. System is used until it\'s ready.</string>
+    <string name="speech_to_text_download_failed">Download failed. System is used until the model is ready.</string>
+    <string name="speech_to_text_unsupported">TinyASR doesn\'t support your language, so System is used.</string>
+    <string name="speech_to_text_choose_languages">Choose languages</string>
+    <string name="speech_to_text_languages_hint">Choose the languages you speak. With more than one, TinyASR detects which one you\'re using.</string>
+    <string name="speech_to_text_some_needed">Some of your languages aren\'t downloaded yet.</string>
+    <string name="speech_to_text_some_failed">Download failed. Some of your languages aren\'t ready yet.</string>
+    <string name="speech_to_text_tinyasr" translatable="false">TinyASR</string>
     <string name="settings_more_options_search_card_desc">Search hints, open keyboard, etc.</string>
     <string name="settings_calendar_options_card_desc">Open events with, past events, etc.</string>
     <string name="settings_compact_layout_desc">Card-less layout in Home and Search to fit more content in the screen</string>
@@ -1186,6 +1210,7 @@
     <string name="settings_quick_answer_setup_desc">Add an API key to get AI answers without leaving the app</string>
     <string name="settings_quick_answer_thinking_label">Thinking</string>
     <string name="settings_quick_answer_fast_mode_label">Fast Mode</string>
+    <string name="settings_decision_model_label">Decision Model</string>
     <string name="settings_edit_search_engine_dialog_title">Edit Search Engine</string>
     <string name="settings_gemini_api_config_desc">Configure your AI provider for AI-powered search and tools</string>
     <string name="settings_gemini_api_desc">Configure AI provider</string>
@@ -1392,6 +1417,26 @@
     <string name="place_finder_opens_next">Opens %1$s %2$s</string>
     <string name="place_finder_open_24_hours">Open 24 hours</string>
     <string name="place_finder_rating_description">Rated %1$s out of 5</string>
+    <string name="extension_books_title">Books</string>
+    <string name="extension_books_desc">Look up a book’s cover, rating, and description on Open Library</string>
+    <string name="extension_movies_tv_title">Movies &amp; TV</string>
+    <string name="extension_movies_tv_desc">Look up a movie or show’s poster, IMDb rating, and description</string>
+    <string name="extension_github_desc">Look up a repository’s stars and description</string>
+    <string name="extension_games_desc">Look up a PC game’s cover, rating, and description on Steam</string>
+    <string name="search_hint_extension_books">Search for a book</string>
+    <string name="search_hint_extension_movies_tv">Search for a movie or show</string>
+    <string name="search_hint_extension_github">Search for a repository</string>
+    <string name="search_hint_extension_games">Search for a game</string>
+    <string name="extension_error_generic">Couldn’t load results. Check your connection and try again.</string>
+    <string name="extension_error_rate_limited">Too many searches. Wait a minute and try again.</string>
+    <string name="extension_no_results">No results for “%1$s”</string>
+    <string name="extension_view_on">View on %1$s</string>
+    <string name="extension_rating_out_of_ten">Rated %1$s out of 10</string>
+    <string name="extension_rating_positive">%1$s positive</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
     <string name="place_finder_without_web_search">Answered without web search, so details may be out of date.</string>
     <string name="place_finder_error_no_web_search">The selected AI model can’t search the web. Choose another model or add a web search provider in AI settings.</string>
     <string name="place_finder_error_not_found">Couldn’t find that place. Try adding a city or more details.</string>

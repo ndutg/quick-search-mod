@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">Mulai pencarian suara</string>
     <string name="desc_voice_search_stop">Berhenti mendengarkan</string>
     <string name="voice_search_listening">Mendengarkan…</string>
+    <string name="voice_assistant_title">Asisten suara</string>
+    <string name="voice_assistant_tap_to_speak">Ketuk untuk berbicara</string>
+    <string name="voice_assistant_show_more_results">Tampilkan hasil lainnya</string>
+    <string name="voice_assistant_calling">Memanggil %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Tidak dapat menelepon %1$s di %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Tidak dapat melakukan panggilan video dengan %1$s di %2$s</string>
+    <string name="voice_assistant_cannot_video_call">Tidak dapat melakukan panggilan video dengan %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Tidak dapat mengirim pesan ke %1$s di %2$s</string>
+    <string name="voice_assistant_cannot_email">Tidak dapat mengirim email ke %1$s</string>
+    <string name="voice_assistant_alarm_set">Alarm disetel untuk %1$s</string>
+    <string name="voice_assistant_note_saved">Catatan disimpan</string>
+    <string name="voice_assistant_save_failed">Tidak dapat menyimpan</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -857,6 +869,17 @@
     <string name="app_usage_source_title">Sumber Saran Aplikasi</string>
     <string name="app_usage_source_desc">Urutkan Terbaru dan Paling Sering Digunakan berdasarkan data dari sistem, atau hanya berdasarkan aplikasi yang dibuka dari Quick Search.</string>
     <string name="app_usage_source_system">Sistem</string>
+    <string name="speech_to_text_model_title">Model Ucapan ke Teks</string>
+    <string name="speech_to_text_model_desc">Yang mengubah suara Anda menjadi teks. TinyASR bekerja offline di perangkat Anda setelah bahasa Anda diunduh.</string>
+    <string name="speech_to_text_downloading">Mengunduh… %1$d%%</string>
+    <string name="speech_to_text_ready">Siap. Suara Anda tetap di perangkat Anda.</string>
+    <string name="speech_to_text_needed">Model untuk bahasa Anda belum diunduh. Sistem digunakan sampai model siap.</string>
+    <string name="speech_to_text_download_failed">Unduhan gagal. Sistem digunakan sampai model siap.</string>
+    <string name="speech_to_text_unsupported">TinyASR tidak mendukung bahasa Anda, jadi Sistem digunakan.</string>
+    <string name="speech_to_text_choose_languages">Pilih bahasa</string>
+    <string name="speech_to_text_languages_hint">Pilih bahasa yang Anda gunakan. Jika lebih dari satu, TinyASR mendeteksi bahasa yang sedang Anda pakai.</string>
+    <string name="speech_to_text_some_needed">Beberapa bahasa Anda belum diunduh.</string>
+    <string name="speech_to_text_some_failed">Unduhan gagal. Beberapa bahasa Anda belum siap.</string>
     <string name="settings_more_options_search_card_desc">Petunjuk pencarian, buka keyboard, dll.</string>
     <string name="settings_calendar_options_card_desc">Buka acara dengan, acara lampau, dll.</string>
     <string name="settings_compact_layout_desc">Tata letak tanpa kartu di Beranda dan Pencarian agar lebih banyak konten muat di layar</string>
@@ -1157,6 +1180,7 @@
     <string name="settings_quick_answer_setup_desc">Tambahkan kunci API untuk mendapatkan jawaban AI tanpa keluar dari aplikasi</string>
     <string name="settings_quick_answer_thinking_label">Berpikir</string>
     <string name="settings_quick_answer_fast_mode_label">Mode Cepat</string>
+    <string name="settings_decision_model_label">Model Keputusan</string>
     <string name="settings_edit_search_engine_dialog_title">Edit Mesin Pencari</string>
     <string name="settings_gemini_api_config_desc">Konfigurasikan penyedia AI Anda untuk pencarian dan alat bertenaga AI</string>
     <string name="settings_gemini_api_desc">Konfigurasi penyedia AI</string>
@@ -1358,6 +1382,25 @@
     <string name="place_finder_opens_next">Buka %2$s %1$s</string>
     <string name="place_finder_open_24_hours">Buka 24 jam</string>
     <string name="place_finder_rating_description">Rating %1$s dari 5</string>
+    <string name="extension_books_title">Buku</string>
+    <string name="extension_books_desc">Cari sampul, rating, dan deskripsi buku di Open Library</string>
+    <string name="extension_movies_tv_title">Film &amp; TV</string>
+    <string name="extension_movies_tv_desc">Cari poster, rating IMDb, dan deskripsi film atau acara TV</string>
+    <string name="extension_github_desc">Cari jumlah bintang dan deskripsi repositori</string>
+    <string name="extension_games_desc">Cari sampul, rating, dan deskripsi game PC di Steam</string>
+    <string name="search_hint_extension_books">Cari buku</string>
+    <string name="search_hint_extension_movies_tv">Cari film atau acara TV</string>
+    <string name="search_hint_extension_github">Cari repositori</string>
+    <string name="search_hint_extension_games">Cari game</string>
+    <string name="extension_error_generic">Tidak dapat memuat hasil. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="extension_error_rate_limited">Terlalu banyak pencarian. Tunggu sebentar dan coba lagi.</string>
+    <string name="extension_no_results">Tidak ada hasil untuk “%1$s”</string>
+    <string name="extension_view_on">Lihat di %1$s</string>
+    <string name="extension_rating_out_of_ten">Rating %1$s dari 10</string>
+    <string name="extension_rating_positive">%1$s positif</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
     <string name="place_finder_without_web_search">Dijawab tanpa penelusuran web, jadi detailnya mungkin sudah usang.</string>
     <string name="place_finder_error_no_web_search">Model AI yang dipilih tidak dapat menelusuri web. Pilih model lain atau tambahkan penyedia penelusuran web di setelan AI.</string>
     <string name="place_finder_error_not_found">Tempat itu tidak ditemukan. Coba tambahkan kota atau detail lainnya.</string>

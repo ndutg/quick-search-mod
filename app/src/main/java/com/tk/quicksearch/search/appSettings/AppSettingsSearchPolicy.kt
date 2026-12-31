@@ -25,6 +25,7 @@ enum class AppSettingVisibilityRule {
     TOP_MATCHES_OPTIONS,
     APP_SUGGESTION_TABS,
     AI_PROVIDER,
+    DECISION_MODEL,
     PLACE_FINDER_LOCATION,
     FUZZY_SEARCH,
     APP_RESULT_ROWS,
@@ -35,6 +36,7 @@ enum class AppSettingVisibilityRule {
     KEYBOARD_RECENT_APPS_ONLY,
     HOME_SECTION_TITLES,
     OVERLAY_TRANSPARENCY,
+    SPEECH_TO_TEXT_MODEL,
 }
 
 /**

@@ -32,7 +32,7 @@ class OpenCodeClient(
 ) {
     companion object {
         private const val LOG_TAG = "AI_REQUEST"
-        private const val CLIENT_NAME = "quick-search"
+        internal const val CLIENT_NAME = "quick-search"
         private const val ANTHROPIC_VERSION = "2023-06-01"
         // Higher than AnthropicClient's limit: several messages-format models here think before
         // answering, and a tight budget ends the reply before any text block.
@@ -53,6 +53,15 @@ class OpenCodeClient(
             apiKey: String,
             context: Context,
         ): Result<List<LlmTextModel>> =
+            fetchModels(apiKey) { tier, id -> OpenCodeModelCatalog.apiFormatFor(tier, id) != null }
+
+        suspend fun fetchAvailableDecisionModels(apiKey: String): Result<List<LlmTextModel>> =
+            fetchModels(apiKey) { _, id -> DecisionModelCatalog.isOpenCodeDecisionModel(id) }
+
+        private suspend fun fetchModels(
+            apiKey: String,
+            include: (OpenCodeTier, String) -> Boolean,
+        ): Result<List<LlmTextModel>> =
             withCancellableHttp {
                 val results = OpenCodeTier.entries.map { tier -> tier to fetchTierModelIds(apiKey, tier) }
                 if (results.all { it.second.isFailure }) {
@@ -64,7 +73,7 @@ class OpenCodeClient(
                     results
                         .flatMap { (tier, ids) ->
                             ids.getOrDefault(emptyList())
-                                .filter { OpenCodeModelCatalog.apiFormatFor(tier, it) != null }
+                                .filter { include(tier, it) }
                                 .map { OpenCodeModelCatalog.textModel(tier, it) }
                         }.distinctBy { it.id }
                         .sortedBy { it.displayName.lowercase() }

@@ -153,6 +153,7 @@ internal fun PersistentSearchBar(
     isPlaceFinderAliasMode: Boolean = false,
     detectedCustomToolId: String? = null,
     detectedTaskerIntentId: String? = null,
+    detectedExtension: com.tk.quicksearch.tools.extensions.ExtensionType? = null,
     activeToolType: SearchToolType? = null,
     isCalculatorMode: Boolean = false,
     placeholderText: String,
@@ -219,6 +220,7 @@ internal fun PersistentSearchBar(
             isPlaceFinderAliasMode = isPlaceFinderAliasMode,
             detectedCustomToolId = detectedCustomToolId,
             detectedTaskerIntentId = detectedTaskerIntentId,
+            detectedExtension = detectedExtension,
         )
     val activePrefixAliases =
         remember(shortcutCodes, shortcutEnabled) {
@@ -246,6 +248,7 @@ internal fun PersistentSearchBar(
             isDictionaryAliasMode -> LeadingIconState.Dictionary
             isWeatherAliasMode -> LeadingIconState.Weather
             isPlaceFinderAliasMode -> LeadingIconState.PlaceFinder
+            detectedExtension != null -> LeadingIconState.Extension(detectedExtension)
             detectedShortcutTarget != null -> LeadingIconState.Shortcut(detectedShortcutTarget)
             detectedAliasSearchSection != null -> LeadingIconState.Section(detectedAliasSearchSection)
             else -> LeadingIconState.Search
@@ -405,6 +408,7 @@ internal fun PersistentSearchBar(
 
     val pageSettled = LocalRootPageSettled.current
     val latestPageSettled = rememberUpdatedState(pageSettled)
+    val voiceAssistant = com.tk.quicksearch.search.voiceAssistant.LocalVoiceAssistantController.current
     val skipLaunchAutoFocus = LocalSearchReturningFromInAppPage.current
     LaunchedEffect(autoFocusOnStart, hasLaidOutSearchField, pageSettled) {
         if (!pageSettled || hasCompletedStartupAutoFocus) return@LaunchedEffect
@@ -439,7 +443,7 @@ internal fun PersistentSearchBar(
                             if (
                                 autoFocusOnStart &&
                                 hasCompletedStartupAutoFocus &&
-                                latestPageSettled.value &&
+                                latestPageSettled.value && voiceAssistant?.isOpen != true &&
                                 (context as? HomeActivity)?.consumeResumeAutoFocusSuppression() != true
                             ) {
                                 focusRequester.requestFocus()

@@ -260,6 +260,21 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
 - **Folder shape.** Folder tiles take the shape of the app icons beside them
   (`rememberAppIconContainerShape`): the user's corner radius when Circular App Icons is on, a circle
   for themed icons, otherwise the device's icon shape.
+- **Voice Assistant.** Material 3 has no voice assistant pattern. `VoiceAssistantLayer`
+  (`search/voiceAssistant/`) covers the search surface with an opaque `surface` (black for AMOLED)
+  tinted by `AiAurora`, in every background and layout mode. The spoken text is the heading at the
+  top (`headlineSmall`, no container, lined up with the card text), with the matches (normal
+  segmented result rows) or the answer card below it and the blob at the bottom, above the close
+  button, and the search underneath is held and not drawn. The blob (`VoiceBlob`) is one AGSL square
+  on Android 13+ and layered gradient paths below. Its movement is integrated per frame from the
+  microphone level, not a spring, is read only while drawing, stops when it rests, and holds a still
+  pose when system animations are off. The search bar shows its button only while TinyASR is on.
+  Tools, extensions, and answers use the search screen's own cards. A call first shows the contact's photo in
+  a `CircularWavyProgressIndicator` that runs out over 3 seconds (longer when accessibility settings ask for
+  it), with "Calling …", the number or the kind of app call, and a tonal Cancel button; other actions run at once and
+  leave a confirmation card (icon, `titleMedium`, `bodyMedium`). Something that can't be done, such as calling
+  a contact who isn't on WhatsApp, says so on the same card with an `onSurfaceVariant` info icon
+  (`VoiceAssistantCards.kt`).
 - **All Apps page.** A left or right swipe set to All Apps opens it as a full screen (`AllAppsPage`)
   that follows the finger beside Home, like the Widgets panel and Settings; the opposite swipe or back
   returns. The Apps row in Search Results settings opens the same page with a back arrow. Every other
@@ -497,7 +512,7 @@ too. Other search fields keep `MaterialSymbols.Search`.
 | `PermissionsPageContent` (`shared/permissions/`) | Segmented list | The shared trust card (checklist with a footer: Privacy Policy opens in the app with a chevron, View Code opens the browser) and icon-free permission tiles for onboarding and Settings. Each page shows its applicable rows. |
 | `SettingsToggleRow`, `SettingsNavigationToggleRow`, `SettingsSegmentNavigationRow`, `SettingsIconBadge`, `BooleanSettingTile`, `SettingsNestedCheckbox`, `SettingsToggleWithCheckbox`, `SettingsRemoveButton` (`settings/shared/`) | List items | Settings toggle, navigation, and sub-option rows. `BooleanSettingTile` binds a registered boolean preference to the same command that searchable Settings uses. `SettingsToggleWithCheckbox` is a toggle row with one nested checkbox that shows only while the toggle is on; use it instead of combining the two by hand. Several `SettingsNestedCheckbox` rows stack into one connected group with `shape = AppShapes.segment(index, count, outer = CornerLarge)` and a `SegmentedListGap` between them (App Suggestions tabs) |
 | `ToolToggleRows`, `ToolToggleRow` (`settings/shared/`) | Segmented list | A group of tools or features, each with a switch, an optional detail page, and an optional alias, built from `ToolToggleCardModel`s |
-| `ModelFeatureSettingsCard` (`settings/shared/`) | Segmented list | AI model choice with its thinking and web search switches, shared by every feature that picks a model |
+| `ModelFeatureSettingsCard` (`settings/shared/`) | Segmented list | AI model choice with its thinking and web search switches, shared by every feature that picks a model. Pass `decisionModel` to add the decision model row (AI provider settings only) |
 | `BetaTagChip` (`settings/shared/`) | — | Small `tertiaryContainer` pill after a setting's title, "Beta" or a custom tag. `SettingsNavigationToggleRow` shows it with `isBeta` or `tagLabel` |
 | `SettingsManagementSearchBar` (`settings/shared/`) | Search | The search field on settings pages that manage a long list |
 | `SettingsScreenBackground`, `ProvideSettingsColors`, `Modifier.settingsContentWidth()`, `Modifier.settingsScrollClip(...)` (`settings/shared/`) | — | Page scaffolding for settings: the themed background with its card colors (or the colors alone), the narrower content column on tablets, and a scroll viewport whose edges round only as cards scroll under them |

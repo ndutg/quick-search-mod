@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">वॉइस खोज शुरू करें</string>
     <string name="desc_voice_search_stop">सुनना बंद करें</string>
     <string name="voice_search_listening">सुन रहा है…</string>
+    <string name="voice_assistant_title">वॉइस असिस्टेंट</string>
+    <string name="voice_assistant_tap_to_speak">बोलने के लिए टैप करें</string>
+    <string name="voice_assistant_show_more_results">और परिणाम दिखाएं</string>
+    <string name="voice_assistant_calling">%1$s को कॉल किया जा रहा है…</string>
+    <string name="voice_assistant_cannot_call_on">%2$s पर %1$s को कॉल नहीं किया जा सकता</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$s पर %1$s को वीडियो कॉल नहीं किया जा सकता</string>
+    <string name="voice_assistant_cannot_video_call">%1$s को वीडियो कॉल नहीं किया जा सकता</string>
+    <string name="voice_assistant_cannot_message_on">%2$s पर %1$s को मैसेज नहीं भेजा जा सकता</string>
+    <string name="voice_assistant_cannot_email">%1$s को ईमेल नहीं भेजा जा सकता</string>
+    <string name="voice_assistant_alarm_set">%1$s का अलार्म सेट किया गया</string>
+    <string name="voice_assistant_note_saved">नोट सेव किया गया</string>
+    <string name="voice_assistant_save_failed">सेव नहीं किया जा सका</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -858,6 +870,17 @@
     <string name="app_usage_source_title">ऐप सुझावों का स्रोत</string>
     <string name="app_usage_source_desc">हाल के और सबसे अधिक उपयोग वाली सूचियों को सिस्टम की जानकारी के अनुसार, या केवल Quick Search से खोले गए ऐप्स के अनुसार क्रमबद्ध करें।</string>
     <string name="app_usage_source_system">सिस्टम</string>
+    <string name="speech_to_text_model_title">स्पीच टू टेक्स्ट मॉडल</string>
+    <string name="speech_to_text_model_desc">जो आपकी आवाज़ को टेक्स्ट में बदलता है। आपकी भाषाएँ डाउनलोड करने के बाद TinyASR आपके डिवाइस पर ऑफ़लाइन काम करता है।</string>
+    <string name="speech_to_text_downloading">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="speech_to_text_ready">तैयार है। आपकी आवाज़ आपके डिवाइस पर ही रहती है।</string>
+    <string name="speech_to_text_needed">आपकी भाषा का मॉडल अभी डाउनलोड नहीं हुआ है। तैयार होने तक सिस्टम का इस्तेमाल होता है।</string>
+    <string name="speech_to_text_download_failed">डाउनलोड नहीं हो सका। मॉडल तैयार होने तक सिस्टम का इस्तेमाल होता है।</string>
+    <string name="speech_to_text_unsupported">TinyASR में आपकी भाषा उपलब्ध नहीं है, इसलिए सिस्टम का इस्तेमाल होता है।</string>
+    <string name="speech_to_text_choose_languages">भाषाएँ चुनें</string>
+    <string name="speech_to_text_languages_hint">वे भाषाएँ चुनें जो आप बोलते हैं। एक से ज़्यादा होने पर TinyASR पहचान लेता है कि आप कौन-सी बोल रहे हैं।</string>
+    <string name="speech_to_text_some_needed">आपकी कुछ भाषाएँ अभी डाउनलोड नहीं हुई हैं।</string>
+    <string name="speech_to_text_some_failed">डाउनलोड नहीं हो सका। आपकी कुछ भाषाएँ अभी तैयार नहीं हैं।</string>
     <string name="settings_more_options_search_card_desc">सर्च संकेत, कीबोर्ड खोलना आदि</string>
     <string name="settings_calendar_options_card_desc">इवेंट किससे खोलें, पिछले इवेंट आदि</string>
     <string name="settings_compact_layout_desc">होम और खोज में बिना कार्ड वाला लेआउट, ताकि स्क्रीन पर ज़्यादा सामग्री आ सके</string>
@@ -1160,6 +1183,7 @@
     <string name="settings_quick_answer_setup_desc">ऐप छोड़े बिना AI जवाब पाने के लिए API key जोड़ें</string>
     <string name="settings_quick_answer_thinking_label">विचार</string>
     <string name="settings_quick_answer_fast_mode_label">फ़ास्ट मोड</string>
+    <string name="settings_decision_model_label">निर्णय मॉडल</string>
     <string name="settings_edit_search_engine_dialog_title">सर्च इंजन संपादित करें</string>
     <string name="settings_gemini_api_config_desc">AI-आधारित खोज और टूल्स के लिए अपना AI provider कॉन्फ़िगर करें</string>
     <string name="settings_gemini_api_desc">AI provider कॉन्फ़िगर करें</string>
@@ -1362,6 +1386,26 @@
     <string name="place_finder_opens_next">%2$s %1$s खुलेगा</string>
     <string name="place_finder_open_24_hours">24 घंटे खुला</string>
     <string name="place_finder_rating_description">5 में से %1$s रेटिंग</string>
+    <string name="extension_books_title">किताबें</string>
+    <string name="extension_books_desc">Open Library पर किताब का कवर, रेटिंग और विवरण देखें</string>
+    <string name="extension_movies_tv_title">फ़िल्में और टीवी</string>
+    <string name="extension_movies_tv_desc">फ़िल्म या शो का पोस्टर, IMDb रेटिंग और विवरण देखें</string>
+    <string name="extension_github_desc">रिपॉज़िटरी के स्टार और विवरण देखें</string>
+    <string name="extension_games_desc">Steam पर PC गेम का कवर, रेटिंग और विवरण देखें</string>
+    <string name="search_hint_extension_books">कोई किताब खोजें</string>
+    <string name="search_hint_extension_movies_tv">कोई फ़िल्म या शो खोजें</string>
+    <string name="search_hint_extension_github">कोई रिपॉज़िटरी खोजें</string>
+    <string name="search_hint_extension_games">कोई गेम खोजें</string>
+    <string name="extension_error_generic">नतीजे लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="extension_error_rate_limited">बहुत ज़्यादा खोजें हो गईं। एक मिनट रुककर फिर कोशिश करें।</string>
+    <string name="extension_no_results">“%1$s” के लिए कोई नतीजा नहीं मिला</string>
+    <string name="extension_view_on">%1$s पर देखें</string>
+    <string name="extension_rating_out_of_ten">10 में से %1$s रेटिंग</string>
+    <string name="extension_rating_positive">%1$s सकारात्मक</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d स्टार</item>
+        <item quantity="other">%1$d स्टार</item>
+    </plurals>
     <string name="place_finder_without_web_search">वेब खोज के बिना जवाब दिया गया, इसलिए जानकारी पुरानी हो सकती है।</string>
     <string name="place_finder_error_no_web_search">चुना गया AI मॉडल वेब पर खोज नहीं कर सकता। AI सेटिंग में कोई दूसरा मॉडल चुनें या वेब खोज प्रदाता जोड़ें।</string>
     <string name="place_finder_error_not_found">वह जगह नहीं मिली। शहर या ज़्यादा जानकारी जोड़कर देखें।</string>

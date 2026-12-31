@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">آواز سے تلاش شروع کریں</string>
     <string name="desc_voice_search_stop">سننا بند کریں</string>
     <string name="voice_search_listening">سنا جا رہا ہے…</string>
+    <string name="voice_assistant_title">وائس اسسٹنٹ</string>
+    <string name="voice_assistant_tap_to_speak">بولنے کے لیے تھپتھپائیں</string>
+    <string name="voice_assistant_show_more_results">مزید نتائج دکھائیں</string>
+    <string name="voice_assistant_calling">%1$s کو کال کی جا رہی ہے…</string>
+    <string name="voice_assistant_cannot_call_on">%2$s پر %1$s کو کال نہیں کی جا سکتی</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$s پر %1$s کو ویڈیو کال نہیں کی جا سکتی</string>
+    <string name="voice_assistant_cannot_video_call">%1$s کو ویڈیو کال نہیں کی جا سکتی</string>
+    <string name="voice_assistant_cannot_message_on">%2$s پر %1$s کو پیغام نہیں بھیجا جا سکتا</string>
+    <string name="voice_assistant_cannot_email">%1$s کو ای میل نہیں بھیجی جا سکتی</string>
+    <string name="voice_assistant_alarm_set">%1$s کا الارم سیٹ ہو گیا</string>
+    <string name="voice_assistant_note_saved">نوٹ محفوظ ہو گیا</string>
+    <string name="voice_assistant_save_failed">محفوظ نہیں ہو سکا</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -858,6 +870,17 @@
     <string name="app_usage_source_title">تجویز کردہ ایپس کا ماخذ</string>
     <string name="app_usage_source_desc">حالیہ اور سب سے زیادہ استعمال شدہ فہرستوں کو سسٹم کی معلومات کے مطابق، یا صرف Quick Search سے کھولی گئی ایپس کے مطابق ترتیب دیں۔</string>
     <string name="app_usage_source_system">سسٹم</string>
+    <string name="speech_to_text_model_title">آواز سے متن کا ماڈل</string>
+    <string name="speech_to_text_model_desc">جو آپ کی آواز کو متن میں بدلتا ہے۔ آپ کی زبانیں ڈاؤن لوڈ ہونے کے بعد TinyASR آپ کے آلے پر آف لائن کام کرتا ہے۔</string>
+    <string name="speech_to_text_downloading">ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
+    <string name="speech_to_text_ready">تیار ہے۔ آپ کی آواز آپ کے آلے پر ہی رہتی ہے۔</string>
+    <string name="speech_to_text_needed">آپ کی زبان کا ماڈل ابھی ڈاؤن لوڈ نہیں ہوا۔ تیار ہونے تک سسٹم استعمال ہوتا ہے۔</string>
+    <string name="speech_to_text_download_failed">ڈاؤن لوڈ ناکام ہو گیا۔ ماڈل تیار ہونے تک سسٹم استعمال ہوتا ہے۔</string>
+    <string name="speech_to_text_unsupported">TinyASR آپ کی زبان کو سپورٹ نہیں کرتا، اس لیے سسٹم استعمال ہوتا ہے۔</string>
+    <string name="speech_to_text_choose_languages">زبانیں منتخب کریں</string>
+    <string name="speech_to_text_languages_hint">وہ زبانیں منتخب کریں جو آپ بولتے ہیں۔ ایک سے زیادہ ہوں تو TinyASR پہچان لیتا ہے کہ آپ کون سی بول رہے ہیں۔</string>
+    <string name="speech_to_text_some_needed">آپ کی کچھ زبانیں ابھی ڈاؤن لوڈ نہیں ہوئیں۔</string>
+    <string name="speech_to_text_some_failed">ڈاؤن لوڈ ناکام ہو گیا۔ آپ کی کچھ زبانیں ابھی تیار نہیں ہیں۔</string>
     <string name="settings_more_options_search_card_desc">تلاش کی تجاویز، کی بورڈ کھولنا وغیرہ</string>
     <string name="settings_calendar_options_card_desc">ایونٹس کس میں کھولیں، پچھلے ایونٹس وغیرہ</string>
     <string name="settings_compact_layout_desc">اسکرین پر زیادہ مواد دکھانے کے لیے ہوم اور تلاش میں بغیر کارڈ والا لے آؤٹ</string>
@@ -1160,6 +1183,7 @@
     <string name="settings_quick_answer_setup_desc">ایپ کو چھوڑے بغیر AI جوابات حاصل کرنے کے لیے ایک API کلید شامل کریں</string>
     <string name="settings_quick_answer_thinking_label">تھنکنگ</string>
     <string name="settings_quick_answer_fast_mode_label">فاسٹ موڈ</string>
+    <string name="settings_decision_model_label">فیصلہ ماڈل</string>
     <string name="settings_edit_search_engine_dialog_title">سرچ انجن میں ترمیم کریں</string>
     <string name="settings_gemini_api_config_desc">AI سرچ اور ٹولز کے لیے اپنا AI فراہم کنندہ ترتیب دیں</string>
     <string name="settings_gemini_api_desc">AI فراہم کنندہ کو ترتیب دیں</string>
@@ -1362,6 +1386,26 @@
     <string name="place_finder_opens_next">%2$s %1$s کھلے گا</string>
     <string name="place_finder_open_24_hours">24 گھنٹے کھلا</string>
     <string name="place_finder_rating_description">5 میں سے %1$s ریٹنگ</string>
+    <string name="extension_books_title">کتابیں</string>
+    <string name="extension_books_desc">Open Library پر کتاب کا سرورق، ریٹنگ اور تفصیل دیکھیں</string>
+    <string name="extension_movies_tv_title">فلمیں اور ٹی وی</string>
+    <string name="extension_movies_tv_desc">فلم یا شو کا پوسٹر، IMDb ریٹنگ اور تفصیل دیکھیں</string>
+    <string name="extension_github_desc">ریپوزٹری کے ستارے اور تفصیل دیکھیں</string>
+    <string name="extension_games_desc">Steam پر PC گیم کا کور، ریٹنگ اور تفصیل دیکھیں</string>
+    <string name="search_hint_extension_books">کوئی کتاب تلاش کریں</string>
+    <string name="search_hint_extension_movies_tv">کوئی فلم یا شو تلاش کریں</string>
+    <string name="search_hint_extension_github">کوئی ریپوزٹری تلاش کریں</string>
+    <string name="search_hint_extension_games">کوئی گیم تلاش کریں</string>
+    <string name="extension_error_generic">نتائج لوڈ نہیں ہو سکے۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="extension_error_rate_limited">بہت زیادہ تلاشیں ہو گئیں۔ ایک منٹ انتظار کر کے دوبارہ کوشش کریں۔</string>
+    <string name="extension_no_results">“%1$s” کے لیے کوئی نتیجہ نہیں</string>
+    <string name="extension_view_on">%1$s پر دیکھیں</string>
+    <string name="extension_rating_out_of_ten">10 میں سے %1$s ریٹنگ</string>
+    <string name="extension_rating_positive">%1$s مثبت</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
     <string name="place_finder_without_web_search">ویب سرچ کے بغیر جواب دیا گیا، اس لیے تفصیلات پرانی ہو سکتی ہیں۔</string>
     <string name="place_finder_error_no_web_search">منتخب کردہ AI ماڈل ویب پر تلاش نہیں کر سکتا۔ AI سیٹنگز میں کوئی اور ماڈل منتخب کریں یا ویب سرچ فراہم کنندہ شامل کریں۔</string>
     <string name="place_finder_error_not_found">وہ مقام نہیں ملا۔ شہر یا مزید تفصیلات شامل کر کے دیکھیں۔</string>

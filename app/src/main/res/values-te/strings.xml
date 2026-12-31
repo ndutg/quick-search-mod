@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">వాయిస్ శోధనను ప్రారంభించు</string>
     <string name="desc_voice_search_stop">వినడం ఆపు</string>
     <string name="voice_search_listening">వింటోంది…</string>
+    <string name="voice_assistant_title">వాయిస్ అసిస్టెంట్</string>
+    <string name="voice_assistant_tap_to_speak">మాట్లాడటానికి నొక్కండి</string>
+    <string name="voice_assistant_show_more_results">మరిన్ని ఫలితాలను చూపించు</string>
+    <string name="voice_assistant_calling">%1$sకు కాల్ చేస్తోంది…</string>
+    <string name="voice_assistant_cannot_call_on">%2$sలో %1$sకు కాల్ చేయడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$sలో %1$sకు వీడియో కాల్ చేయడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_cannot_video_call">%1$sకు వీడియో కాల్ చేయడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_cannot_message_on">%2$sలో %1$sకు సందేశం పంపడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_cannot_email">%1$sకు ఇమెయిల్ పంపడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_alarm_set">%1$sకు అలారం సెట్ చేయబడింది</string>
+    <string name="voice_assistant_note_saved">గమనిక సేవ్ చేయబడింది</string>
+    <string name="voice_assistant_save_failed">సేవ్ చేయడం సాధ్యపడలేదు</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -858,6 +870,17 @@
     <string name="app_usage_source_title">యాప్ సూచనల మూలం</string>
     <string name="app_usage_source_desc">ఇటీవలివి మరియు ఎక్కువగా ఉపయోగించినవి జాబితాలను సిస్టమ్ అందించే సమాచారం ఆధారంగా లేదా Quick Search నుండి తెరిచిన యాప్‌ల ఆధారంగా మాత్రమే క్రమబద్ధీకరించండి.</string>
     <string name="app_usage_source_system">సిస్టమ్</string>
+    <string name="speech_to_text_model_title">స్పీచ్ టు టెక్స్ట్ మోడల్</string>
+    <string name="speech_to_text_model_desc">మీ వాయిస్‌ను టెక్స్ట్‌గా మార్చేది. మీ భాషలను డౌన్‌లోడ్ చేసిన తర్వాత TinyASR మీ పరికరంలో ఆఫ్‌లైన్‌లో పని చేస్తుంది.</string>
+    <string name="speech_to_text_downloading">డౌన్‌లోడ్ అవుతోంది… %1$d%%</string>
+    <string name="speech_to_text_ready">సిద్ధంగా ఉంది. మీ వాయిస్ మీ పరికరంలోనే ఉంటుంది.</string>
+    <string name="speech_to_text_needed">మీ భాష మోడల్ ఇంకా డౌన్‌లోడ్ కాలేదు. అది సిద్ధమయ్యే వరకు సిస్టమ్ ఉపయోగించబడుతుంది.</string>
+    <string name="speech_to_text_download_failed">డౌన్‌లోడ్ విఫలమైంది. మోడల్ సిద్ధమయ్యే వరకు సిస్టమ్ ఉపయోగించబడుతుంది.</string>
+    <string name="speech_to_text_unsupported">TinyASR మీ భాషకు మద్దతు ఇవ్వదు, కాబట్టి సిస్టమ్ ఉపయోగించబడుతుంది.</string>
+    <string name="speech_to_text_choose_languages">భాషలను ఎంచుకోండి</string>
+    <string name="speech_to_text_languages_hint">మీరు మాట్లాడే భాషలను ఎంచుకోండి. ఒకటి కంటే ఎక్కువ ఉంటే, మీరు ఏది ఉపయోగిస్తున్నారో TinyASR గుర్తిస్తుంది.</string>
+    <string name="speech_to_text_some_needed">మీ భాషల్లో కొన్ని ఇంకా డౌన్‌లోడ్ కాలేదు.</string>
+    <string name="speech_to_text_some_failed">డౌన్‌లోడ్ విఫలమైంది. మీ భాషల్లో కొన్ని ఇంకా సిద్ధంగా లేవు.</string>
     <string name="settings_more_options_search_card_desc">సెర్చ్ సూచనలు, కీబోర్డ్ తెరవడం మొదలైనవి</string>
     <string name="settings_calendar_options_card_desc">ఈవెంట్‌లను దేనితో తెరవాలి, గత ఈవెంట్‌లు మొదలైనవి</string>
     <string name="settings_compact_layout_desc">స్క్రీన్‌లో ఎక్కువ కంటెంట్ సరిపోయేలా హోమ్ మరియు శోధనలో కార్డ్‌లు లేని లేఅవుట్</string>
@@ -1160,6 +1183,7 @@
     <string name="settings_quick_answer_setup_desc">యాప్ నుండి బయటకు వెళ్లకుండా AI సమాధానాలు పొందడానికి API కీని జోడించండి</string>
     <string name="settings_quick_answer_thinking_label">ఆలోచించడం (Thinking)</string>
     <string name="settings_quick_answer_fast_mode_label">ఫాస్ట్ మోడ్</string>
+    <string name="settings_decision_model_label">నిర్ణయ మోడల్</string>
     <string name="settings_edit_search_engine_dialog_title">శోధన ఇంజిన్‌ను సవరించండి</string>
     <string name="settings_gemini_api_config_desc">AI-ఆధారిత శోధన మరియు సాధనాల కోసం మీ AI ప్రొవైడర్‌ను కాన్ఫిగర్ చేయండి</string>
     <string name="settings_gemini_api_desc">AI ప్రొవైడర్‌ను కాన్ఫిగర్ చేయండి</string>
@@ -1362,6 +1386,26 @@
     <string name="place_finder_opens_next">తెరిచే సమయం: %2$s %1$s</string>
     <string name="place_finder_open_24_hours">24 గంటలూ తెరిచి ఉంటుంది</string>
     <string name="place_finder_rating_description">5కు %1$s రేటింగ్</string>
+    <string name="extension_books_title">పుస్తకాలు</string>
+    <string name="extension_books_desc">Open Libraryలో పుస్తకం కవర్, రేటింగ్, వివరణను చూడండి</string>
+    <string name="extension_movies_tv_title">సినిమాలు &amp; టీవీ</string>
+    <string name="extension_movies_tv_desc">సినిమా లేదా షో పోస్టర్, IMDb రేటింగ్, వివరణను చూడండి</string>
+    <string name="extension_github_desc">రిపోజిటరీ స్టార్‌లు, వివరణను చూడండి</string>
+    <string name="extension_games_desc">Steamలో PC గేమ్ కవర్, రేటింగ్, వివరణను చూడండి</string>
+    <string name="search_hint_extension_books">పుస్తకం కోసం వెతకండి</string>
+    <string name="search_hint_extension_movies_tv">సినిమా లేదా షో కోసం వెతకండి</string>
+    <string name="search_hint_extension_github">రిపోజిటరీ కోసం వెతకండి</string>
+    <string name="search_hint_extension_games">గేమ్ కోసం వెతకండి</string>
+    <string name="extension_error_generic">ఫలితాలను లోడ్ చేయలేకపోయాం. మీ కనెక్షన్‌ను చెక్ చేసి, మళ్లీ ట్రై చేయండి.</string>
+    <string name="extension_error_rate_limited">చాలా ఎక్కువ సెర్చ్‌లు చేశారు. ఒక నిమిషం ఆగి, మళ్లీ ట్రై చేయండి.</string>
+    <string name="extension_no_results">“%1$s” కోసం ఫలితాలు లేవు</string>
+    <string name="extension_view_on">%1$sలో చూడండి</string>
+    <string name="extension_rating_out_of_ten">10కు %1$s రేటింగ్</string>
+    <string name="extension_rating_positive">%1$s పాజిటివ్</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d స్టార్</item>
+        <item quantity="other">%1$d స్టార్‌లు</item>
+    </plurals>
     <string name="place_finder_without_web_search">వెబ్ శోధన లేకుండా సమాధానం ఇవ్వబడింది, కాబట్టి వివరాలు పాతవి కావచ్చు.</string>
     <string name="place_finder_error_no_web_search">ఎంచుకున్న AI మోడల్ వెబ్‌లో శోధించలేదు. AI సెట్టింగ్‌లలో మరో మోడల్‌ను ఎంచుకోండి లేదా వెబ్ శోధన ప్రొవైడర్‌ను జోడించండి.</string>
     <string name="place_finder_error_not_found">ఆ స్థలం కనబడలేదు. నగరం లేదా మరిన్ని వివరాలు జోడించి చూడండి.</string>

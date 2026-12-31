@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">Iniciar pesquisa por voz</string>
     <string name="desc_voice_search_stop">Parar de ouvir</string>
     <string name="voice_search_listening">Ouvindo…</string>
+    <string name="voice_assistant_title">Assistente de voz</string>
+    <string name="voice_assistant_tap_to_speak">Toque para falar</string>
+    <string name="voice_assistant_show_more_results">Mostrar mais resultados</string>
+    <string name="voice_assistant_calling">Ligando para %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Não é possível ligar para %1$s no %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Não é possível fazer uma chamada de vídeo para %1$s no %2$s</string>
+    <string name="voice_assistant_cannot_video_call">Não é possível fazer uma chamada de vídeo para %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Não é possível enviar mensagem para %1$s no %2$s</string>
+    <string name="voice_assistant_cannot_email">Não é possível enviar e-mail para %1$s</string>
+    <string name="voice_assistant_alarm_set">Alarme definido para %1$s</string>
+    <string name="voice_assistant_note_saved">Nota salva</string>
+    <string name="voice_assistant_save_failed">Não foi possível salvar</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -858,6 +870,17 @@
     <string name="app_usage_source_title">Origem das sugestões de apps</string>
     <string name="app_usage_source_desc">Classifique Recentes e Mais usados pelos dados do sistema ou apenas pelos apps abertos no Quick Search.</string>
     <string name="app_usage_source_system">Sistema</string>
+    <string name="speech_to_text_model_title">Modelo de fala para texto</string>
+    <string name="speech_to_text_model_desc">O que transforma sua voz em texto. O TinyASR funciona offline no seu dispositivo depois que você baixa seus idiomas.</string>
+    <string name="speech_to_text_downloading">Baixando… %1$d%%</string>
+    <string name="speech_to_text_ready">Pronto. Sua voz fica no seu dispositivo.</string>
+    <string name="speech_to_text_needed">O modelo do seu idioma ainda não foi baixado. Sistema é usado até ele ficar pronto.</string>
+    <string name="speech_to_text_download_failed">Falha no download. Sistema é usado até o modelo ficar pronto.</string>
+    <string name="speech_to_text_unsupported">O TinyASR não oferece suporte ao seu idioma, então Sistema é usado.</string>
+    <string name="speech_to_text_choose_languages">Escolher idiomas</string>
+    <string name="speech_to_text_languages_hint">Escolha os idiomas que você fala. Se houver mais de um, o TinyASR detecta qual você está usando.</string>
+    <string name="speech_to_text_some_needed">Alguns dos seus idiomas ainda não foram baixados.</string>
+    <string name="speech_to_text_some_failed">Falha no download. Alguns dos seus idiomas ainda não estão prontos.</string>
     <string name="settings_more_options_search_card_desc">Dicas de pesquisa, abrir teclado etc.</string>
     <string name="settings_calendar_options_card_desc">Abrir eventos com, eventos passados etc.</string>
     <string name="settings_compact_layout_desc">Layout sem cartões no Início e na Pesquisa para caber mais conteúdo na tela</string>
@@ -1160,6 +1183,7 @@
     <string name="settings_quick_answer_setup_desc">Adicione uma chave de API para receber respostas de IA sem sair do app</string>
     <string name="settings_quick_answer_thinking_label">Raciocínio (Thinking)</string>
     <string name="settings_quick_answer_fast_mode_label">Modo rápido</string>
+    <string name="settings_decision_model_label">Modelo de decisão</string>
     <string name="settings_edit_search_engine_dialog_title">Editar mecanismo de busca</string>
     <string name="settings_gemini_api_config_desc">Configure seu provedor de IA para pesquisas e ferramentas baseadas em IA</string>
     <string name="settings_gemini_api_desc">Configure o provedor de IA</string>
@@ -1363,6 +1387,26 @@
     <string name="place_finder_opens_next">Abre %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Aberto 24 horas</string>
     <string name="place_finder_rating_description">Avaliação %1$s de 5</string>
+    <string name="extension_books_title">Livros</string>
+    <string name="extension_books_desc">Veja a capa, a avaliação e a descrição de um livro na Open Library</string>
+    <string name="extension_movies_tv_title">Filmes e TV</string>
+    <string name="extension_movies_tv_desc">Veja o pôster, a avaliação no IMDb e a descrição de um filme ou série</string>
+    <string name="extension_github_desc">Veja as estrelas e a descrição de um repositório</string>
+    <string name="extension_games_desc">Veja a capa, a avaliação e a descrição de um jogo de PC na Steam</string>
+    <string name="search_hint_extension_books">Pesquise um livro</string>
+    <string name="search_hint_extension_movies_tv">Pesquise um filme ou série</string>
+    <string name="search_hint_extension_github">Pesquise um repositório</string>
+    <string name="search_hint_extension_games">Pesquise um jogo</string>
+    <string name="extension_error_generic">Não foi possível carregar os resultados. Verifique sua conexão e tente novamente.</string>
+    <string name="extension_error_rate_limited">Muitas pesquisas. Aguarde um minuto e tente novamente.</string>
+    <string name="extension_no_results">Nenhum resultado para “%1$s”</string>
+    <string name="extension_view_on">Ver em %1$s</string>
+    <string name="extension_rating_out_of_ten">Avaliação %1$s de 10</string>
+    <string name="extension_rating_positive">%1$s positivas</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
     <string name="place_finder_without_web_search">Respondido sem pesquisa na web; os detalhes podem estar desatualizados.</string>
     <string name="place_finder_error_no_web_search">O modelo de IA selecionado não pode pesquisar na web. Escolha outro modelo ou adicione um provedor de pesquisa na web nas configurações de IA.</string>
     <string name="place_finder_error_not_found">Não foi possível encontrar esse lugar. Tente adicionar uma cidade ou mais detalhes.</string>

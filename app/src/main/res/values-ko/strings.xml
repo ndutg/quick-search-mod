@@ -306,6 +306,18 @@
     <string name="desc_voice_search_icon">음성 검색 시작</string>
     <string name="desc_voice_search_stop">음성 인식 중지</string>
     <string name="voice_search_listening">듣는 중…</string>
+    <string name="voice_assistant_title">음성 어시스턴트</string>
+    <string name="voice_assistant_tap_to_speak">탭하여 말하기</string>
+    <string name="voice_assistant_show_more_results">결과 더보기</string>
+    <string name="voice_assistant_calling">%1$s에게 전화 거는 중…</string>
+    <string name="voice_assistant_cannot_call_on">%2$s에서 %1$s에게 전화할 수 없습니다</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$s에서 %1$s에게 영상 통화를 걸 수 없습니다</string>
+    <string name="voice_assistant_cannot_video_call">%1$s에게 영상 통화를 걸 수 없습니다</string>
+    <string name="voice_assistant_cannot_message_on">%2$s에서 %1$s에게 메시지를 보낼 수 없습니다</string>
+    <string name="voice_assistant_cannot_email">%1$s에게 이메일을 보낼 수 없습니다</string>
+    <string name="voice_assistant_alarm_set">%1$s 알람이 설정되었습니다</string>
+    <string name="voice_assistant_note_saved">메모가 저장되었습니다</string>
+    <string name="voice_assistant_save_failed">저장하지 못했습니다</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -845,6 +857,17 @@
     <string name="app_usage_source_title">앱 추천 기준</string>
     <string name="app_usage_source_desc">최근 및 자주 사용한 항목을 시스템이 제공하는 정보 또는 Quick Search에서 연 앱만을 기준으로 정렬합니다.</string>
     <string name="app_usage_source_system">시스템</string>
+    <string name="speech_to_text_model_title">음성 텍스트 변환 모델</string>
+    <string name="speech_to_text_model_desc">음성을 텍스트로 바꾸는 방식입니다. TinyASR은 사용할 언어를 다운로드한 후 기기에서 오프라인으로 작동합니다.</string>
+    <string name="speech_to_text_downloading">다운로드 중… %1$d%%</string>
+    <string name="speech_to_text_ready">준비되었습니다. 음성은 기기에만 남습니다.</string>
+    <string name="speech_to_text_needed">사용 중인 언어의 모델이 아직 다운로드되지 않았습니다. 준비될 때까지 시스템을 사용합니다.</string>
+    <string name="speech_to_text_download_failed">다운로드하지 못했습니다. 모델이 준비될 때까지 시스템을 사용합니다.</string>
+    <string name="speech_to_text_unsupported">TinyASR이 사용 중인 언어를 지원하지 않아 시스템을 사용합니다.</string>
+    <string name="speech_to_text_choose_languages">언어 선택</string>
+    <string name="speech_to_text_languages_hint">사용하는 언어를 선택하세요. 둘 이상이면 TinyASR이 말하는 언어를 감지합니다.</string>
+    <string name="speech_to_text_some_needed">일부 언어가 아직 다운로드되지 않았습니다.</string>
+    <string name="speech_to_text_some_failed">다운로드하지 못했습니다. 일부 언어가 아직 준비되지 않았습니다.</string>
     <string name="settings_more_options_search_card_desc">검색 힌트, 키보드 열기 등</string>
     <string name="settings_calendar_options_card_desc">일정을 열 앱, 지난 일정 등</string>
     <string name="settings_compact_layout_desc">홈과 검색에서 카드 배경을 없애 화면에 더 많은 콘텐츠를 표시합니다.</string>
@@ -1145,6 +1168,7 @@
     <string name="settings_quick_answer_setup_desc">API 키를 추가하면 앱에서 바로 AI 답변을 받을 수 있습니다.</string>
     <string name="settings_quick_answer_thinking_label">추론</string>
     <string name="settings_quick_answer_fast_mode_label">빠른 모드</string>
+    <string name="settings_decision_model_label">결정 모델</string>
     <string name="settings_edit_search_engine_dialog_title">검색 엔진 편집</string>
     <string name="settings_gemini_api_config_desc">AI 검색과 도구에 사용할 AI 제공업체를 설정합니다.</string>
     <string name="settings_gemini_api_desc">AI 제공업체 설정</string>
@@ -1346,6 +1370,25 @@
     <string name="place_finder_opens_next">%2$s %1$s 영업 시작</string>
     <string name="place_finder_open_24_hours">24시간 영업</string>
     <string name="place_finder_rating_description">5점 만점에 %1$s점</string>
+    <string name="extension_books_title">도서</string>
+    <string name="extension_books_desc">Open Library에서 도서의 표지, 평점, 설명을 찾아봅니다</string>
+    <string name="extension_movies_tv_title">영화 및 TV</string>
+    <string name="extension_movies_tv_desc">영화나 TV 프로그램의 포스터, IMDb 평점, 설명을 찾아봅니다</string>
+    <string name="extension_github_desc">저장소의 스타 수와 설명을 찾아봅니다</string>
+    <string name="extension_games_desc">Steam에서 PC 게임의 표지, 평점, 설명을 찾아봅니다</string>
+    <string name="search_hint_extension_books">도서 검색</string>
+    <string name="search_hint_extension_movies_tv">영화 또는 TV 프로그램 검색</string>
+    <string name="search_hint_extension_github">저장소 검색</string>
+    <string name="search_hint_extension_games">게임 검색</string>
+    <string name="extension_error_generic">결과를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="extension_error_rate_limited">검색 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.</string>
+    <string name="extension_no_results">‘%1$s’에 대한 결과가 없습니다</string>
+    <string name="extension_view_on">%1$s에서 보기</string>
+    <string name="extension_rating_out_of_ten">10점 만점에 %1$s점</string>
+    <string name="extension_rating_positive">%1$s 긍정적</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="other">스타 %1$d개</item>
+    </plurals>
     <string name="place_finder_without_web_search">웹 검색 없이 답변했으므로 정보가 오래되었을 수 있습니다.</string>
     <string name="place_finder_error_no_web_search">선택한 AI 모델은 웹을 검색할 수 없습니다. AI 설정에서 다른 모델을 선택하거나 웹 검색 제공업체를 추가하세요.</string>
     <string name="place_finder_error_not_found">장소를 찾을 수 없습니다. 도시나 자세한 정보를 추가해 보세요.</string>

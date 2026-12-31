@@ -7,6 +7,7 @@ import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrStore
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 
@@ -163,6 +164,8 @@ class AppSettingsSearchHandler(
                     userPreferences.areAppSuggestionsEnabled()
                 AppSettingVisibilityRule.AI_PROVIDER ->
                     userPreferences.hasConfiguredAiProviderHint()
+                AppSettingVisibilityRule.DECISION_MODEL ->
+                    userPreferences.hasDecisionModelProviderHint()
                 AppSettingVisibilityRule.PLACE_FINDER_LOCATION ->
                     userPreferences.hasConfiguredAiProviderHint() &&
                         userPreferences.isBooleanSettingEnabled(PlaceFinderSetting)
@@ -191,6 +194,7 @@ class AppSettingsSearchHandler(
                     !userPreferences.isCardLayoutEnabled()
                 AppSettingVisibilityRule.OVERLAY_TRANSPARENCY ->
                     userPreferences.isOverlayModeEnabled() && !isAmoledOverlay()
+                AppSettingVisibilityRule.SPEECH_TO_TEXT_MODEL -> TinyAsrStore.isSupported
             }
     }
 
@@ -230,6 +234,7 @@ class AppSettingsSearchHandler(
         val HOME_SECTION_TITLES_ID = BooleanSettings.HOME_SECTION_TITLES.setting.searchId
         val AI_CURRENT_LOCATION_ID = BooleanSettings.AI_CURRENT_LOCATION.setting.searchId
         val PLACE_FINDER_LOCATION_ID = BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting.searchId
+        val SPEECH_TO_TEXT_MODEL_ID = BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.searchId
 
         fun classifyVisibilityRule(setting: AppSettingResult): AppSettingVisibilityRule =
             when {
@@ -254,6 +259,8 @@ class AppSettingsSearchHandler(
                     setting.id == AI_CURRENT_LOCATION_ID ||
                     setting.destination == AppSettingsRouteAction.AI_MODEL ->
                     AppSettingVisibilityRule.AI_PROVIDER
+                setting.destination == AppSettingsRouteAction.DECISION_MODEL ->
+                    AppSettingVisibilityRule.DECISION_MODEL
                 setting.id == PLACE_FINDER_LOCATION_ID ->
                     AppSettingVisibilityRule.PLACE_FINDER_LOCATION
                 setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH ->
@@ -280,6 +287,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.KEYBOARD_RECENT_APPS_ONLY
                 setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ->
                     AppSettingVisibilityRule.OVERLAY_TRANSPARENCY
+                setting.id == SPEECH_TO_TEXT_MODEL_ID ->
+                    AppSettingVisibilityRule.SPEECH_TO_TEXT_MODEL
                 else -> AppSettingVisibilityRule.ALWAYS_VISIBLE
             }
     }

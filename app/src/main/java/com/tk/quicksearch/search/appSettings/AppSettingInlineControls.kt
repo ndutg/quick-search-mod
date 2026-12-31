@@ -35,6 +35,7 @@ import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabCheckboxes
 import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
 import com.tk.quicksearch.settings.settingsDetailScreen.AppUsageSourceChoice
+import com.tk.quicksearch.settings.settingsDetailScreen.SpeechToTextModelChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.InAppBrowserStyleChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.AutoOpenTopResultCheckboxes
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
@@ -124,6 +125,8 @@ data class AppSettingInlineControls(
     val appUsageFromSystem: Boolean = false,
     val hasUsagePermission: Boolean = false,
     val onAppUsageFromSystemChange: (Boolean) -> Unit = {},
+    val speechToTextTinyAsr: Boolean = false,
+    val onSpeechToTextTinyAsrChange: (Boolean) -> Unit = {},
     val placeFinderCurrentLocation: Boolean = false,
     val onPlaceFinderCurrentLocationChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
@@ -147,7 +150,9 @@ internal val AppSettingResult.hasInlineControl: Boolean
             id == ALL_APPS_SETTING_ID ||
             id == BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting.searchId ||
             id == BooleanSettings.APP_USAGE_FROM_SYSTEM.setting.searchId ||
-            destination == AppSettingsRouteAction.AI_MODEL
+            id == BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.searchId ||
+            destination == AppSettingsRouteAction.AI_MODEL ||
+            destination == AppSettingsRouteAction.DECISION_MODEL
 
 @Composable
 internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
@@ -249,7 +254,15 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
                 onSelect = controls.onAppUsageFromSystemChange,
                 modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
             )
+        setting.id == BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.searchId ->
+            SpeechToTextModelChoice(
+                usesTinyAsr = controls.speechToTextTinyAsr,
+                onSelect = controls.onSpeechToTextTinyAsrChange,
+                modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+            )
         setting.destination == AppSettingsRouteAction.AI_MODEL -> AiModelInlineContent(controls.aiModel)
+        setting.destination == AppSettingsRouteAction.DECISION_MODEL ->
+            DecisionModelInlineContent(controls.aiModel.configuredProviderIds)
     }
 }
 

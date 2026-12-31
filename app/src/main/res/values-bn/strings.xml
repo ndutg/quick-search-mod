@@ -307,6 +307,18 @@
     <string name="desc_voice_search_icon">ভয়েস অনুসন্ধান শুরু করুন</string>
     <string name="desc_voice_search_stop">শোনা বন্ধ করুন</string>
     <string name="voice_search_listening">শোনা হচ্ছে…</string>
+    <string name="voice_assistant_title">ভয়েস অ্যাসিস্ট্যান্ট</string>
+    <string name="voice_assistant_tap_to_speak">কথা বলতে ট্যাপ করুন</string>
+    <string name="voice_assistant_show_more_results">আরও ফলাফল দেখুন</string>
+    <string name="voice_assistant_calling">%1$s-কে কল করা হচ্ছে…</string>
+    <string name="voice_assistant_cannot_call_on">%2$s-এ %1$s-কে কল করা যাচ্ছে না</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$s-এ %1$s-কে ভিডিও কল করা যাচ্ছে না</string>
+    <string name="voice_assistant_cannot_video_call">%1$s-কে ভিডিও কল করা যাচ্ছে না</string>
+    <string name="voice_assistant_cannot_message_on">%2$s-এ %1$s-কে মেসেজ পাঠানো যাচ্ছে না</string>
+    <string name="voice_assistant_cannot_email">%1$s-কে ইমেল পাঠানো যাচ্ছে না</string>
+    <string name="voice_assistant_alarm_set">%1$s-এর জন্য অ্যালার্ম সেট করা হয়েছে</string>
+    <string name="voice_assistant_note_saved">নোট সংরক্ষণ করা হয়েছে</string>
+    <string name="voice_assistant_save_failed">সংরক্ষণ করা যায়নি</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -858,6 +870,17 @@
     <string name="app_usage_source_title">অ্যাপ সাজেশনের উৎস</string>
     <string name="app_usage_source_desc">সাম্প্রতিক ও সর্বাধিক ব্যবহৃত তালিকা সিস্টেমের তথ্য অনুযায়ী, অথবা শুধু Quick Search থেকে খোলা অ্যাপ অনুযায়ী সাজান।</string>
     <string name="app_usage_source_system">সিস্টেম</string>
+    <string name="speech_to_text_model_title">স্পিচ টু টেক্সট মডেল</string>
+    <string name="speech_to_text_model_desc">যা আপনার কণ্ঠকে লেখায় রূপান্তর করে। আপনার ভাষাগুলো ডাউনলোড করার পর TinyASR আপনার ডিভাইসে অফলাইনে কাজ করে।</string>
+    <string name="speech_to_text_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
+    <string name="speech_to_text_ready">প্রস্তুত। আপনার কণ্ঠ আপনার ডিভাইসেই থাকে।</string>
+    <string name="speech_to_text_needed">আপনার ভাষার মডেল এখনও ডাউনলোড হয়নি। প্রস্তুত না হওয়া পর্যন্ত সিস্টেম ব্যবহার করা হয়।</string>
+    <string name="speech_to_text_download_failed">ডাউনলোড ব্যর্থ হয়েছে। মডেল প্রস্তুত না হওয়া পর্যন্ত সিস্টেম ব্যবহার করা হয়।</string>
+    <string name="speech_to_text_unsupported">TinyASR আপনার ভাষা সমর্থন করে না, তাই সিস্টেম ব্যবহার করা হয়।</string>
+    <string name="speech_to_text_choose_languages">ভাষা বেছে নিন</string>
+    <string name="speech_to_text_languages_hint">আপনি যে ভাষাগুলোতে কথা বলেন সেগুলো বেছে নিন। একাধিক হলে, আপনি কোনটি বলছেন TinyASR তা শনাক্ত করে।</string>
+    <string name="speech_to_text_some_needed">আপনার কিছু ভাষা এখনও ডাউনলোড হয়নি।</string>
+    <string name="speech_to_text_some_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার কিছু ভাষা এখনও প্রস্তুত নয়।</string>
     <string name="settings_more_options_search_card_desc">অনুসন্ধান ইঙ্গিত, কীবোর্ড খোলা ইত্যাদি</string>
     <string name="settings_calendar_options_card_desc">এর সাথে ইভেন্ট খুলুন, অতীত ইভেন্ট ইত্যাদি।</string>
     <string name="settings_compact_layout_desc">কম জায়গায় বেশি তথ্য দেখাতে হোম ও অনুসন্ধান থেকে কার্ড সরান</string>
@@ -1160,6 +1183,7 @@
     <string name="settings_quick_answer_setup_desc">অ্যাপ ছাড়াই AI উত্তর পেতে একটি API কী যোগ করুন</string>
     <string name="settings_quick_answer_thinking_label">চিন্তা করছে</string>
     <string name="settings_quick_answer_fast_mode_label">দ্রুত মোড</string>
+    <string name="settings_decision_model_label">সিদ্ধান্ত মডেল</string>
     <string name="settings_edit_search_engine_dialog_title">অনুসন্ধান ইঞ্জিন সম্পাদনা করুন</string>
     <string name="settings_gemini_api_config_desc">AI-চালিত অনুসন্ধান এবং সরঞ্জামগুলির জন্য আপনার AI প্রদানকারীকে কনফিগার করুন।</string>
     <string name="settings_gemini_api_desc">AI প্রদানকারী কনফিগার করুন</string>
@@ -1362,6 +1386,26 @@
     <string name="place_finder_opens_next">খুলবে %2$s %1$s</string>
     <string name="place_finder_open_24_hours">২৪ ঘণ্টা খোলা</string>
     <string name="place_finder_rating_description">৫-এর মধ্যে %1$s রেটিং</string>
+    <string name="extension_books_title">বই</string>
+    <string name="extension_books_desc">Open Library-তে বইয়ের প্রচ্ছদ, রেটিং ও বিবরণ দেখুন</string>
+    <string name="extension_movies_tv_title">মুভি ও টিভি</string>
+    <string name="extension_movies_tv_desc">মুভি বা শোয়ের পোস্টার, IMDb রেটিং ও বিবরণ দেখুন</string>
+    <string name="extension_github_desc">রিপোজিটরির স্টার সংখ্যা ও বিবরণ দেখুন</string>
+    <string name="extension_games_desc">Steam-এ পিসি গেমের কভার, রেটিং ও বিবরণ দেখুন</string>
+    <string name="search_hint_extension_books">একটি বই খুঁজুন</string>
+    <string name="search_hint_extension_movies_tv">একটি মুভি বা শো খুঁজুন</string>
+    <string name="search_hint_extension_github">একটি রিপোজিটরি খুঁজুন</string>
+    <string name="search_hint_extension_games">একটি গেম খুঁজুন</string>
+    <string name="extension_error_generic">ফলাফল লোড করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="extension_error_rate_limited">অনেক বেশি সার্চ হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="extension_no_results">“%1$s”-এর জন্য কোনো ফলাফল নেই</string>
+    <string name="extension_view_on">%1$s-এ দেখুন</string>
+    <string name="extension_rating_out_of_ten">১০-এর মধ্যে %1$s রেটিং</string>
+    <string name="extension_rating_positive">%1$s ইতিবাচক</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$dটি স্টার</item>
+        <item quantity="other">%1$dটি স্টার</item>
+    </plurals>
     <string name="place_finder_without_web_search">ওয়েব সার্চ ছাড়াই উত্তর দেওয়া হয়েছে, তাই তথ্য পুরোনো হতে পারে।</string>
     <string name="place_finder_error_no_web_search">নির্বাচিত AI মডেল ওয়েবে সার্চ করতে পারে না। AI সেটিংসে অন্য মডেল বাছুন বা একটি ওয়েব সার্চ প্রদানকারী যোগ করুন।</string>
     <string name="place_finder_error_not_found">স্থানটি খুঁজে পাওয়া যায়নি। শহর বা আরও তথ্য যোগ করে দেখুন।</string>
