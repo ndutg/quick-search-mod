@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s দিয়ে দ্রুত অনুসন্ধান শুরু করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
     <string name="dialog_alias_info_search_type">%1$s অনুসন্ধানটি ট্রিগার করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
     <string name="dialog_alias_info_tool">%1$s মোডে প্রবেশ করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
+    <string name="dialog_alias_info_notification_summary">আপনার বর্তমান নোটিফিকেশনগুলোর সারসংক্ষেপ পেতে এই অ্যালিয়াসটি টাইপ করে একটি স্পেস দিন।</string>
     <string name="dialog_cancel">বাতিল করুন</string>
     <string name="dialog_reset">রিসেট করুন</string>
     <string name="dialog_choose_contact_action_title">%1$s-এর বদলে একটি অ্যাকশন বেছে নিন</string>
@@ -870,15 +871,13 @@
     <string name="app_usage_source_title">অ্যাপ সাজেশনের উৎস</string>
     <string name="app_usage_source_desc">সাম্প্রতিক ও সর্বাধিক ব্যবহৃত তালিকা সিস্টেমের তথ্য অনুযায়ী, অথবা শুধু Quick Search থেকে খোলা অ্যাপ অনুযায়ী সাজান।</string>
     <string name="app_usage_source_system">সিস্টেম</string>
-    <string name="speech_to_text_model_title">স্পিচ টু টেক্সট মডেল</string>
-    <string name="speech_to_text_model_desc">যা আপনার কণ্ঠকে লেখায় রূপান্তর করে। আপনার ভাষাগুলো ডাউনলোড করার পর TinyASR আপনার ডিভাইসে অফলাইনে কাজ করে।</string>
+    <string name="speech_to_text_model_title">ভয়েস টাইপিংয়ের জন্য TinyASR ব্যবহার করুন</string>
+    <string name="speech_to_text_model_desc">Telegram-এর হালকা স্পিচ টু টেক্সট মডেল, যা আপনার ডিভাইসেই চলে।</string>
     <string name="speech_to_text_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
-    <string name="speech_to_text_ready">প্রস্তুত। আপনার কণ্ঠ আপনার ডিভাইসেই থাকে।</string>
-    <string name="speech_to_text_needed">আপনার ভাষার মডেল এখনও ডাউনলোড হয়নি। প্রস্তুত না হওয়া পর্যন্ত সিস্টেম ব্যবহার করা হয়।</string>
-    <string name="speech_to_text_download_failed">ডাউনলোড ব্যর্থ হয়েছে। মডেল প্রস্তুত না হওয়া পর্যন্ত সিস্টেম ব্যবহার করা হয়।</string>
-    <string name="speech_to_text_unsupported">TinyASR আপনার ভাষা সমর্থন করে না, তাই সিস্টেম ব্যবহার করা হয়।</string>
+    <string name="speech_to_text_needed">আপনার ভাষার মডেল এখনও ডাউনলোড হয়নি।</string>
+    <string name="speech_to_text_download_failed">ডাউনলোড ব্যর্থ হয়েছে।</string>
+    <string name="speech_to_text_unsupported">TinyASR আপনার ভাষা সমর্থন করে না।</string>
     <string name="speech_to_text_choose_languages">ভাষা বেছে নিন</string>
-    <string name="speech_to_text_languages_hint">আপনি যে ভাষাগুলোতে কথা বলেন সেগুলো বেছে নিন। একাধিক হলে, আপনি কোনটি বলছেন TinyASR তা শনাক্ত করে।</string>
     <string name="speech_to_text_some_needed">আপনার কিছু ভাষা এখনও ডাউনলোড হয়নি।</string>
     <string name="speech_to_text_some_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার কিছু ভাষা এখনও প্রস্তুত নয়।</string>
     <string name="settings_more_options_search_card_desc">অনুসন্ধান ইঙ্গিত, কীবোর্ড খোলা ইত্যাদি</string>
@@ -1369,13 +1368,12 @@
     <string name="place_finder_toggle_desc">AI দিয়ে কোনো স্থানের ঠিকানা, রেটিং ও ফোন নম্বর খুঁজুন</string>
     <string name="notification_summary_action">নোটিফিকেশনের সারসংক্ষেপ করুন</string>
     <string name="notification_summary_title">নোটিফিকেশনের সারসংক্ষেপ</string>
-    <string name="notification_summary_toggle_desc">“notification summary” সার্চ করে AI সারসংক্ষেপ পান</string>
+    <string name="notification_summary_toggle_desc">আপনার বর্তমান নোটিফিকেশনগুলোর দ্রুত সারসংক্ষেপ পান</string>
     <string name="notification_summary_apps_title">যেসব অ্যাপের নোটিফিকেশনের সারসংক্ষেপ হবে</string>
     <string name="notification_summary_needs_access">আপনার নোটিফিকেশনের সারসংক্ষেপ করতে Quick Search-এর নোটিফিকেশন অ্যাক্সেস প্রয়োজন</string>
     <string name="notification_summary_allow_access">নোটিফিকেশন অ্যাক্সেসের অনুমতি দিন</string>
     <string name="notification_summary_read_error">আপনার নোটিফিকেশন পড়া যায়নি। আবার চেষ্টা করুন।</string>
     <string name="notification_summary_empty">সারসংক্ষেপ করার মতো কোনো নোটিফিকেশন নেই</string>
-    <string name="notification_summary_privacy_note">আপনার বর্তমান নোটিফিকেশনগুলো নির্বাচিত মডেলের AI প্রদানকারীর কাছে পাঠানো হয়। ওয়েব সার্চ কখনও ব্যবহার করা হয় না।</string>
     <string name="place_finder_current_location">ফলাফলের জন্য বর্তমান অবস্থান ব্যবহার করুন</string>
     <string name="search_hint_place_finder">একটি জায়গা খুঁজুন</string>
     <string name="place_finder_find">স্থান খুঁজুন</string>
@@ -1400,11 +1398,21 @@
     <string name="extension_error_rate_limited">অনেক বেশি সার্চ হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="extension_no_results">“%1$s”-এর জন্য কোনো ফলাফল নেই</string>
     <string name="extension_view_on">%1$s-এ দেখুন</string>
+    <string name="extension_read_more">আরও পড়ুন</string>
+    <string name="extension_read_less">কম পড়ুন</string>
     <string name="extension_rating_out_of_ten">১০-এর মধ্যে %1$s রেটিং</string>
     <string name="extension_rating_positive">%1$s ইতিবাচক</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$dটি স্টার</item>
         <item quantity="other">%1$dটি স্টার</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$dটি রেটিং</item>
+        <item quantity="other">%1$dটি রেটিং</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$dটি পৃষ্ঠা</item>
+        <item quantity="other">%1$dটি পৃষ্ঠা</item>
     </plurals>
     <string name="place_finder_without_web_search">ওয়েব সার্চ ছাড়াই উত্তর দেওয়া হয়েছে, তাই তথ্য পুরোনো হতে পারে।</string>
     <string name="place_finder_error_no_web_search">নির্বাচিত AI মডেল ওয়েবে সার্চ করতে পারে না। AI সেটিংসে অন্য মডেল বাছুন বা একটি ওয়েব সার্চ প্রদানকারী যোগ করুন।</string>

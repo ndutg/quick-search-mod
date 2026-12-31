@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Saisissez cet alias au début de votre recherche pour lancer rapidement une recherche avec %1$s.</string>
     <string name="dialog_alias_info_search_type">Saisissez cet alias au début de votre recherche pour déclencher la recherche %1$s.</string>
     <string name="dialog_alias_info_tool">Saisissez cet alias au début de votre recherche pour passer en mode %1$s.</string>
+    <string name="dialog_alias_info_notification_summary">Saisissez cet alias suivi d’une espace pour résumer vos notifications actuelles.</string>
     <string name="dialog_cancel">Annuler</string>
     <string name="dialog_reset">Réinitialiser</string>
     <string name="dialog_choose_contact_action_title">Choisir une action pour remplacer %1$s</string>
@@ -870,15 +871,13 @@
     <string name="app_usage_source_title">Source des suggestions d’applications</string>
     <string name="app_usage_source_desc">Classer Récents et Les plus utilisés selon les données du système, ou uniquement selon les applications ouvertes depuis Quick Search.</string>
     <string name="app_usage_source_system">Système</string>
-    <string name="speech_to_text_model_title">Modèle de reconnaissance vocale</string>
-    <string name="speech_to_text_model_desc">Ce qui transforme votre voix en texte. TinyASR fonctionne hors ligne sur votre appareil après le téléchargement de vos langues.</string>
+    <string name="speech_to_text_model_title">Utiliser TinyASR pour la saisie vocale</string>
+    <string name="speech_to_text_model_desc">Le modèle léger de reconnaissance vocale de Telegram, exécuté sur votre appareil.</string>
     <string name="speech_to_text_downloading">Téléchargement… %1$d %%</string>
-    <string name="speech_to_text_ready">Prêt. Votre voix reste sur votre appareil.</string>
-    <string name="speech_to_text_needed">Le modèle de votre langue n\'est pas encore téléchargé. Système est utilisé en attendant.</string>
-    <string name="speech_to_text_download_failed">Échec du téléchargement. Système est utilisé jusqu\'à ce que le modèle soit prêt.</string>
-    <string name="speech_to_text_unsupported">TinyASR ne prend pas en charge votre langue, Système est donc utilisé.</string>
+    <string name="speech_to_text_needed">Le modèle de votre langue n\'est pas encore téléchargé.</string>
+    <string name="speech_to_text_download_failed">Échec du téléchargement.</string>
+    <string name="speech_to_text_unsupported">TinyASR ne prend pas en charge votre langue.</string>
     <string name="speech_to_text_choose_languages">Choisir les langues</string>
-    <string name="speech_to_text_languages_hint">Choisissez les langues que vous parlez. S\'il y en a plusieurs, TinyASR détecte celle que vous utilisez.</string>
     <string name="speech_to_text_some_needed">Certaines de vos langues ne sont pas encore téléchargées.</string>
     <string name="speech_to_text_some_failed">Échec du téléchargement. Certaines de vos langues ne sont pas encore prêtes.</string>
     <string name="settings_more_options_search_card_desc">Astuces de recherche, ouvrir le clavier, etc.</string>
@@ -1370,13 +1369,12 @@
     <string name="place_finder_toggle_desc">Trouvez l’adresse, la note et le numéro de téléphone d’un lieu avec l’IA</string>
     <string name="notification_summary_action">Résumer les notifications</string>
     <string name="notification_summary_title">Résumé des notifications</string>
-    <string name="notification_summary_toggle_desc">Obtenez un résumé par IA en recherchant « notification summary »</string>
+    <string name="notification_summary_toggle_desc">Obtenez un résumé rapide de vos notifications actuelles</string>
     <string name="notification_summary_apps_title">Résumer les notifications de</string>
     <string name="notification_summary_needs_access">Quick Search a besoin de l’accès aux notifications pour les résumer</string>
     <string name="notification_summary_allow_access">Autoriser l’accès aux notifications</string>
     <string name="notification_summary_read_error">Impossible de lire vos notifications. Réessayez.</string>
     <string name="notification_summary_empty">Aucune notification à résumer</string>
-    <string name="notification_summary_privacy_note">Vos notifications actuelles sont envoyées au fournisseur d’IA du modèle sélectionné. La recherche web n’est jamais utilisée.</string>
     <string name="place_finder_current_location">Utiliser la position actuelle pour les résultats</string>
     <string name="search_hint_place_finder">Rechercher un lieu</string>
     <string name="place_finder_find">Trouver le lieu</string>
@@ -1401,11 +1399,21 @@
     <string name="extension_error_rate_limited">Trop de recherches. Attendez une minute et réessayez.</string>
     <string name="extension_no_results">Aucun résultat pour « %1$s »</string>
     <string name="extension_view_on">Voir sur %1$s</string>
+    <string name="extension_read_more">Lire la suite</string>
+    <string name="extension_read_less">Réduire</string>
     <string name="extension_rating_out_of_ten">Noté %1$s sur 10</string>
     <string name="extension_rating_positive">%1$s positifs</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
     </plurals>
     <string name="place_finder_without_web_search">Réponse sans recherche web : les informations peuvent être obsolètes.</string>
     <string name="place_finder_error_no_web_search">Le modèle d’IA sélectionné ne peut pas effectuer de recherche web. Choisissez un autre modèle ou ajoutez un fournisseur de recherche web dans les paramètres d’IA.</string>

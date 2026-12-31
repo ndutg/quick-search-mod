@@ -281,7 +281,7 @@ internal fun SearchScreenContent(
     val showTaskerIntentCard = activeTaskerIntent != null
     val speedTestActions = com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions.current
     val placeFinderActions = com.tk.quicksearch.tools.placeFinder.LocalPlaceFinderActions.current; val onExtensionSearch = com.tk.quicksearch.tools.extensions.LocalExtensionActions.current.search.takeIf { cardVisibility.canSearchExtension }
-    val onNotificationSummary = com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction.current.takeIf { cardVisibility.showNotificationSummaryCard }
+    val onNotificationSummary = com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction.current.takeIf { cardVisibility.canSubmitNotificationSummary }
     val isToolAliasMode =
             isCurrencyConverterAliasMode ||
                     isWorldClockAliasMode ||
@@ -417,7 +417,6 @@ internal fun SearchScreenContent(
         onWeatherSearchClick = onWeatherSearchClick,
         showSpeedTestCard = cardVisibility.showSpeedTestCard,
         onSpeedTestClick = speedTestActions.start,
-        onNotificationSummaryClick = onNotificationSummary,
         showPlaceFinderSearchCard = cardVisibility.showPlaceFinderSearchCard,
         onPlaceFinderClick = placeFinderActions.find,
         showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard,
@@ -439,7 +438,7 @@ internal fun SearchScreenContent(
                 modifier.fillMaxWidth().padding(start = DesignTokens.SpacingXLarge, top = DesignTokens.Spacing28, end = DesignTokens.SpacingXLarge)
             } else {
                 modifier.fillMaxSize().safeDrawingPaddingWithImeSlide(layout.slidesWithKeyboard, imeInsets)
-                        .padding(start = DesignTokens.SpacingLarge, top = DesignTokens.SpacingSmall, end = DesignTokens.SpacingLarge)
+                        .padding(start = DesignTokens.ScreenHorizontalPadding, top = DesignTokens.SpacingSmall, end = DesignTokens.ScreenHorizontalPadding)
             }
 
     val searchEnginesModifier =
@@ -586,7 +585,7 @@ internal fun SearchScreenContent(
                         onWeatherSearchClick = onWeatherSearchClick,
                         showPlaceFinderSearchCard = cardVisibility.showPlaceFinderSearchCard,
                         onPlaceFinderClick = placeFinderActions.find, onExtensionSearch = onExtensionSearch,
-                        onNotificationSummaryClick = onNotificationSummary,
+                        onNotificationSummary = onNotificationSummary,
                         showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard,
                         onCustomToolSearchClick = onCustomToolSearchClick,
                         showTaskerIntentCard = showTaskerIntentCard,

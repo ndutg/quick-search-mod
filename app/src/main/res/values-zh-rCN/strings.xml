@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">在查询内容的开头输入此别名，即可快速启动 %1$s 搜索。</string>
     <string name="dialog_alias_info_search_type">在查询内容的开头输入此别名，即可触发 %1$s 搜索。</string>
     <string name="dialog_alias_info_tool">在查询内容的开头输入此别名，即可进入 %1$s 模式。</string>
+    <string name="dialog_alias_info_notification_summary">输入此别名后再输入空格，即可总结您当前的通知。</string>
     <string name="dialog_cancel">取消</string>
     <string name="dialog_reset">重置</string>
     <string name="dialog_choose_contact_action_title">选择一个操作以替换 %1$s</string>
@@ -858,15 +859,13 @@
     <string name="app_usage_source_title">应用建议来源</string>
     <string name="app_usage_source_desc">根据系统提供的数据，或仅根据从 Quick Search 打开的应用，对“最近使用”和“最常使用”进行排序。</string>
     <string name="app_usage_source_system">系统</string>
-    <string name="speech_to_text_model_title">语音转文字模型</string>
-    <string name="speech_to_text_model_desc">用于将您的语音转换为文字。下载所需语言后，TinyASR 即可在设备上离线使用。</string>
+    <string name="speech_to_text_model_title">使用 TinyASR 进行语音输入</string>
+    <string name="speech_to_text_model_desc">Telegram 的轻量级语音转文字模型，在设备上运行。</string>
     <string name="speech_to_text_downloading">正在下载… %1$d%%</string>
-    <string name="speech_to_text_ready">已就绪。您的语音只保留在设备上。</string>
-    <string name="speech_to_text_needed">您的语言模型尚未下载。就绪之前将使用“系统”。</string>
-    <string name="speech_to_text_download_failed">下载失败。模型就绪之前将使用“系统”。</string>
-    <string name="speech_to_text_unsupported">TinyASR 不支持您的语言，因此使用“系统”。</string>
+    <string name="speech_to_text_needed">您的语言模型尚未下载。</string>
+    <string name="speech_to_text_download_failed">下载失败。</string>
+    <string name="speech_to_text_unsupported">TinyASR 不支持您的语言。</string>
     <string name="speech_to_text_choose_languages">选择语言</string>
-    <string name="speech_to_text_languages_hint">选择您所说的语言。选择多种时，TinyASR 会检测您正在使用哪一种。</string>
     <string name="speech_to_text_some_needed">您的部分语言尚未下载。</string>
     <string name="speech_to_text_some_failed">下载失败。您的部分语言尚未就绪。</string>
     <string name="settings_more_options_search_card_desc">搜索提示、打开键盘等</string>
@@ -1354,13 +1353,12 @@
     <string name="place_finder_toggle_desc">用 AI 查找地点的地址、评分和电话号码</string>
     <string name="notification_summary_action">总结通知</string>
     <string name="notification_summary_title">通知摘要</string>
-    <string name="notification_summary_toggle_desc">搜索“notification summary”即可获取 AI 摘要</string>
+    <string name="notification_summary_toggle_desc">快速获取您当前通知的摘要</string>
     <string name="notification_summary_apps_title">总结以下应用的通知</string>
     <string name="notification_summary_needs_access">Quick Search 需要通知使用权才能总结您的通知</string>
     <string name="notification_summary_allow_access">允许访问通知</string>
     <string name="notification_summary_read_error">无法读取您的通知，请重试。</string>
     <string name="notification_summary_empty">没有可总结的通知</string>
-    <string name="notification_summary_privacy_note">您当前的通知会发送给所选模型的 AI 提供商。绝不会使用网页搜索。</string>
     <string name="place_finder_current_location">使用当前位置查找结果</string>
     <string name="search_hint_place_finder">搜索地点</string>
     <string name="place_finder_find">查找地点</string>
@@ -1385,10 +1383,18 @@
     <string name="extension_error_rate_limited">搜索次数过多。请稍等一分钟后重试。</string>
     <string name="extension_no_results">没有“%1$s”的相关结果</string>
     <string name="extension_view_on">在 %1$s 上查看</string>
+    <string name="extension_read_more">阅读更多</string>
+    <string name="extension_read_less">收起</string>
     <string name="extension_rating_out_of_ten">评分 %1$s（满分 10 分）</string>
     <string name="extension_rating_positive">%1$s 好评</string>
     <plurals name="extension_rating_stars">
         <item quantity="other">%1$d 个星标</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="other">%1$d 个评分</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="other">%1$d 页</item>
     </plurals>
     <string name="place_finder_without_web_search">未使用网页搜索作答，信息可能已过时。</string>
     <string name="place_finder_error_no_web_search">所选 AI 模型无法搜索网页。请在 AI 设置中选择其他模型或添加网页搜索服务商。</string>

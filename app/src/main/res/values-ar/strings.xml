@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">اكتب هذا الاسم المستعار في بداية البحث لبدء البحث بسرعة باستخدام %1$s.</string>
     <string name="dialog_alias_info_search_type">اكتب هذا الاسم المستعار في بداية البحث لتشغيل البحث في %1$s.</string>
     <string name="dialog_alias_info_tool">اكتب هذا الاسم المستعار في بداية البحث للدخول في وضع %1$s.</string>
+    <string name="dialog_alias_info_notification_summary">اكتب هذا الاسم المستعار متبوعًا بمسافة لتلخيص إشعاراتك الحالية.</string>
     <string name="dialog_cancel">إلغاء</string>
     <string name="dialog_reset">إعادة تعيين</string>
     <string name="dialog_choose_contact_action_title">اختر إجراءً لاستبدال %1$s</string>
@@ -918,15 +919,13 @@
     <string name="app_usage_source_title">مصدر اقتراحات التطبيقات</string>
     <string name="app_usage_source_desc">رتّب «الأخيرة» و«الأكثر استخداماً» حسب بيانات النظام، أو حسب التطبيقات المفتوحة من Quick Search فقط.</string>
     <string name="app_usage_source_system">النظام</string>
-    <string name="speech_to_text_model_title">نموذج تحويل الكلام إلى نص</string>
-    <string name="speech_to_text_model_desc">ما يحوّل صوتك إلى نص. يعمل TinyASR على جهازك بلا إنترنت بعد تنزيل لغاتك.</string>
+    <string name="speech_to_text_model_title">استخدام TinyASR للكتابة الصوتية</string>
+    <string name="speech_to_text_model_desc">نموذج خفيف من Telegram لتحويل الكلام إلى نص على جهازك.</string>
     <string name="speech_to_text_downloading">جارٍ التنزيل… %1$d%%</string>
-    <string name="speech_to_text_ready">جاهز. يبقى صوتك على جهازك.</string>
-    <string name="speech_to_text_needed">لم يُنزَّل نموذج لغتك بعد. يُستخدم خيار النظام حتى يصبح جاهزًا.</string>
-    <string name="speech_to_text_download_failed">فشل التنزيل. يُستخدم خيار النظام حتى يصبح النموذج جاهزًا.</string>
-    <string name="speech_to_text_unsupported">لا يدعم TinyASR لغتك، لذلك يُستخدم خيار النظام.</string>
+    <string name="speech_to_text_needed">لم يُنزَّل نموذج لغتك بعد.</string>
+    <string name="speech_to_text_download_failed">فشل التنزيل.</string>
+    <string name="speech_to_text_unsupported">لا يدعم TinyASR لغتك.</string>
     <string name="speech_to_text_choose_languages">اختيار اللغات</string>
-    <string name="speech_to_text_languages_hint">اختر اللغات التي تتحدثها. عند اختيار أكثر من لغة، يتعرّف TinyASR على اللغة التي تستخدمها.</string>
     <string name="speech_to_text_some_needed">لم تُنزَّل بعض لغاتك بعد.</string>
     <string name="speech_to_text_some_failed">فشل التنزيل. بعض لغاتك ليست جاهزة بعد.</string>
     <string name="settings_more_options_search_card_desc">تلميحات البحث، فتح لوحة المفاتيح، إلخ.</string>
@@ -1429,13 +1428,12 @@
     <string name="place_finder_toggle_desc">اعثر على عنوان المكان وتقييمه ورقم هاتفه بالذكاء الاصطناعي</string>
     <string name="notification_summary_action">تلخيص الإشعارات</string>
     <string name="notification_summary_title">ملخص الإشعارات</string>
-    <string name="notification_summary_toggle_desc">احصل على ملخص بالذكاء الاصطناعي بالبحث عن “notification summary”</string>
+    <string name="notification_summary_toggle_desc">احصل على ملخص سريع لإشعاراتك الحالية</string>
     <string name="notification_summary_apps_title">تلخيص الإشعارات من</string>
     <string name="notification_summary_needs_access">يحتاج Quick Search إلى إذن الوصول إلى الإشعارات لتلخيص إشعاراتك</string>
     <string name="notification_summary_allow_access">السماح بالوصول إلى الإشعارات</string>
     <string name="notification_summary_read_error">تعذّرت قراءة إشعاراتك. حاول مرة أخرى.</string>
     <string name="notification_summary_empty">لا توجد إشعارات لتلخيصها</string>
-    <string name="notification_summary_privacy_note">تُرسل إشعاراتك الحالية إلى مزوّد الذكاء الاصطناعي للنموذج المحدد. لا يُستخدم البحث على الويب أبدًا.</string>
     <string name="place_finder_current_location">استخدام الموقع الحالي للنتائج</string>
     <string name="search_hint_place_finder">ابحث عن مكان</string>
     <string name="place_finder_find">البحث عن المكان</string>
@@ -1460,6 +1458,8 @@
     <string name="extension_error_rate_limited">عمليات بحث كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.</string>
     <string name="extension_no_results">لا توجد نتائج لـ “%1$s”</string>
     <string name="extension_view_on">عرض على %1$s</string>
+    <string name="extension_read_more">قراءة المزيد</string>
+    <string name="extension_read_less">قراءة أقل</string>
     <string name="extension_rating_out_of_ten">التقييم %1$s من 10</string>
     <string name="extension_rating_positive">%1$s إيجابية</string>
     <plurals name="extension_rating_stars">
@@ -1469,6 +1469,22 @@
         <item quantity="few">%1$d نجوم</item>
         <item quantity="many">%1$d نجمة</item>
         <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="zero">%1$d تقييم</item>
+        <item quantity="one">تقييم واحد (%1$d)</item>
+        <item quantity="two">تقييمان (%1$d)</item>
+        <item quantity="few">%1$d تقييمات</item>
+        <item quantity="many">%1$d تقييمًا</item>
+        <item quantity="other">%1$d تقييم</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="zero">%1$d صفحة</item>
+        <item quantity="one">صفحة واحدة (%1$d)</item>
+        <item quantity="two">صفحتان (%1$d)</item>
+        <item quantity="few">%1$d صفحات</item>
+        <item quantity="many">%1$d صفحة</item>
+        <item quantity="other">%1$d صفحة</item>
     </plurals>
     <string name="place_finder_without_web_search">تمت الإجابة بدون بحث على الويب، لذا قد تكون التفاصيل قديمة.</string>
     <string name="place_finder_error_no_web_search">لا يستطيع نموذج الذكاء الاصطناعي المحدد البحث على الويب. اختر نموذجًا آخر أو أضف موفّر بحث على الويب في إعدادات الذكاء الاصطناعي.</string>
