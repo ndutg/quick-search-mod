@@ -524,6 +524,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">电话呼叫</string>
+    <string name="contact_action_new_contact">新建联系人</string>
     <string name="contact_method_email_label">发送电子邮件</string>
     <string name="contact_method_fallback_label">其他方式</string>
     <string name="contact_method_message_label">发送短信</string>
@@ -1227,9 +1228,7 @@
     <string name="anniversary_see_whats_new_in_version">查看 v%1$s 新功能</string>
     <string name="anniversary_celebration_title">Quick Search 一周岁啦！</string>
     <string name="anniversary_celebration_message">感谢大家的支持与反馈 🥳</string>
-    <plurals name="anniversary_celebration_updates">
-        <item quantity="other">第一年我们发布了 %d 次更新</item>
-    </plurals>
+    <string name="new_year_celebration_title">新年快乐！</string>
     <string name="settings_release_notes_title">版本更新日志</string>
     <string name="settings_release_notes_desc">查看此版本的更新日志</string>
     <string name="update_card_title">Quick Search 有新更新可用！</string>
