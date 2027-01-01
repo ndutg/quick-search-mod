@@ -178,10 +178,10 @@
     <string name="settings_gesture_view_all_apps">Alle apps bekijken</string>
     <string name="settings_gesture_lock_screen">Scherm vergrendelen</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Vereist toegankelijkheidsmachtiging</string>
-    <string name="accessibility_lock_screen_service_description">Hiermee kan Quick Search het scherm vergrendelen via het dubbeltik-gebaar op het startscherm, reageren op tikken op de notch, openen met een veeg vanaf de rand of een zwevende knop in elke app, en SpeedBump tonen of om ontgrendeling vragen voor apps die buiten Quick Search worden geopend. Het controleert alleen welke app open is en leest geen scherminhoud.</string>
+    <string name="accessibility_lock_screen_service_description">Hiermee kan Quick Search het scherm vergrendelen via het dubbeltik-gebaar op het startscherm, reageren op tikken op de notch, openen met een veeg vanaf de rand of een zwevende knop in elke app, en SpeedBump tonen of om ontgrendeling vragen voor apps die buiten Quick Search worden geopend. Het controleert alleen welke app open is en leest geen scherminhoud. Met het zwevende pictogram voor spraakinvoer typt de service ook wat je zegt in het geselecteerde tekstveld.</string>
     <string name="accessibility_service_stopped_hint">Android heeft de toegankelijkheidsservice van Quick Search gestopt. Zet deze uit en weer aan in de toegankelijkheidsinstellingen.</string>
     <string name="accessibility_permission_disclaimer_title">Disclaimer toegankelijkheidsmachtiging</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search gebruikt Toegankelijkheid om:\n\n• de dubbeltikbeweging om het scherm te vergrendelen in te schakelen.\n• Quick Search te openen met veegbewegingen vanaf de rand.\n• Quick Search te openen met de zwevende knop.\n• acties uit te voeren wanneer je op de notch tikt.\n• SpeedBump te tonen of om ontgrendeling te vragen wanneer een app met SpeedBump of app-vergrendeling buiten Quick Search wordt geopend. Daarvoor controleert het alleen welke app open is.\n\nHet leest, verzamelt, bewaart of deelt je scherminhoud of andere persoonlijke gegevens niet.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search gebruikt Toegankelijkheid om:\n\n• de dubbeltikbeweging om het scherm te vergrendelen in te schakelen.\n• Quick Search te openen met veegbewegingen vanaf de rand.\n• Quick Search te openen met de zwevende knop.\n• Typen wat je zegt in het geselecteerde tekstveld, met het zwevende pictogram voor spraakinvoer.\n• acties uit te voeren wanneer je op de notch tikt.\n• SpeedBump te tonen of om ontgrendeling te vragen wanneer een app met SpeedBump of app-vergrendeling buiten Quick Search wordt geopend. Daarvoor controleert het alleen welke app open is.\n\nHet leest, verzamelt, bewaart of deelt je scherminhoud of andere persoonlijke gegevens niet.</string>
     <string name="settings_gesture_none">Geen</string>
     <string name="settings_gesture_custom">Aangepast (Apps, bestanden enz.)</string>
     <string name="settings_keyboard_gestures_title">Toetsenbordgebaren</string>
@@ -390,6 +390,8 @@
     <string name="top_result_indicator_toggle_title">Indicator voor beste resultaat</string>
     <string name="auto_open_top_result_toggle_title">Beste resultaat automatisch openen</string>
     <string name="auto_open_top_result_toggle_desc">Opent het beste resultaat zodra je klaar bent met typen</string>
+    <string name="auto_open_top_result_delay_title">Vertraging na het typen</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s s</string>
     <string name="auto_open_top_result_voice_only">Alleen bij zoeken met spraak</string>
     <string name="auto_open_top_result_apps_only">Alleen app-resultaten</string>
     <string name="auto_open_top_result_search_engine">Zoeken met standaardzoekmachine</string>
@@ -883,6 +885,12 @@
     <string name="speech_to_text_choose_languages">Talen kiezen</string>
     <string name="speech_to_text_some_needed">Sommige van je talen zijn nog niet gedownload.</string>
     <string name="speech_to_text_some_failed">Downloaden mislukt. Sommige van je talen zijn nog niet klaar.</string>
+    <string name="voice_floating_icon_toggle">Zwevend pictogram in alle apps tonen</string>
+    <string name="voice_floating_icon_title">Zwevend pictogram voor spraakinvoer</string>
+    <string name="voice_floating_icon_desc">Verschijnt wanneer je ergens op je telefoon typt</string>
+    <string name="voice_floating_icon_configure">Configureren</string>
+    <string name="voice_floating_icon_no_field">Tik eerst op een tekstveld</string>
+    <string name="voice_floating_icon_mic_needed">Geef toegang tot de microfoon voor spraakinvoer</string>
     <string name="settings_more_options_search_card_desc">Zoektips, toetsenbord openen, enz.</string>
     <string name="settings_calendar_options_card_desc">Afspraken openen met, eerdere afspraken, enz.</string>
     <string name="settings_compact_layout_desc">Indeling zonder kaarten in Start en Zoeken zodat er meer inhoud op het scherm past</string>
@@ -947,7 +955,6 @@
     <string name="settings_notch_title">Notch</string>
     <string name="settings_notch_launch_desc">Tik op de notch om Quick Search te openen</string>
     <string name="settings_floating_button_move_hint">Houd de knop ingedrukt en sleep hem om hem overal op het scherm te plaatsen.</string>
-    <string name="settings_floating_button_opacity">Dekking</string>
     <string name="settings_app_language_title">App-taal</string>
     <string name="settings_app_language_desc">Huidig: %1$s</string>
     <string name="settings_app_language_picker_title">App-taal kiezen</string>
@@ -1017,6 +1024,7 @@
     <string name="settings_tools_desc">Rekenmachine, eenheden omrekenen, woordenboek en meer</string>
     <string name="settings_tools_info_examples_header">Hier zijn enkele voorbeelden van wat je in de zoekbalk kunt vragen</string>
     <string name="settings_tools_title">Hulpmiddelen</string>
+    <string name="settings_ai_tools_title">AI-hulpmiddelen</string>
     <string name="settings_extensions_title">Extensies</string>
     <string name="settings_tools_extensions_title">Hulpmiddelen en extensies</string>
     <string name="settings_at_a_glance_title">In één oogopslag</string>
@@ -1077,11 +1085,10 @@
     <string name="routines_radius">Items tonen binnen</string>
     <string name="routines_no_matches">Geen plaatsen gevonden. Probeer de stad toe te voegen.</string>
     <string name="routines_search_failed">Kan niet naar plaatsen zoeken. Controleer je verbinding en probeer het opnieuw.</string>
-    <string name="routines_search_credit">Zoekopdrachten worden naar Photon gestuurd. Plaatsgegevens © OpenStreetMap-bijdragers.</string>
     <string name="routines_permission_title">Precieze locatie toestaan</string>
-    <string name="routines_title">Routinegebonden gebeurtenissen</string>
-    <string name="routines_desc">Toon gekozen items op een ingestelde tijd, datum of locatie</string>
-    <string name="routines_empty">Maak een routine, kies wanneer deze geldt en voeg de gewenste apps, contacten, bestanden of andere zoekresultaten toe. Ze verschijnen in In één oogopslag zodra de routine geldt.</string>
+    <string name="routines_title">Routinegebonden items</string>
+    <string name="routines_desc">Toon gekozen items op een ingestelde tijd of locatie</string>
+    <string name="routines_empty">Je kunt routines maken om je zoekresultaten op basis van tijd of locatie in In één oogopslag te tonen.</string>
     <string name="routines_add">Routine toevoegen</string>
     <string name="routines_edit">Routine bewerken</string>
     <string name="routines_delete_message">Deze routine wordt definitief verwijderd.</string>
@@ -1095,7 +1102,6 @@
     <string name="routines_start_time">Begintijd</string>
     <string name="routines_end_time">Eindtijd</string>
     <string name="routines_days_of_week">Dagen van de week</string>
-    <string name="routines_specific_date">Specifieke datum</string>
     <string name="routines_select_location">Locatie selecteren</string>
     <string name="app_notifications_intro">Overeenkomende meldingen worden getoond in In één oogopslag totdat je ze sluit</string>
     <string name="app_notifications_any_app">Elke app</string>
@@ -1298,7 +1304,8 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_send_desc">Meld bugs of vraag nieuwe functies aan</string>
     <string name="settings_feedback_send_title">Feedback verzenden</string>
     <string name="settings_open_source_licenses_load_failed">Kan licenties niet laden.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Tik om de licentietekst te bekijken</string>
+    <string name="settings_about_title">Over</string>
+    <string name="settings_about_apis_title">Open API\'s en gegevens</string>
     <string name="settings_open_source_licenses_title">Open source-licenties</string>
 
     <!-- ============================================================================
@@ -1371,10 +1378,10 @@ www.google.com/search?q={{query}}</string>
     <string name="speed_test_error_connection">Kan de snelheidstest niet voltooien. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="speed_test_error_unavailable">Er is nu geen server voor de snelheidstest beschikbaar. Probeer het later opnieuw.</string>
     <string name="place_finder_toggle_title">Plaatszoeker</string>
-    <string name="place_finder_toggle_desc">Vind het adres, de beoordeling en het telefoonnummer van een plaats met AI</string>
+    <string name="place_finder_toggle_desc">Vind details van elke plaats, zoals adres, telefoon en beoordeling</string>
     <string name="notification_summary_action">Meldingen samenvatten</string>
     <string name="notification_summary_title">Meldingenoverzicht</string>
-    <string name="notification_summary_toggle_desc">Krijg een korte samenvatting van je huidige meldingen</string>
+    <string name="notification_summary_toggle_desc">Stuurt je huidige meldingen naar je AI-provider voor een korte samenvatting</string>
     <string name="notification_summary_apps_title">Meldingen samenvatten van</string>
     <string name="notification_summary_needs_access">Quick Search heeft toegang tot meldingen nodig om ze samen te vatten</string>
     <string name="notification_summary_allow_access">Toegang tot meldingen toestaan</string>

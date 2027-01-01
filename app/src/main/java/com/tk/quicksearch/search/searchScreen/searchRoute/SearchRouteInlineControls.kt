@@ -112,6 +112,12 @@ internal fun appSettingInlineControls(
         onShowAllAppsButtonChange = { enabled ->
             viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON, enabled))
         },
+        voiceFloatingIcon = uiState.isBooleanSettingEnabled(BooleanSettings.VOICE_FLOATING_ICON.setting),
+        onVoiceFloatingIconChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.VOICE_FLOATING_ICON.setting, enabled),
+            )
+        },
         fullAppNames = uiState.isBooleanSettingEnabled(BooleanSettings.FULL_APP_NAMES.setting),
         onFullAppNamesChange = { enabled ->
             viewModel.applySettingsCommand(
@@ -142,6 +148,10 @@ internal fun appSettingInlineControls(
             viewModel.applySettingsCommand(
                 SettingsCommand.SetBoolean(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting, enabled),
             )
+        },
+        autoOpenDelayMs = uiState.autoOpenTopResultDelayMs,
+        onAutoOpenDelayChange = { delayMs ->
+            viewModel.applySettingsCommand(SettingsCommand.AutoOpenTopResultDelay(delayMs))
         },
         autoOpenSearchEngine =
             uiState.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting),

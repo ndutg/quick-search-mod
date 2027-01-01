@@ -178,10 +178,10 @@
     <string name="settings_gesture_view_all_apps">Pokaż wszystkie aplikacje</string>
     <string name="settings_gesture_lock_screen">Zablokuj ekran</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Wymaga uprawnienia ułatwień dostępu</string>
-    <string name="accessibility_lock_screen_service_description">Umożliwia aplikacji Quick Search blokowanie ekranu za pomocą gestu dwukrotnego dotknięcia na ekranie głównym, reagowanie na dotknięcia wcięcia, otwieranie jej przesunięciem od krawędzi lub pływającym przyciskiem w dowolnej aplikacji oraz pokazywanie SpeedBump lub wymaganie odblokowania dla aplikacji otwieranych poza Quick Search. Sprawdza tylko, która aplikacja jest otwarta, i nie odczytuje zawartości ekranu.</string>
+    <string name="accessibility_lock_screen_service_description">Umożliwia aplikacji Quick Search blokowanie ekranu za pomocą gestu dwukrotnego dotknięcia na ekranie głównym, reagowanie na dotknięcia wcięcia, otwieranie jej przesunięciem od krawędzi lub pływającym przyciskiem w dowolnej aplikacji oraz pokazywanie SpeedBump lub wymaganie odblokowania dla aplikacji otwieranych poza Quick Search. Sprawdza tylko, która aplikacja jest otwarta, i nie odczytuje zawartości ekranu. Dzięki pływającej ikonie wprowadzania głosowego wpisuje też to, co mówisz, w wybranym polu tekstowym.</string>
     <string name="accessibility_service_stopped_hint">Android zatrzymał usługę ułatwień dostępu Quick Search. Wyłącz ją i włącz ponownie w ustawieniach ułatwień dostępu.</string>
     <string name="accessibility_permission_disclaimer_title">Informacja o uprawnieniu ułatwień dostępu</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search używa ułatwień dostępu, aby:\n\n• włączyć gest dwukrotnego dotknięcia do blokowania ekranu.\n• otwierać Quick Search gestami przesunięcia od krawędzi.\n• otwierać Quick Search pływającym przyciskiem.\n• wykonywać akcje po dotknięciu wcięcia ekranu.\n• pokazywać SpeedBump lub wymagać odblokowania, gdy aplikacja z SpeedBump lub blokadą aplikacji zostanie otwarta poza Quick Search. W tym celu sprawdza tylko, która aplikacja jest otwarta.\n\nNie odczytuje, nie gromadzi, nie przechowuje ani nie udostępnia zawartości ekranu ani innych danych osobowych.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search używa ułatwień dostępu, aby:\n\n• włączyć gest dwukrotnego dotknięcia do blokowania ekranu.\n• otwierać Quick Search gestami przesunięcia od krawędzi.\n• otwierać Quick Search pływającym przyciskiem.\n• Wpisywanie tego, co mówisz, w wybranym polu tekstowym za pomocą pływającej ikony wprowadzania głosowego.\n• wykonywać akcje po dotknięciu wcięcia ekranu.\n• pokazywać SpeedBump lub wymagać odblokowania, gdy aplikacja z SpeedBump lub blokadą aplikacji zostanie otwarta poza Quick Search. W tym celu sprawdza tylko, która aplikacja jest otwarta.\n\nNie odczytuje, nie gromadzi, nie przechowuje ani nie udostępnia zawartości ekranu ani innych danych osobowych.</string>
     <string name="settings_gesture_none">Brak</string>
     <string name="settings_gesture_custom">Własne (Aplikacje, Pliki itp.)</string>
     <string name="settings_keyboard_gestures_title">Gesty klawiatury</string>
@@ -390,6 +390,8 @@
     <string name="top_result_indicator_toggle_title">Wskaźnik najlepszego wyniku</string>
     <string name="auto_open_top_result_toggle_title">Automatycznie otwieraj najlepszy wynik</string>
     <string name="auto_open_top_result_toggle_desc">Otwiera najlepszy wynik, gdy skończysz pisać</string>
+    <string name="auto_open_top_result_delay_title">Opóźnienie po wpisaniu</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s s</string>
     <string name="auto_open_top_result_voice_only">Tylko podczas wyszukiwania głosowego</string>
     <string name="auto_open_top_result_apps_only">Tylko wyniki aplikacji</string>
     <string name="auto_open_top_result_search_engine">Szukaj w domyślnej wyszukiwarce</string>
@@ -907,6 +909,12 @@
     <string name="speech_to_text_choose_languages">Wybierz języki</string>
     <string name="speech_to_text_some_needed">Niektóre z Twoich języków nie zostały jeszcze pobrane.</string>
     <string name="speech_to_text_some_failed">Pobieranie nie powiodło się. Niektóre z Twoich języków nie są jeszcze gotowe.</string>
+    <string name="voice_floating_icon_toggle">Pokazuj pływającą ikonę we wszystkich aplikacjach</string>
+    <string name="voice_floating_icon_title">Pływająca ikona wprowadzania głosowego</string>
+    <string name="voice_floating_icon_desc">Pojawia się zawsze, gdy piszesz w dowolnym miejscu na telefonie</string>
+    <string name="voice_floating_icon_configure">Skonfiguruj</string>
+    <string name="voice_floating_icon_no_field">Najpierw dotknij pola tekstowego</string>
+    <string name="voice_floating_icon_mic_needed">Zezwól na dostęp do mikrofonu, aby pisać głosem</string>
     <string name="settings_more_options_search_card_desc">Podpowiedzi wyszukiwania, otwieranie klawiatury itp.</string>
     <string name="settings_calendar_options_card_desc">Otwieranie wydarzeń w, minione wydarzenia itp.</string>
     <string name="settings_compact_layout_desc">Układ bez kart na ekranie głównym i w wyszukiwaniu, aby zmieścić więcej treści na ekranie</string>
@@ -971,7 +979,6 @@
     <string name="settings_notch_title">Wcięcie</string>
     <string name="settings_notch_launch_desc">Dotknij wcięcia, aby otworzyć Quick Search</string>
     <string name="settings_floating_button_move_hint">Przytrzymaj przycisk i przeciągnij go, aby przenieść go w dowolne miejsce na ekranie.</string>
-    <string name="settings_floating_button_opacity">Nieprzezroczystość</string>
     <string name="settings_app_language_title">Język aplikacji</string>
     <string name="settings_app_language_desc">Bieżący: %1$s</string>
     <string name="settings_app_language_picker_title">Wybierz język aplikacji</string>
@@ -1041,6 +1048,7 @@
     <string name="settings_tools_desc">Kalkulator, konwerter jednostek, słownik i inne</string>
     <string name="settings_tools_info_examples_header">Oto kilka przykładów zapytań, które możesz wpisać w pasku wyszukiwania</string>
     <string name="settings_tools_title">Narzędzia</string>
+    <string name="settings_ai_tools_title">Narzędzia AI</string>
     <string name="settings_extensions_title">Rozszerzenia</string>
     <string name="settings_tools_extensions_title">Narzędzia i rozszerzenia</string>
     <string name="settings_at_a_glance_title">W skrócie</string>
@@ -1101,11 +1109,10 @@
     <string name="routines_radius">Pokazuj elementy w promieniu</string>
     <string name="routines_no_matches">Nie znaleziono miejsc. Spróbuj dodać miasto.</string>
     <string name="routines_search_failed">Nie udało się wyszukać miejsc. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="routines_search_credit">Wyszukiwania są wysyłane do Photon. Dane miejsc © współtwórcy OpenStreetMap.</string>
     <string name="routines_permission_title">Zezwól na dokładną lokalizację</string>
-    <string name="routines_title">Wydarzenia oparte na rutynach</string>
-    <string name="routines_desc">Pokazuj wybrane elementy o określonej godzinie, w danym dniu lub miejscu</string>
-    <string name="routines_empty">Utwórz rutynę, wybierz, kiedy ma obowiązywać, a potem dodaj aplikacje, kontakty, pliki lub inne wyniki wyszukiwania. Pojawiają się w sekcji W skrócie, gdy rutyna obowiązuje.</string>
+    <string name="routines_title">Elementy oparte na rutynach</string>
+    <string name="routines_desc">Pokazuj wybrane elementy o określonej godzinie lub w danym miejscu</string>
+    <string name="routines_empty">Możesz tworzyć rutyny, aby wyniki wyszukiwania pojawiały się w sekcji W skrócie zależnie od czasu lub miejsca.</string>
     <string name="routines_add">Dodaj rutynę</string>
     <string name="routines_edit">Edytuj rutynę</string>
     <string name="routines_delete_message">Ta rutyna zostanie trwale usunięta.</string>
@@ -1119,7 +1126,6 @@
     <string name="routines_start_time">Godzina rozpoczęcia</string>
     <string name="routines_end_time">Godzina zakończenia</string>
     <string name="routines_days_of_week">Dni tygodnia</string>
-    <string name="routines_specific_date">Konkretna data</string>
     <string name="routines_select_location">Wybierz lokalizację</string>
     <string name="app_notifications_intro">Pasujące powiadomienia będą widoczne w sekcji W skrócie, dopóki ich nie odrzucisz</string>
     <string name="app_notifications_any_app">Dowolna aplikacja</string>
@@ -1328,7 +1334,8 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_send_desc">Zgłaszaj błędy lub proponuj nowe funkcje</string>
     <string name="settings_feedback_send_title">Prześlij opinię</string>
     <string name="settings_open_source_licenses_load_failed">Nie udało się załadować licencji.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Dotknij, aby wyświetlić tekst licencji</string>
+    <string name="settings_about_title">O aplikacji</string>
+    <string name="settings_about_apis_title">Otwarte API i dane</string>
     <string name="settings_open_source_licenses_title">Licencje open source</string>
 
     <!-- ============================================================================
@@ -1401,10 +1408,10 @@ www.google.com/search?q={{query}}</string>
     <string name="speed_test_error_connection">Nie udało się ukończyć testu prędkości. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="speed_test_error_unavailable">Żaden serwer testu prędkości nie jest teraz dostępny. Spróbuj ponownie później.</string>
     <string name="place_finder_toggle_title">Wyszukiwarka miejsc</string>
-    <string name="place_finder_toggle_desc">Znajdź adres, ocenę i numer telefonu miejsca dzięki AI</string>
+    <string name="place_finder_toggle_desc">Znajdź szczegóły dowolnego miejsca, takie jak adres, telefon i ocena</string>
     <string name="notification_summary_action">Podsumuj powiadomienia</string>
     <string name="notification_summary_title">Podsumowanie powiadomień</string>
-    <string name="notification_summary_toggle_desc">Uzyskaj krótkie podsumowanie bieżących powiadomień</string>
+    <string name="notification_summary_toggle_desc">Wysyła bieżące powiadomienia do Twojego dostawcy AI, aby uzyskać krótkie podsumowanie</string>
     <string name="notification_summary_apps_title">Podsumuj powiadomienia z</string>
     <string name="notification_summary_needs_access">Quick Search potrzebuje dostępu do powiadomień, aby je podsumować</string>
     <string name="notification_summary_allow_access">Zezwól na dostęp do powiadomień</string>

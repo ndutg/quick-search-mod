@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Προβολή όλων των εφαρμογών</string>
     <string name="settings_gesture_lock_screen">Κλείδωμα οθόνης</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Απαιτείται άδεια προσβασιμότητας</string>
-    <string name="accessibility_lock_screen_service_description">Επιτρέπει στο Quick Search να κλειδώνει την οθόνη με τη χειρονομία διπλού πατήματος στην αρχική οθόνη, να ανταποκρίνεται σε πατήματα στην εγκοπή, να ανοίγει με σάρωση από την άκρη ή με ένα αιωρούμενο κουμπί σε οποιαδήποτε εφαρμογή και να εμφανίζει το SpeedBump ή να ζητά ξεκλείδωμα για εφαρμογές που ανοίγουν εκτός Quick Search. Ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή και δεν διαβάζει το περιεχόμενο της οθόνης.</string>
+    <string name="accessibility_lock_screen_service_description">Επιτρέπει στο Quick Search να κλειδώνει την οθόνη με τη χειρονομία διπλού πατήματος στην αρχική οθόνη, να ανταποκρίνεται σε πατήματα στην εγκοπή, να ανοίγει με σάρωση από την άκρη ή με ένα αιωρούμενο κουμπί σε οποιαδήποτε εφαρμογή και να εμφανίζει το SpeedBump ή να ζητά ξεκλείδωμα για εφαρμογές που ανοίγουν εκτός Quick Search. Ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή και δεν διαβάζει το περιεχόμενο της οθόνης. Με το αιωρούμενο εικονίδιο φωνητικής πληκτρολόγησης, πληκτρολογεί επίσης όσα λέτε στο επιλεγμένο πεδίο κειμένου.</string>
     <string name="accessibility_service_stopped_hint">Το Android σταμάτησε την υπηρεσία προσβασιμότητας του Quick Search. Απενεργοποιήστε την και ενεργοποιήστε την ξανά στις ρυθμίσεις προσβασιμότητας.</string>
     <string name="accessibility_permission_disclaimer_title">Αποποίηση ευθύνης άδειας προσβασιμότητας</string>
-    <string name="accessibility_lock_screen_disclosure_message">Το Quick Search χρησιμοποιεί την Προσβασιμότητα για να:\n\n• ενεργοποιεί τη χειρονομία διπλού πατήματος για κλείδωμα οθόνης.\n• ανοίγει το Quick Search με χειρονομίες σάρωσης από την άκρη.\n• ανοίγει το Quick Search με το αιωρούμενο κουμπί.\n• εκτελεί ενέργειες όταν πατάτε την εγκοπή.\n• εμφανίζει το SpeedBump ή ζητά ξεκλείδωμα όταν μια εφαρμογή με SpeedBump ή κλείδωμα εφαρμογών ανοίγει εκτός Quick Search. Για αυτό ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή.\n\nΔεν διαβάζει, συλλέγει, αποθηκεύει ή κοινοποιεί το περιεχόμενο της οθόνης σας ή άλλα προσωπικά δεδομένα.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Το Quick Search χρησιμοποιεί την Προσβασιμότητα για να:\n\n• ενεργοποιεί τη χειρονομία διπλού πατήματος για κλείδωμα οθόνης.\n• ανοίγει το Quick Search με χειρονομίες σάρωσης από την άκρη.\n• ανοίγει το Quick Search με το αιωρούμενο κουμπί.\n• Πληκτρολόγηση όσων λέτε στο επιλεγμένο πεδίο κειμένου, με το αιωρούμενο εικονίδιο φωνητικής πληκτρολόγησης.\n• εκτελεί ενέργειες όταν πατάτε την εγκοπή.\n• εμφανίζει το SpeedBump ή ζητά ξεκλείδωμα όταν μια εφαρμογή με SpeedBump ή κλείδωμα εφαρμογών ανοίγει εκτός Quick Search. Για αυτό ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή.\n\nΔεν διαβάζει, συλλέγει, αποθηκεύει ή κοινοποιεί το περιεχόμενο της οθόνης σας ή άλλα προσωπικά δεδομένα.</string>
     <string name="settings_gesture_none">Κανένα</string>
     <string name="settings_gesture_custom">Προσαρμοσμένο (Εφαρμογές, Αρχεία κ.λπ.)</string>
     <string name="settings_keyboard_gestures_title">Χειρονομίες πληκτρολογίου</string>
@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Δείκτης κορυφαίου αποτελέσματος</string>
     <string name="auto_open_top_result_toggle_title">Αυτόματο άνοιγμα κορυφαίου αποτελέσματος</string>
     <string name="auto_open_top_result_toggle_desc">Ανοίγει το κορυφαίο αποτέλεσμα όταν ολοκληρώσετε την πληκτρολόγηση</string>
+    <string name="auto_open_top_result_delay_title">Καθυστέρηση μετά την πληκτρολόγηση</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s δ.</string>
     <string name="auto_open_top_result_voice_only">Μόνο κατά τη χρήση φωνητικής αναζήτησης</string>
     <string name="auto_open_top_result_apps_only">Μόνο αποτελέσματα εφαρμογών</string>
     <string name="auto_open_top_result_search_engine">Αναζήτηση στην προεπιλεγμένη μηχανή αναζήτησης</string>
@@ -880,6 +882,12 @@
     <string name="speech_to_text_choose_languages">Επιλογή γλωσσών</string>
     <string name="speech_to_text_some_needed">Ορισμένες από τις γλώσσες σας δεν έχουν ληφθεί ακόμα.</string>
     <string name="speech_to_text_some_failed">Η λήψη απέτυχε. Ορισμένες από τις γλώσσες σας δεν είναι ακόμα έτοιμες.</string>
+    <string name="voice_floating_icon_toggle">Εμφάνιση αιωρούμενου εικονιδίου σε όλες τις εφαρμογές</string>
+    <string name="voice_floating_icon_title">Αιωρούμενο εικονίδιο φωνητικής πληκτρολόγησης</string>
+    <string name="voice_floating_icon_desc">Εμφανίζεται όποτε πληκτρολογείτε οπουδήποτε στο τηλέφωνό σας</string>
+    <string name="voice_floating_icon_configure">Διαμόρφωση</string>
+    <string name="voice_floating_icon_no_field">Πατήστε πρώτα ένα πεδίο κειμένου</string>
+    <string name="voice_floating_icon_mic_needed">Επιτρέψτε την πρόσβαση στο μικρόφωνο για φωνητική πληκτρολόγηση</string>
     <string name="settings_more_options_search_card_desc">Υποδείξεις αναζήτησης, άνοιγμα πληκτρολογίου κ.λπ.</string>
     <string name="settings_calendar_options_card_desc">Άνοιγμα συμβάντων με, προηγούμενα συμβάντα κ.λπ.</string>
     <string name="settings_compact_layout_desc">Διάταξη χωρίς κάρτες στην αρχική και την αναζήτηση για να χωράει περισσότερο περιεχόμενο στην οθόνη</string>
@@ -944,7 +952,6 @@
     <string name="settings_notch_title">Εγκοπή</string>
     <string name="settings_notch_launch_desc">Πατήστε την εγκοπή για να ανοίξει το Quick Search</string>
     <string name="settings_floating_button_move_hint">Πατήστε παρατεταμένα το κουμπί και σύρετέ το για να το μετακινήσετε οπουδήποτε στην οθόνη.</string>
-    <string name="settings_floating_button_opacity">Αδιαφάνεια</string>
     <string name="settings_app_language_title">Γλώσσα εφαρμογής</string>
     <string name="settings_app_language_desc">Τρέχον: %1$s</string>
     <string name="settings_app_language_picker_title">Επιλογή γλώσσας εφαρμογής</string>
@@ -1014,6 +1021,7 @@
     <string name="settings_tools_desc">Αριθμομηχανή, Μετατροπέας μονάδων, Λεξικό και άλλα</string>
     <string name="settings_tools_info_examples_header">Ακολουθούν μερικά παραδείγματα για το τι μπορείτε να ζητήσετε στη γραμμή αναζήτησης</string>
     <string name="settings_tools_title">Εργαλεία</string>
+    <string name="settings_ai_tools_title">Εργαλεία AI</string>
     <string name="settings_extensions_title">Επεκτάσεις</string>
     <string name="settings_tools_extensions_title">Εργαλεία και επεκτάσεις</string>
     <string name="settings_at_a_glance_title">Με μια ματιά</string>
@@ -1074,11 +1082,10 @@
     <string name="routines_radius">Εμφάνιση στοιχείων σε ακτίνα</string>
     <string name="routines_no_matches">Δεν βρέθηκαν μέρη. Δοκιμάστε να προσθέσετε την πόλη.</string>
     <string name="routines_search_failed">Η αναζήτηση μερών απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
-    <string name="routines_search_credit">Οι αναζητήσεις αποστέλλονται στο Photon. Δεδομένα τοποθεσιών © συνεισφέροντες του OpenStreetMap.</string>
     <string name="routines_permission_title">Να επιτρέπεται η ακριβής τοποθεσία</string>
-    <string name="routines_title">Συμβάντα βάσει ρουτίνας</string>
-    <string name="routines_desc">Εμφάνιση επιλεγμένων στοιχείων σε συγκεκριμένη ώρα, ημερομηνία ή τοποθεσία</string>
-    <string name="routines_empty">Δημιουργήστε μια ρουτίνα, επιλέξτε πότε ισχύει και προσθέστε τις εφαρμογές, τις επαφές, τα αρχεία ή άλλα αποτελέσματα αναζήτησης που θέλετε. Εμφανίζονται στο «Με μια ματιά» όποτε ισχύει η ρουτίνα.</string>
+    <string name="routines_title">Στοιχεία βάσει ρουτίνας</string>
+    <string name="routines_desc">Εμφάνιση επιλεγμένων στοιχείων σε συγκεκριμένη ώρα ή τοποθεσία</string>
+    <string name="routines_empty">Μπορείτε να δημιουργήσετε ρουτίνες ώστε τα αποτελέσματα αναζήτησης να εμφανίζονται στο «Με μια ματιά» ανάλογα με την ώρα ή την τοποθεσία.</string>
     <string name="routines_add">Προσθήκη ρουτίνας</string>
     <string name="routines_edit">Επεξεργασία ρουτίνας</string>
     <string name="routines_delete_message">Αυτή η ρουτίνα θα διαγραφεί οριστικά.</string>
@@ -1092,7 +1099,6 @@
     <string name="routines_start_time">Ώρα έναρξης</string>
     <string name="routines_end_time">Ώρα λήξης</string>
     <string name="routines_days_of_week">Ημέρες της εβδομάδας</string>
-    <string name="routines_specific_date">Συγκεκριμένη ημερομηνία</string>
     <string name="routines_select_location">Επιλογή τοποθεσίας</string>
     <string name="app_notifications_intro">Οι ειδοποιήσεις που ταιριάζουν θα εμφανίζονται στη Με μια ματιά μέχρι να τις απορρίψετε</string>
     <string name="app_notifications_any_app">Οποιαδήποτε εφαρμογή</string>
@@ -1292,7 +1298,8 @@
     <string name="settings_feedback_send_desc">Αναφέρετε σφάλματα ή ζητήστε νέες δυνατότητες</string>
     <string name="settings_feedback_send_title">Αποστολή σχολίων</string>
     <string name="settings_open_source_licenses_load_failed">Αδυναμία φόρτωσης αδειών χρήσης.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Πατήστε για να δείτε το κείμενο της άδειας</string>
+    <string name="settings_about_title">Σχετικά</string>
+    <string name="settings_about_apis_title">Ανοιχτά API και δεδομένα</string>
     <string name="settings_open_source_licenses_title">Άδειες ανοιχτού κώδικα</string>
 
     <!-- ============================================================================
@@ -1365,10 +1372,10 @@
     <string name="speed_test_error_connection">Δεν ήταν δυνατή η ολοκλήρωση της δοκιμής ταχύτητας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="speed_test_error_unavailable">Δεν υπάρχει διαθέσιμος διακομιστής δοκιμής ταχύτητας αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="place_finder_toggle_title">Εύρεση τοποθεσιών</string>
-    <string name="place_finder_toggle_desc">Βρείτε τη διεύθυνση, τη βαθμολογία και το τηλέφωνο ενός μέρους με AI</string>
+    <string name="place_finder_toggle_desc">Βρείτε στοιχεία για οποιοδήποτε μέρος, όπως διεύθυνση, τηλέφωνο και βαθμολογία</string>
     <string name="notification_summary_action">Σύνοψη ειδοποιήσεων</string>
     <string name="notification_summary_title">Περίληψη ειδοποιήσεων</string>
-    <string name="notification_summary_toggle_desc">Λάβετε μια γρήγορη σύνοψη των τρεχουσών ειδοποιήσεών σας</string>
+    <string name="notification_summary_toggle_desc">Στέλνει τις τρέχουσες ειδοποιήσεις σας στον πάροχο AI σας για μια γρήγορη σύνοψη</string>
     <string name="notification_summary_apps_title">Σύνοψη ειδοποιήσεων από</string>
     <string name="notification_summary_needs_access">Το Quick Search χρειάζεται πρόσβαση στις ειδοποιήσεις για να τις συνοψίσει</string>
     <string name="notification_summary_allow_access">Να επιτρέπεται η πρόσβαση στις ειδοποιήσεις</string>

@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">அனைத்து பயன்பாடுகளையும் காண்க</string>
     <string name="settings_gesture_lock_screen">பூட்டு திரை</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">அணுகல் அனுமதி தேவை</string>
-    <string name="accessibility_lock_screen_service_description">முகப்புத் திரையில் இருமுறை தட்டித் திரையைப் பூட்டவும், கேமரா வெட்டுப் பகுதியைத் தட்டும்போது செயல்களை இயக்கவும், எந்தப் பயன்பாட்டிலிருந்தும் விளிம்பில் விரலை நகர்த்தியோ மிதக்கும் பொத்தானைத் தட்டியோ Quick Search-ஐத் திறக்கவும் இந்தச் சேவை உதவுகிறது. Quick Search-க்கு வெளியே ஒரு பயன்பாடு திறக்கப்படும்போது SpeedBump-ஐக் காட்டவோ அதன் பூட்டைத் திறக்கக் கேட்கவோ உதவுகிறது. எந்தப் பயன்பாடு திறந்துள்ளது என்பதை மட்டுமே சரிபார்க்கிறது. திரையின் உள்ளடக்கத்தைப் படிப்பதில்லை.</string>
+    <string name="accessibility_lock_screen_service_description">முகப்புத் திரையில் இருமுறை தட்டித் திரையைப் பூட்டவும், கேமரா வெட்டுப் பகுதியைத் தட்டும்போது செயல்களை இயக்கவும், எந்தப் பயன்பாட்டிலிருந்தும் விளிம்பில் விரலை நகர்த்தியோ மிதக்கும் பொத்தானைத் தட்டியோ Quick Search-ஐத் திறக்கவும் இந்தச் சேவை உதவுகிறது. Quick Search-க்கு வெளியே ஒரு பயன்பாடு திறக்கப்படும்போது SpeedBump-ஐக் காட்டவோ அதன் பூட்டைத் திறக்கக் கேட்கவோ உதவுகிறது. எந்தப் பயன்பாடு திறந்துள்ளது என்பதை மட்டுமே சரிபார்க்கிறது. திரையின் உள்ளடக்கத்தைப் படிப்பதில்லை. மிதக்கும் குரல் தட்டச்சு ஐகான் மூலம், நீங்கள் பேசுவதைத் தேர்ந்தெடுத்த உரைப் புலத்தில் தட்டச்சும் செய்யும்.</string>
     <string name="accessibility_service_stopped_hint">Android Quick Search இன் அணுகல் சேவையை நிறுத்தியது. அணுகல்தன்மை அமைப்புகளில் அதை அணைத்து மீண்டும் இயக்கவும்.</string>
     <string name="accessibility_permission_disclaimer_title">அணுகல் அனுமதி மறுப்பு</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search அணுகல்தன்மைச் சேவையைப் பின்வரும் செயல்களுக்குப் பயன்படுத்துகிறது:\n\n• இருமுறை தட்டித் திரையைப் பூட்டுதல்.\n• திரையின் விளிம்பில் விரலை நகர்த்தி Quick Search-ஐத் திறத்தல்.\n• மிதக்கும் பொத்தானைத் தட்டி Quick Search-ஐத் திறத்தல்.\n• கேமரா வெட்டுப் பகுதியைத் தட்டும்போது செயல்களை இயக்குதல்.\n• SpeedBump அல்லது பயன்பாட்டுப் பூட்டு அமைக்கப்பட்ட பயன்பாட்டை Quick Search-க்கு வெளியே திறக்கும்போது SpeedBump-ஐக் காட்டுதல் அல்லது பூட்டைத் திறக்கக் கோருதல். இதற்காகத் திறந்திருக்கும் பயன்பாட்டை மட்டுமே சரிபார்க்கிறது.\n\nஉங்கள் திரையின் உள்ளடக்கத்தையோ பிற தனிப்பட்ட தரவையோ இந்தச் சேவை படிப்பதில்லை, சேகரிப்பதில்லை, சேமிப்பதில்லை, பகிர்வதில்லை.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search அணுகல்தன்மைச் சேவையைப் பின்வரும் செயல்களுக்குப் பயன்படுத்துகிறது:\n\n• இருமுறை தட்டித் திரையைப் பூட்டுதல்.\n• திரையின் விளிம்பில் விரலை நகர்த்தி Quick Search-ஐத் திறத்தல்.\n• மிதக்கும் பொத்தானைத் தட்டி Quick Search-ஐத் திறத்தல்.\n• மிதக்கும் குரல் தட்டச்சு ஐகானைப் பயன்படுத்தி, நீங்கள் பேசுவதைத் தேர்ந்தெடுத்த உரைப் புலத்தில் தட்டச்சு செய்ய.\n• கேமரா வெட்டுப் பகுதியைத் தட்டும்போது செயல்களை இயக்குதல்.\n• SpeedBump அல்லது பயன்பாட்டுப் பூட்டு அமைக்கப்பட்ட பயன்பாட்டை Quick Search-க்கு வெளியே திறக்கும்போது SpeedBump-ஐக் காட்டுதல் அல்லது பூட்டைத் திறக்கக் கோருதல். இதற்காகத் திறந்திருக்கும் பயன்பாட்டை மட்டுமே சரிபார்க்கிறது.\n\nஉங்கள் திரையின் உள்ளடக்கத்தையோ பிற தனிப்பட்ட தரவையோ இந்தச் சேவை படிப்பதில்லை, சேகரிப்பதில்லை, சேமிப்பதில்லை, பகிர்வதில்லை.</string>
     <string name="settings_gesture_none">இல்லை</string>
     <string name="settings_gesture_custom">தனிப்பயன் (பயன்பாடுகள், கோப்புகள் போன்றவை)</string>
     <string name="settings_keyboard_gestures_title">விசைப்பலகை சைகைகள்</string>
@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">சிறந்த முடிவு காட்டி</string>
     <string name="auto_open_top_result_toggle_title">சிறந்த முடிவைத் தானாகத் திற</string>
     <string name="auto_open_top_result_toggle_desc">தட்டச்சு செய்து முடித்ததும் சிறந்த முடிவைத் திறக்கும்</string>
+    <string name="auto_open_top_result_delay_title">தட்டச்சுக்குப் பின் தாமதம்</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s வி</string>
     <string name="auto_open_top_result_voice_only">குரல் தேடலைப் பயன்படுத்தும்போது மட்டும்</string>
     <string name="auto_open_top_result_apps_only">ஆப் முடிவுகள் மட்டும்</string>
     <string name="auto_open_top_result_search_engine">இயல்புநிலை தேடுபொறியில் தேடு</string>
@@ -880,6 +882,12 @@
     <string name="speech_to_text_choose_languages">மொழிகளைத் தேர்வுசெய்க</string>
     <string name="speech_to_text_some_needed">உங்கள் மொழிகளில் சில இன்னும் பதிவிறக்கப்படவில்லை.</string>
     <string name="speech_to_text_some_failed">பதிவிறக்க முடியவில்லை. உங்கள் மொழிகளில் சில இன்னும் தயாராகவில்லை.</string>
+    <string name="voice_floating_icon_toggle">எல்லா ஆப்ஸிலும் மிதக்கும் ஐகானைக் காட்டு</string>
+    <string name="voice_floating_icon_title">மிதக்கும் குரல் தட்டச்சு ஐகான்</string>
+    <string name="voice_floating_icon_desc">உங்கள் மொபைலில் எங்கு டைப் செய்தாலும் தோன்றும்</string>
+    <string name="voice_floating_icon_configure">உள்ளமைக்கவும்</string>
+    <string name="voice_floating_icon_no_field">முதலில் உரைப் புலத்தைத் தட்டவும்</string>
+    <string name="voice_floating_icon_mic_needed">குரலில் தட்டச்சு செய்ய மைக்ரோஃபோன் அணுகலை அனுமதிக்கவும்</string>
     <string name="settings_more_options_search_card_desc">தேடல் குறிப்புகள், விசைப்பலகையைத் திறத்தல் போன்றவை.</string>
     <string name="settings_calendar_options_card_desc">நிகழ்வுகளைத் திறக்கும் ஆப்ஸ், கடந்த கால நிகழ்வுகள் போன்றவை.</string>
     <string name="settings_compact_layout_desc">முகப்பிலும் தேடலிலும் அட்டைகளை மறைத்து, ஒரே திரையில் கூடுதல் உள்ளடக்கத்தைக் காட்டு</string>
@@ -944,7 +952,6 @@
     <string name="settings_notch_title">நாட்ச்</string>
     <string name="settings_notch_launch_desc">Quick Search ஐத் திறக்க உச்சநிலையைத் தட்டவும்</string>
     <string name="settings_floating_button_move_hint">திரையில் எங்கு வேண்டுமானாலும் நகர்த்த, பொத்தானை நீண்ட நேரம் அழுத்தி இழுக்கவும்.</string>
-    <string name="settings_floating_button_opacity">ஒளிபுகாநிலை</string>
     <string name="settings_app_language_title">பயன்பாட்டு மொழி</string>
     <string name="settings_app_language_desc">தற்போதைய மொழி: %1$s</string>
     <string name="settings_app_language_picker_title">பயன்பாட்டு மொழியைத் தேர்ந்தெடு</string>
@@ -1014,6 +1021,7 @@
     <string name="settings_tools_desc">கால்குலேட்டர், யூனிட் மாற்றி, அகராதி மற்றும் பல</string>
     <string name="settings_tools_info_examples_header">தேடல் பட்டியில் நீங்கள் கேட்கக்கூடிய சில எடுத்துக்காட்டுகள் இங்கே உள்ளன</string>
     <string name="settings_tools_title">கருவிகள்</string>
+    <string name="settings_ai_tools_title">AI கருவிகள்</string>
     <string name="settings_extensions_title">நீட்டிப்புகள்</string>
     <string name="settings_tools_extensions_title">கருவிகள் &amp; நீட்டிப்புகள்</string>
     <string name="settings_at_a_glance_title">ஒரே பார்வையில்</string>
@@ -1074,11 +1082,10 @@
     <string name="routines_radius">இந்தத் தூரத்திற்குள் உருப்படிகளைக் காட்டவும்</string>
     <string name="routines_no_matches">இடங்கள் எதுவும் கிடைக்கவில்லை. நகரத்தின் பெயரைச் சேர்த்துப் பார்க்கவும்.</string>
     <string name="routines_search_failed">இடங்களைத் தேட முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
-    <string name="routines_search_credit">தேடல்கள் Photon-க்கு அனுப்பப்படும். இடத் தரவு © OpenStreetMap பங்களிப்பாளர்கள்.</string>
     <string name="routines_permission_title">துல்லியமான இருப்பிடத்தை அனுமதிக்கவும்</string>
-    <string name="routines_title">வழக்கம் சார்ந்த நிகழ்வுகள்</string>
-    <string name="routines_desc">குறிப்பிட்ட நேரம், தேதி அல்லது இருப்பிடத்தில் தேர்ந்தெடுத்த உருப்படிகளைக் காட்டும்</string>
-    <string name="routines_empty">ஒரு வழக்கத்தை உருவாக்கி, அது எப்போது பொருந்தும் என்பதைத் தேர்வுசெய்து, உங்களுக்குத் தேவையான பயன்பாடுகள், தொடர்புகள், கோப்புகள் அல்லது பிற தேடல் முடிவுகளைச் சேர்க்கவும். வழக்கம் பொருந்தும்போது அவை ஒரே பார்வையில் பகுதியில் தோன்றும்.</string>
+    <string name="routines_title">வழக்கம் சார்ந்த உருப்படிகள்</string>
+    <string name="routines_desc">குறிப்பிட்ட நேரம் அல்லது இருப்பிடத்தில் தேர்ந்தெடுத்த உருப்படிகளைக் காட்டும்</string>
+    <string name="routines_empty">நேரம் அல்லது இருப்பிடத்தின் அடிப்படையில் உங்கள் தேடல் முடிவுகள் ஒரே பார்வையில் பகுதியில் தோன்ற வழக்கங்களை உருவாக்கலாம்.</string>
     <string name="routines_add">வழக்கத்தைச் சேர்க்கவும்</string>
     <string name="routines_edit">வழக்கத்தைத் திருத்தவும்</string>
     <string name="routines_delete_message">இந்த வழக்கம் நிரந்தரமாக நீக்கப்படும்.</string>
@@ -1092,7 +1099,6 @@
     <string name="routines_start_time">தொடக்க நேரம்</string>
     <string name="routines_end_time">முடிவு நேரம்</string>
     <string name="routines_days_of_week">வாரத்தின் நாட்கள்</string>
-    <string name="routines_specific_date">குறிப்பிட்ட தேதி</string>
     <string name="routines_select_location">இருப்பிடத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="app_notifications_intro">பொருந்தும் அறிவிப்புகள் நீங்கள் அவற்றை நீக்கும் வரை ஒரே பார்வையில் பகுதியில் காண்பிக்கப்படும்</string>
     <string name="app_notifications_any_app">எந்தப் பயன்பாடும்</string>
@@ -1292,7 +1298,8 @@
     <string name="settings_feedback_send_desc">பிழைகளைப் புகாரளிக்கவும் அல்லது புதிய அம்சங்களைக் கோரவும்</string>
     <string name="settings_feedback_send_title">கருத்தை அனுப்பவும்</string>
     <string name="settings_open_source_licenses_load_failed">உரிமங்களை ஏற்ற முடியவில்லை.</string>
-    <string name="settings_open_source_licenses_tap_to_view">உரிம உரையைப் பார்க்க தட்டவும்</string>
+    <string name="settings_about_title">செயலி பற்றி</string>
+    <string name="settings_about_apis_title">திறந்த API-கள் &amp; தரவு</string>
     <string name="settings_open_source_licenses_title">திறந்த மூல உரிமங்கள்</string>
 
     <!-- ============================================================================
@@ -1365,10 +1372,10 @@
     <string name="speed_test_error_connection">வேகச் சோதனையை முடிக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="speed_test_error_unavailable">இப்போது வேகச் சோதனை சேவையகம் எதுவும் கிடைக்கவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="place_finder_toggle_title">இடம் கண்டறிதல்</string>
-    <string name="place_finder_toggle_desc">AI மூலம் ஒரு இடத்தின் முகவரி, மதிப்பீடு, தொலைபேசி எண்ணைக் கண்டறியவும்</string>
+    <string name="place_finder_toggle_desc">முகவரி, தொலைபேசி, மதிப்பீடு போன்ற எந்த இடத்தின் விவரங்களையும் கண்டறியவும்</string>
     <string name="notification_summary_action">அறிவிப்புகளைச் சுருக்கவும்</string>
     <string name="notification_summary_title">அறிவிப்புச் சுருக்கம்</string>
-    <string name="notification_summary_toggle_desc">உங்கள் தற்போதைய அறிவிப்புகளின் விரைவான சுருக்கத்தைப் பெறுங்கள்</string>
+    <string name="notification_summary_toggle_desc">விரைவான சுருக்கத்திற்காக உங்கள் தற்போதைய அறிவிப்புகளை உங்கள் AI வழங்குநருக்கு அனுப்புகிறது</string>
     <string name="notification_summary_apps_title">இவற்றின் அறிவிப்புகளைச் சுருக்கவும்</string>
     <string name="notification_summary_needs_access">உங்கள் அறிவிப்புகளைச் சுருக்க Quick Search-க்கு அறிவிப்பு அணுகல் தேவை</string>
     <string name="notification_summary_allow_access">அறிவிப்பு அணுகலை அனுமதிக்கவும்</string>

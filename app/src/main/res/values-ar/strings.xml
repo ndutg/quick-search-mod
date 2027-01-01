@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">عرض جميع التطبيقات</string>
     <string name="settings_gesture_lock_screen">قفل الشاشة</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">يتطلب إذن تسهيل الاستخدام</string>
-    <string name="accessibility_lock_screen_service_description">يتيح لتطبيق Quick Search قفل الشاشة بإيماءة النقر المزدوج على الشاشة الرئيسية، والاستجابة للنقر على النتوء، وفتحه بالسحب من الحافة أو بزر عائم في أي تطبيق، وعرض SpeedBump أو طلب إلغاء القفل للتطبيقات التي تُفتح خارج Quick Search. يتحقق فقط من التطبيق المفتوح ولا يقرأ محتوى الشاشة.</string>
+    <string name="accessibility_lock_screen_service_description">يتيح لتطبيق Quick Search قفل الشاشة بإيماءة النقر المزدوج على الشاشة الرئيسية، والاستجابة للنقر على النتوء، وفتحه بالسحب من الحافة أو بزر عائم في أي تطبيق، وعرض SpeedBump أو طلب إلغاء القفل للتطبيقات التي تُفتح خارج Quick Search. يتحقق فقط من التطبيق المفتوح ولا يقرأ محتوى الشاشة. وباستخدام أيقونة الكتابة الصوتية العائمة، يكتب أيضًا ما تقوله في حقل النص المحدد.</string>
     <string name="accessibility_service_stopped_hint">أوقف Android خدمة تسهيل الاستخدام في Quick Search. أوقفها ثم شغّلها مرة أخرى في إعدادات تسهيل الاستخدام.</string>
     <string name="accessibility_permission_disclaimer_title">إخلاء مسؤولية إذن إمكانية الوصول</string>
-    <string name="accessibility_lock_screen_disclosure_message">يستخدم Quick Search ميزة إمكانية الوصول من أجل:\n\n• تفعيل إيماءة النقر المزدوج لقفل الشاشة.\n• فتح Quick Search باستخدام إيماءات السحب من الحافة.\n• فتح Quick Search باستخدام الزر العائم.\n• تنفيذ إجراءات عند النقر على النتوء.\n• عرض SpeedBump أو طلب إلغاء القفل عند فتح تطبيق مفعّل له SpeedBump أو قفل التطبيقات خارج Quick Search. ولهذا يتحقق فقط من التطبيق المفتوح.\n\nلا يقرأ محتوى شاشتك أو بياناتك الشخصية الأخرى ولا يجمعها أو يخزنها أو يشاركها.</string>
+    <string name="accessibility_lock_screen_disclosure_message">يستخدم Quick Search ميزة إمكانية الوصول من أجل:\n\n• تفعيل إيماءة النقر المزدوج لقفل الشاشة.\n• فتح Quick Search باستخدام إيماءات السحب من الحافة.\n• فتح Quick Search باستخدام الزر العائم.\n• كتابة ما تقوله في حقل النص الذي حددته باستخدام أيقونة الكتابة الصوتية العائمة.\n• تنفيذ إجراءات عند النقر على النتوء.\n• عرض SpeedBump أو طلب إلغاء القفل عند فتح تطبيق مفعّل له SpeedBump أو قفل التطبيقات خارج Quick Search. ولهذا يتحقق فقط من التطبيق المفتوح.\n\nلا يقرأ محتوى شاشتك أو بياناتك الشخصية الأخرى ولا يجمعها أو يخزنها أو يشاركها.</string>
     <string name="settings_gesture_none">بلا</string>
     <string name="settings_gesture_custom">مخصص (التطبيقات، الملفات، إلخ.)</string>
     <string name="settings_keyboard_gestures_title">إيماءات لوحة المفاتيح</string>
@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">مؤشر أفضل نتيجة</string>
     <string name="auto_open_top_result_toggle_title">فتح أفضل نتيجة تلقائيًا</string>
     <string name="auto_open_top_result_toggle_desc">يفتح أفضل نتيجة بعد انتهائك من الكتابة</string>
+    <string name="auto_open_top_result_delay_title">المهلة بعد الكتابة</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s ث</string>
     <string name="auto_open_top_result_voice_only">فقط عند استخدام البحث الصوتي</string>
     <string name="auto_open_top_result_apps_only">نتائج التطبيقات فقط</string>
     <string name="auto_open_top_result_search_engine">البحث في محرك البحث الافتراضي</string>
@@ -928,6 +930,12 @@
     <string name="speech_to_text_choose_languages">اختيار اللغات</string>
     <string name="speech_to_text_some_needed">لم تُنزَّل بعض لغاتك بعد.</string>
     <string name="speech_to_text_some_failed">فشل التنزيل. بعض لغاتك ليست جاهزة بعد.</string>
+    <string name="voice_floating_icon_toggle">إظهار أيقونة عائمة في جميع التطبيقات</string>
+    <string name="voice_floating_icon_title">أيقونة الكتابة الصوتية العائمة</string>
+    <string name="voice_floating_icon_desc">تظهر كلما كنت تكتب في أي مكان على هاتفك</string>
+    <string name="voice_floating_icon_configure">تهيئة</string>
+    <string name="voice_floating_icon_no_field">انقر على حقل نص أولاً</string>
+    <string name="voice_floating_icon_mic_needed">اسمح بالوصول إلى الميكروفون للكتابة بالصوت</string>
     <string name="settings_more_options_search_card_desc">تلميحات البحث، فتح لوحة المفاتيح، إلخ.</string>
     <string name="settings_calendar_options_card_desc">فتح الأحداث باستخدام، الأحداث السابقة، إلخ.</string>
     <string name="settings_compact_layout_desc">تخطيط بدون بطاقات في الشاشة الرئيسية والبحث لعرض محتوى أكثر على الشاشة</string>
@@ -992,7 +1000,6 @@
     <string name="settings_notch_title">النتوء</string>
     <string name="settings_notch_launch_desc">انقر على النتوء لفتح Quick Search</string>
     <string name="settings_floating_button_move_hint">اضغط مطولاً على الزر واسحبه لنقله إلى أي مكان على الشاشة.</string>
-    <string name="settings_floating_button_opacity">العتامة</string>
     <string name="settings_app_language_title">لغة التطبيق</string>
     <string name="settings_app_language_desc">الحالي: %1$s</string>
     <string name="settings_app_language_picker_title">اختيار لغة التطبيق</string>
@@ -1062,6 +1069,7 @@
     <string name="settings_tools_desc">الآلة الحاسبة، محول الوحدات، القاموس والمزيد</string>
     <string name="settings_tools_info_examples_header">أمثلة للبحث السريع في شريط البحث</string>
     <string name="settings_tools_title">الأدوات</string>
+    <string name="settings_ai_tools_title">أدوات AI</string>
     <string name="settings_extensions_title">الإضافات</string>
     <string name="settings_tools_extensions_title">الأدوات والإضافات</string>
     <string name="settings_at_a_glance_title">نظرة سريعة</string>
@@ -1122,11 +1130,10 @@
     <string name="routines_radius">عرض العناصر ضمن مسافة</string>
     <string name="routines_no_matches">لم يتم العثور على أماكن. جرّب إضافة اسم المدينة.</string>
     <string name="routines_search_failed">تعذّر البحث عن الأماكن. تحقق من اتصالك وحاول مرة أخرى.</string>
-    <string name="routines_search_credit">تُرسَل عمليات البحث إلى Photon. بيانات الأماكن © مساهمو OpenStreetMap.</string>
     <string name="routines_permission_title">السماح بالموقع الدقيق</string>
-    <string name="routines_title">أحداث حسب الروتين</string>
-    <string name="routines_desc">عرض العناصر المختارة في وقت أو تاريخ أو موقع محدد</string>
-    <string name="routines_empty">أنشئ روتينًا، وحدد متى ينطبق، ثم أضف التطبيقات أو جهات الاتصال أو الملفات أو نتائج البحث الأخرى التي تريدها. ستظهر في نظرة سريعة كلما انطبق الروتين.</string>
+    <string name="routines_title">عناصر حسب الروتين</string>
+    <string name="routines_desc">عرض العناصر المختارة في وقت أو موقع محدد</string>
+    <string name="routines_empty">يمكنك إنشاء روتينات لتظهر نتائج البحث في نظرة سريعة حسب الوقت أو الموقع.</string>
     <string name="routines_add">إضافة روتين</string>
     <string name="routines_edit">تعديل الروتين</string>
     <string name="routines_delete_message">سيتم حذف هذا الروتين نهائيًا.</string>
@@ -1140,7 +1147,6 @@
     <string name="routines_start_time">وقت البدء</string>
     <string name="routines_end_time">وقت الانتهاء</string>
     <string name="routines_days_of_week">أيام الأسبوع</string>
-    <string name="routines_specific_date">تاريخ محدد</string>
     <string name="routines_select_location">تحديد الموقع</string>
     <string name="app_notifications_intro">ستظهر الإشعارات المطابقة في «نظرة سريعة» حتى تتجاهلها</string>
     <string name="app_notifications_any_app">أي تطبيق</string>
@@ -1352,7 +1358,8 @@
     <string name="settings_feedback_send_desc">الإبلاغ عن الأخطاء أو طلب ميزات جديدة</string>
     <string name="settings_feedback_send_title">إرسال الملاحظات</string>
     <string name="settings_open_source_licenses_load_failed">تعذر تحميل التراخيص.</string>
-    <string name="settings_open_source_licenses_tap_to_view">اضغط لعرض نص الترخيص</string>
+    <string name="settings_about_title">حول التطبيق</string>
+    <string name="settings_about_apis_title">واجهات API والبيانات المفتوحة</string>
     <string name="settings_open_source_licenses_title">تراخيص مفتوحة المصدر</string>
 
     <!-- ============================================================================
@@ -1425,10 +1432,10 @@
     <string name="speed_test_error_connection">تعذر إكمال اختبار السرعة. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="speed_test_error_unavailable">لا يتوفر خادم لاختبار السرعة الآن. حاول مرة أخرى لاحقًا.</string>
     <string name="place_finder_toggle_title">البحث عن الأماكن</string>
-    <string name="place_finder_toggle_desc">اعثر على عنوان المكان وتقييمه ورقم هاتفه بالذكاء الاصطناعي</string>
+    <string name="place_finder_toggle_desc">اعثر على تفاصيل أي مكان مثل العنوان والهاتف والتقييم</string>
     <string name="notification_summary_action">تلخيص الإشعارات</string>
     <string name="notification_summary_title">ملخص الإشعارات</string>
-    <string name="notification_summary_toggle_desc">احصل على ملخص سريع لإشعاراتك الحالية</string>
+    <string name="notification_summary_toggle_desc">يرسل إشعاراتك الحالية إلى مزود AI لديك للحصول على ملخص سريع</string>
     <string name="notification_summary_apps_title">تلخيص الإشعارات من</string>
     <string name="notification_summary_needs_access">يحتاج Quick Search إلى إذن الوصول إلى الإشعارات لتلخيص إشعاراتك</string>
     <string name="notification_summary_allow_access">السماح بالوصول إلى الإشعارات</string>

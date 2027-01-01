@@ -238,21 +238,21 @@ fun SettingsScreen(
                     )
                     add(
                         SettingsCardItem(
-                            title = stringResource(R.string.settings_app_shortcuts_filter_search_engines),
-                            description = stringResource(R.string.settings_search_engines_desc),
-                            icon = MaterialSymbols.ManageSearch,
-                            actionOnPress = {
-                                onNavigateToDetail(SettingsDetailType.SEARCH_ENGINES)
-                            },
-                        ),
-                    )
-                    add(
-                        SettingsCardItem(
                             title = stringResource(R.string.settings_tools_extensions_title),
                             description = stringResource(R.string.settings_tools_desc),
                             icon = MaterialSymbols.Build,
                             actionOnPress = {
                                 onNavigateToDetail(SettingsDetailType.TOOLS)
+                            },
+                        ),
+                    )
+                    add(
+                        SettingsCardItem(
+                            title = stringResource(R.string.settings_app_shortcuts_filter_search_engines),
+                            description = stringResource(R.string.settings_search_engines_desc),
+                            icon = MaterialSymbols.ManageSearch,
+                            actionOnPress = {
+                                onNavigateToDetail(SettingsDetailType.SEARCH_ENGINES)
                             },
                         ),
                     )
@@ -368,8 +368,9 @@ fun SettingsScreen(
 
             SettingsLegalLinks(
                 onOpenPrivacyPolicy = { onNavigateToDetail(SettingsDetailType.PRIVACY_POLICY) },
-                onOpenOssLicenses = { onNavigateToDetail(SettingsDetailType.OPEN_SOURCE_LICENSES) },
-                modifier = Modifier.padding(top = DesignTokens.SpacingMedium, bottom = DesignTokens.Spacing48),
+                onOpenAbout = { onNavigateToDetail(SettingsDetailType.ABOUT) },
+                // Equal space above and below centers the links between the tiles and the navigation bar.
+                modifier = Modifier.padding(vertical = DesignTokens.SectionTopPadding),
             )
         }
     }

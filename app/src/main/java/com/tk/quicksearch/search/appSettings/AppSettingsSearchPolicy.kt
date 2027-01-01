@@ -26,6 +26,7 @@ enum class AppSettingVisibilityRule {
     APP_SUGGESTION_TABS,
     AI_PROVIDER,
     DECISION_MODEL,
+    ROUTINES,
     PLACE_FINDER_LOCATION,
     FUZZY_SEARCH,
     APP_RESULT_ROWS,
@@ -37,6 +38,7 @@ enum class AppSettingVisibilityRule {
     HOME_SECTION_TITLES,
     OVERLAY_TRANSPARENCY,
     SPEECH_TO_TEXT_MODEL,
+    VOICE_FLOATING_ICON,
 }
 
 /**

@@ -196,7 +196,7 @@ enum class SettingsDetailType(
                 SettingsPageSearchShortcut(
                     id = "app_settings_routines",
                     descriptionRes = R.string.routines_desc,
-                    keywords = listOf("at a glance", "routine", "schedule", "time", "date", "day", "location", "place", "gps", "geofence"),
+                    keywords = listOf("at a glance", "routine", "schedule", "time", "day", "location", "place", "gps", "geofence"),
                 )
             } else {
                 null
@@ -263,9 +263,20 @@ enum class SettingsDetailType(
             keywords = listOf("privacy", "data policy"),
         ),
     ),
-    OPEN_SOURCE_LICENSES(
+    ABOUT(
+        titleResId = R.string.settings_about_title,
+        level = 1,
+        searchShortcut = SettingsPageSearchShortcut(
+            id = "app_settings_about",
+            keywords = listOf("open source", "licenses", "credits", "libraries", "api", "developer"),
+        ),
+    ),
+    // One library's license. Level 1 for its layout; it still goes back to About, which opens it.
+    OPEN_SOURCE_LICENSE(
         titleResId = R.string.settings_open_source_licenses_title,
         level = 1,
+        fallbackBackDestination = { SettingsDetailType.ABOUT },
+        preferSourceBackDestination = true,
     ),
     UNIT_CONVERTER_INFO(
         titleResId = R.string.unit_converter_info_title,
@@ -355,6 +366,8 @@ enum class SettingsDetailType(
     internal fun level(): Int = level
 
     internal fun resolveBackDestination(sourceDetailType: SettingsDetailType?): SettingsDetailType? {
+        // Search Results links to the Extensions tab. Other sources are pages opened from Tools itself.
+        if (this == TOOLS) return sourceDetailType.takeIf { it == SEARCH_RESULTS }
         if (!isNestedDetail() && !preferSourceBackDestination) return null
         if (
             preferSourceBackDestination &&

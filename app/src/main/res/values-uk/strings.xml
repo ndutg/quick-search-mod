@@ -178,10 +178,10 @@
     <string name="settings_gesture_view_all_apps">Переглянути всі застосунки</string>
     <string name="settings_gesture_lock_screen">Заблокувати екран</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Потрібен доступ до спеціальних можливостей</string>
-    <string name="accessibility_lock_screen_service_description">Дозволяє Quick Search блокувати екран подвійним дотиком на головному екрані, реагувати на дотики до вирізу камери, відкриватися жестом від краю екрана або плаваючою кнопкою в будь-якому застосунку. Також дозволяє показувати SpeedBump або запитувати розблокування, коли застосунок відкривається поза Quick Search. Для цього Quick Search лише перевіряє, який застосунок відкрито, і не читає вміст екрана.</string>
+    <string name="accessibility_lock_screen_service_description">Дозволяє Quick Search блокувати екран подвійним дотиком на головному екрані, реагувати на дотики до вирізу камери, відкриватися жестом від краю екрана або плаваючою кнопкою в будь-якому застосунку. Також дозволяє показувати SpeedBump або запитувати розблокування, коли застосунок відкривається поза Quick Search. Для цього Quick Search лише перевіряє, який застосунок відкрито, і не читає вміст екрана. З плаваючим значком голосового вводу служба також вводить сказане вами у вибране текстове поле.</string>
     <string name="accessibility_service_stopped_hint">Android зупинив службу спеціальних можливостей Quick Search. Вимкніть її та ввімкніть знову в налаштуваннях спеціальних можливостей.</string>
     <string name="accessibility_permission_disclaimer_title">Доступ до спеціальних можливостей</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search використовує спеціальні можливості, щоб:\n\n• Блокувати екран подвійним дотиком.\n• Відкривати Quick Search жестом від краю екрана.\n• Відкривати Quick Search плаваючою кнопкою.\n• Виконувати дії дотиком до вирізу камери.\n• Показувати SpeedBump або запитувати розблокування, коли застосунок із SpeedBump чи блокуванням відкрито поза Quick Search. Для цього перевіряється лише те, який застосунок відкрито.\n\nQuick Search не читає, не збирає, не зберігає й не передає вміст екрана чи інші особисті дані.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search використовує спеціальні можливості, щоб:\n\n• Блокувати екран подвійним дотиком.\n• Відкривати Quick Search жестом від краю екрана.\n• Відкривати Quick Search плаваючою кнопкою.\n• Вводити сказане вами у вибране текстове поле за допомогою плаваючого значка голосового вводу.\n• Виконувати дії дотиком до вирізу камери.\n• Показувати SpeedBump або запитувати розблокування, коли застосунок із SpeedBump чи блокуванням відкрито поза Quick Search. Для цього перевіряється лише те, який застосунок відкрито.\n\nQuick Search не читає, не збирає, не зберігає й не передає вміст екрана чи інші особисті дані.</string>
     <string name="settings_gesture_none">Без дії</string>
     <string name="settings_gesture_custom">Власна дія (застосунки, файли тощо)</string>
     <string name="settings_keyboard_gestures_title">Жести на клавіатурі</string>
@@ -388,6 +388,8 @@
     <string name="top_result_indicator_toggle_title">Індикатор верхнього результату</string>
     <string name="auto_open_top_result_toggle_title">Автоматично відкривати верхній результат</string>
     <string name="auto_open_top_result_toggle_desc">Відкриває верхній результат, коли ви закінчуєте вводити текст</string>
+    <string name="auto_open_top_result_delay_title">Затримка після введення</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s с</string>
     <string name="auto_open_top_result_voice_only">Лише під час голосового пошуку</string>
     <string name="auto_open_top_result_apps_only">Лише програми</string>
     <string name="auto_open_top_result_search_engine">Шукати в пошуковій системі за замовчуванням</string>
@@ -892,6 +894,12 @@
     <string name="speech_to_text_choose_languages">Вибрати мови</string>
     <string name="speech_to_text_some_needed">Деякі з ваших мов ще не завантажено.</string>
     <string name="speech_to_text_some_failed">Не вдалося завантажити. Деякі з ваших мов ще не готові.</string>
+    <string name="voice_floating_icon_toggle">Показувати плаваючий значок у всіх застосунках</string>
+    <string name="voice_floating_icon_title">Плаваючий значок голосового вводу</string>
+    <string name="voice_floating_icon_desc">З’являється щоразу, коли ви вводите текст будь-де на телефоні</string>
+    <string name="voice_floating_icon_configure">Налаштувати</string>
+    <string name="voice_floating_icon_no_field">Спочатку торкніться текстового поля</string>
+    <string name="voice_floating_icon_mic_needed">Дозвольте доступ до мікрофона для голосового вводу</string>
     <string name="settings_more_options_search_card_desc">Пошукові підказки, відкрита клавіатура тощо.</string>
     <string name="settings_calendar_options_card_desc">Відкрити події з, минулі події тощо.</string>
     <string name="settings_compact_layout_desc">Макет без карток на головній сторінці та в Пошуку, щоб розмістити більше вмісту на екрані</string>
@@ -956,7 +964,6 @@
     <string name="settings_notch_title">Виріз камери</string>
     <string name="settings_notch_launch_desc">Торкніться вирізу камери, щоб відкрити Quick Search</string>
     <string name="settings_floating_button_move_hint">Утримуйте кнопку та перетягуйте її, щоб перемістити її в будь-яке місце на екрані.</string>
-    <string name="settings_floating_button_opacity">Непрозорість</string>
     <string name="settings_app_language_title">Мова застосунку</string>
     <string name="settings_app_language_desc">Поточна мова: %1$s</string>
     <string name="settings_app_language_picker_title">Виберіть мову застосунку</string>
@@ -1026,6 +1033,7 @@
     <string name="settings_tools_desc">Калькулятор, конвертер одиниць, словник тощо</string>
     <string name="settings_tools_info_examples_header">Ось кілька прикладів речей, які ви можете запитати в рядку пошуку</string>
     <string name="settings_tools_title">Інструменти</string>
+    <string name="settings_ai_tools_title">Інструменти ШІ</string>
     <string name="settings_extensions_title">Розширення</string>
     <string name="settings_tools_extensions_title">Інструменти та розширення</string>
     <string name="settings_at_a_glance_title">Короткий огляд</string>
@@ -1086,11 +1094,10 @@
     <string name="routines_radius">Показувати елементи в радіусі</string>
     <string name="routines_no_matches">Місць не знайдено. Спробуйте додати місто.</string>
     <string name="routines_search_failed">Не вдалося знайти місця. Перевірте з’єднання та спробуйте ще раз.</string>
-    <string name="routines_search_credit">Запити надсилаються до Photon. Дані про місця © учасники OpenStreetMap.</string>
     <string name="routines_permission_title">Дозволити точне місцезнаходження</string>
-    <string name="routines_title">Події за розпорядком</string>
-    <string name="routines_desc">Показувати вибрані елементи у заданий час, дату або в заданому місці</string>
-    <string name="routines_empty">Створіть розпорядок, виберіть, коли він діє, а потім додайте потрібні застосунки, контакти, файли чи інші результати пошуку. Вони з’являються в розділі «Короткий огляд», поки розпорядок діє.</string>
+    <string name="routines_title">Елементи за розпорядком</string>
+    <string name="routines_desc">Показувати вибрані елементи у заданий час або в заданому місці</string>
+    <string name="routines_empty">Ви можете створювати розпорядки, щоб результати пошуку з’являлися в розділі «Короткий огляд» залежно від часу або місця.</string>
     <string name="routines_add">Додати розпорядок</string>
     <string name="routines_edit">Змінити розпорядок</string>
     <string name="routines_delete_message">Цей розпорядок буде видалено назавжди.</string>
@@ -1104,7 +1111,6 @@
     <string name="routines_start_time">Час початку</string>
     <string name="routines_end_time">Час завершення</string>
     <string name="routines_days_of_week">Дні тижня</string>
-    <string name="routines_specific_date">Певна дата</string>
     <string name="routines_select_location">Вибрати місце</string>
     <string name="app_notifications_intro">Відповідні сповіщення залишатимуться в розділі «Короткий огляд», доки ви їх не приховаєте</string>
     <string name="app_notifications_any_app">Будь-який застосунок</string>
@@ -1308,7 +1314,8 @@
     <string name="settings_feedback_send_desc">Повідомляйте про помилки або запитуйте функції</string>
     <string name="settings_feedback_send_title">Надіслати відгук</string>
     <string name="settings_open_source_licenses_load_failed">Не вдалося завантажити ліцензії.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Торкніться, щоб переглянути текст ліцензії</string>
+    <string name="settings_about_title">Про застосунок</string>
+    <string name="settings_about_apis_title">Відкриті API та дані</string>
     <string name="settings_open_source_licenses_title">Ліцензії з відкритим кодом</string>
     <!-- ============================================================================
          Tools - Calculator, Converter, Time &amp; Dictionary
@@ -1380,10 +1387,10 @@
     <string name="speed_test_error_connection">Не вдалося завершити тест швидкості. Перевірте з’єднання та спробуйте ще раз.</string>
     <string name="speed_test_error_unavailable">Зараз немає доступних серверів для тесту швидкості. Спробуйте пізніше.</string>
     <string name="place_finder_toggle_title">Пошук місць</string>
-    <string name="place_finder_toggle_desc">Знайдіть адресу, рейтинг і телефон місця за допомогою ШІ</string>
+    <string name="place_finder_toggle_desc">Знайдіть відомості про будь-яке місце: адресу, телефон, рейтинг</string>
     <string name="notification_summary_action">Підсумувати сповіщення</string>
     <string name="notification_summary_title">Підсумок сповіщень</string>
-    <string name="notification_summary_toggle_desc">Отримайте короткий підсумок поточних сповіщень</string>
+    <string name="notification_summary_toggle_desc">Надсилає поточні сповіщення вашому постачальнику ШІ для короткого підсумку</string>
     <string name="notification_summary_apps_title">Підсумовувати сповіщення з</string>
     <string name="notification_summary_needs_access">Quick Search потрібен доступ до сповіщень, щоб підсумувати їх</string>
     <string name="notification_summary_allow_access">Дозволити доступ до сповіщень</string>

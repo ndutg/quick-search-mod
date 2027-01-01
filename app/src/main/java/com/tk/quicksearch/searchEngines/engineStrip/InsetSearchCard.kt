@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.tk.quicksearch.search.core.SearchBarStyle
-import com.tk.quicksearch.search.searchScreen.components.backgroundColor
+import com.tk.quicksearch.search.searchScreen.components.fillColor
 import com.tk.quicksearch.search.searchScreen.components.borderColor
 import com.tk.quicksearch.search.searchScreen.components.borderWidth
 import com.tk.quicksearch.search.searchScreen.components.cornerRadius
@@ -102,10 +102,13 @@ object InsetSearchBarGeometry {
         lerp(BarHorizontalInset, FullBleedBarHorizontalInset, fullBleedFraction)
 
     /** Gap between the top of the card and the top of the bar. */
-    val BarTopSpacing = DesignTokens.SpacingSmall
+    val BarTopSpacing = 6.dp
 
-    /** Gap between the bottom of the bar and the divider above the engine row. */
-    val BarBottomSpacing = DesignTokens.SpacingXSmall
+    /**
+     * Gap between the bottom of the bar and the divider above the engine row. Equal to the top gap,
+     * so the bar's icons and text are vertically centered between the card's top edge and the divider.
+     */
+    val BarBottomSpacing = BarTopSpacing
 
     val ContainerOverlap = overlapFor(BarHeight)
 
@@ -121,7 +124,9 @@ object InsetSearchBarGeometry {
 @Immutable
 data class InsetCardStyle(
     val cornerRadius: Dp,
+    /** Fill before [transparency], which is applied once the blur handling is done. */
     val containerColor: Color,
+    val transparency: Float,
     val borderWidth: Dp,
     val borderColor: Color,
     /** The accent halo around the card; off on the theme background (no wallpaper). */
@@ -153,7 +158,8 @@ internal fun rememberInsetCardStyle(
     return InsetCardStyle(
         cornerRadius = cardStyle.cornerRadius(),
         containerColor =
-            cardStyle.backgroundColor(AppColors.getSearchBarBackground(showWallpaperBackground)),
+            cardStyle.fillColor(AppColors.getSearchBarBackground(showWallpaperBackground)),
+        transparency = cardStyle.backgroundTransparency,
         borderWidth = cardStyle.borderWidth(),
         borderColor = cardStyle.borderColor(AppColors.Accent),
         showGlow = showWallpaperBackground,
@@ -287,7 +293,7 @@ internal fun InsetSearchCard(
                     else Modifier,
                 ).insetCardBackdrop(true, shape),
         // In the overlay, overlayCard paints the cards' shared tone.
-        color = if (isOverlayCard) Color.Transparent else insetCardBackground(true, style.containerColor),
+        color = if (isOverlayCard) Color.Transparent else insetCardBackground(true, style.containerColor, transparency = style.transparency),
         shape = shape,
         // In the overlay, overlayCard draws the outline too.
         border = if (isOverlayCard) null else style.border,

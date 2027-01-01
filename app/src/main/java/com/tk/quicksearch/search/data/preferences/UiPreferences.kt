@@ -429,6 +429,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_TOP_RESULT_INDICATOR_MANUALLY_DISABLED = "top_result_indicator_manually_disabled"
         const val KEY_TOP_MATCHES_ENABLED = "top_matches_enabled"
         const val KEY_TOP_MATCHES_LIMIT = "top_matches_limit"
+        const val KEY_AUTO_OPEN_TOP_RESULT_DELAY_MS = "auto_open_top_result_delay_ms"
         const val KEY_TOP_MATCHES_SECTION_ORDER = "top_matches_section_order"
         const val KEY_DISABLED_TOP_MATCHES_SECTIONS = "disabled_top_matches_sections"
         const val KEY_HOME_PINNED_SECTION_ORDER = "home_pinned_section_order"
@@ -526,6 +527,19 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         private const val DEFAULT_APP_ICON_SIZE_PERCENT = 80
         const val DEFAULT_TOP_MATCHES_LIMIT = 3
         val TOP_MATCHES_LIMIT_OPTIONS = listOf(1, 3, 5, 7, 10, 15, 20)
+
+        /** How long typing must pause before Automatically Open Top Result acts. */
+        const val DEFAULT_AUTO_OPEN_TOP_RESULT_DELAY_MS = 1_000
+        const val MIN_AUTO_OPEN_TOP_RESULT_DELAY_MS = 500
+        const val MAX_AUTO_OPEN_TOP_RESULT_DELAY_MS = 3_000
+        const val AUTO_OPEN_TOP_RESULT_DELAY_STEP_MS = 250
+
+        /** The nearest delay the slider offers. */
+        fun normalizeAutoOpenTopResultDelayMs(delayMs: Int): Int {
+            val step = AUTO_OPEN_TOP_RESULT_DELAY_STEP_MS
+            return ((delayMs.coerceIn(MIN_AUTO_OPEN_TOP_RESULT_DELAY_MS, MAX_AUTO_OPEN_TOP_RESULT_DELAY_MS) + step / 2) / step) * step
+        }
+
         val DEFAULT_TOP_MATCHES_SECTION_ORDER: List<SearchSection>
             get() = SearchSectionRegistry.orderedSections
         const val TOP_MATCHES_SECTION_ORDER_SEPARATOR = ","
@@ -542,7 +556,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
             "accessibility_permission_disclaimer_pending"
         // Versioned so existing users see the disclosure again whenever its scope changes.
         const val KEY_HAS_SEEN_ACCESSIBILITY_PERMISSION_DISCLAIMER =
-            "has_seen_accessibility_permission_disclaimer_v4"
+            "has_seen_accessibility_permission_disclaimer_v5"
         const val KEY_HAS_SEEN_ANNIVERSARY_CELEBRATION = "has_seen_anniversary_celebration_2026"
         const val KEY_ANNIVERSARY_CELEBRATION_SHOW_COUNT = "anniversary_celebration_show_count_2026"
         const val KEY_QUICK_ANSWER_SETUP_EXPANDED = "direct_search_setup_expanded"

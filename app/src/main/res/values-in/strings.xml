@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Lihat Semua Aplikasi</string>
     <string name="settings_gesture_lock_screen">Kunci Layar</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Memerlukan Izin Aksesibilitas</string>
-    <string name="accessibility_lock_screen_service_description">Mengizinkan Quick Search mengunci layar dari gestur ketuk dua kali di Layar Utama, merespons ketukan pada notch, terbuka dengan geser dari tepi atau tombol mengambang di aplikasi apa pun, dan menampilkan SpeedBump atau meminta buka kunci untuk aplikasi yang dibuka di luar Quick Search. Fitur ini hanya memeriksa aplikasi mana yang terbuka dan tidak membaca konten layar.</string>
+    <string name="accessibility_lock_screen_service_description">Mengizinkan Quick Search mengunci layar dari gestur ketuk dua kali di Layar Utama, merespons ketukan pada notch, terbuka dengan geser dari tepi atau tombol mengambang di aplikasi apa pun, dan menampilkan SpeedBump atau meminta buka kunci untuk aplikasi yang dibuka di luar Quick Search. Fitur ini hanya memeriksa aplikasi mana yang terbuka dan tidak membaca konten layar. Dengan ikon mengambang pengetikan suara, layanan ini juga mengetik ucapan Anda ke kolom teks yang dipilih.</string>
     <string name="accessibility_service_stopped_hint">Android menghentikan layanan aksesibilitas Quick Search. Matikan lalu nyalakan lagi di setelan Aksesibilitas.</string>
     <string name="accessibility_permission_disclaimer_title">Pernyataan Izin Aksesibilitas</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search menggunakan Aksesibilitas untuk:\n\n• Mengaktifkan gestur ketuk dua kali untuk mengunci layar.\n• Membuka Quick Search dengan gestur geser dari tepi.\n• Membuka Quick Search dengan tombol mengambang.\n• Menjalankan tindakan saat Anda mengetuk notch.\n• Menampilkan SpeedBump atau meminta buka kunci saat aplikasi dengan SpeedBump atau Kunci Aplikasi dibuka di luar Quick Search. Untuk ini, Quick Search hanya memeriksa aplikasi mana yang terbuka.\n\nQuick Search tidak membaca, mengumpulkan, menyimpan, atau membagikan konten layar atau data pribadi lainnya.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search menggunakan Aksesibilitas untuk:\n\n• Mengaktifkan gestur ketuk dua kali untuk mengunci layar.\n• Membuka Quick Search dengan gestur geser dari tepi.\n• Membuka Quick Search dengan tombol mengambang.\n• Mengetik ucapan Anda ke kolom teks yang dipilih dengan ikon mengambang pengetikan suara.\n• Menjalankan tindakan saat Anda mengetuk notch.\n• Menampilkan SpeedBump atau meminta buka kunci saat aplikasi dengan SpeedBump atau Kunci Aplikasi dibuka di luar Quick Search. Untuk ini, Quick Search hanya memeriksa aplikasi mana yang terbuka.\n\nQuick Search tidak membaca, mengumpulkan, menyimpan, atau membagikan konten layar atau data pribadi lainnya.</string>
     <string name="settings_gesture_none">Tidak ada</string>
     <string name="settings_gesture_custom">Kustom (Aplikasi, File, dll.)</string>
     <string name="settings_keyboard_gestures_title">Gestur Keyboard</string>
@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Indikator Hasil Teratas</string>
     <string name="auto_open_top_result_toggle_title">Buka Hasil Teratas Otomatis</string>
     <string name="auto_open_top_result_toggle_desc">Membuka hasil teratas setelah Anda selesai mengetik</string>
+    <string name="auto_open_top_result_delay_title">Jeda setelah mengetik</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s dtk</string>
     <string name="auto_open_top_result_voice_only">Hanya saat menggunakan penelusuran suara</string>
     <string name="auto_open_top_result_apps_only">Hanya hasil aplikasi</string>
     <string name="auto_open_top_result_search_engine">Telusuri di mesin telusur default</string>
@@ -879,6 +881,12 @@
     <string name="speech_to_text_choose_languages">Pilih bahasa</string>
     <string name="speech_to_text_some_needed">Beberapa bahasa Anda belum diunduh.</string>
     <string name="speech_to_text_some_failed">Unduhan gagal. Beberapa bahasa Anda belum siap.</string>
+    <string name="voice_floating_icon_toggle">Tampilkan ikon mengambang di semua aplikasi</string>
+    <string name="voice_floating_icon_title">Ikon Mengambang Pengetikan Suara</string>
+    <string name="voice_floating_icon_desc">Muncul setiap kali Anda mengetik di mana saja di ponsel</string>
+    <string name="voice_floating_icon_configure">Konfigurasi</string>
+    <string name="voice_floating_icon_no_field">Ketuk kolom teks terlebih dahulu</string>
+    <string name="voice_floating_icon_mic_needed">Izinkan akses mikrofon untuk mengetik dengan suara</string>
     <string name="settings_more_options_search_card_desc">Petunjuk pencarian, buka keyboard, dll.</string>
     <string name="settings_calendar_options_card_desc">Buka acara dengan, acara lampau, dll.</string>
     <string name="settings_compact_layout_desc">Tata letak tanpa kartu di Beranda dan Pencarian agar lebih banyak konten muat di layar</string>
@@ -943,7 +951,6 @@
     <string name="settings_notch_title">Notch</string>
     <string name="settings_notch_launch_desc">Ketuk notch untuk membuka Quick Search</string>
     <string name="settings_floating_button_move_hint">Tekan lama tombol lalu seret untuk memindahkannya ke mana saja di layar.</string>
-    <string name="settings_floating_button_opacity">Opasitas</string>
     <string name="settings_app_language_title">Bahasa Aplikasi</string>
     <string name="settings_app_language_desc">Saat ini: %1$s</string>
     <string name="settings_app_language_picker_title">Pilih Bahasa Aplikasi</string>
@@ -1013,6 +1020,7 @@
     <string name="settings_tools_desc">Kalkulator, Konverter satuan, Kamus, dan lainnya</string>
     <string name="settings_tools_info_examples_header">Berikut beberapa contoh yang dapat Anda tanyakan di bilah pencarian</string>
     <string name="settings_tools_title">Alat</string>
+    <string name="settings_ai_tools_title">Alat AI</string>
     <string name="settings_extensions_title">Ekstensi</string>
     <string name="settings_tools_extensions_title">Alat &amp; Ekstensi</string>
     <string name="settings_at_a_glance_title">Sekilas</string>
@@ -1073,11 +1081,10 @@
     <string name="routines_radius">Tampilkan item dalam jarak</string>
     <string name="routines_no_matches">Tempat tidak ditemukan. Coba tambahkan nama kota.</string>
     <string name="routines_search_failed">Tidak dapat mencari tempat. Periksa koneksi Anda dan coba lagi.</string>
-    <string name="routines_search_credit">Pencarian dikirim ke Photon. Data tempat © kontributor OpenStreetMap.</string>
     <string name="routines_permission_title">Izinkan lokasi akurat</string>
-    <string name="routines_title">Acara Berbasis Rutinitas</string>
-    <string name="routines_desc">Tampilkan item pilihan pada waktu, tanggal, atau lokasi tertentu</string>
-    <string name="routines_empty">Buat rutinitas, pilih kapan berlakunya, lalu tambahkan aplikasi, kontak, file, atau hasil pencarian lain yang Anda inginkan. Item muncul di Sekilas setiap kali rutinitas berlaku.</string>
+    <string name="routines_title">Item Berbasis Rutinitas</string>
+    <string name="routines_desc">Tampilkan item pilihan pada waktu atau lokasi tertentu</string>
+    <string name="routines_empty">Anda dapat membuat rutinitas agar hasil pencarian muncul di Sekilas berdasarkan waktu atau lokasi.</string>
     <string name="routines_add">Tambah rutinitas</string>
     <string name="routines_edit">Edit rutinitas</string>
     <string name="routines_delete_message">Rutinitas ini akan dihapus secara permanen.</string>
@@ -1091,7 +1098,6 @@
     <string name="routines_start_time">Waktu mulai</string>
     <string name="routines_end_time">Waktu selesai</string>
     <string name="routines_days_of_week">Hari dalam seminggu</string>
-    <string name="routines_specific_date">Tanggal tertentu</string>
     <string name="routines_select_location">Pilih lokasi</string>
     <string name="app_notifications_intro">Notifikasi yang cocok akan muncul di Sekilas hingga Anda menutupnya</string>
     <string name="app_notifications_any_app">Aplikasi apa pun</string>
@@ -1288,7 +1294,8 @@
     <string name="settings_feedback_send_desc">Laporkan bug atau minta fitur baru</string>
     <string name="settings_feedback_send_title">Kirim Masukan</string>
     <string name="settings_open_source_licenses_load_failed">Tidak dapat memuat lisensi.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Ketuk untuk melihat teks lisensi</string>
+    <string name="settings_about_title">Tentang</string>
+    <string name="settings_about_apis_title">API &amp; Data Terbuka</string>
     <string name="settings_open_source_licenses_title">Lisensi Sumber Terbuka</string>
 
     <!-- ============================================================================
@@ -1361,10 +1368,10 @@
     <string name="speed_test_error_connection">Tidak dapat menyelesaikan tes kecepatan. Periksa koneksi Anda dan coba lagi.</string>
     <string name="speed_test_error_unavailable">Tidak ada server tes kecepatan yang tersedia saat ini. Coba lagi nanti.</string>
     <string name="place_finder_toggle_title">Pencari Tempat</string>
-    <string name="place_finder_toggle_desc">Temukan alamat, rating, dan nomor telepon suatu tempat dengan AI</string>
+    <string name="place_finder_toggle_desc">Temukan detail tempat apa pun seperti alamat, telepon, dan rating</string>
     <string name="notification_summary_action">Ringkas notifikasi</string>
     <string name="notification_summary_title">Ringkasan Notifikasi</string>
-    <string name="notification_summary_toggle_desc">Dapatkan ringkasan cepat notifikasi Anda saat ini</string>
+    <string name="notification_summary_toggle_desc">Mengirim notifikasi Anda saat ini ke penyedia AI Anda untuk ringkasan cepat</string>
     <string name="notification_summary_apps_title">Ringkas notifikasi dari</string>
     <string name="notification_summary_needs_access">Quick Search memerlukan akses notifikasi untuk meringkas notifikasi Anda</string>
     <string name="notification_summary_allow_access">Izinkan akses notifikasi</string>

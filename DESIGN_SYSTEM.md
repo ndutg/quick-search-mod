@@ -433,7 +433,8 @@ Before changing the bar, the area above the keyboard, or result placement, read
   `LocalResultCardStyle`), or the corner radius and outline in overlay mode.
   `SearchResultCardDefaults.shape`, `SearchResultCardDefaults.containerColor`, and `ResultSegment`
   apply it; read those (or `resultCardOuterCorner()`) instead of `resultCard` or
-  `SegmentedListOuterCorner` for anything drawn as a result card.
+  `SegmentedListOuterCorner` for anything drawn as a result card. Hosted widgets and the Quick Note
+  card follow the same radius through `widgetCardShape()`, on Home and in the widgets panel.
   `frostedCardBackground` skips the blur when it is off; search chrome passes
   `followCardBlurSetting = false` because its own Blurred Background setting controls it.
 - **Builders:** `corners(...)`, `segment(...)`, `connected(...)`, `stacked(...)`.
@@ -446,8 +447,10 @@ Before changing the bar, the area above the keyboard, or result placement, read
   becomes or stops being the first or last tile, without a press morph. Home result rows reach it
   through `ResultSegment(cornerIndex, cornerCount)` (At a Glance), so a dismissed row's neighbors
   round while it collapses instead of snapping afterward.
-- **Expressive polygons:** `AppPolygons` points at Material's `MaterialShapes` (`cookie9`,
-  `cookie4`), plus `PolygonShape`. `AppShapes.cookie9`/`cookie4` use them.
+- **Expressive polygons:** `AppPolygons` points at Material's `MaterialShapes` (`cookie4`,
+  `cookie6`, `cookie9`, `cookie12`), plus `PolygonShape`. `AppShapes.cookie9`/`cookie4` use them.
+  The floating voice typing icon morphs and turns through all four while it listens
+  (`FloatingButtonShape`).
 
 ## Motion (`AppMotion.kt`)
 
@@ -510,9 +513,10 @@ too. Other search fields keep `MaterialSymbols.Search`.
 | `SegmentedGroup`, `SegmentedTile`, `SegmentedTileRow`, `SegmentedToggleTile`, `SegmentedTileContent`, `AppSwitch`, `TonalIconBadge`, `TonalIconBadgeContainer` (`SegmentedList.kt`) | Segmented list | The default layout for settings pages, dialogs that list items, widget config screens, onboarding, and drawers. Each row is its own tile, with 28dp outer corners, 4dp inner corners, and 2dp gaps; inner corners round to 16dp while pressed. Rows lead with a 40dp `TonalIconBadge`. Inside a tile, `LocalSegmentedItemModifier` and `LocalInSegmentedTile` adjust nested rows |
 | `AnimatedSegmentedTiles`, `SettingsRevealVisibility` (`AnimatedSegmentedTiles.kt`) | Segmented list | Tiles or groups that show only while another setting allows them. Declare every tile with `tile(visible = …)` or `item(visible = …) { index, count -> … }` instead of leaving it out; the list works out positions, a tile expands and fades in or shrinks out on the default spatial spring, and neighbors morph their outer corners (`pressMorphSegmentShape`). `SettingsRevealVisibility` does the same for a whole group or a nested option inside a tile. Put the gap above a revealed group inside it, not in the parent's `spacedBy`, so it doesn't jump |
 | `ExpandableSegmentedGroup` | Expandable list | A `SegmentedGroup` that collapses to its title row (optional leading `TonalIconBadge` `icon` and a two-line `description` listing a few of its settings, ending in "etc.", both shown only while collapsed; `titleMedium` heading; chevron in a 32dp tonal circle that turns on the spatial spring). The header is always its own tile, so every expanded card has the list gap under its title; `firstTileContent` becomes the next tile. With `enabled = false` the header shows at `DisabledContentAlpha` and a tap calls `onDisabledClick` (show why with `AppMessages`) instead of expanding |
-| `ExpandableCardStack` | Connected list (Expressive) | A run of `ExpandableSegmentedGroup` cards, each added with `card(expanded)`. Collapsed neighbours join as one list (`SegmentedListGap`, small inner corners); an expanded card detaches with outer corners and `SpacingLarge` around it, on the default spatial spring. Use it for any page of two or more adjacent collapsible cards |
+| `ExpandableCardStack` | Connected list (Expressive) | A run of `ExpandableSegmentedGroup` cards, each added with `card(expanded)`. Collapsed neighbours join as one list (`SegmentedListGap`, small inner corners); an expanded card detaches with outer corners and `SpacingLarge` around it, on the default spatial spring. Use it for any page of two or more adjacent collapsible cards. Appearance keeps one card open at a time and passes its scroll state as `scrollOpenedCardToTopIn`, so each opened card glides to the top of the page (with empty space under the last cards while one is open, so they can reach it); other pages let several stay open |
 | `PermissionsPageContent` (`shared/permissions/`) | Segmented list | The shared trust card (checklist with a footer: Privacy Policy opens in the app with a chevron, View Code opens the browser) and icon-free permission tiles for onboarding and Settings. Each page shows its applicable rows. |
 | `SettingsToggleRow`, `SettingsNavigationToggleRow`, `SettingsSegmentNavigationRow`, `SettingsIconBadge`, `BooleanSettingTile`, `SettingsNestedCheckbox`, `SettingsToggleWithCheckbox`, `SettingsRemoveButton` (`settings/shared/`) | List items | Settings toggle, navigation, and sub-option rows. `BooleanSettingTile` binds a registered boolean preference to the same command that searchable Settings uses. `SettingsToggleWithCheckbox` is a toggle row with one nested checkbox that shows only while the toggle is on; use it instead of combining the two by hand. Several `SettingsNestedCheckbox` rows stack into one connected group with `shape = AppShapes.segment(index, count, outer = CornerLarge)` and a `SegmentedListGap` between them (App Suggestions tabs) |
+| `ExternalLinkCookie` (`settings/shared/`) | Tonal icon | Decorative external link icon on a `cookie4` shape, for a developer or credit row that opens the browser. The row handles the tap |
 | `ToolToggleRows`, `ToolToggleRow` (`settings/shared/`) | Segmented list | A group of tools or features, each with a switch, an optional detail page, and an optional alias, built from `ToolToggleCardModel`s |
 | `ModelFeatureSettingsCard` (`settings/shared/`) | Segmented list | AI model choice with its thinking and web search switches, shared by every feature that picks a model. Pass `decisionModel` to add the decision model row (AI provider settings only) |
 | `BetaTagChip` (`settings/shared/`) | — | Small `tertiaryContainer` pill after a setting's title, "Beta" or a custom tag. `SettingsNavigationToggleRow` shows it with `isBeta` or `tagLabel` |
