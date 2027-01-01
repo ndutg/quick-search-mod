@@ -497,6 +497,7 @@
     <string name="shortcut_song_search_label">ค้นหาเพลง</string>
     <string name="shortcut_watch_later_label">ดูภายหลัง</string>
     <string name="contact_method_call_label">โทร</string>
+    <string name="contact_action_new_contact">รายชื่อติดต่อใหม่</string>
     <string name="contact_method_email_label">อีเมล</string>
     <string name="contact_method_fallback_label">อื่นๆ</string>
     <string name="contact_method_message_label">ข้อความ</string>
@@ -1168,9 +1169,7 @@
     <string name="anniversary_see_whats_new_in_version">ดูสิ่งใหม่ใน v%1$s</string>
     <string name="anniversary_celebration_title">Quick Search อายุครบ 1 ปีแล้ว!</string>
     <string name="anniversary_celebration_message">ขอบคุณทุกคนสำหรับการสนับสนุนและความคิดเห็น 🥳</string>
-    <plurals name="anniversary_celebration_updates">
-        <item quantity="other">ปีแรกเราปล่อยอัปเดตไป %d ครั้ง</item>
-    </plurals>
+    <string name="new_year_celebration_title">สวัสดีปีใหม่!</string>
     <string name="settings_release_notes_title">บันทึกประจำรุ่น</string>
     <string name="settings_release_notes_desc">ดูบันทึกประจำรุ่นของเวอร์ชันนี้</string>
     <string name="update_card_title">มีอัปเดตใหม่สำหรับ Quick Search!</string>
