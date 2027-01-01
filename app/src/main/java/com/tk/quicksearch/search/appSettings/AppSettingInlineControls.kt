@@ -36,7 +36,8 @@ import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabCheckbox
 import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
 import com.tk.quicksearch.settings.settingsDetailScreen.AppUsageSourceChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.InAppBrowserStyleChoice
-import com.tk.quicksearch.settings.settingsDetailScreen.AutoOpenTopResultCheckboxes
+import com.tk.quicksearch.settings.settingsDetailScreen.AutoOpenTopResultOptions
+import com.tk.quicksearch.settings.settingsDetailScreen.VoiceFloatingIconInlineToggle
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.AppThemeMode
@@ -109,6 +110,8 @@ data class AppSettingInlineControls(
     val onShowAllAppsButtonChange: (Boolean) -> Unit = {},
     val compactPinnedContactLabels: Boolean = true,
     val onCompactPinnedContactLabelsChange: (Boolean) -> Unit = {},
+    val voiceFloatingIcon: Boolean = false,
+    val onVoiceFloatingIconChange: (Boolean) -> Unit = {},
     val fullAppNames: Boolean = false,
     val onFullAppNamesChange: (Boolean) -> Unit = {},
     val homeSectionTitles: Boolean = true,
@@ -117,6 +120,8 @@ data class AppSettingInlineControls(
     val onAutoOpenVoiceOnlyChange: (Boolean) -> Unit = {},
     val autoOpenAppsOnly: Boolean = false,
     val onAutoOpenAppsOnlyChange: (Boolean) -> Unit = {},
+    val autoOpenDelayMs: Int = UiPreferences.DEFAULT_AUTO_OPEN_TOP_RESULT_DELAY_MS,
+    val onAutoOpenDelayChange: (Int) -> Unit = {},
     val autoOpenSearchEngine: Boolean = false,
     val onAutoOpenSearchEngineChange: (Boolean) -> Unit = {},
     val inAppBrowserFullScreen: Boolean = false,
@@ -402,6 +407,17 @@ internal fun CompactPinnedContactLabelsInlineCheckbox() {
     )
 }
 
+/** Show system-wide floating icon, nested under the TinyASR row while it's on. */
+@Composable
+internal fun VoiceFloatingIconInlineControl() {
+    val controls = LocalAppSettingInlineControls.current
+    VoiceFloatingIconInlineToggle(
+        checked = controls.voiceFloatingIcon,
+        onCheckedChange = controls.onVoiceFloatingIconChange,
+        modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
 /** Show full names, nested under the App Labels row while it's on. */
 @Composable
 internal fun FullAppNamesInlineCheckbox() {
@@ -426,11 +442,13 @@ internal fun HomeSectionTitlesInlineCheckbox() {
     )
 }
 
-/** The checkboxes nested under the Automatically Open Top Result row while it's on. */
+/** The delay slider and checkboxes nested under the Automatically Open Top Result row while it's on. */
 @Composable
-internal fun AutoOpenTopResultInlineCheckboxes() {
+internal fun AutoOpenTopResultInlineOptions() {
     val controls = LocalAppSettingInlineControls.current
-    AutoOpenTopResultCheckboxes(
+    AutoOpenTopResultOptions(
+        delayMs = controls.autoOpenDelayMs,
+        onDelayChange = controls.onAutoOpenDelayChange,
         voiceOnly = controls.autoOpenVoiceOnly,
         onVoiceOnlyChange = controls.onAutoOpenVoiceOnlyChange,
         appsOnly = controls.autoOpenAppsOnly,

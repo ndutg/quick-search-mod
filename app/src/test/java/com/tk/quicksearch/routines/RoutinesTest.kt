@@ -8,7 +8,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.DayOfWeek
-import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
@@ -70,6 +69,17 @@ class RoutinesTest {
     }
 
     @Test
+    fun currentSpotIsNamedAfterItsStreet() {
+        fun match(line: String?, street: String?, number: String?) =
+            addressMatch(line, street, number, 48.8584, 2.2945).let { it.name to it.address }
+        assertEquals("10 Downing St" to "London SW1A 2AA, UK", match("10 Downing St, London SW1A 2AA, UK", "Downing St", "10"))
+        assertEquals("Pariser Platz 1" to "10117 Berlin", match("Pariser Platz 1, 10117 Berlin", "Pariser Platz", "1"))
+        assertEquals("Via Roma, 5" to "00100 Roma", match("Via Roma, 5, 00100 Roma", "Via Roma", "5"))
+        assertEquals("48.85840, 2.29450" to "Paris, France", match("Paris, France", null, null))
+        assertEquals("48.85840, 2.29450" to "48.85840, 2.29450", match(null, null, null))
+    }
+
+    @Test
     fun readsPhotonMatches() {
         val body =
             """
@@ -114,9 +124,6 @@ class RoutinesTest {
         assertTrue(routine.isDueAt("2026-01-06T05:59"))
         assertFalse(routine.isDueAt("2026-01-06T06:00"))
         assertFalse(routine.isDueAt("2026-01-06T23:00"))
-        val onDate = Routine(time = time("22:00", "06:00"), date = LocalDate.of(2026, 1, 5))
-        assertTrue(onDate.isDueAt("2026-01-06T01:00"))
-        assertFalse(onDate.isDueAt("2026-01-05T01:00"))
     }
 
     @Test
@@ -132,9 +139,7 @@ class RoutinesTest {
         assertTrue(weekdayMornings.isDueAt("2026-01-06T08:00"))
         assertFalse(weekdayMornings.isDueAt("2026-01-07T08:00"))
         assertFalse(weekdayMornings.isDueAt("2026-01-06T12:00"))
-        val oneDay = Routine(date = LocalDate.of(2026, 1, 5))
-        assertTrue(oneDay.isDueAt("2026-01-05T00:00"))
-        assertFalse(oneDay.isDueAt("2026-01-06T00:00"))
+        assertFalse(Routine().isDueAt("2026-01-05T08:00"))
     }
 
     @Test
@@ -159,7 +164,7 @@ class RoutinesTest {
                     place = RoutinePlace("Tower", area),
                     items = listOf(calculator),
                 ),
-                Routine(id = 4, name = "Trip", date = LocalDate.of(2026, 1, 5)),
+                Routine(id = 4, name = "Trip", days = setOf(DayOfWeek.SUNDAY)),
             )
         assertEquals(saved, decodeRoutines(encodeRoutines(saved)))
     }

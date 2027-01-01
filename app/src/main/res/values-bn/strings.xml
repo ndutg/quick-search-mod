@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">সমস্ত অ্যাপ দেখুন</string>
     <string name="settings_gesture_lock_screen">লক স্ক্রিন</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">অ্যাক্সেসিবিলিটি অনুমতি প্রয়োজন</string>
-    <string name="accessibility_lock_screen_service_description">Quick Search এই পরিষেবা দিয়ে হোমে দুবার ট্যাপ করলে স্ক্রিন লক করতে, নচে ট্যাপ করলে নির্ধারিত কাজ করতে এবং অন্য অ্যাপ থেকে কিনারায় সোয়াইপ বা ভাসমান বোতাম দিয়ে Quick Search খুলতে পারে। Quick Search-এর বাইরে কোনো অ্যাপ খুললে এটি SpeedBump দেখাতে বা আনলক করতে বলতে পারে। এটি শুধু কোন অ্যাপ খোলা আছে তা দেখে এবং স্ক্রিনের বিষয়বস্তু পড়ে না।</string>
+    <string name="accessibility_lock_screen_service_description">Quick Search এই পরিষেবা দিয়ে হোমে দুবার ট্যাপ করলে স্ক্রিন লক করতে, নচে ট্যাপ করলে নির্ধারিত কাজ করতে এবং অন্য অ্যাপ থেকে কিনারায় সোয়াইপ বা ভাসমান বোতাম দিয়ে Quick Search খুলতে পারে। Quick Search-এর বাইরে কোনো অ্যাপ খুললে এটি SpeedBump দেখাতে বা আনলক করতে বলতে পারে। এটি শুধু কোন অ্যাপ খোলা আছে তা দেখে এবং স্ক্রিনের বিষয়বস্তু পড়ে না। ভাসমান ভয়েস টাইপিং আইকন চালু থাকলে এটি আপনার বলা কথা বেছে নেওয়া লেখার ঘরে লেখে।</string>
     <string name="accessibility_service_stopped_hint">Android Quick Search-এর অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ করেছে। অ্যাক্সেসিবিলিটি সেটিংসে গিয়ে এটি বন্ধ করে আবার চালু করুন।</string>
     <string name="accessibility_permission_disclaimer_title">অ্যাক্সেসিবিলিটি অনুমতির তথ্য</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে:\n\n• দুবার ট্যাপ করে স্ক্রিন লক করতে।\n• স্ক্রিনের কিনারায় সোয়াইপ করে Quick Search খুলতে।\n• ভাসমান বোতাম দিয়ে Quick Search খুলতে।\n• নচে ট্যাপ করলে নির্ধারিত কাজ করতে।\n• SpeedBump বা অ্যাপ লক চালু থাকা কোনো অ্যাপ Quick Search-এর বাইরে খুললে SpeedBump দেখাতে বা আনলক করতে বলতে। এ জন্য শুধু কোন অ্যাপটি খোলা আছে তা দেখা হয়।\n\nQuick Search আপনার স্ক্রিনের বিষয়বস্তু বা অন্য কোনো ব্যক্তিগত তথ্য পড়ে, সংগ্রহ করে, সংরক্ষণ করে বা শেয়ার করে না।</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে:\n\n• দুবার ট্যাপ করে স্ক্রিন লক করতে।\n• স্ক্রিনের কিনারায় সোয়াইপ করে Quick Search খুলতে।\n• ভাসমান বোতাম দিয়ে Quick Search খুলতে।\n• ভাসমান ভয়েস টাইপিং আইকন দিয়ে আপনার বলা কথা বেছে নেওয়া লেখার ঘরে লিখতে।\n• নচে ট্যাপ করলে নির্ধারিত কাজ করতে।\n• SpeedBump বা অ্যাপ লক চালু থাকা কোনো অ্যাপ Quick Search-এর বাইরে খুললে SpeedBump দেখাতে বা আনলক করতে বলতে। এ জন্য শুধু কোন অ্যাপটি খোলা আছে তা দেখা হয়।\n\nQuick Search আপনার স্ক্রিনের বিষয়বস্তু বা অন্য কোনো ব্যক্তিগত তথ্য পড়ে, সংগ্রহ করে, সংরক্ষণ করে বা শেয়ার করে না।</string>
     <string name="settings_gesture_none">কোনোটিই নয়</string>
     <string name="settings_gesture_custom">কাস্টম (অ্যাপ, ফাইল ইত্যাদি)</string>
     <string name="settings_keyboard_gestures_title">কীবোর্ড জেসচার</string>
@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">শীর্ষ ফলাফল সূচক</string>
     <string name="auto_open_top_result_toggle_title">স্বয়ংক্রিয়ভাবে শীর্ষ ফলাফল খুলুন</string>
     <string name="auto_open_top_result_toggle_desc">টাইপ করা শেষ হলে শীর্ষ ফলাফল খোলে</string>
+    <string name="auto_open_top_result_delay_title">টাইপ করার পর বিলম্ব</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s সে.</string>
     <string name="auto_open_top_result_voice_only">শুধু ভয়েস অনুসন্ধান ব্যবহার করার সময়</string>
     <string name="auto_open_top_result_apps_only">শুধু অ্যাপের ফলাফল</string>
     <string name="auto_open_top_result_search_engine">ডিফল্ট সার্চ ইঞ্জিনে অনুসন্ধান করুন</string>
@@ -880,6 +882,12 @@
     <string name="speech_to_text_choose_languages">ভাষা বেছে নিন</string>
     <string name="speech_to_text_some_needed">আপনার কিছু ভাষা এখনও ডাউনলোড হয়নি।</string>
     <string name="speech_to_text_some_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার কিছু ভাষা এখনও প্রস্তুত নয়।</string>
+    <string name="voice_floating_icon_toggle">সব অ্যাপের ওপর ভাসমান আইকন দেখান</string>
+    <string name="voice_floating_icon_title">ভাসমান ভয়েস টাইপিং আইকন</string>
+    <string name="voice_floating_icon_desc">ফোনের যেকোনো জায়গায় টাইপ করার সময় দেখা যায়</string>
+    <string name="voice_floating_icon_configure">কনফিগার করুন</string>
+    <string name="voice_floating_icon_no_field">আগে লেখার ঘরে ট্যাপ করুন</string>
+    <string name="voice_floating_icon_mic_needed">মুখে বলে লিখতে মাইক্রোফোনের অনুমতি দিন</string>
     <string name="settings_more_options_search_card_desc">অনুসন্ধান ইঙ্গিত, কীবোর্ড খোলা ইত্যাদি</string>
     <string name="settings_calendar_options_card_desc">এর সাথে ইভেন্ট খুলুন, অতীত ইভেন্ট ইত্যাদি।</string>
     <string name="settings_compact_layout_desc">কম জায়গায় বেশি তথ্য দেখাতে হোম ও অনুসন্ধান থেকে কার্ড সরান</string>
@@ -944,7 +952,6 @@
     <string name="settings_notch_title">নচ</string>
     <string name="settings_notch_launch_desc">Quick Search খুলতে নচে ট্যাপ করুন</string>
     <string name="settings_floating_button_move_hint">বোতামটি দীর্ঘক্ষণ টিপুন এবং এটিকে স্ক্রিনের যেকোনো জায়গায় সরাতে টেনে আনুন।</string>
-    <string name="settings_floating_button_opacity">অস্বচ্ছতা</string>
     <string name="settings_app_language_title">অ্যাপের ভাষা</string>
     <string name="settings_app_language_desc">বর্তমান: %1$s</string>
     <string name="settings_app_language_picker_title">অ্যাপের ভাষা বেছে নিন</string>
@@ -1014,6 +1021,7 @@
     <string name="settings_tools_desc">ক্যালকুলেটর, ইউনিট রূপান্তরকারী, অভিধান এবং আরও অনেক কিছু</string>
     <string name="settings_tools_info_examples_header">এখানে কিছু উদাহরণ রয়েছে যা আপনি অনুসন্ধান বারে জিজ্ঞাসা করতে পারেন।</string>
     <string name="settings_tools_title">টুলস</string>
+    <string name="settings_ai_tools_title">AI টুলস</string>
     <string name="settings_extensions_title">এক্সটেনশন</string>
     <string name="settings_tools_extensions_title">টুলস &amp; এক্সটেনশন</string>
     <string name="settings_at_a_glance_title">এক নজরে</string>
@@ -1074,11 +1082,10 @@
     <string name="routines_radius">এই দূরত্বের মধ্যে আইটেম দেখান</string>
     <string name="routines_no_matches">কোনো স্থান পাওয়া যায়নি। শহরের নাম যোগ করে দেখুন।</string>
     <string name="routines_search_failed">স্থান অনুসন্ধান করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
-    <string name="routines_search_credit">অনুসন্ধান Photon-এ পাঠানো হয়। স্থানের ডেটা © OpenStreetMap অবদানকারীরা।</string>
     <string name="routines_permission_title">সুনির্দিষ্ট অবস্থানের অনুমতি দিন</string>
-    <string name="routines_title">রুটিন-ভিত্তিক ইভেন্ট</string>
-    <string name="routines_desc">নির্দিষ্ট সময়, তারিখ বা অবস্থানে বাছাই করা আইটেম দেখান</string>
-    <string name="routines_empty">একটি রুটিন তৈরি করুন, এটি কখন প্রযোজ্য তা বেছে নিন, তারপর আপনার পছন্দের অ্যাপ, পরিচিতি, ফাইল বা অন্যান্য অনুসন্ধান ফলাফল যোগ করুন। রুটিনটি প্রযোজ্য হলেই সেগুলি এক নজরে-তে দেখা যাবে।</string>
+    <string name="routines_title">রুটিন-ভিত্তিক আইটেম</string>
+    <string name="routines_desc">নির্দিষ্ট সময় বা অবস্থানে বাছাই করা আইটেম দেখান</string>
+    <string name="routines_empty">সময় বা অবস্থানের ভিত্তিতে আপনার অনুসন্ধান ফলাফল এক নজরে-তে দেখাতে আপনি রুটিন তৈরি করতে পারেন।</string>
     <string name="routines_add">রুটিন যোগ করুন</string>
     <string name="routines_edit">রুটিন সম্পাদনা করুন</string>
     <string name="routines_delete_message">এই রুটিনটি স্থায়ীভাবে মুছে যাবে।</string>
@@ -1092,7 +1099,6 @@
     <string name="routines_start_time">শুরুর সময়</string>
     <string name="routines_end_time">শেষের সময়</string>
     <string name="routines_days_of_week">সপ্তাহের দিন</string>
-    <string name="routines_specific_date">নির্দিষ্ট তারিখ</string>
     <string name="routines_select_location">অবস্থান বেছে নিন</string>
     <string name="app_notifications_intro">আপনি সরিয়ে না দেওয়া পর্যন্ত মিল থাকা বিজ্ঞপ্তিগুলো এক নজরে দেখানো হবে</string>
     <string name="app_notifications_any_app">যেকোনো অ্যাপ</string>
@@ -1292,7 +1298,8 @@
     <string name="settings_feedback_send_desc">বাগ রিপোর্ট করুন বা বৈশিষ্ট্য অনুরোধ করুন</string>
     <string name="settings_feedback_send_title">প্রতিক্রিয়া পাঠান</string>
     <string name="settings_open_source_licenses_load_failed">লাইসেন্স লোড করা যায়নি।</string>
-    <string name="settings_open_source_licenses_tap_to_view">লাইসেন্সের পাঠ্য দেখতে ট্যাপ করুন</string>
+    <string name="settings_about_title">অ্যাপ সম্পর্কে</string>
+    <string name="settings_about_apis_title">ওপেন API ও ডেটা</string>
     <string name="settings_open_source_licenses_title">ওপেন সোর্স লাইসেন্স</string>
 
     <!-- ============================================================================
@@ -1365,10 +1372,10 @@
     <string name="speed_test_error_connection">গতি পরীক্ষা শেষ করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।</string>
     <string name="speed_test_error_unavailable">এই মুহূর্তে কোনো গতি পরীক্ষার সার্ভার উপলব্ধ নেই। পরে আবার চেষ্টা করুন।</string>
     <string name="place_finder_toggle_title">স্থান অনুসন্ধান</string>
-    <string name="place_finder_toggle_desc">AI দিয়ে কোনো স্থানের ঠিকানা, রেটিং ও ফোন নম্বর খুঁজুন</string>
+    <string name="place_finder_toggle_desc">ঠিকানা, ফোন ও রেটিংয়ের মতো যেকোনো স্থানের বিবরণ খুঁজুন</string>
     <string name="notification_summary_action">নোটিফিকেশনের সারসংক্ষেপ করুন</string>
     <string name="notification_summary_title">নোটিফিকেশনের সারসংক্ষেপ</string>
-    <string name="notification_summary_toggle_desc">আপনার বর্তমান নোটিফিকেশনগুলোর দ্রুত সারসংক্ষেপ পান</string>
+    <string name="notification_summary_toggle_desc">দ্রুত সারসংক্ষেপের জন্য আপনার বর্তমান নোটিফিকেশনগুলো আপনার AI প্রদানকারীর কাছে পাঠায়</string>
     <string name="notification_summary_apps_title">যেসব অ্যাপের নোটিফিকেশনের সারসংক্ষেপ হবে</string>
     <string name="notification_summary_needs_access">আপনার নোটিফিকেশনের সারসংক্ষেপ করতে Quick Search-এর নোটিফিকেশন অ্যাক্সেস প্রয়োজন</string>
     <string name="notification_summary_allow_access">নোটিফিকেশন অ্যাক্সেসের অনুমতি দিন</string>

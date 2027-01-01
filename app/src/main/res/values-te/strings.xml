@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">అన్ని యాప్‌లను చూడండి</string>
     <string name="settings_gesture_lock_screen">స్క్రీన్ లాక్ చేయండి</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">యాక్సెసిబిలిటీ అనుమతి అవసరం</string>
-    <string name="accessibility_lock_screen_service_description">హోమ్ స్క్రీన్‌పై డబుల్-ట్యాప్ సంజ్ఞతో స్క్రీన్‌ను లాక్ చేయడానికి, నాచ్ నొక్కడాలకు స్పందించడానికి, ఏ యాప్‌లోనైనా అంచు నుండి స్వైప్ లేదా ఫ్లోటింగ్ బటన్‌తో తెరవడానికి మరియు Quick Search బయట తెరిచిన యాప్‌లకు SpeedBump చూపడానికి లేదా అన్‌లాక్ చేయమని అడగడానికి Quick Searchను అనుమతిస్తుంది. ఇది ఏ యాప్ తెరిచి ఉందో మాత్రమే చూస్తుంది, స్క్రీన్ కంటెంట్‌ను చదవదు.</string>
+    <string name="accessibility_lock_screen_service_description">హోమ్ స్క్రీన్‌పై డబుల్-ట్యాప్ సంజ్ఞతో స్క్రీన్‌ను లాక్ చేయడానికి, నాచ్ నొక్కడాలకు స్పందించడానికి, ఏ యాప్‌లోనైనా అంచు నుండి స్వైప్ లేదా ఫ్లోటింగ్ బటన్‌తో తెరవడానికి మరియు Quick Search బయట తెరిచిన యాప్‌లకు SpeedBump చూపడానికి లేదా అన్‌లాక్ చేయమని అడగడానికి Quick Searchను అనుమతిస్తుంది. ఇది ఏ యాప్ తెరిచి ఉందో మాత్రమే చూస్తుంది, స్క్రీన్ కంటెంట్‌ను చదవదు. ఫ్లోటింగ్ వాయిస్ టైపింగ్ చిహ్నంతో, మీరు చెప్పేదాన్ని ఎంచుకున్న టెక్స్ట్ ఫీల్డ్‌లో టైప్ కూడా చేస్తుంది.</string>
     <string name="accessibility_service_stopped_hint">Android, Quick Search యాక్సెసిబిలిటీ సేవను ఆపివేసింది. యాక్సెసిబిలిటీ సెట్టింగ్‌లలో దాన్ని ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి.</string>
     <string name="accessibility_permission_disclaimer_title">యాక్సెసిబిలిటీ అనుమతి నిరాకరణ</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search యాక్సెసిబిలిటీని వీటి కోసం ఉపయోగిస్తుంది:\n\n• స్క్రీన్‌ను లాక్ చేయడానికి డబుల్-ట్యాప్ సంజ్ఞను ప్రారంభించడానికి.\n• ఎడ్జ్ స్వైప్ సంజ్ఞలతో Quick Searchని తెరవడానికి.\n• ఫ్లోటింగ్ బటన్‌తో Quick Searchని తెరవడానికి.\n• నాచ్‌ను నొక్కినప్పుడు చర్యలను అమలు చేయడానికి.\n• SpeedBump లేదా యాప్ లాక్ ఉన్న యాప్‌ను Quick Search బయట తెరిచినప్పుడు SpeedBump చూపడానికి లేదా అన్‌లాక్ చేయమని అడగడానికి. దీని కోసం ఏ యాప్ తెరిచి ఉందో మాత్రమే చూస్తుంది.\n\nఇది మీ స్క్రీన్ కంటెంట్‌ను లేదా ఇతర వ్యక్తిగత డేటాను చదవదు, సేకరించదు, నిల్వ చేయదు లేదా పంచుకోదు.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search యాక్సెసిబిలిటీని వీటి కోసం ఉపయోగిస్తుంది:\n\n• స్క్రీన్‌ను లాక్ చేయడానికి డబుల్-ట్యాప్ సంజ్ఞను ప్రారంభించడానికి.\n• ఎడ్జ్ స్వైప్ సంజ్ఞలతో Quick Searchని తెరవడానికి.\n• ఫ్లోటింగ్ బటన్‌తో Quick Searchని తెరవడానికి.\n• ఫ్లోటింగ్ వాయిస్ టైపింగ్ చిహ్నంతో మీరు చెప్పేదాన్ని ఎంచుకున్న టెక్స్ట్ ఫీల్డ్‌లో టైప్ చేయడానికి.\n• నాచ్‌ను నొక్కినప్పుడు చర్యలను అమలు చేయడానికి.\n• SpeedBump లేదా యాప్ లాక్ ఉన్న యాప్‌ను Quick Search బయట తెరిచినప్పుడు SpeedBump చూపడానికి లేదా అన్‌లాక్ చేయమని అడగడానికి. దీని కోసం ఏ యాప్ తెరిచి ఉందో మాత్రమే చూస్తుంది.\n\nఇది మీ స్క్రీన్ కంటెంట్‌ను లేదా ఇతర వ్యక్తిగత డేటాను చదవదు, సేకరించదు, నిల్వ చేయదు లేదా పంచుకోదు.</string>
     <string name="settings_gesture_none">ఏదీ లేదు</string>
     <string name="settings_gesture_custom">అనుకూలమైనవి (యాప్‌లు, ఫైల్‌లు మొదలైనవి)</string>
     <string name="settings_keyboard_gestures_title">కీబోర్డ్ హావభావాలు</string>
@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">అగ్ర ఫలిత సూచిక</string>
     <string name="auto_open_top_result_toggle_title">అగ్ర ఫలితాన్ని ఆటోమేటిక్‌గా తెరువు</string>
     <string name="auto_open_top_result_toggle_desc">మీరు టైప్ చేయడం పూర్తయిన తర్వాత అగ్ర ఫలితాన్ని తెరుస్తుంది</string>
+    <string name="auto_open_top_result_delay_title">టైప్ చేసిన తర్వాత ఆలస్యం</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s సె</string>
     <string name="auto_open_top_result_voice_only">వాయిస్ సెర్చ్ ఉపయోగించినప్పుడు మాత్రమే</string>
     <string name="auto_open_top_result_apps_only">యాప్ ఫలితాలు మాత్రమే</string>
     <string name="auto_open_top_result_search_engine">డిఫాల్ట్ సెర్చ్ ఇంజిన్‌లో వెతుకు</string>
@@ -880,6 +882,12 @@
     <string name="speech_to_text_choose_languages">భాషలను ఎంచుకోండి</string>
     <string name="speech_to_text_some_needed">మీ భాషల్లో కొన్ని ఇంకా డౌన్‌లోడ్ కాలేదు.</string>
     <string name="speech_to_text_some_failed">డౌన్‌లోడ్ విఫలమైంది. మీ భాషల్లో కొన్ని ఇంకా సిద్ధంగా లేవు.</string>
+    <string name="voice_floating_icon_toggle">అన్ని యాప్‌లలో ఫ్లోటింగ్ చిహ్నాన్ని చూపించు</string>
+    <string name="voice_floating_icon_title">ఫ్లోటింగ్ వాయిస్ టైపింగ్ చిహ్నం</string>
+    <string name="voice_floating_icon_desc">మీ ఫోన్‌లో ఎక్కడ టైప్ చేస్తున్నా కనిపిస్తుంది</string>
+    <string name="voice_floating_icon_configure">కాన్ఫిగర్ చేయండి</string>
+    <string name="voice_floating_icon_no_field">ముందుగా టెక్స్ట్ ఫీల్డ్‌ను నొక్కండి</string>
+    <string name="voice_floating_icon_mic_needed">వాయిస్‌తో టైప్ చేయడానికి మైక్రోఫోన్ యాక్సెస్‌ను అనుమతించండి</string>
     <string name="settings_more_options_search_card_desc">సెర్చ్ సూచనలు, కీబోర్డ్ తెరవడం మొదలైనవి</string>
     <string name="settings_calendar_options_card_desc">ఈవెంట్‌లను దేనితో తెరవాలి, గత ఈవెంట్‌లు మొదలైనవి</string>
     <string name="settings_compact_layout_desc">స్క్రీన్‌లో ఎక్కువ కంటెంట్ సరిపోయేలా హోమ్ మరియు శోధనలో కార్డ్‌లు లేని లేఅవుట్</string>
@@ -944,7 +952,6 @@
     <string name="settings_notch_title">నాచ్</string>
     <string name="settings_notch_launch_desc">Quick Searchని తెరవడానికి నాచ్‌ను నొక్కండి</string>
     <string name="settings_floating_button_move_hint">బటన్‌ను స్క్రీన్‌పై ఎక్కడికైనా తరలించడానికి దాన్ని ఎక్కువసేపు నొక్కి లాగండి.</string>
-    <string name="settings_floating_button_opacity">అపారదర్శకత</string>
     <string name="settings_app_language_title">యాప్ భాష</string>
     <string name="settings_app_language_desc">ప్రస్తుత: %1$s</string>
     <string name="settings_app_language_picker_title">యాప్ భాషను ఎంచుకోండి</string>
@@ -1014,6 +1021,7 @@
     <string name="settings_tools_desc">క్యాలిక్యులేటర్, యూనిట్ కన్వర్టర్, డిక్షనరీ మరియు మరిన్ని</string>
     <string name="settings_tools_info_examples_header">శోధన పట్టీలో మీరు అడగగలిగే వాటికి కొన్ని ఉదాహరణలు ఇక్కడ ఉన్నాయి</string>
     <string name="settings_tools_title">సాధనాలు</string>
+    <string name="settings_ai_tools_title">AI సాధనాలు</string>
     <string name="settings_extensions_title">ఎక్స్‌టెన్షన్‌లు</string>
     <string name="settings_tools_extensions_title">సాధనాలు &amp; ఎక్స్‌టెన్షన్‌లు</string>
     <string name="settings_at_a_glance_title">ఒక్క చూపులో</string>
@@ -1074,11 +1082,10 @@
     <string name="routines_radius">ఈ దూరంలో అంశాలను చూపండి</string>
     <string name="routines_no_matches">స్థలాలు ఏవీ కనుగొనబడలేదు. నగరం పేరును జోడించి ప్రయత్నించండి.</string>
     <string name="routines_search_failed">స్థలాల కోసం శోధించలేకపోయాము. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
-    <string name="routines_search_credit">శోధనలు Photonకు పంపబడతాయి. స్థల డేటా © OpenStreetMap సహకారులు.</string>
     <string name="routines_permission_title">ఖచ్చితమైన లొకేషన్‌ను అనుమతించండి</string>
-    <string name="routines_title">రొటీన్ ఆధారిత ఈవెంట్‌లు</string>
-    <string name="routines_desc">నిర్దిష్ట సమయం, తేదీ లేదా ప్రదేశంలో ఎంచుకున్న అంశాలను చూపుతుంది</string>
-    <string name="routines_empty">ఒక రొటీన్‌ను సృష్టించి, అది ఎప్పుడు వర్తించాలో ఎంచుకుని, మీకు కావలసిన యాప్‌లు, పరిచయాలు, ఫైల్‌లు లేదా ఇతర శోధన ఫలితాలను జోడించండి. రొటీన్ వర్తించినప్పుడల్లా అవి ఒక్క చూపులోలో కనిపిస్తాయి.</string>
+    <string name="routines_title">రొటీన్ ఆధారిత అంశాలు</string>
+    <string name="routines_desc">నిర్దిష్ట సమయం లేదా ప్రదేశంలో ఎంచుకున్న అంశాలను చూపుతుంది</string>
+    <string name="routines_empty">సమయం లేదా ప్రదేశం ఆధారంగా మీ శోధన ఫలితాలు \"ఒక్క చూపులో\"లో కనిపించేలా మీరు రొటీన్‌లను సృష్టించవచ్చు.</string>
     <string name="routines_add">రొటీన్‌ను జోడించండి</string>
     <string name="routines_edit">రొటీన్‌ను సవరించండి</string>
     <string name="routines_delete_message">ఈ రొటీన్ శాశ్వతంగా తొలగించబడుతుంది.</string>
@@ -1092,7 +1099,6 @@
     <string name="routines_start_time">ప్రారంభ సమయం</string>
     <string name="routines_end_time">ముగింపు సమయం</string>
     <string name="routines_days_of_week">వారంలోని రోజులు</string>
-    <string name="routines_specific_date">నిర్దిష్ట తేదీ</string>
     <string name="routines_select_location">ప్రదేశాన్ని ఎంచుకోండి</string>
     <string name="app_notifications_intro">సరిపోలే నోటిఫికేషన్‌లు మీరు తీసివేసే వరకు ఒక్క చూపులో కనిపిస్తాయి</string>
     <string name="app_notifications_any_app">ఏ యాప్ అయినా</string>
@@ -1292,7 +1298,8 @@
     <string name="settings_feedback_send_desc">లోపాలను నివేదించండి లేదా ఫీచర్లను అభ్యర్థించండి</string>
     <string name="settings_feedback_send_title">ఫీడ్‌బ్యాక్ పంపండి</string>
     <string name="settings_open_source_licenses_load_failed">లైసెన్స్‌లను లోడ్ చేయడం సాధ్యపడలేదు.</string>
-    <string name="settings_open_source_licenses_tap_to_view">లైసెన్స్ వచనాన్ని చూడటానికి నొక్కండి</string>
+    <string name="settings_about_title">యాప్ గురించి</string>
+    <string name="settings_about_apis_title">ఓపెన్ APIలు &amp; డేటా</string>
     <string name="settings_open_source_licenses_title">ఓపెన్ సోర్స్ లైసెన్స్‌లు</string>
 
     <!-- ============================================================================
@@ -1365,10 +1372,10 @@
     <string name="speed_test_error_connection">వేగ పరీక్షను పూర్తి చేయలేకపోయాము. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.</string>
     <string name="speed_test_error_unavailable">ప్రస్తుతం వేగ పరీక్ష సర్వర్ ఏదీ అందుబాటులో లేదు. తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
     <string name="place_finder_toggle_title">స్థలాల శోధన</string>
-    <string name="place_finder_toggle_desc">AIతో ఒక స్థలం చిరునామా, రేటింగ్, ఫోన్ నంబర్‌ను కనుగొనండి</string>
+    <string name="place_finder_toggle_desc">చిరునామా, ఫోన్, రేటింగ్ వంటి ఏ స్థలం వివరాలనైనా కనుగొనండి</string>
     <string name="notification_summary_action">నోటిఫికేషన్‌లను సంగ్రహించండి</string>
     <string name="notification_summary_title">నోటిఫికేషన్ సారాంశం</string>
-    <string name="notification_summary_toggle_desc">మీ ప్రస్తుత నోటిఫికేషన్‌ల శీఘ్ర సారాంశాన్ని పొందండి</string>
+    <string name="notification_summary_toggle_desc">శీఘ్ర సారాంశం కోసం మీ ప్రస్తుత నోటిఫికేషన్‌లను మీ AI ప్రొవైడర్‌కు పంపుతుంది</string>
     <string name="notification_summary_apps_title">వీటి నోటిఫికేషన్‌లను సంగ్రహించండి</string>
     <string name="notification_summary_needs_access">మీ నోటిఫికేషన్‌లను సంగ్రహించడానికి Quick Searchకు నోటిఫికేషన్ యాక్సెస్ అవసరం</string>
     <string name="notification_summary_allow_access">నోటిఫికేషన్ యాక్సెస్‌ను అనుమతించండి</string>

@@ -178,10 +178,10 @@
     <string name="settings_gesture_view_all_apps">모든 앱 보기</string>
     <string name="settings_gesture_lock_screen">화면 잠그기</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">접근성 권한 필요</string>
-    <string name="accessibility_lock_screen_service_description">Quick Search는 접근성 서비스를 사용하여 홈 화면을 두 번 탭하면 화면을 잠그고, 노치 탭에 반응하고, 어느 앱에서나 가장자리 스와이프나 플로팅 버튼으로 열릴 수 있습니다. 또한 Quick Search 외부에서 앱을 열 때 SpeedBump를 표시하거나 잠금 해제를 요청할 수 있습니다. 현재 열린 앱만 확인하며 화면 내용은 읽지 않습니다.</string>
+    <string name="accessibility_lock_screen_service_description">Quick Search는 접근성 서비스를 사용하여 홈 화면을 두 번 탭하면 화면을 잠그고, 노치 탭에 반응하고, 어느 앱에서나 가장자리 스와이프나 플로팅 버튼으로 열릴 수 있습니다. 또한 Quick Search 외부에서 앱을 열 때 SpeedBump를 표시하거나 잠금 해제를 요청할 수 있습니다. 현재 열린 앱만 확인하며 화면 내용은 읽지 않습니다. 음성 입력 플로팅 아이콘을 사용하면 말한 내용을 선택한 텍스트 입력란에 입력합니다.</string>
     <string name="accessibility_service_stopped_hint">Android에서 Quick Search의 접근성 서비스를 중지했습니다. 접근성 설정에서 서비스를 껐다가 다시 켜세요.</string>
     <string name="accessibility_permission_disclaimer_title">접근성 권한 안내</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search는 다음 기능에 접근성 서비스를 사용합니다.\n\n• 화면을 두 번 탭하여 잠급니다.\n• 가장자리 스와이프 제스처로 Quick Search를 엽니다.\n• 플로팅 버튼으로 Quick Search를 엽니다.\n• 노치를 탭하면 지정된 동작을 실행합니다.\n• SpeedBump 또는 앱 잠금이 설정된 앱을 Quick Search 외부에서 열면 SpeedBump를 표시하거나 잠금 해제를 요청합니다. 이때 현재 열린 앱만 확인합니다.\n\n화면 내용이나 기타 개인 데이터를 읽거나 수집, 저장, 공유하지 않습니다.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search는 다음 기능에 접근성 서비스를 사용합니다.\n\n• 화면을 두 번 탭하여 잠급니다.\n• 가장자리 스와이프 제스처로 Quick Search를 엽니다.\n• 플로팅 버튼으로 Quick Search를 엽니다.\n• 음성 입력 플로팅 아이콘으로 말한 내용을 선택한 텍스트 입력란에 입력합니다.\n• 노치를 탭하면 지정된 동작을 실행합니다.\n• SpeedBump 또는 앱 잠금이 설정된 앱을 Quick Search 외부에서 열면 SpeedBump를 표시하거나 잠금 해제를 요청합니다. 이때 현재 열린 앱만 확인합니다.\n\n화면 내용이나 기타 개인 데이터를 읽거나 수집, 저장, 공유하지 않습니다.</string>
     <string name="settings_gesture_none">없음</string>
     <string name="settings_gesture_custom">사용자 지정(앱, 파일 등)</string>
     <string name="settings_keyboard_gestures_title">키보드 제스처</string>
@@ -390,6 +390,8 @@
     <string name="top_result_indicator_toggle_title">첫 번째 결과 표시</string>
     <string name="auto_open_top_result_toggle_title">첫 번째 결과 자동으로 열기</string>
     <string name="auto_open_top_result_toggle_desc">입력을 마치면 첫 번째 결과를 엽니다</string>
+    <string name="auto_open_top_result_delay_title">입력 후 지연 시간</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s초</string>
     <string name="auto_open_top_result_voice_only">음성 검색을 사용할 때만</string>
     <string name="auto_open_top_result_apps_only">앱 결과만</string>
     <string name="auto_open_top_result_search_engine">기본 검색 엔진에서 검색</string>
@@ -867,6 +869,12 @@
     <string name="speech_to_text_choose_languages">언어 선택</string>
     <string name="speech_to_text_some_needed">일부 언어가 아직 다운로드되지 않았습니다.</string>
     <string name="speech_to_text_some_failed">다운로드하지 못했습니다. 일부 언어가 아직 준비되지 않았습니다.</string>
+    <string name="voice_floating_icon_toggle">모든 앱에서 플로팅 아이콘 표시</string>
+    <string name="voice_floating_icon_title">음성 입력 플로팅 아이콘</string>
+    <string name="voice_floating_icon_desc">휴대전화 어디서든 입력할 때마다 표시됩니다</string>
+    <string name="voice_floating_icon_configure">구성</string>
+    <string name="voice_floating_icon_no_field">먼저 텍스트 입력란을 탭하세요.</string>
+    <string name="voice_floating_icon_mic_needed">음성으로 입력하려면 마이크 접근을 허용하세요.</string>
     <string name="settings_more_options_search_card_desc">검색 힌트, 키보드 열기 등</string>
     <string name="settings_calendar_options_card_desc">일정을 열 앱, 지난 일정 등</string>
     <string name="settings_compact_layout_desc">홈과 검색에서 카드 배경을 없애 화면에 더 많은 콘텐츠를 표시합니다.</string>
@@ -931,7 +939,6 @@
     <string name="settings_notch_title">노치</string>
     <string name="settings_notch_launch_desc">노치를 탭해 Quick Search 열기</string>
     <string name="settings_floating_button_move_hint">버튼을 길게 누른 채 끌어서 화면의 원하는 위치로 옮기세요.</string>
-    <string name="settings_floating_button_opacity">불투명도</string>
     <string name="settings_app_language_title">앱 언어</string>
     <string name="settings_app_language_desc">현재: %1$s</string>
     <string name="settings_app_language_picker_title">앱 언어 선택</string>
@@ -1001,6 +1008,7 @@
     <string name="settings_tools_desc">계산기, 단위 변환기, 사전 등</string>
     <string name="settings_tools_info_examples_header">검색창에 입력할 수 있는 예시입니다.</string>
     <string name="settings_tools_title">도구</string>
+    <string name="settings_ai_tools_title">AI 도구</string>
     <string name="settings_extensions_title">확장 프로그램</string>
     <string name="settings_tools_extensions_title">도구 및 확장 프로그램</string>
     <string name="settings_at_a_glance_title">한눈에 보기</string>
@@ -1061,11 +1069,10 @@
     <string name="routines_radius">항목 표시 반경</string>
     <string name="routines_no_matches">장소를 찾을 수 없습니다. 도시 이름을 추가해 보세요.</string>
     <string name="routines_search_failed">장소를 검색할 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
-    <string name="routines_search_credit">검색어는 Photon으로 전송됩니다. 장소 데이터 © OpenStreetMap 기여자</string>
     <string name="routines_permission_title">정확한 위치 허용</string>
-    <string name="routines_title">루틴 기반 이벤트</string>
-    <string name="routines_desc">지정한 시간, 날짜 또는 위치에서 선택한 항목을 표시합니다</string>
-    <string name="routines_empty">루틴을 만들고 적용할 시점을 선택한 다음 원하는 앱, 연락처, 파일 또는 기타 검색 결과를 추가하세요. 루틴이 적용되는 동안 한눈에 보기에 표시됩니다.</string>
+    <string name="routines_title">루틴 기반 항목</string>
+    <string name="routines_desc">지정한 시간 또는 위치에서 선택한 항목을 표시합니다</string>
+    <string name="routines_empty">루틴을 만들면 시간이나 위치에 따라 검색 결과를 한눈에 보기에 표시할 수 있습니다.</string>
     <string name="routines_add">루틴 추가</string>
     <string name="routines_edit">루틴 편집</string>
     <string name="routines_delete_message">이 루틴이 영구적으로 삭제됩니다.</string>
@@ -1079,7 +1086,6 @@
     <string name="routines_start_time">시작 시간</string>
     <string name="routines_end_time">종료 시간</string>
     <string name="routines_days_of_week">요일</string>
-    <string name="routines_specific_date">특정 날짜</string>
     <string name="routines_select_location">위치 선택</string>
     <string name="app_notifications_intro">조건에 맞는 알림은 직접 닫을 때까지 한눈에 보기에 표시됩니다.</string>
     <string name="app_notifications_any_app">모든 앱</string>
@@ -1276,7 +1282,8 @@
     <string name="settings_feedback_send_desc">버그 신고 또는 기능 요청</string>
     <string name="settings_feedback_send_title">의견 보내기</string>
     <string name="settings_open_source_licenses_load_failed">라이선스를 불러올 수 없습니다.</string>
-    <string name="settings_open_source_licenses_tap_to_view">눌러서 라이선스 전문 보기</string>
+    <string name="settings_about_title">앱 정보</string>
+    <string name="settings_about_apis_title">오픈 API 및 데이터</string>
     <string name="settings_open_source_licenses_title">오픈소스 라이선스</string>
 
     <!-- ============================================================================
@@ -1349,10 +1356,10 @@
     <string name="speed_test_error_connection">속도 테스트를 완료하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="speed_test_error_unavailable">현재 사용할 수 있는 속도 테스트 서버가 없습니다. 나중에 다시 시도하세요.</string>
     <string name="place_finder_toggle_title">장소 찾기</string>
-    <string name="place_finder_toggle_desc">AI로 장소의 주소, 평점, 전화번호를 찾습니다</string>
+    <string name="place_finder_toggle_desc">주소, 전화번호, 평점 등 모든 장소의 세부정보를 찾습니다</string>
     <string name="notification_summary_action">알림 요약하기</string>
     <string name="notification_summary_title">알림 요약</string>
-    <string name="notification_summary_toggle_desc">현재 알림을 빠르게 요약해 보기</string>
+    <string name="notification_summary_toggle_desc">현재 알림을 AI 제공업체로 보내 빠르게 요약합니다</string>
     <string name="notification_summary_apps_title">알림을 요약할 앱</string>
     <string name="notification_summary_needs_access">알림을 요약하려면 Quick Search에 알림 접근 권한이 필요합니다</string>
     <string name="notification_summary_allow_access">알림 접근 허용</string>

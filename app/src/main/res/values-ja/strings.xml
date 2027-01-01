@@ -178,10 +178,10 @@
     <string name="settings_gesture_view_all_apps">すべてのアプリを表示</string>
     <string name="settings_gesture_lock_screen">画面をロック</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">ユーザー補助の権限が必要です</string>
-    <string name="accessibility_lock_screen_service_description">ホーム画面のダブルタップジェスチャーで画面をロックし、ノッチのタップに反応し、どのアプリからでも端からのスワイプやフローティングボタンで Quick Search を開き、Quick Search 以外から開いたアプリに SpeedBump を表示したりロック解除を求めたりできるようにします。どのアプリが開いているかだけを確認し、画面の内容は読み取りません。</string>
+    <string name="accessibility_lock_screen_service_description">ホーム画面のダブルタップジェスチャーで画面をロックし、ノッチのタップに反応し、どのアプリからでも端からのスワイプやフローティングボタンで Quick Search を開き、Quick Search 以外から開いたアプリに SpeedBump を表示したりロック解除を求めたりできるようにします。どのアプリが開いているかだけを確認し、画面の内容は読み取りません。音声入力のフローティングアイコンを使うと、話した内容を選択中のテキスト欄に入力します。</string>
     <string name="accessibility_service_stopped_hint">Android が Quick Search のユーザー補助サービスを停止しました。ユーザー補助の設定でオフにしてから再度オンにしてください。</string>
     <string name="accessibility_permission_disclaimer_title">ユーザー補助の権限に関する免責事項</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search は、ユーザー補助機能を次の目的で使用します。\n\n• 画面をロックするダブルタップジェスチャーを有効にする。\n• 端からのスワイプジェスチャーで Quick Search を開く。\n• フローティングボタンで Quick Search を開く。\n• ノッチをタップしたときに操作を実行する。\n• SpeedBump またはアプリロックを設定したアプリが Quick Search 以外から開かれたときに、SpeedBump を表示したりロック解除を求めたりする。このために、どのアプリが開いているかだけを確認します。\n\n画面の内容やその他の個人データを読み取り、収集、保存、共有することはありません。</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search は、ユーザー補助機能を次の目的で使用します。\n\n• 画面をロックするダブルタップジェスチャーを有効にする。\n• 端からのスワイプジェスチャーで Quick Search を開く。\n• フローティングボタンで Quick Search を開く。\n• 音声入力のフローティングアイコンを使って、話した内容を選択中のテキスト欄に入力する。\n• ノッチをタップしたときに操作を実行する。\n• SpeedBump またはアプリロックを設定したアプリが Quick Search 以外から開かれたときに、SpeedBump を表示したりロック解除を求めたりする。このために、どのアプリが開いているかだけを確認します。\n\n画面の内容やその他の個人データを読み取り、収集、保存、共有することはありません。</string>
     <string name="settings_gesture_none">なし</string>
     <string name="settings_gesture_custom">カスタム（アプリ、ファイルなど）</string>
     <string name="settings_keyboard_gestures_title">キーボードジェスチャー</string>
@@ -390,6 +390,8 @@
     <string name="top_result_indicator_toggle_title">最上位の結果インジケーター</string>
     <string name="auto_open_top_result_toggle_title">最上位の結果を自動で開く</string>
     <string name="auto_open_top_result_toggle_desc">入力が終わると最上位の結果を開きます</string>
+    <string name="auto_open_top_result_delay_title">入力後の待ち時間</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s 秒</string>
     <string name="auto_open_top_result_voice_only">音声検索の使用時のみ</string>
     <string name="auto_open_top_result_apps_only">アプリの結果のみ</string>
     <string name="auto_open_top_result_search_engine">デフォルトの検索エンジンで検索</string>
@@ -881,6 +883,12 @@
     <string name="speech_to_text_choose_languages">言語を選択</string>
     <string name="speech_to_text_some_needed">一部の言語はまだダウンロードされていません。</string>
     <string name="speech_to_text_some_failed">ダウンロードできませんでした。一部の言語はまだ準備できていません。</string>
+    <string name="voice_floating_icon_toggle">すべてのアプリでフローティングアイコンを表示</string>
+    <string name="voice_floating_icon_title">音声入力のフローティングアイコン</string>
+    <string name="voice_floating_icon_desc">スマートフォンのどこでも、文字を入力しているときに表示されます</string>
+    <string name="voice_floating_icon_configure">設定する</string>
+    <string name="voice_floating_icon_no_field">先にテキスト欄をタップしてください</string>
+    <string name="voice_floating_icon_mic_needed">音声入力するにはマイクへのアクセスを許可してください</string>
     <string name="settings_more_options_search_card_desc">検索ヒント、キーボードを開くなど</string>
     <string name="settings_calendar_options_card_desc">予定を開くアプリ、過去の予定など</string>
     <string name="settings_compact_layout_desc">ホームと検索をカードなしのレイアウトにして、画面により多くの内容を表示します</string>
@@ -945,7 +953,6 @@
     <string name="settings_notch_title">ノッチ</string>
     <string name="settings_notch_launch_desc">ノッチをタップして Quick Search を開く</string>
     <string name="settings_floating_button_move_hint">ボタンを長押ししてドラッグすると、画面上の好きな場所に移動できます。</string>
-    <string name="settings_floating_button_opacity">不透明度</string>
     <string name="settings_app_language_title">アプリの言語</string>
     <string name="settings_app_language_desc">現在: %1$s</string>
     <string name="settings_app_language_picker_title">アプリの言語を選択</string>
@@ -1015,6 +1022,7 @@
     <string name="settings_tools_desc">電卓、単位換算、辞書など</string>
     <string name="settings_tools_info_examples_header">検索バーに入力できる質問の例です</string>
     <string name="settings_tools_title">ツール</string>
+    <string name="settings_ai_tools_title">AIツール</string>
     <string name="settings_extensions_title">拡張機能</string>
     <string name="settings_tools_extensions_title">ツールと拡張機能</string>
     <string name="settings_at_a_glance_title">ひと目で確認</string>
@@ -1075,11 +1083,10 @@
     <string name="routines_radius">項目を表示する範囲</string>
     <string name="routines_no_matches">場所が見つかりませんでした。都市名を追加してみてください。</string>
     <string name="routines_search_failed">場所を検索できませんでした。接続を確認して、もう一度お試しください。</string>
-    <string name="routines_search_credit">検索内容はPhotonに送信されます。場所のデータ © OpenStreetMap contributors</string>
     <string name="routines_permission_title">正確な位置情報を許可</string>
-    <string name="routines_title">ルーティンに応じたイベント</string>
-    <string name="routines_desc">指定した時間、日付、場所で、選んだ項目を表示します</string>
-    <string name="routines_empty">ルーティンを作成し、適用するタイミングを選んでから、アプリ、連絡先、ファイルなどの検索結果を追加してください。条件を満たしている間、「ひと目で確認」に表示されます。</string>
+    <string name="routines_title">ルーティンに応じた項目</string>
+    <string name="routines_desc">指定した時間や場所で、選んだ項目を表示します</string>
+    <string name="routines_empty">ルーティンを作成すると、時間や場所に応じて検索結果を「ひと目で確認」に表示できます。</string>
     <string name="routines_add">ルーティンを追加</string>
     <string name="routines_edit">ルーティンを編集</string>
     <string name="routines_delete_message">このルーティンは完全に削除されます。</string>
@@ -1093,7 +1100,6 @@
     <string name="routines_start_time">開始時刻</string>
     <string name="routines_end_time">終了時刻</string>
     <string name="routines_days_of_week">曜日</string>
-    <string name="routines_specific_date">特定の日付</string>
     <string name="routines_select_location">場所を選択</string>
     <string name="app_notifications_intro">一致する通知は、閉じるまで「ひと目で確認」に表示されます</string>
     <string name="app_notifications_any_app">任意のアプリ</string>
@@ -1293,7 +1299,8 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_send_desc">バグの報告や機能のリクエスト</string>
     <string name="settings_feedback_send_title">フィードバックを送信</string>
     <string name="settings_open_source_licenses_load_failed">ライセンスを読み込めませんでした。</string>
-    <string name="settings_open_source_licenses_tap_to_view">タップしてライセンス本文を表示</string>
+    <string name="settings_about_title">このアプリについて</string>
+    <string name="settings_about_apis_title">オープン API とデータ</string>
     <string name="settings_open_source_licenses_title">オープンソースライセンス</string>
 
     <!-- ============================================================================
@@ -1366,10 +1373,10 @@ www.google.com/search?q={{query}}</string>
     <string name="speed_test_error_connection">速度テストを完了できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="speed_test_error_unavailable">現在利用できる速度テストサーバーがありません。しばらくしてからもう一度お試しください。</string>
     <string name="place_finder_toggle_title">場所検索</string>
-    <string name="place_finder_toggle_desc">AI で場所の住所、評価、電話番号を検索します</string>
+    <string name="place_finder_toggle_desc">住所、電話番号、評価など、あらゆる場所の詳細を検索します</string>
     <string name="notification_summary_action">通知を要約</string>
     <string name="notification_summary_title">通知の要約</string>
-    <string name="notification_summary_toggle_desc">現在の通知をすばやく要約します</string>
+    <string name="notification_summary_toggle_desc">現在の通知をAIプロバイダーに送信して、すばやく要約します</string>
     <string name="notification_summary_apps_title">通知を要約するアプリ</string>
     <string name="notification_summary_needs_access">通知を要約するには、Quick Searchに通知へのアクセスを許可する必要があります</string>
     <string name="notification_summary_allow_access">通知へのアクセスを許可</string>

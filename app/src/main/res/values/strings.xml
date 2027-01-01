@@ -182,10 +182,10 @@
     <string name="settings_gesture_view_all_apps">View All Apps</string>
     <string name="settings_gesture_lock_screen">Lock Screen</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Requires Accessibility Permission</string>
-    <string name="accessibility_lock_screen_service_description">Allows Quick Search to lock the screen from the Home double-tap gesture, respond to notch taps, open from an edge swipe or a floating button in any app, and show SpeedBump or ask to unlock for apps opened outside Quick Search. It only checks which app is open and does not read screen content.</string>
+    <string name="accessibility_lock_screen_service_description">Allows Quick Search to lock the screen from the Home double-tap gesture, respond to notch taps, open from an edge swipe or a floating button in any app, and show SpeedBump or ask to unlock for apps opened outside Quick Search. It only checks which app is open and does not read screen content. With the floating voice typing icon, it also types what you say into the selected text field.</string>
     <string name="accessibility_service_stopped_hint">Android stopped Quick Search\'s accessibility service. Turn it off and on again in Accessibility settings.</string>
     <string name="accessibility_permission_disclaimer_title">Accessibility Permission Disclaimer</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search uses Accessibility to:\n\n• Enable double-tap to lock screen gesture.\n• Open Quick Search using edge swipe gestures.\n• Open Quick Search using floating button.\n• Run actions when you tap the notch.\n• Show SpeedBump or ask to unlock when an app with SpeedBump or App Lock is opened outside Quick Search. For this, it only checks which app is open.\n\nIt does not read, collect, store, or share your screen content or other personal data.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search uses Accessibility to:\n\n• Enable double-tap to lock screen gesture.\n• Open Quick Search using edge swipe gestures.\n• Open Quick Search using floating button.\n• Type what you say into the text field you selected, using the floating voice typing icon.\n• Run actions when you tap the notch.\n• Show SpeedBump or ask to unlock when an app with SpeedBump or App Lock is opened outside Quick Search. For this, it only checks which app is open.\n\nIt does not read, collect, store, or share your screen content or other personal data.</string>
     <string name="settings_gesture_none">None</string>
     <string name="settings_gesture_custom">Custom (Apps, Files etc.)</string>
     <string name="settings_keyboard_gestures_title">Keyboard Gestures</string>
@@ -395,6 +395,8 @@
     <string name="top_result_indicator_toggle_title">Top Result Indicator</string>
     <string name="auto_open_top_result_toggle_title">Automatically Open Top Result</string>
     <string name="auto_open_top_result_toggle_desc">Opens the top result after you finish typing</string>
+    <string name="auto_open_top_result_delay_title">Delay after typing</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s s</string>
     <string name="auto_open_top_result_voice_only">Only when using voice search</string>
     <string name="auto_open_top_result_apps_only">App results only</string>
     <string name="auto_open_top_result_search_engine">Search in default search engine</string>
@@ -898,6 +900,12 @@
     <string name="speech_to_text_choose_languages">Choose languages</string>
     <string name="speech_to_text_some_needed">Some of your languages aren\'t downloaded yet.</string>
     <string name="speech_to_text_some_failed">Download failed. Some of your languages aren\'t ready yet.</string>
+    <string name="voice_floating_icon_toggle">Show system-wide floating icon</string>
+    <string name="voice_floating_icon_title">Floating Voice Typing Icon</string>
+    <string name="voice_floating_icon_desc">Appears whenever you are typing anywhere on your phone</string>
+    <string name="voice_floating_icon_configure">Configure</string>
+    <string name="voice_floating_icon_no_field">Tap a text field first</string>
+    <string name="voice_floating_icon_mic_needed">Allow microphone access to type by voice</string>
     <string name="settings_more_options_search_card_desc">Search hints, open keyboard, etc.</string>
     <string name="settings_calendar_options_card_desc">Open events with, past events, etc.</string>
     <string name="settings_compact_layout_desc">Card-less layout in Home and Search to fit more content in the screen</string>
@@ -963,7 +971,6 @@
     <string name="settings_notch_title">Notch</string>
     <string name="settings_notch_launch_desc">Tap the notch to open Quick Search</string>
     <string name="settings_floating_button_move_hint">Long press the button and drag it to move it anywhere on the screen.</string>
-    <string name="settings_floating_button_opacity">Opacity</string>
     <string name="settings_app_language_title">App Language</string>
     <string name="settings_app_language_desc">Current: %1$s</string>
     <string name="settings_app_language_picker_title">Choose App Language</string>
@@ -1033,6 +1040,7 @@
     <string name="settings_tools_desc">Calculator, Unit converter, Dictionary and more</string>
     <string name="settings_tools_info_examples_header">Here are some examples of things you can ask in the search bar</string>
     <string name="settings_tools_title">Tools</string>
+    <string name="settings_ai_tools_title">AI Tools</string>
     <string name="settings_extensions_title">Extensions</string>
     <string name="settings_tools_extensions_title">Tools &amp; Extensions</string>
     <string name="settings_at_a_glance_title">At a Glance</string>
@@ -1093,11 +1101,10 @@
     <string name="routines_radius">Show items within</string>
     <string name="routines_no_matches">No places found. Try adding the city.</string>
     <string name="routines_search_failed">Couldn\'t search for places. Check your connection and try again.</string>
-    <string name="routines_search_credit">Searches are sent to Photon. Place data © OpenStreetMap contributors.</string>
     <string name="routines_permission_title">Allow precise location</string>
-    <string name="routines_title">Routine-based Events</string>
-    <string name="routines_desc">Show chosen items at a set time, date, or location</string>
-    <string name="routines_empty">Create a routine, choose when it applies, then add the apps, contacts, files, or other search results you want. They appear in At a Glance whenever the routine applies.</string>
+    <string name="routines_title">Routine-based Items</string>
+    <string name="routines_desc">Show chosen items at a set time or location</string>
+    <string name="routines_empty">You can create routines to make your search results appear in At a Glance based on time or location.</string>
     <string name="routines_add">Add routine</string>
     <string name="routines_edit">Edit routine</string>
     <string name="routines_delete_message">This routine will be permanently deleted.</string>
@@ -1111,7 +1118,6 @@
     <string name="routines_start_time">Start time</string>
     <string name="routines_end_time">End time</string>
     <string name="routines_days_of_week">Days of the week</string>
-    <string name="routines_specific_date">Specific date</string>
     <string name="routines_select_location">Select location</string>
     <string name="app_notifications_intro">Matching notifications will show up in At a Glance until you dismiss them</string>
     <string name="app_notifications_any_app">Any App</string>
@@ -1321,7 +1327,8 @@
     <string name="settings_feedback_send_desc">Report bugs or request features</string>
     <string name="settings_feedback_send_title">Send Feedback</string>
     <string name="settings_open_source_licenses_load_failed">Unable to load licenses.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Tap to view license text</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_apis_title">Open APIs &amp; Data</string>
     <string name="settings_open_source_licenses_title">Open Source Licenses</string>
 
     <!-- ============================================================================
@@ -1394,10 +1401,10 @@
     <string name="speed_test_error_connection">Couldn’t finish the speed test. Check your connection and try again.</string>
     <string name="speed_test_error_unavailable">No speed test server is available right now. Try again later.</string>
     <string name="place_finder_toggle_title">Place Finder</string>
-    <string name="place_finder_toggle_desc">Find a place’s address, rating, and phone number with AI</string>
-    <string name="notification_summary_action">Summarize notifications</string>
+    <string name="place_finder_toggle_desc">Find details of any place like address, phone and rating</string>
+    <string name="notification_summary_action">Summarize Notifications</string>
     <string name="notification_summary_title">Notification Summary</string>
-    <string name="notification_summary_toggle_desc">Get a quick summary of your current notifications</string>
+    <string name="notification_summary_toggle_desc">Sends your current notifications to your AI provider for a quick summary</string>
     <string name="notification_summary_apps_title">Summarize notifications from</string>
     <string name="notification_summary_needs_access">Quick Search needs notification access to summarize your notifications</string>
     <string name="notification_summary_allow_access">Allow notification access</string>

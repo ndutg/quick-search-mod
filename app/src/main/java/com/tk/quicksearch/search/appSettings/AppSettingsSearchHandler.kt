@@ -7,8 +7,10 @@ import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.floatingButton.FloatingVoiceTyping
 import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrStore
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 
 internal const val APP_SETTINGS_RESULT_LIMIT = 25
@@ -165,7 +167,8 @@ class AppSettingsSearchHandler(
                 AppSettingVisibilityRule.AI_PROVIDER ->
                     userPreferences.hasConfiguredAiProviderHint()
                 AppSettingVisibilityRule.DECISION_MODEL ->
-                    userPreferences.hasDecisionModelProviderHint()
+                    FeatureFlag.DECISION_MODEL.isEnabled && userPreferences.hasDecisionModelProviderHint()
+                AppSettingVisibilityRule.ROUTINES -> FeatureFlag.ROUTINES.isEnabled
                 AppSettingVisibilityRule.PLACE_FINDER_LOCATION ->
                     userPreferences.hasConfiguredAiProviderHint() &&
                         userPreferences.isBooleanSettingEnabled(PlaceFinderSetting)
@@ -195,6 +198,9 @@ class AppSettingsSearchHandler(
                 AppSettingVisibilityRule.OVERLAY_TRANSPARENCY ->
                     userPreferences.isOverlayModeEnabled() && !isAmoledOverlay()
                 AppSettingVisibilityRule.SPEECH_TO_TEXT_MODEL -> TinyAsrStore.isSupported
+                AppSettingVisibilityRule.VOICE_FLOATING_ICON ->
+                    FloatingVoiceTyping.isSupported &&
+                        userPreferences.isBooleanSettingEnabled(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting)
             }
     }
 
@@ -225,6 +231,7 @@ class AppSettingsSearchHandler(
         val PAGE_EXCLUDED_ITEMS = AppSettingsTarget.Page(SettingsDetailType.EXCLUDED_ITEMS)
         val PAGE_NICKNAMES = AppSettingsTarget.Page(SettingsDetailType.NICKNAMES)
         val PAGE_TRIGGERS = AppSettingsTarget.Page(SettingsDetailType.TRIGGERS)
+        val PAGE_ROUTINES = AppSettingsTarget.Page(SettingsDetailType.ROUTINES)
         val PAGE_GEMINI_API_CONFIG = AppSettingsTarget.Page(SettingsDetailType.GEMINI_API_CONFIG)
         val OPEN_KEYBOARD_BUTTON_ID = BooleanSettings.OPEN_KEYBOARD_BUTTON.setting.searchId
         val KEYBOARD_RECENT_APPS_ONLY_ID = BooleanSettings.KEYBOARD_RECENT_APPS_ONLY.setting.searchId
@@ -234,6 +241,7 @@ class AppSettingsSearchHandler(
         val HOME_SECTION_TITLES_ID = BooleanSettings.HOME_SECTION_TITLES.setting.searchId
         val AI_CURRENT_LOCATION_ID = BooleanSettings.AI_CURRENT_LOCATION.setting.searchId
         val PLACE_FINDER_LOCATION_ID = BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting.searchId
+        val VOICE_FLOATING_ICON_ID = BooleanSettings.VOICE_FLOATING_ICON.setting.searchId
         val SPEECH_TO_TEXT_MODEL_ID = BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.searchId
 
         fun classifyVisibilityRule(setting: AppSettingResult): AppSettingVisibilityRule =
@@ -261,6 +269,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.AI_PROVIDER
                 setting.destination == AppSettingsRouteAction.DECISION_MODEL ->
                     AppSettingVisibilityRule.DECISION_MODEL
+                setting.destination == PAGE_ROUTINES ->
+                    AppSettingVisibilityRule.ROUTINES
                 setting.id == PLACE_FINDER_LOCATION_ID ->
                     AppSettingVisibilityRule.PLACE_FINDER_LOCATION
                 setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH ->
@@ -287,6 +297,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.KEYBOARD_RECENT_APPS_ONLY
                 setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ->
                     AppSettingVisibilityRule.OVERLAY_TRANSPARENCY
+                setting.id == VOICE_FLOATING_ICON_ID ->
+                    AppSettingVisibilityRule.VOICE_FLOATING_ICON
                 setting.id == SPEECH_TO_TEXT_MODEL_ID ->
                     AppSettingVisibilityRule.SPEECH_TO_TEXT_MODEL
                 else -> AppSettingVisibilityRule.ALWAYS_VISIBLE

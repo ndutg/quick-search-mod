@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Voir toutes les applications</string>
     <string name="settings_gesture_lock_screen">Verrouiller l\'écran</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Nécessite l\'autorisation d\'accessibilité</string>
-    <string name="accessibility_lock_screen_service_description">Permet à Quick Search de verrouiller l’écran avec le geste de double appui sur l’écran d’accueil, de réagir aux appuis sur l’encoche, de s’ouvrir d’un balayage depuis le bord ou via un bouton flottant dans n’importe quelle application, et d’afficher SpeedBump ou de demander le déverrouillage pour les applications ouvertes en dehors de Quick Search. Il vérifie seulement quelle application est ouverte et ne lit pas le contenu de l’écran.</string>
+    <string name="accessibility_lock_screen_service_description">Permet à Quick Search de verrouiller l’écran avec le geste de double appui sur l’écran d’accueil, de réagir aux appuis sur l’encoche, de s’ouvrir d’un balayage depuis le bord ou via un bouton flottant dans n’importe quelle application, et d’afficher SpeedBump ou de demander le déverrouillage pour les applications ouvertes en dehors de Quick Search. Il vérifie seulement quelle application est ouverte et ne lit pas le contenu de l’écran. Avec l’icône flottante de saisie vocale, il saisit aussi ce que vous dites dans le champ de texte sélectionné.</string>
     <string name="accessibility_service_stopped_hint">Android a arrêté le service d\'accessibilité de Quick Search. Désactivez-le puis réactivez-le dans les paramètres d\'accessibilité.</string>
     <string name="accessibility_permission_disclaimer_title">Avis relatif à l’autorisation d’accessibilité</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search utilise l’accessibilité pour :\n\n• Activer le geste de double appui pour verrouiller l’écran.\n• Ouvrir Quick Search avec des gestes de balayage depuis le bord.\n• Ouvrir Quick Search avec le bouton flottant.\n• Exécuter des actions lorsque vous appuyez sur l’encoche.\n• Afficher SpeedBump ou demander le déverrouillage lorsqu’une application avec SpeedBump ou le verrouillage des applications est ouverte en dehors de Quick Search. Pour cela, il vérifie seulement quelle application est ouverte.\n\nIl ne lit, ne collecte, ne stocke et ne partage ni le contenu de votre écran ni aucune autre donnée personnelle.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search utilise l’accessibilité pour :\n\n• Activer le geste de double appui pour verrouiller l’écran.\n• Ouvrir Quick Search avec des gestes de balayage depuis le bord.\n• Ouvrir Quick Search avec le bouton flottant.\n• Saisir ce que vous dites dans le champ de texte sélectionné, avec l’icône flottante de saisie vocale.\n• Exécuter des actions lorsque vous appuyez sur l’encoche.\n• Afficher SpeedBump ou demander le déverrouillage lorsqu’une application avec SpeedBump ou le verrouillage des applications est ouverte en dehors de Quick Search. Pour cela, il vérifie seulement quelle application est ouverte.\n\nIl ne lit, ne collecte, ne stocke et ne partage ni le contenu de votre écran ni aucune autre donnée personnelle.</string>
     <string name="settings_gesture_none">Aucun</string>
     <string name="settings_gesture_custom">Personnalisé (Applications, fichiers, etc.)</string>
     <string name="settings_keyboard_gestures_title">Gestes du clavier</string>
@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Indicateur du premier résultat</string>
     <string name="auto_open_top_result_toggle_title">Ouvrir automatiquement le premier résultat</string>
     <string name="auto_open_top_result_toggle_desc">Ouvre le premier résultat une fois la saisie terminée</string>
+    <string name="auto_open_top_result_delay_title">Délai après la saisie</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s s</string>
     <string name="auto_open_top_result_voice_only">Uniquement avec la recherche vocale</string>
     <string name="auto_open_top_result_apps_only">Résultats d’applications uniquement</string>
     <string name="auto_open_top_result_search_engine">Rechercher avec le moteur par défaut</string>
@@ -880,6 +882,12 @@
     <string name="speech_to_text_choose_languages">Choisir les langues</string>
     <string name="speech_to_text_some_needed">Certaines de vos langues ne sont pas encore téléchargées.</string>
     <string name="speech_to_text_some_failed">Échec du téléchargement. Certaines de vos langues ne sont pas encore prêtes.</string>
+    <string name="voice_floating_icon_toggle">Afficher une icône flottante dans toutes les applis</string>
+    <string name="voice_floating_icon_title">Icône flottante de saisie vocale</string>
+    <string name="voice_floating_icon_desc">Apparaît dès que vous saisissez du texte, où que ce soit sur votre téléphone</string>
+    <string name="voice_floating_icon_configure">Configurer</string>
+    <string name="voice_floating_icon_no_field">Touchez d’abord un champ de texte</string>
+    <string name="voice_floating_icon_mic_needed">Autorisez l’accès au micro pour la saisie vocale</string>
     <string name="settings_more_options_search_card_desc">Astuces de recherche, ouvrir le clavier, etc.</string>
     <string name="settings_calendar_options_card_desc">Ouvrir les événements avec, événements passés, etc.</string>
     <string name="settings_compact_layout_desc">Mise en page sans cartes dans l\'accueil et la recherche pour afficher plus de contenu à l\'écran</string>
@@ -944,7 +952,6 @@
     <string name="settings_notch_title">Encoche</string>
     <string name="settings_notch_launch_desc">Appuyez sur l’encoche pour ouvrir Quick Search</string>
     <string name="settings_floating_button_move_hint">Appuyez de manière prolongée sur le bouton et faites-le glisser pour le déplacer n’importe où sur l’écran.</string>
-    <string name="settings_floating_button_opacity">Opacité</string>
     <string name="settings_app_language_title">Langue de l\'application</string>
     <string name="settings_app_language_desc">Actuel : %1$s</string>
     <string name="settings_app_language_picker_title">Choisir la langue de l\'application</string>
@@ -1014,6 +1021,7 @@
     <string name="settings_tools_desc">Calculatrice, convertisseur d\'unités, dictionnaire et plus</string>
     <string name="settings_tools_info_examples_header">Voici quelques exemples de requêtes que vous pouvez formuler dans la barre de recherche</string>
     <string name="settings_tools_title">Outils</string>
+    <string name="settings_ai_tools_title">Outils AI</string>
     <string name="settings_extensions_title">Extensions</string>
     <string name="settings_tools_extensions_title">Outils et extensions</string>
     <string name="settings_at_a_glance_title">En un coup d\'œil</string>
@@ -1074,11 +1082,10 @@
     <string name="routines_radius">Afficher les éléments à moins de</string>
     <string name="routines_no_matches">Aucun lieu trouvé. Essayez d\'ajouter la ville.</string>
     <string name="routines_search_failed">Impossible de rechercher des lieux. Vérifiez votre connexion et réessayez.</string>
-    <string name="routines_search_credit">Les recherches sont envoyées à Photon. Données des lieux © contributeurs OpenStreetMap.</string>
     <string name="routines_permission_title">Autoriser la position exacte</string>
-    <string name="routines_title">Événements selon une routine</string>
-    <string name="routines_desc">Afficher les éléments choisis à une heure, une date ou un lieu donnés</string>
-    <string name="routines_empty">Créez une routine, choisissez quand elle s\'applique, puis ajoutez les applications, contacts, fichiers ou autres résultats de recherche voulus. Ils apparaissent dans En un coup d\'œil dès que la routine s\'applique.</string>
+    <string name="routines_title">Éléments selon une routine</string>
+    <string name="routines_desc">Afficher les éléments choisis à une heure ou dans un lieu donnés</string>
+    <string name="routines_empty">Vous pouvez créer des routines pour que vos résultats de recherche apparaissent dans En un coup d\'œil selon l\'heure ou le lieu.</string>
     <string name="routines_add">Ajouter une routine</string>
     <string name="routines_edit">Modifier la routine</string>
     <string name="routines_delete_message">Cette routine sera définitivement supprimée.</string>
@@ -1092,7 +1099,6 @@
     <string name="routines_start_time">Heure de début</string>
     <string name="routines_end_time">Heure de fin</string>
     <string name="routines_days_of_week">Jours de la semaine</string>
-    <string name="routines_specific_date">Date précise</string>
     <string name="routines_select_location">Sélectionner un lieu</string>
     <string name="app_notifications_intro">Les notifications correspondantes s\'afficheront dans En un coup d\'œil jusqu\'à ce que vous les ignoriez</string>
     <string name="app_notifications_any_app">N\'importe quelle application</string>
@@ -1293,7 +1299,8 @@
     <string name="settings_feedback_send_desc">Signaler des bugs ou demander des fonctionnalités</string>
     <string name="settings_feedback_send_title">Envoyer des commentaires</string>
     <string name="settings_open_source_licenses_load_failed">Impossible de charger les licences.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Appuyez pour afficher le texte de la licence</string>
+    <string name="settings_about_title">À propos</string>
+    <string name="settings_about_apis_title">API et données ouvertes</string>
     <string name="settings_open_source_licenses_title">Licences Open Source</string>
 
     <!-- ============================================================================
@@ -1366,10 +1373,10 @@
     <string name="speed_test_error_connection">Impossible de terminer le test de vitesse. Vérifiez votre connexion et réessayez.</string>
     <string name="speed_test_error_unavailable">Aucun serveur de test n’est disponible pour le moment. Réessayez plus tard.</string>
     <string name="place_finder_toggle_title">Recherche de lieux</string>
-    <string name="place_finder_toggle_desc">Trouvez l’adresse, la note et le numéro de téléphone d’un lieu avec l’IA</string>
+    <string name="place_finder_toggle_desc">Trouvez les détails de n’importe quel lieu : adresse, téléphone, note</string>
     <string name="notification_summary_action">Résumer les notifications</string>
     <string name="notification_summary_title">Résumé des notifications</string>
-    <string name="notification_summary_toggle_desc">Obtenez un résumé rapide de vos notifications actuelles</string>
+    <string name="notification_summary_toggle_desc">Envoie vos notifications actuelles à votre fournisseur AI pour obtenir un résumé rapide</string>
     <string name="notification_summary_apps_title">Résumer les notifications de</string>
     <string name="notification_summary_needs_access">Quick Search a besoin de l’accès aux notifications pour les résumer</string>
     <string name="notification_summary_allow_access">Autoriser l’accès aux notifications</string>

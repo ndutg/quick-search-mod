@@ -31,6 +31,13 @@ class SettingsDestinationRegistryTest {
     }
 
     @Test
+    fun toolsReturnsToSearchResultsOnlyWhenOpenedFromIt() {
+        val tools = SettingsDetailType.TOOLS
+        assertEquals(SettingsDetailType.SEARCH_RESULTS, tools.resolveBackDestination(SettingsDetailType.SEARCH_RESULTS))
+        assertNull(tools.resolveBackDestination(SettingsDetailType.CUSTOM_TOOL_EDITOR))
+    }
+
+    @Test
     fun privacyPolicyReturnsToThePageThatOpenedIt() {
         val policy = SettingsDetailType.PRIVACY_POLICY
         assertEquals(SettingsDetailType.PERMISSIONS, policy.resolveBackDestination(SettingsDetailType.PERMISSIONS))
@@ -40,6 +47,14 @@ class SettingsDestinationRegistryTest {
         assertTrue(SettingsNavigationMemory.returnsToSearch(policy, sourceDetailType = null))
         SettingsNavigationMemory.markOpenedFromSearch(null)
         assertFalse(SettingsNavigationMemory.returnsToSearch(policy, sourceDetailType = null))
+    }
+
+    @Test
+    fun openSourceLicenseReturnsToAbout() {
+        val license = SettingsDetailType.OPEN_SOURCE_LICENSE
+        assertEquals(SettingsDetailType.ABOUT, license.resolveBackDestination(sourceDetailType = null))
+        assertEquals(SettingsDetailType.ABOUT, license.resolveBackDestination(SettingsDetailType.ABOUT))
+        assertNull(SettingsDetailType.ABOUT.resolveBackDestination(license))
     }
 
     @Test

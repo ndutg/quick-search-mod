@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +29,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -290,14 +293,28 @@ class ExpandableCardStackScope internal constructor() {
  * An expanded card detaches from its neighbours with large corners and
  * [DesignTokens.SpacingLarge] around it, animated on the default spatial spring. Cards that
  * aren't [ExpandableSegmentedGroup]s keep their own shape but still get the spacing; pass false.
+ *
+ * On pages that keep one card open at a time, pass the page's scroll state as
+ * [scrollOpenedCardToTopIn] to glide each opened card to the top of the page. The stack must be
+ * the first thing in the scrolled content.
  */
 @Composable
 fun ExpandableCardStack(
     modifier: Modifier = Modifier,
+    scrollOpenedCardToTopIn: ScrollState? = null,
     content: ExpandableCardStackScope.() -> Unit,
 ) {
     val cards = ExpandableCardStackScope().apply(content).cards
-    Column(modifier = modifier.fillMaxWidth()) {
+    val scope = rememberCoroutineScope()
+    val scroller =
+        remember(scrollOpenedCardToTopIn, cards.size) {
+            scrollOpenedCardToTopIn?.let { OpenedCardScroller(it, scope, cards.size) }
+        }
+    if (scroller != null) {
+        // Runs before this composition's layout, so the first animated frame is already held.
+        SideEffect { scroller.onExpandedChanged(cards.map { it.first }) }
+    }
+    Column(modifier = modifier.fillMaxWidth().openedCardTail(scroller)) {
         cards.forEachIndexed { index, (selfExpanded, card) ->
             if (index > 0) {
                 val previousExpanded = cards[index - 1].first
@@ -307,14 +324,18 @@ fun ExpandableCardStack(
                     animationSpec = AppMotion.defaultSpatial(),
                     label = "expandableStackGap",
                 )
-                Spacer(modifier = Modifier.height(gap))
+                Spacer(modifier = Modifier.trackHeight(scroller?.gapHeights, index, scroller).height(gap))
             }
             val slot =
                 ExpandableStackSlot(
                     joinsPrevious = index > 0 && !cards[index - 1].first,
                     joinsNext = index < cards.lastIndex && !cards[index + 1].first,
                 )
-            CompositionLocalProvider(LocalExpandableStackSlot provides slot) { card() }
+            CompositionLocalProvider(LocalExpandableStackSlot provides slot) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().trackHeight(scroller?.cardHeights, index, scroller),
+                ) { card() }
+            }
         }
     }
 }

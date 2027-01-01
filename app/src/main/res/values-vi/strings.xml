@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Xem tất cả ứng dụng</string>
     <string name="settings_gesture_lock_screen">Màn hình khóa</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Cần quyền trợ năng</string>
-    <string name="accessibility_lock_screen_service_description">Cho phép Quick Search khóa màn hình khi chạm hai lần trên màn hình chính, phản hồi thao tác chạm, mở bằng cử chỉ vuốt cạnh hoặc nút nổi trong bất kỳ ứng dụng nào, và hiển thị SpeedBump hoặc yêu cầu mở khóa ứng dụng được mở bên ngoài Quick Search. Dịch vụ chỉ kiểm tra ứng dụng nào đang mở và không đọc nội dung màn hình.</string>
+    <string name="accessibility_lock_screen_service_description">Cho phép Quick Search khóa màn hình khi chạm hai lần trên màn hình chính, phản hồi thao tác chạm, mở bằng cử chỉ vuốt cạnh hoặc nút nổi trong bất kỳ ứng dụng nào, và hiển thị SpeedBump hoặc yêu cầu mở khóa ứng dụng được mở bên ngoài Quick Search. Dịch vụ chỉ kiểm tra ứng dụng nào đang mở và không đọc nội dung màn hình. Với biểu tượng nổi nhập liệu bằng giọng nói, dịch vụ cũng nhập lời bạn nói vào ô văn bản đã chọn.</string>
     <string name="accessibility_service_stopped_hint">Android đã dừng dịch vụ trợ năng của Quick Search. Tắt và bật lại trong cài đặt Trợ năng.</string>
     <string name="accessibility_permission_disclaimer_title">Thông tin về quyền trợ năng</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search sử dụng dịch vụ trợ năng để:\n\n• Cho phép chạm hai lần để khóa màn hình.\n• Mở Quick Search bằng cử chỉ vuốt cạnh.\n• Mở Quick Search bằng nút nổi.\n• Thực hiện hành động khi bạn chạm vào tai thỏ.\n• Hiển thị SpeedBump hoặc yêu cầu mở khóa khi một ứng dụng có SpeedBump hoặc Khóa ứng dụng được mở bên ngoài Quick Search. Dịch vụ chỉ kiểm tra ứng dụng nào đang mở để thực hiện việc này.\n\nDịch vụ không đọc, thu thập, lưu trữ hay chia sẻ nội dung màn hình hoặc dữ liệu cá nhân khác của bạn.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search sử dụng dịch vụ trợ năng để:\n\n• Cho phép chạm hai lần để khóa màn hình.\n• Mở Quick Search bằng cử chỉ vuốt cạnh.\n• Mở Quick Search bằng nút nổi.\n• Nhập lời bạn nói vào ô văn bản đã chọn bằng biểu tượng nổi nhập liệu bằng giọng nói.\n• Thực hiện hành động khi bạn chạm vào tai thỏ.\n• Hiển thị SpeedBump hoặc yêu cầu mở khóa khi một ứng dụng có SpeedBump hoặc Khóa ứng dụng được mở bên ngoài Quick Search. Dịch vụ chỉ kiểm tra ứng dụng nào đang mở để thực hiện việc này.\n\nDịch vụ không đọc, thu thập, lưu trữ hay chia sẻ nội dung màn hình hoặc dữ liệu cá nhân khác của bạn.</string>
     <string name="settings_gesture_none">Không có</string>
     <string name="settings_gesture_custom">Tùy chỉnh (Ứng dụng, Tệp, v.v.)</string>
     <string name="settings_keyboard_gestures_title">Cử chỉ bàn phím</string>
@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Chỉ báo kết quả hàng đầu</string>
     <string name="auto_open_top_result_toggle_title">Tự động mở kết quả hàng đầu</string>
     <string name="auto_open_top_result_toggle_desc">Mở kết quả hàng đầu sau khi bạn nhập xong</string>
+    <string name="auto_open_top_result_delay_title">Độ trễ sau khi nhập</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s giây</string>
     <string name="auto_open_top_result_voice_only">Chỉ khi dùng tìm kiếm bằng giọng nói</string>
     <string name="auto_open_top_result_apps_only">Chỉ kết quả ứng dụng</string>
     <string name="auto_open_top_result_search_engine">Tìm bằng công cụ tìm kiếm mặc định</string>
@@ -868,6 +870,12 @@
     <string name="speech_to_text_choose_languages">Chọn ngôn ngữ</string>
     <string name="speech_to_text_some_needed">Một số ngôn ngữ của bạn chưa được tải xuống.</string>
     <string name="speech_to_text_some_failed">Tải xuống không thành công. Một số ngôn ngữ của bạn chưa sẵn sàng.</string>
+    <string name="voice_floating_icon_toggle">Hiện biểu tượng nổi trong mọi ứng dụng</string>
+    <string name="voice_floating_icon_title">Biểu tượng nổi nhập liệu bằng giọng nói</string>
+    <string name="voice_floating_icon_desc">Xuất hiện mỗi khi bạn nhập văn bản ở bất cứ đâu trên điện thoại</string>
+    <string name="voice_floating_icon_configure">Định cấu hình</string>
+    <string name="voice_floating_icon_no_field">Hãy nhấn vào ô văn bản trước</string>
+    <string name="voice_floating_icon_mic_needed">Cho phép truy cập micrô để nhập bằng giọng nói</string>
     <string name="settings_more_options_search_card_desc">Gợi ý tìm kiếm, mở bàn phím, v.v.</string>
     <string name="settings_calendar_options_card_desc">Mở các sự kiện với, các sự kiện trong quá khứ, v.v.</string>
     <string name="settings_compact_layout_desc">Bố cục không cần thẻ trong Trang chủ và Tìm kiếm để hiển thị nhiều nội dung hơn trên màn hình</string>
@@ -932,7 +940,6 @@
     <string name="settings_notch_title">Tai thỏ</string>
     <string name="settings_notch_launch_desc">Chạm vào tai thỏ để mở Quick Search</string>
     <string name="settings_floating_button_move_hint">Nhấn và giữ nút này và kéo nó để di chuyển nó đến bất cứ đâu trên màn hình.</string>
-    <string name="settings_floating_button_opacity">Độ mờ</string>
     <string name="settings_app_language_title">Ngôn ngữ ứng dụng</string>
     <string name="settings_app_language_desc">Hiện tại: %1$s</string>
     <string name="settings_app_language_picker_title">Chọn ngôn ngữ ứng dụng</string>
@@ -1002,6 +1009,7 @@
     <string name="settings_tools_desc">Máy tính, Bộ chuyển đổi đơn vị, Từ điển và hơn thế nữa</string>
     <string name="settings_tools_info_examples_header">Dưới đây là một số ví dụ về những điều bạn có thể hỏi trong thanh tìm kiếm</string>
     <string name="settings_tools_title">Công cụ</string>
+    <string name="settings_ai_tools_title">Công cụ AI</string>
     <string name="settings_extensions_title">Tiện ích mở rộng</string>
     <string name="settings_tools_extensions_title">Công cụ và tiện ích mở rộng</string>
     <string name="settings_at_a_glance_title">Tổng quan</string>
@@ -1062,11 +1070,10 @@
     <string name="routines_radius">Hiển thị mục trong phạm vi</string>
     <string name="routines_no_matches">Không tìm thấy địa điểm nào. Hãy thử thêm tên thành phố.</string>
     <string name="routines_search_failed">Không thể tìm kiếm địa điểm. Hãy kiểm tra kết nối rồi thử lại.</string>
-    <string name="routines_search_credit">Nội dung tìm kiếm được gửi đến Photon. Dữ liệu địa điểm © những người đóng góp cho OpenStreetMap.</string>
     <string name="routines_permission_title">Cho phép vị trí chính xác</string>
-    <string name="routines_title">Sự kiện theo thói quen</string>
-    <string name="routines_desc">Hiển thị các mục đã chọn vào thời gian, ngày hoặc vị trí đã đặt</string>
-    <string name="routines_empty">Tạo một thói quen, chọn thời điểm áp dụng, rồi thêm các ứng dụng, liên hệ, tệp hoặc kết quả tìm kiếm khác mà bạn muốn. Chúng xuất hiện trong Tổng quan mỗi khi thói quen được áp dụng.</string>
+    <string name="routines_title">Mục theo thói quen</string>
+    <string name="routines_desc">Hiển thị các mục đã chọn vào thời gian hoặc vị trí đã đặt</string>
+    <string name="routines_empty">Bạn có thể tạo thói quen để kết quả tìm kiếm xuất hiện trong Tổng quan theo thời gian hoặc vị trí.</string>
     <string name="routines_add">Thêm thói quen</string>
     <string name="routines_edit">Chỉnh sửa thói quen</string>
     <string name="routines_delete_message">Thói quen này sẽ bị xóa vĩnh viễn.</string>
@@ -1080,7 +1087,6 @@
     <string name="routines_start_time">Giờ bắt đầu</string>
     <string name="routines_end_time">Giờ kết thúc</string>
     <string name="routines_days_of_week">Các ngày trong tuần</string>
-    <string name="routines_specific_date">Ngày cụ thể</string>
     <string name="routines_select_location">Chọn vị trí</string>
     <string name="app_notifications_intro">Thông báo trùng khớp sẽ hiển thị trong Tổng quan cho đến khi bạn loại bỏ chúng</string>
     <string name="app_notifications_any_app">Bất kỳ ứng dụng nào</string>
@@ -1277,7 +1283,8 @@
     <string name="settings_feedback_send_desc">Báo cáo lỗi hoặc yêu cầu tính năng</string>
     <string name="settings_feedback_send_title">Gửi phản hồi</string>
     <string name="settings_open_source_licenses_load_failed">Không thể tải giấy phép.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Nhấn để xem văn bản giấy phép</string>
+    <string name="settings_about_title">Giới thiệu</string>
+    <string name="settings_about_apis_title">API và dữ liệu mở</string>
     <string name="settings_open_source_licenses_title">Giấy phép nguồn mở</string>
 
     <!-- ============================================================================
@@ -1350,10 +1357,10 @@
     <string name="speed_test_error_connection">Không thể hoàn tất kiểm tra tốc độ. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="speed_test_error_unavailable">Hiện không có máy chủ kiểm tra tốc độ nào. Hãy thử lại sau.</string>
     <string name="place_finder_toggle_title">Tìm địa điểm</string>
-    <string name="place_finder_toggle_desc">Tìm địa chỉ, điểm đánh giá và số điện thoại của địa điểm bằng AI</string>
+    <string name="place_finder_toggle_desc">Tìm thông tin chi tiết của mọi địa điểm như địa chỉ, điện thoại và điểm đánh giá</string>
     <string name="notification_summary_action">Tóm tắt thông báo</string>
     <string name="notification_summary_title">Bản tóm tắt thông báo</string>
-    <string name="notification_summary_toggle_desc">Nhận bản tóm tắt nhanh các thông báo hiện tại của bạn</string>
+    <string name="notification_summary_toggle_desc">Gửi các thông báo hiện tại của bạn đến nhà cung cấp AI của bạn để tóm tắt nhanh</string>
     <string name="notification_summary_apps_title">Tóm tắt thông báo từ</string>
     <string name="notification_summary_needs_access">Quick Search cần quyền truy cập thông báo để tóm tắt thông báo của bạn</string>
     <string name="notification_summary_allow_access">Cho phép truy cập thông báo</string>
